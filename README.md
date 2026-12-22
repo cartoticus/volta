@@ -6,6 +6,7 @@ Eight beginner modules go from "what is voltage?" to finding a fault with a mete
 
 - **Learn:** short lessons, each ending in a gate you have to get right.
 - **Labs:** one for each lesson. Wire a circuit on screen, measure it, and get told when it is right. Each has optional steps for a 9 V battery and real parts. There is also a free-build board.
+- **How to use a multimeter:** 14 settings, what each is commonly used for, and a lab station for each. The AC settings are on screen only.
 - **Bench:** a simulated multimeter on a faulty circuit, an Ohm's law drill, and a resistor color decoder.
 - **OSHA and governance:** who sets the safety rules for electrical and mechanical work, with a source for each.
 - **Glossary:** 932 electrical and mechanical terms, always open.
@@ -21,8 +22,8 @@ VOLTA runs on the ARC learning engine v4.3.0 (`arc-core.mjs`, the same file AEGI
 | Path | What it is |
 |---|---|
 | `modules/` | The eight modules, one JSON file each, and their index |
-| `data/` | Glossary, and the OSHA and governance section |
-| `js/` | App, engine adapter, circuit solver, tools, and the labs (`labs.mjs`, `board.mjs`, `lab-view.mjs`) |
+| `data/` | Glossary, the multimeter guide, and the OSHA and governance section |
+| `js/` | App, engine adapter, circuit solver, tools, and the labs (`labs.mjs`, `board.mjs`, `lab-view.mjs`, `meter-view.mjs`) |
 | `docs/` | Source registry and build reports |
 | `verification/` | Tests |
 
@@ -33,7 +34,7 @@ No build step. Serve the folder with any static server.
 ```
 npm run test:unit                          # schema, ARC rules, live scoring, content
 npm run test:browser                       # real page: every module, phone widths, offline (needs Playwright)
-node verification/fault-injection.mjs      # breaks 27 things and expects a test to notice each one
+node verification/fault-injection.mjs      # breaks 31 things and expects a test to notice each one
 ```
 
 When you release, change the version in `js/version.mjs`, `sw.js` and `package.json` together. `verification/version.mjs` checks that they match.

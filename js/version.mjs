@@ -1,6 +1,7 @@
 /* Keep in step with sw.js and package.json; verification/version.mjs checks all of them. */
-export const VERSION = '0.3.0';
+export const VERSION = '0.5.0';
 export const CHANGES = [
+  { v: '0.5.0', date: 'December 2026', items: ['New guide, How to use a multimeter: 14 settings, what each is commonly used for, and how to connect it.', 'A lab that uses every battery-level setting, with the right jack for each.', 'An on-screen-only lab for the AC settings, with a voltage warning.'] },
   { v: '0.3.0', date: 'December 2026', items: ['Eight practice labs, one for each lesson: wire a circuit, measure it, and find out whether you got it right.', 'A free-build board with every part and no instructions.', 'Optional steps for doing each lab with real parts and a 9 V battery.'] },
   { v: '0.2.2', date: 'December 2026', items: ['62 master electrician terms in the glossary, for study only, with a voltage warning on every one.'] },
   { v: '0.2.1', date: 'December 2026', items: ['New switch: show everything, or only electrical, automotive or mechanical topics with the basics they share.', 'Each topic and module now shows a completion percentage, earned from gates and reviews.'] },

@@ -48,10 +48,32 @@ test('board: a capacitor drains at the rate of its RC time', () => {
   assert.match(stress(back).join(), /backward/);
 });
 
+test('meter: the jack decides what the meter does to the circuit', () => {
+  const bat = () => makeBoard({ parts: [BAT] }), set = (b, mode, jack) => { Object.assign(b.meter, { mode, jack, red: 'BAT1.a', black: 'BAT1.b' }); return b; };
+  let b = set(bat(), 'volts', 'V'); assert.deepEqual(stress(b), []); assert.equal(look(b).meter.value, 9);
+  b = set(bat(), 'volts', 'mA'); assert.match(stress(b).join(), /still in the mA jack/); assert.ok(b.meter.blown); assert.equal(look(b).meter.kind, 'jack');
+  b = set(bat(), 'a10', '10A'); assert.match(stress(b).join(), /Short circuit/);
+  b = set(bat(), 'amps', 'V'); assert.deepEqual(stress(b), []); assert.equal(look(b).meter.kind, 'jack');
+  const motor = jack => { const m = makeBoard({ parts: [BAT, { id: 'M1', type: 'motor', ohms: 12 }], wires: ['BAT1.a M1.a'] }); Object.assign(m.meter, { mode: jack === 'mA' ? 'amps' : 'a10', jack, red: 'M1.b', black: 'BAT1.b' }); return m; };
+  const small = motor('mA'); assert.match(stress(small).join(), /under 400 mA/); const big = motor('10A'); assert.deepEqual(stress(big), []); close(look(big).meter.value, 0.75);
+});
+test('meter: each setting reads what it should, and refuses what it cannot', () => {
+  const one = p => makeBoard({ parts: [p] }), at = (b, mode, side = 'ab') => probe(b, mode, `${b.parts[0].id}.${side[0]}`, `${b.parts[0].id}.${side[1]}`);
+  const d = one({ id: 'D1', type: 'diode' }); assert.equal(at(d, 'diode').value, 0.59); assert.equal(at(d, 'diode', 'ba').kind, 'open');
+  assert.deepEqual([at(one({ id: 'F1', type: 'fuse' }), 'cont').beep, at(one({ id: 'F1', type: 'fuse', fault: 'open' }), 'cont').kind, at(one(R('R1', 100)), 'cont').beep], [true, 'open', false]);
+  const c = makeBoard({ parts: [{ id: 'C1', type: 'capacitor', farads: 1e-4 }, R('R1', 1000)], charge: { C1: 6 } });
+  assert.equal(at(c, 'cap').kind, 'live'); c.charge.C1 = 0; assert.equal(at(c, 'cap').value, 100); c.wires.push({ a: 'C1.a', b: 'R1.a' }, { a: 'C1.b', b: 'R1.b' }); assert.equal(at(c, 'cap').kind, 'beside');
+  const t = one({ id: 'TC1', type: 'thermocouple', temp: 60 }); assert.equal(at(t, 'temp').value, 60); assert.ok(at(t, 'temp', 'ba').value < 0);
+  for (const mode of ['cont', 'diode', 'ohms']) assert.equal(at(one(BAT), mode).kind, 'live', mode);
+  assert.equal(at(one(BAT), 'mv').kind, 'open', '9 V is over the millivolt range'); assert.equal(at(one(BAT), 'acv').value, 0);
+  const ac = one({ id: 'OUT1', type: 'outlet', volts: 120 }); assert.deepEqual([at(ac, 'acv').value, at(ac, 'volts').value, at(ac, 'hz').value], [120, 0, 60]);
+});
+
 /* ---- each lab, start to finish ---- */
 const wire = (b, ...list) => list.forEach(w => { const [a, z] = w.split(' '); b.wires.push({ a, b: z }); });
 const cut = (b, w) => { const [a, z] = w.split(' '), i = findWire(b, a, z); assert.ok(i >= 0, w); b.wires.splice(i, 1); };
 const put = (b, mode, red, black) => Object.assign(b.meter, { mode, red, black });
+const dial = (b, mode, jack, red, black) => Object.assign(b.meter, { mode, jack, red, black });
 const on = (b, id) => put(b, b.meter.mode, `${id}.a`, `${id}.b`);
 /* One move per "do" step, as the step text describes it. */
 const MOVES = {
@@ -61,15 +83,23 @@ const MOVES = {
   'light-an-led': [b => { wire(b, 'BAT1.a S1.a', 'S1.b R2.a', 'R2.b D1.a', 'D1.b BAT1.b'); b.closed = true; }, b => put(b, 'volts', 'R2.a', 'R2.b'), b => { cut(b, 'R2.b D1.a'); cut(b, 'D1.b BAT1.b'); wire(b, 'R2.b D1.b', 'D1.a BAT1.b'); }],
   'series-and-parallel': [b => { wire(b, 'BAT1.a S1.a', 'S1.b R1.a', 'R1.b R2.a', 'R2.b BAT1.b'); b.closed = true; put(b, 'volts', 'R2.a', 'R2.b'); }, b => { cut(b, 'R1.b R2.a'); cut(b, 'S1.b R1.a'); wire(b, 'R1.a R2.a', 'R1.b R2.b'); put(b, 'amps', 'S1.b', 'R1.a'); }],
   'odd-one-out': [(b, look4) => ['R1', 'R2', 'R3', 'R4'].forEach(id => { put(b, 'ohms', `${id}.a`, `${id}.b`); look4(); })],
+  'every-setting': [b => dial(b, 'volts', 'V', 'BAT1.a', 'BAT1.b'), b => dial(b, 'mv', 'V', 'F1.a', 'F1.b'), b => dial(b, 'ohms', 'V', 'R1.a', 'R1.b'),
+    (b, look4) => ['F1', 'F2'].forEach(id => { dial(b, 'cont', 'V', `${id}.a`, `${id}.b`); look4(); }), b => dial(b, 'diode', 'V', 'D1.a', 'D1.b'), b => dial(b, 'diode', 'V', 'D1.b', 'D1.a'),
+    b => { wire(b, 'C1.a R1.a', 'C1.b R1.b'); for (let i = 0; i < 20; i++) advance(b, 0.1); cut(b, 'C1.a R1.a'); dial(b, 'cap', 'V', 'C1.a', 'C1.b'); }, b => dial(b, 'temp', 'V', 'TC1.a', 'TC1.b'),
+    b => { dial(b, 'ua', 'mA', 'R1.b', 'BAT1.b'); b.closed = true; }, b => { dial(b, 'amps', 'mA', 'R1.b', 'BAT1.b'); b.closed = true; }, b => { dial(b, 'a10', '10A', 'M1.b', 'BAT1.b'); b.closed = true; }, b => dial(b, 'off', 'V', null, null)],
+  'ac-settings': [b => put(b, 'ncv', 'S1.a', null), b => put(b, 'ncv', 'L1.a', null), b => put(b, 'acv', 'OUT1.a', 'OUT1.b'), b => put(b, 'volts', 'OUT1.a', 'OUT1.b'), b => put(b, 'hz', 'OUT1.a', 'OUT1.b'),
+    b => { put(b, 'clamp', 'L1.a', null); b.closed = true; }, b => put(b, 'clamp', 'L1.a', 'L1.b')],
   'three-measurements': [b => put(b, 'volts', 'R1.a', 'R1.b'), b => { cut(b, 'R1.b BAT1.b'); put(b, 'amps', 'R1.b', 'BAT1.b'); }, b => { b.meter.mode = 'volts'; wire(b, 'R1.b BAT1.b'); }, b => { b.closed = false; put(b, 'ohms', 'R1.a', 'R1.b'); }],
   'find-and-fix': [b => { b.closed = false; const i = b.wires.findIndex(w => w.broken); if (i >= 0) { const [w] = b.wires.splice(i, 1); b.wires.push({ a: w.a, b: w.b }); } else replacePart(b, b.secret); }, b => { b.closed = true; put(b, 'volts', 'L1.a', 'L1.b'); }],
 };
 for (const lab of LABS.filter(l => l.steps.length)) test(`lab can be finished, and no step is done before its move: ${lab.title}`, () => {
   for (let seed = 1; seed <= 60; seed++) {
-    const board = lab.setup(seeded(seed * 7919)), measured = new Set(), moves = MOVES[lab.id].slice();
+    const rand = seeded(seed * 7919); let board = lab.setup(rand), measured = new Set(); const moves = MOVES[lab.id].slice();
     if (lab.modes) board.meter.mode = lab.modes[0];
     assert.deepEqual(stress(board), [], 'the board starts healthy');
-    for (const s of lab.steps) {
+    if (lab.jacks) board.meter.jack = 'V';
+    for (const [i, s] of lab.steps.entries()) {
+      if (s.board && i) { const { mode, jack } = board.meter; board = s.board(rand); Object.assign(board.meter, { mode, jack }); measured = new Set(); assert.deepEqual(stress(board), []); }
       const where = `${lab.id} seed ${seed}: ${s.text.slice(0, 50)}`;
       if (s.kind === 'do') {
         assert.equal(s.test(context(board, measured)), false, `already done: ${where}`);
@@ -106,7 +136,10 @@ test('find and fix: every fault shows on the meter and is cured only by replacin
 });
 /* Wayne's rule, 2026-12-22: hands-on practice stays at 24 V DC or below. A lab above that may only
    be theory on the screen: no real-parts section, and a prominent voltage warning. */
-test('every module has one lab, and no lab goes over 24 V DC', () => {
+test('every module has one lab, and no lab goes over 24 V DC unless it is theory with no real parts', () => {
   assert.deepEqual(LABS.map(l => l.module).filter(Boolean).sort(), index.modules.map(m => m.id).sort());
-  for (const l of LABS) for (const p of l.setup(seeded(5)).parts) if (p.volts) assert.ok(p.volts <= 24, l.id);
+  for (const l of LABS) {
+    const most = Math.max(0, ...[l.setup, ...l.steps.map(s => s.board).filter(Boolean)].flatMap(f => f(seeded(5)).parts.map(p => p.volts || 0)));
+    if (l.theory) { assert.ok(most > 24, `${l.id} is marked as theory`); assert.equal(l.real, undefined, `${l.id} must not have real-parts steps`); } else assert.ok(most <= 24, l.id);
+  }
 });

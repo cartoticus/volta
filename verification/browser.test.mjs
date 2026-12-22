@@ -30,7 +30,7 @@ async function openPage({ width = 390, height = 844, sw = 'block', state, otherC
   const ctx = await browser.newContext({ viewport: { width, height }, serviceWorkers: sw, hasTouch: width < 700 });
   await ctx.route(/fonts\.(googleapis|gstatic)/, r => r.abort());
   const page = await ctx.newPage(); page.setDefaultTimeout(5000);
-  page.errors = []; page.on('pageerror', e => page.errors.push(e.message));
+  page.errors = []; page.on('pageerror', e => page.errors.push(e.stack));
   if (sw === 'block') await page.clock.install({ time: T0 });
   if (state) await page.addInitScript(s => { if (!localStorage.getItem('volta.state.v1')) localStorage.setItem('volta.state.v1', JSON.stringify(s)); }, state);
   if (otherCache) { await page.goto(base + 'README.md'); await page.evaluate(n => caches.open(n), otherCache); }   // another app got here first
@@ -225,12 +225,54 @@ test('lab: a circuit can be wired and measured with the keyboard alone', async (
   assert.match(await stepNow(page), /3 of 4/); await page.clock.runFor(1000); assert.match(await page.locator('#live').textContent(), /V\. L1 is lit/); await page.context().close();
 });
 test('labs follow the field switch, open from their lesson, and a bad address falls back to the bench', async () => {
-  const page = await openPage(); await page.click('[data-view=bench]'); const all = await page.locator('.labs .mod').count(); assert.equal(all, mods.length + 1);
+  const page = await openPage(); await page.click('[data-view=bench]'); const all = await page.locator('.labs .mod').count(); assert.equal(all, mods.length + 3);
   await page.click('[data-focus=automotive]'); assert.equal(await page.locator('.labs [data-lab=odd-one-out]').count(), 0); assert.equal(await page.locator('.labs .mod').count(), all - 1);
   await page.click('[data-focus=all]'); await page.click('[data-view=modules]'); assert.equal(await page.locator('[data-lab]').count(), mods.length);
   await page.click('[data-lab=odd-one-out]'); assert.match(await page.locator('h1').textContent(), /resistor that lies/);
   await page.reload(); await page.waitForSelector('.lab'); await page.evaluate(() => { location.hash = 'labs/nothing'; }); await page.waitForSelector('.labs');
   assert.deepEqual(page.errors, []); await page.context().close();
+});
+
+const jack = (page, j) => page.click(`[data-jack="${j}"]`);
+test('meter guide: every setting links to its source and to its own station, and only AC carries the voltage warning', async () => {
+  const data = JSON.parse(readFileSync(join(ROOT, 'data/meter.json'))), page = await openPage();
+  await page.click('[data-view=bench]'); await page.click('[data-meter]'); await page.waitForSelector('.setting');
+  assert.match(await page.locator('.ai-notice').textContent(), /AI only/); assert.equal(await page.locator('.meter-guide .danger').count(), 1);
+  for (const s of data.settings) {
+    const card = page.locator(`#set-${s.id}`); assert.deepEqual(await card.locator('.sources a').evaluateAll(a => a.map(x => x.getAttribute('href'))), s.src.map(l => l.url));
+    await card.locator('[data-go]').click(); await page.waitForSelector('.lab');
+    assert.match(page.url(), new RegExp(`#labs/${s.lab}/${s.id}$`)); assert.equal(await page.locator('.lab .danger').count(), s.theory ? 1 : 0); assert.equal(await page.locator('.lab-real').count(), s.theory ? 0 : 1);
+    assert.match(await page.locator('#labJump option:checked').textContent(), new RegExp(s.theory ? '.' : s.name.split(/[ ,(]/)[0])); await page.click('#labGuide'); await page.waitForSelector('.setting');
+    assert.match(page.url(), new RegExp(`#meter/${s.id}$`)); await page.clock.runFor(50); assert.equal(await page.evaluate(() => document.activeElement.id), `set-${s.id}`);
+  }
+  await page.reload(); await page.waitForSelector('.setting'); assert.deepEqual(page.errors, []); await page.context().close();
+});
+test('lab: every setting on the meter, from the first station to the last', async () => {
+  const page = await openPage(); await openLab(page, 'every-setting'); const at = async name => assert.match(await stepNow(page), new RegExp(name));
+  const read = async (mode, a, b) => probes(page, mode, a, b), done = [];
+  await read('volts', 'BAT1.a', 'BAT1.b'); await at('DC millivolts'); assert.match(await page.locator('.lab-ok').textContent(), /Commonly used for batteries/);
+  await read('mv', 'F1.a', 'F1.b'); await at('Resistance'); await read('ohms', 'R1.a', 'R1.b'); await at('Continuity');
+  for (const f of ['F1', 'F2']) { await page.click('[data-mode=cont]'); await page.click('[data-tool=red]'); await tapT(page, `${f}.a`); await tapT(page, `${f}.b`); done.push(/BEEP/.test(await lcdOf(page))); }
+  assert.equal(done.filter(Boolean).length, 1); await page.click(`[data-o=F${done[0] ? 2 : 1}]`); await at('Diode');
+  await read('diode', 'D1.a', 'D1.b'); await read('diode', 'D1.b', 'D1.a'); await at('Capacitance');
+  await read('cap', 'C1.a', 'C1.b'); assert.match(await lcdOf(page), /CHARGED/); await wireUp(page, 'C1.a R1.a', 'C1.b R1.b'); await page.clock.runFor(2000); assert.match(await lcdOf(page), /OL/);
+  await unwire(page, 'C1 plus to R1 left'); await at('Temperature'); await read('temp', 'TC1.a', 'TC1.b'); await at('Microamps');
+  await read('ua', 'R1.b', 'BAT1.b'); assert.match(await lcdOf(page), /LEAD/, 'the red lead is still in the volts jack'); await jack(page, 'mA'); await page.click('#labSwitch'); await at('Milliamps');
+  await read('amps', 'R1.b', 'BAT1.b'); await page.click('#labSwitch'); await at('10 A');
+  await read('amps', 'M1.b', 'BAT1.b'); await page.click('#labSwitch'); assert.match(await page.locator('#labSay').textContent(), /under 400 mA/, 'the wrong jack blows the fuse');
+  await page.click('#labClear'); await page.click('#labFuse'); await jack(page, '10A'); await read('a10', 'M1.b', 'BAT1.b'); await at('Put it away');
+  await page.click('#labClear'); await jack(page, 'V'); await page.click('[data-mode=off]');
+  for (const o of ['DC millivolts', 'Continuity', 'Resistance', 'DC volts', 'Microamps']) await page.click(`[data-o="${o}"]`);
+  assert.match(await page.locator('#labStep').textContent(), /Lab complete/); assert.deepEqual(page.errors, []); await page.context().close();
+});
+test('lab: jumping to one setting works, and skipped ones come round before the lab counts as done', async () => {
+  const page = await openPage(); await openLab(page, 'ac-settings'); assert.equal(await page.locator('[data-tool=wire]').count(), 0);
+  await page.selectOption('#labJump', { label: 'Clamp' }); await page.click('[data-mode=clamp]'); await page.click('#labSwitch'); await tapT(page, 'L1.a'); assert.match(await lcdOf(page), /0\.50 A/);
+  await page.getByRole('button', { name: 'Second wire' }).click(); await tapT(page, 'L1.b'); assert.match(await lcdOf(page), /0\.00 A/); await page.click('[data-o=Clamp]');
+  assert.match(await stepNow(page), /1 of 9: Non-contact/); await page.click('[data-mode=ncv]'); await tapT(page, 'S1.a'); await tapT(page, 'S1.b'); await page.click('[data-o^=No]');
+  await probes(page, 'acv', 'OUT1.a', 'OUT1.b'); await page.click('[data-mode=volts]'); assert.match(await page.locator('.lab-ok').textContent(), /can kill/);
+  await probes(page, 'hz', 'OUT1.a', 'OUT1.b'); assert.match(await page.locator('#labStep').textContent(), /Lab complete/);
+  assert.match(await page.locator('.lab').textContent(), /no real-parts version/); assert.deepEqual(page.errors, []); await page.context().close();
 });
 
 for (const width of [300, 320, 360, 390, 1280]) test(`layout holds at ${width}px`, async () => {
@@ -250,6 +292,7 @@ for (const width of [300, 320, 360, 390, 1280]) test(`layout holds at ${width}px
   for (const m of mods) { await openMod(page, m.id); await check(m.id + ' gate'); await page.click('#closeSheet'); }
   const labs = await page.click('[data-view=bench]').then(() => page.locator('.labs [data-lab]').evaluateAll(b => b.map(x => x.dataset.lab)));
   for (const id of labs) { await openLab(page, id); await page.evaluate(() => document.querySelectorAll('details').forEach(d => { d.open = true; })); if (id !== 'free-build') await page.click('#labHint'); await check('lab ' + id); }
+  await page.click('[data-view=bench]'); await page.click('[data-meter]'); await page.waitForSelector('.setting'); await check('meter guide');
   await page.click('[data-view=modules]'); await page.click('#toRules');
   for (const f of ['electrical', 'mechanical']) { await page.click(`[data-field=${f}]`); await check('rules ' + f); }
   await page.click('[data-view=modules]');
@@ -260,7 +303,7 @@ for (const width of [300, 320, 360, 390, 1280]) test(`layout holds at ${width}px
 test('offline: works after one visit, survives another app clearing the cache, and leaves other caches alone', async () => {
   const page = await openPage({ sw: 'allow', otherCache: 'aegis-v1.8.0' }), ctx = page.context();
   const keys = () => page.evaluate(async () => { const o = {}; for (const k of await caches.keys()) o[k] = (await (await caches.open(k)).keys()).length; return o; });
-  const full = async () => { for (let i = 0; i < 50; i++) { const k = await keys(); const n = k[Object.keys(k).find(x => x.startsWith('volta-'))] || 0; if (n >= 23 + mods.length) return true; await new Promise(r => setTimeout(r, 100)); } return false; };
+  const full = async () => { for (let i = 0; i < 50; i++) { const k = await keys(); const n = k[Object.keys(k).find(x => x.startsWith('volta-'))] || 0; if (n >= 25 + mods.length) return true; await new Promise(r => setTimeout(r, 100)); } return false; };
   await page.evaluate(() => navigator.serviceWorker.ready); assert.ok(await full(), 'first visit fills the cache');
   await page.waitForFunction(() => navigator.serviceWorker.controller?.state === 'activated');
   await page.evaluate(async () => { for (const k of await caches.keys()) if (k.startsWith('volta-')) await caches.delete(k); });   // what an AEGIS update does
