@@ -177,6 +177,8 @@ for (const width of [300, 320, 360, 390, 1280]) test(`layout holds at ${width}px
     return out; }, where));
   for (const v of ['home', 'modules', 'bench', 'glossary', 'progress']) { await page.click(`[data-view=${v}]`); if (v === 'glossary') await page.waitForSelector('.gl'); await check(v); }
   for (const m of mods) { await openMod(page, m.id); await check(m.id + ' gate'); await page.click('#closeSheet'); }
+  await page.click('[data-view=modules]'); await page.click('#toRules');
+  for (const f of ['electrical', 'mechanical']) { await page.click(`[data-field=${f}]`); await check('rules ' + f); }
   await page.click('[data-view=modules]');
   for (let i = 0; i < mods.length; i++) { await page.locator('[data-read]').nth(i).click(); await check(`lesson ${i}`); await page.click('#closeSheet'); }
   assert.deepEqual([...new Set(bad)], []); await page.context().close();
@@ -185,7 +187,7 @@ for (const width of [300, 320, 360, 390, 1280]) test(`layout holds at ${width}px
 test('offline: works after one visit, survives another app clearing the cache, and leaves other caches alone', async () => {
   const page = await openPage({ sw: 'allow', otherCache: 'aegis-v1.8.0' }), ctx = page.context();
   const keys = () => page.evaluate(async () => { const o = {}; for (const k of await caches.keys()) o[k] = (await (await caches.open(k)).keys()).length; return o; });
-  const full = async () => { for (let i = 0; i < 50; i++) { const k = await keys(); const n = k[Object.keys(k).find(x => x.startsWith('volta-'))] || 0; if (n >= 18 + mods.length) return true; await new Promise(r => setTimeout(r, 100)); } return false; };
+  const full = async () => { for (let i = 0; i < 50; i++) { const k = await keys(); const n = k[Object.keys(k).find(x => x.startsWith('volta-'))] || 0; if (n >= 19 + mods.length) return true; await new Promise(r => setTimeout(r, 100)); } return false; };
   await page.evaluate(() => navigator.serviceWorker.ready); assert.ok(await full(), 'first visit fills the cache');
   await page.waitForFunction(() => navigator.serviceWorker.controller?.state === 'activated');
   await page.evaluate(async () => { for (const k of await caches.keys()) if (k.startsWith('volta-')) await caches.delete(k); });   // what an AEGIS update does
@@ -210,6 +212,16 @@ test('every lesson says it was reviewed by AI only and links to its sources, lou
   }
   await openMod(page, mods[0].id); await page.click('#begin'); await page.locator('.choice').first().click();
   assert.equal(await page.locator('.ai-notice').count(), 1, 'also on the lesson inside the module'); await page.context().close();
+});
+test('OSHA and governance: both fields load, warn, and link every rule to a source', async () => {
+  const data = JSON.parse(readFileSync(join(ROOT, 'data/governance.json'))), page = await openPage();
+  await page.click('[data-view=modules]'); await page.click('#toRules');
+  for (const f of data.fields) {
+    await page.click(`[data-field=${f.id}]`);
+    assert.match(await page.locator('.ai-notice.bad').textContent(), /AI only.*not legal advice/s);
+    assert.deepEqual(await page.locator('.rules a').evaluateAll(a => a.map(x => x.getAttribute('href'))), f.sections.flatMap(s => s.items.flatMap(i => [i, i.also].filter(Boolean).map(l => l.url))));
+  }
+  await page.reload(); await page.waitForSelector('.rules'); assert.deepEqual(page.errors, []); await page.context().close();
 });
 test('a damaged module is left out without breaking the course', async () => {
   const page = await openPage(); await page.route('**/e1-02-*', r => r.fulfill({ status: 200, contentType: 'application/json', body: '{"id":"broken"}' }));

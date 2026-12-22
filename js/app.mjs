@@ -32,11 +32,12 @@ function status(id) {
 }
 
 /* ================= views ================= */
-let view = 'home', glossary = null, reading = {};
-const VIEWS = { home, modules: modulesView, bench: () => mountTools(main), glossary: glossaryView, progress: progressView };
+let view = 'home', glossary = null, reading = {}, rules = null, rulesField = 'electrical';
+const VIEWS = { home, modules: modulesView, bench: () => mountTools(main), glossary: glossaryView, rules: rulesView, progress: progressView };
 function show(name, focus = true) {
   view = VIEWS[name] ? name : 'home';
-  $$('.tab').forEach(t => { if (t.dataset.view === view) t.setAttribute('aria-current', 'page'); else t.removeAttribute('aria-current'); });
+  const tab = view === 'rules' ? 'modules' : view;
+  $$('.tab').forEach(t => { if (t.dataset.view === tab) t.setAttribute('aria-current', 'page'); else t.removeAttribute('aria-current'); });
   if (location.hash.slice(1) !== view) history.replaceState(null, '', '#' + view);
   refresh();
   if (focus) { scrollTo(0, 0); main.focus({ preventScroll: true }); }
@@ -79,6 +80,7 @@ function home() {
 function modulesView() {
   const units = [...new Set(arc.modules.map(m => m.unit))];
   main.innerHTML = `<div class="view-head"><h1>Modules</h1><p>Every lesson is open to read at any time. Gates open in order, because later ones rely on earlier ones.</p></div>
+    <article class="mod rules-card"><div><h3>OSHA and governance</h3><p>Who sets the safety rules for electrical and mechanical work, and what the main ones say.</p></div><button class="btn quiet" id="toRules">Read the rules</button></article>
     ${units.map(u => `<section class="unit"><h2>${esc(u)}</h2>${arc.modules.filter(m => m.unit === u).map(m => {
       const s = status(m.id);
       return `<article class="mod"><div><h3>${esc(m.content.title)}</h3><p>${esc(m.summary)}</p><p class="st${s.wait ? ' wait' : ''}">${esc(s.text)}</p></div>
@@ -86,6 +88,7 @@ function modulesView() {
     }).join('')}</section>`).join('')}`;
   $$('[data-open]').forEach(b => { b.onclick = () => openModule(b.dataset.open); });
   $$('[data-read]').forEach(b => { b.onclick = () => openReader(b.dataset.read); });
+  $('#toRules').onclick = () => show('rules');
 }
 
 async function glossaryView() {
@@ -110,6 +113,22 @@ async function glossaryView() {
     $('#gList').innerHTML = hits.slice(0, cap).map(g => `<article class="gl"><h3>${esc(g.t)}${g.sym ? ` <span class="sym">${esc(g.sym)}</span>` : ''}</h3>${g.aka?.length ? `<p class="small">Related: ${esc(g.aka.join(', '))}</p>` : ''}<p>${esc(g.def)}</p>${g.why ? `<p>${esc(g.why)}</p>` : ''}${g.ex ? `<p><i>${esc(g.ex)}</i></p>` : ''}</article>`).join('') || '<p>No match. Try a shorter word.</p>';
   };
   $('#gQ').oninput = draw; $('#gD').onchange = draw; $('#gF').onchange = draw; draw();
+}
+
+async function rulesView() {
+  if (!rules) {
+    main.innerHTML = '<div class="view-head"><h1>OSHA and governance</h1><p>Loading…</p></div>';
+    try { rules = await getJSON('./data/governance.json'); }
+    catch { if (view === 'rules') $('.view-head p').textContent = 'This section could not be loaded. Try again when you are online.'; return; }
+    if (view !== 'rules') return;
+  }
+  const f = rules.fields.find(x => x.id === rulesField), KIND = { law: 'The law', standard: 'Voluntary unless adopted' };
+  const table = t => `<table class="log"><thead><tr>${t.head.map(h => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${t.rows.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  main.innerHTML = `<div class="view-head"><h1>OSHA and governance</h1><p>${esc(f.lead)}</p></div>
+    <div class="note bad ai-notice"><h3>Warning: written and reviewed by AI only</h3><p>This is a learning summary, not legal advice or a compliance guide. It leaves out exceptions, and rules change. Read the linked rule itself and ask a qualified person before you rely on any of it.</p><p>Sources checked ${esc(rules.checked)}.</p></div>
+    <div class="seg fields" role="group" aria-label="Field">${rules.fields.map(x => `<button class="btn${x.id === f.id ? '' : ' quiet'}" data-field="${esc(x.id)}" aria-pressed="${x.id === f.id}">${esc(x.name)}</button>`).join('')}</div>
+    ${f.sections.map(s => `<section class="section rules"><h2>${esc(s.h)}${s.kind ? ` <span class="kind">${KIND[s.kind]}</span>` : ''}</h2>${s.items.map(x => `<article class="gl"><h3>${esc(x.t)}</h3><p>${esc(x.p)}</p>${x.table ? table(x.table) : ''}<p class="small sources">${[x, x.also].filter(Boolean).map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.src)}</a>`).join(' and ')}</p></article>`).join('')}</section>`).join('')}`;
+  $$('[data-field]').forEach(b => { b.onclick = () => { rulesField = b.dataset.field; rulesView(); $(`[data-field="${rulesField}"]`).focus(); }; });
 }
 
 const CONF = { 1: 'Guessing', 2: 'Shaky', 3: 'Fairly sure', 4: 'Confident', 5: 'Certain' };
@@ -139,7 +158,7 @@ const sourceList = m => {
 };
 function reviewNotice(m) {
   if (m.provenance.reviewed_by) return '';
-  if (m.dag_branch === SAFETY) return `<div class="note bad ai-notice"><h3>Warning: reviewed by AI only</h3><p>No electrician, engineer or other qualified person has checked this safety lesson. It may contain mistakes, and a mistake about electricity can injure or kill.</p><p>Do not rely on it alone. Check it against the sources below, and ask a qualified person before doing electrical work.</p>${sourceList(m)}</div>`;
+  if (m.dag_branch === SAFETY) return `<div class="note bad ai-notice"><h3>Warning: reviewed by AI only</h3><p>No electrician, engineer or other qualified person has checked this safety lesson. It may contain mistakes, and a mistake about electricity can injure or kill.</p><p>Do not rely on it alone. Check it against the sources below, and ask a qualified person before doing electrical work.</p>${sourceList(m)}<p>For the workplace rules, see <b>OSHA and governance</b> on the Modules page.</p></div>`;
   return '<div class="note ai-notice"><b>Reviewed by AI only.</b> No qualified person has checked this lesson yet, so it may contain mistakes. The sources are listed at the end.</div>';
 }
 const lesson = m => `${reviewNotice(m)}<div class="read">${markdown(m.content.reading_markdown)}</div>${m.dag_branch === SAFETY && !m.provenance.reviewed_by ? '' : `<div class="read sources"><h3>Sources</h3>${sourceList(m)}</div>`}`;

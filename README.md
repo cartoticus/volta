@@ -6,6 +6,7 @@ Eight beginner modules go from "what is voltage?" to finding a fault with a mete
 
 - **Learn:** short lessons, each ending in a gate you have to get right.
 - **Bench:** a simulated multimeter on a faulty circuit, an Ohm's law drill, and a resistor color decoder.
+- **OSHA and governance:** who sets the safety rules for electrical and mechanical work, with a source for each.
 - **Glossary:** 870 electrical and mechanical terms, always open.
 
 Hands-on work here stays at 24 V DC or below. Household wiring is an electrician's job. VOLTA is an independent study tool, not a license or a qualification.
@@ -19,7 +20,7 @@ VOLTA runs on the ARC learning engine v4.3.0 (`arc-core.mjs`, the same file AEGI
 | Path | What it is |
 |---|---|
 | `modules/` | The eight modules, one JSON file each, and their index |
-| `data/glossary.json` | Glossary |
+| `data/` | Glossary, and the OSHA and governance section |
 | `js/` | App, engine adapter, circuit solver, tools |
 | `docs/` | Source registry and build reports |
 | `verification/` | Tests |

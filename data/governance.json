@@ -1,0 +1,399 @@
+{
+  "checked": "December 22, 2026",
+  "fields": [
+    {
+      "id": "electrical",
+      "name": "Electrical",
+      "lead": "Who sets the rules for electrical work in the United States, and what the main ones say.",
+      "sections": [
+        {
+          "h": "How the rules fit together",
+          "items": [
+            {
+              "t": "Regulations are law",
+              "p": "OSHA rules for general industry are in 29 CFR Part 1910, and rules for construction are in Part 1926. Employers must follow them.",
+              "src": "OSHA, Part 1910",
+              "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910"
+            },
+            {
+              "t": "Hazards without their own rule",
+              "p": "Every employer must also keep the workplace free from recognized hazards that could kill or seriously hurt someone. This is called the general duty clause.",
+              "src": "OSH Act, Section 5",
+              "url": "https://www.osha.gov/laws-regs/oshact/section_5"
+            },
+            {
+              "t": "Consensus standards are not law by themselves",
+              "p": "Groups such as NFPA, ASME and IEEE write them. ANSI approves American National Standards but does not write them. They are voluntary until a law, a regulation or a contract requires them.",
+              "src": "ANSI, standards FAQ",
+              "url": "https://ansi.org/standards-faqs"
+            },
+            {
+              "t": "Some states run their own programs",
+              "p": "22 State Plans cover private employers and public workers, and 7 cover state and local government workers only. Each must be at least as effective as federal OSHA. Check which one applies where you work.",
+              "src": "OSHA, State Plans",
+              "url": "https://www.osha.gov/stateplans"
+            }
+          ]
+        },
+        {
+          "h": "What OSHA requires",
+          "kind": "law",
+          "items": [
+            {
+              "t": "Guard live parts at 50 volts or more",
+              "p": "Live parts must be protected against accidental contact by an approved cabinet or enclosure, by a room or partition that only qualified people can get past, or by being raised at least 8 feet.",
+              "src": "29 CFR 1910.303",
+              "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.303"
+            },
+            {
+              "t": "Turn it off before working on it",
+              "p": "Live parts must be de-energized first, unless the employer can show that doing so adds danger or is not feasible. Parts under 50 volts to ground are excepted only if there is no added risk of burns or arc explosion.",
+              "src": "29 CFR 1910.333",
+              "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.333"
+            },
+            {
+              "t": "Lock it, tag it, then test it",
+              "p": "Electrical work has its own lockout and tagging steps in 1910.333(b)(2). Following the general lockout rule, 1910.147, also counts if two electrical extras are included. A qualified person must then test that the parts are dead, and stored charge, such as in capacitors, must be released.",
+              "src": "29 CFR 1910.333",
+              "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.333",
+              "also": {
+                "src": "29 CFR 1910.147",
+                "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.147"
+              }
+            },
+            {
+              "t": "Keep clear space at equipment (600 V or less)",
+              "p": "The space in front must be at least 3 feet deep. Between 151 and 600 volts to ground it grows to 3½ or 4 feet, depending on what is opposite. It must be at least 30 inches wide, or as wide as the equipment if that is more, and it must be lit. Headroom is 6½ feet for installations built since August 13, 2007, and 6¼ feet for older ones.",
+              "src": "29 CFR 1910.303",
+              "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.303"
+            },
+            {
+              "t": "Stay away from overhead lines",
+              "p": "Unqualified people, and anything conductive they hold, must stay at least 10 feet from lines up to 50 kV. Add 4 inches for every 10 kV above that.",
+              "src": "29 CFR 1910.333",
+              "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.333"
+            },
+            {
+              "t": "How close qualified workers may come",
+              "p": "These are OSHA's distances for qualified workers near energized AC parts who are not protected by rated insulation. They are not permission for anyone else to approach.",
+              "src": "29 CFR 1910.333, Table S-5",
+              "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.333",
+              "table": {
+                "head": [
+                  "Voltage, phase to phase",
+                  "Minimum distance"
+                ],
+                "rows": [
+                  [
+                    "300 V and less",
+                    "Avoid contact"
+                  ],
+                  [
+                    "Over 300 V to 750 V",
+                    "1 ft 0 in"
+                  ],
+                  [
+                    "Over 750 V to 2 kV",
+                    "1 ft 6 in"
+                  ],
+                  [
+                    "Over 2 kV to 15 kV",
+                    "2 ft 0 in"
+                  ],
+                  [
+                    "Over 15 kV to 37 kV",
+                    "3 ft 0 in"
+                  ],
+                  [
+                    "Over 37 kV to 87.5 kV",
+                    "3 ft 6 in"
+                  ],
+                  [
+                    "Over 87.5 kV to 121 kV",
+                    "4 ft 0 in"
+                  ],
+                  [
+                    "Over 121 kV to 140 kV",
+                    "4 ft 6 in"
+                  ]
+                ]
+              }
+            },
+            {
+              "t": "Take off metal jewelry",
+              "p": "Conductive jewelry and clothing may not be worn where they might touch exposed live parts, unless they are covered or insulated. This is a rule, not just good advice.",
+              "src": "29 CFR 1910.333",
+              "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.333"
+            },
+            {
+              "t": "Use GFCI protection",
+              "p": "At workplaces, 125-volt, 15 and 20 amp outlets in bathrooms and on rooftops need GFCI protection. So do outlets used for temporary wiring, with one alternative program for some types.",
+              "src": "29 CFR 1910.304",
+              "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.304"
+            },
+            {
+              "t": "Use insulated tools and protective equipment",
+              "p": "Workers near exposed live parts must use insulated tools if the tools might touch them, and protective equipment suited to the part of the body at risk.",
+              "src": "29 CFR 1910.335",
+              "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.335"
+            },
+            {
+              "t": "Check cords, and do not just reset a breaker",
+              "p": "Cords and plug-in tools must be looked over before use on each shift. After a breaker trips, the circuit may not be switched back on until someone has established that it is safe. Resetting it again and again is prohibited.",
+              "src": "29 CFR 1910.334",
+              "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.334"
+            }
+          ]
+        },
+        {
+          "h": "Standards to know",
+          "kind": "standard",
+          "items": [
+            {
+              "t": "NFPA 70, the National Electrical Code (NEC)",
+              "p": "How to install wiring safely. States and cities adopt it, often with changes and in different editions. The 2026 edition requires arc-flash labels on all service and feeder-supplied equipment outside dwellings.",
+              "src": "EC&M, on 110.16 in the 2026 NEC",
+              "url": "https://www.ecmweb.com/national-electrical-code/article/55343688/changes-to-arc-flash-label-requirements-in-the-2026-national-electrical-code"
+            },
+            {
+              "t": "NFPA 70E, electrical safety at work",
+              "p": "How to work safely around shock and arc-flash hazards. OSHA does not enforce it directly, but may use it to support citations under its own rules.",
+              "src": "OSHA interpretation letter, 2004",
+              "url": "https://www.osha.gov/laws-regs/standardinterpretations/2004-11-04-0"
+            },
+            {
+              "t": "NFPA 79, industrial machinery",
+              "p": "The electrical equipment of industrial machines supplied at 1000 volts or less.",
+              "src": "ANSI, on NFPA 79 (2018 edition)",
+              "url": "https://blog.ansi.org/ansi/nfpa-79-2018-electrical-standard-industrial-machinery/"
+            },
+            {
+              "t": "ANSI C84.1, supply voltages",
+              "p": "Standard voltage ratings and tolerances for 60 Hz power systems above 100 volts, up to 1200 kV.",
+              "src": "ANSI, on C84.1",
+              "url": "https://blog.ansi.org/ansi/ansi-c84-1-2020-electric-voltage-ratings-60-hz/"
+            }
+          ]
+        },
+        {
+          "h": "Example: Massachusetts",
+          "items": [
+            {
+              "t": "Buildings",
+              "p": "The Massachusetts Electrical Code, 527 CMR 12.00, is the 2026 NEC with state changes. It took effect on April 24, 2026.",
+              "src": "Mass.gov",
+              "url": "https://www.mass.gov/info-details/massachusetts-electrical-code"
+            },
+            {
+              "t": "Workplaces",
+              "p": "Federal OSHA covers private employers. The Massachusetts State Plan covers state and local government workers.",
+              "src": "OSHA, Massachusetts State Plan",
+              "url": "https://www.osha.gov/stateplans/ma"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mechanical",
+      "name": "Mechanical",
+      "lead": "Who sets the rules for machines, pressure systems and mechanical products in the United States.",
+      "sections": [
+        {
+          "h": "How the rules fit together",
+          "items": [
+            {
+              "t": "Regulations are law",
+              "p": "OSHA rules for general industry are in 29 CFR Part 1910, and rules for construction are in Part 1926. Employers must follow them.",
+              "src": "OSHA, Part 1910",
+              "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910"
+            },
+            {
+              "t": "Hazards without their own rule",
+              "p": "Every employer must also keep the workplace free from recognized hazards that could kill or seriously hurt someone. This is called the general duty clause.",
+              "src": "OSH Act, Section 5",
+              "url": "https://www.osha.gov/laws-regs/oshact/section_5"
+            },
+            {
+              "t": "Consensus standards are not law by themselves",
+              "p": "Groups such as NFPA, ASME and IEEE write them. ANSI approves American National Standards but does not write them. They are voluntary until a law, a regulation or a contract requires them.",
+              "src": "ANSI, standards FAQ",
+              "url": "https://ansi.org/standards-faqs"
+            },
+            {
+              "t": "Some states run their own programs",
+              "p": "22 State Plans cover private employers and public workers, and 7 cover state and local government workers only. Each must be at least as effective as federal OSHA. Check which one applies where you work.",
+              "src": "OSHA, State Plans",
+              "url": "https://www.osha.gov/stateplans"
+            }
+          ]
+        },
+        {
+          "h": "What federal agencies require",
+          "kind": "law",
+          "items": [
+            {
+              "t": "Guard the machine",
+              "p": "Machines must have guards that protect the operator and others nearby from hazards such as the point of operation and rotating parts.",
+              "src": "29 CFR 1910.212",
+              "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.212"
+            },
+            {
+              "t": "Guard belts, gears and shafts",
+              "p": "Mechanical power-transmission parts have their own guarding rule.",
+              "src": "29 CFR 1910.219",
+              "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.219"
+            },
+            {
+              "t": "Control hazardous energy",
+              "p": "Before servicing a machine that could start up or release energy: prepare, shut down, isolate, lock or tag, release stored energy, and verify. Electrical work follows the electrical lockout rule as well.",
+              "src": "29 CFR 1910.147",
+              "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.147"
+            },
+            {
+              "t": "Overhead and gantry cranes",
+              "p": "Cranes in general industry have their own rule. Construction cranes and equipment are covered separately in Part 1926.",
+              "src": "29 CFR 1910.179",
+              "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.179"
+            },
+            {
+              "t": "Eyes and hands",
+              "p": "Eye protection must include side protection where objects can fly. Gloves must be chosen for the actual hazard, such as heat, cuts or chemicals.",
+              "src": "29 CFR 1910.133",
+              "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.133",
+              "also": {
+                "src": "29 CFR 1910.138",
+                "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.138"
+              }
+            },
+            {
+              "t": "Gas cylinders",
+              "p": "General industry cylinders must be inspected and have pressure relief devices. The construction rule, 1926.350, also says cylinders must be secured upright.",
+              "src": "29 CFR 1926.350",
+              "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1926/1926.350",
+              "also": {
+                "src": "29 CFR 1910.101",
+                "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.101"
+              }
+            },
+            {
+              "t": "Energy efficiency",
+              "p": "The Department of Energy sets efficiency rules for consumer products in 10 CFR Part 430, and for some commercial and industrial equipment in Part 431.",
+              "src": "10 CFR Part 431",
+              "url": "https://www.ecfr.gov/current/title-10/chapter-II/subchapter-D/part-431",
+              "also": {
+                "src": "10 CFR Part 430",
+                "url": "https://www.ecfr.gov/current/title-10/chapter-II/subchapter-D/part-430"
+              }
+            },
+            {
+              "t": "Refrigerants",
+              "p": "The EPA controls ozone-depleting substances under 40 CFR Part 82. Part 84 phases down HFCs, the refrigerants that replaced many of them.",
+              "src": "40 CFR Part 82",
+              "url": "https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-82",
+              "also": {
+                "src": "40 CFR Part 84",
+                "url": "https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-84"
+              }
+            },
+            {
+              "t": "Vehicles",
+              "p": "New vehicles must meet the Federal Motor Vehicle Safety Standards.",
+              "src": "49 CFR Part 571",
+              "url": "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-V/part-571"
+            },
+            {
+              "t": "Gas pipelines",
+              "p": "Minimum federal safety standards for moving natural and other gas by pipeline.",
+              "src": "49 CFR Part 192",
+              "url": "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-I/subchapter-D/part-192"
+            },
+            {
+              "t": "Consumer products",
+              "p": "The Consumer Product Safety Commission sets and enforces rules for many products sold to the public.",
+              "src": "CPSC",
+              "url": "https://www.cpsc.gov/Regulations-Laws--Standards"
+            }
+          ]
+        },
+        {
+          "h": "Standards to know",
+          "kind": "standard",
+          "items": [
+            {
+              "t": "ASME: pressure, piping, lifting and elevators",
+              "p": "More than 500 standards. The best known are the Boiler and Pressure Vessel Code, B31 for piping, B30 for cranes and hoists, and A17 for elevators and escalators. The boiler code is part of the law in all 50 states, according to ASME.",
+              "src": "ASME, The Why and How of Standards",
+              "url": "https://www.asme.org/wwwasmeorg/media/resourcefiles/aboutasme/who%20we%20are/standards_and_certification/asmestandardswhyandhow.pdf"
+            },
+            {
+              "t": "ANSI B11: machine safety",
+              "p": "A family of standards. B11.0 gives general safety requirements for machinery, and others cover particular machine types.",
+              "src": "ANSI, B11.0 preview",
+              "url": "https://webstore.ansi.org/preview-pages/AMT/preview_ANSI+B11.0-2020.pdf"
+            },
+            {
+              "t": "ANSI/A3 R15.06: industrial robots",
+              "p": "The 2025 edition replaced ANSI/RIA R15.06-2012 and lines up with ISO 10218.",
+              "src": "ANSI, on R15.06-2025",
+              "url": "https://blog.ansi.org/ansi/ansi-a3-r15-06-2025-robot-safety/"
+            },
+            {
+              "t": "ANSI Z535: safety signs and labels",
+              "p": "The colors, symbols and wording used on warning signs and product labels.",
+              "src": "ANSI, on Z535.4",
+              "url": "https://blog.ansi.org/ansi/ansi-z535-4-2023-product-safety-sign-or-label/"
+            },
+            {
+              "t": "ASHRAE 15 and 62.1",
+              "p": "Standard 15 covers refrigeration system safety. Standard 62.1 covers ventilation and indoor air quality.",
+              "src": "ASHRAE summary",
+              "url": "https://www.ashrae.org/file%20library/about/government%20affairs/advocacy%20toolkit/ashrae-standards-summary.pdf"
+            },
+            {
+              "t": "NFPA 79: electrical parts of machines",
+              "p": "Where a machine has electrical equipment, this standard sits beside the mechanical ones.",
+              "src": "ANSI, on NFPA 79 (2018 edition)",
+              "url": "https://blog.ansi.org/ansi/nfpa-79-2018-electrical-standard-industrial-machinery/"
+            },
+            {
+              "t": "ISO 12100: assessing machine risk",
+              "p": "The international starting point for finding hazards in a machine design and reducing the risk. A new edition is on its way.",
+              "src": "ISO",
+              "url": "https://www.iso.org/standard/51528.html"
+            },
+            {
+              "t": "ISO 13849-1: safety-related controls",
+              "p": "Principles for designing the parts of a control system that keep people safe.",
+              "src": "ISO, 2023 edition",
+              "url": "https://www.iso.org/standard/73481.html"
+            },
+            {
+              "t": "IEC 60204-1: electrical equipment of machines",
+              "p": "The international counterpart to look for alongside NFPA 79.",
+              "src": "IEC",
+              "url": "https://webstore.iec.ch/en/publication/71256"
+            }
+          ]
+        },
+        {
+          "h": "In the shop",
+          "items": [
+            {
+              "t": "Nothing that can be caught",
+              "p": "No loose clothing or jewelry, and long hair contained. Gloves can be pulled into moving parts too, so do not add gloves near a spinning tool just because the work is hot.",
+              "src": "OSHA 3170, pages 18 and 19",
+              "url": "https://www.osha.gov/sites/default/files/publications/OSHA3170.pdf"
+            },
+            {
+              "t": "Guards first, emergency stop second",
+              "p": "Check that guards are in place and know where the emergency stop is before you start. The stop is for reacting to trouble. It does not replace a guard or a lockout.",
+              "src": "OSHA 3170",
+              "url": "https://www.osha.gov/sites/default/files/publications/OSHA3170.pdf"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
