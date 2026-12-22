@@ -1,0 +1,1011 @@
+{
+  "checked": "December 22, 2026",
+  "groups": [
+    {
+      "id": "measure",
+      "kind": "tools",
+      "name": "Measuring and testing"
+    },
+    {
+      "id": "hand",
+      "kind": "tools",
+      "name": "Hand tools"
+    },
+    {
+      "id": "power",
+      "kind": "tools",
+      "name": "Drilling, soldering and heat"
+    },
+    {
+      "id": "protect",
+      "kind": "tools",
+      "name": "Protection"
+    },
+    {
+      "id": "wiring",
+      "kind": "materials",
+      "name": "Wire and connections"
+    },
+    {
+      "id": "parts",
+      "kind": "materials",
+      "name": "Circuit parts"
+    },
+    {
+      "id": "metal",
+      "kind": "materials",
+      "name": "Metals and plastics"
+    },
+    {
+      "id": "fasten",
+      "kind": "materials",
+      "name": "Fasteners and fluids"
+    }
+  ],
+  "sources": {
+    "tm-pliers": {
+      "title": "Army TM 9-243, types of pliers",
+      "url": "https://shopequipment.tpub.com/TM-9-243/css/TM-9-243_84.htm"
+    },
+    "tm-lineman": {
+      "title": "Army TM 9-243, lineman's pliers",
+      "url": "https://shopequipment.tpub.com/TM-9-243/css/TM-9-243_87.htm"
+    },
+    "tm-cutters": {
+      "title": "Army TM 9-243, diagonal cutters",
+      "url": "https://shopequipment.tpub.com/TM-9-243/css/TM-9-243_88.htm"
+    },
+    "tm-screw": {
+      "title": "Army TM 9-243, matching a screwdriver",
+      "url": "https://shopequipment.tpub.com/TM-9-243/css/TM-9-243_124.htm"
+    },
+    "tm-screw-use": {
+      "title": "Army TM 9-243, using screwdrivers",
+      "url": "https://shopequipment.tpub.com/TM-9-243/css/TM-9-243_125.htm"
+    },
+    "tm-cross": {
+      "title": "Army TM 9-243, cross-tip screwdrivers",
+      "url": "https://shopequipment.tpub.com/TM-9-243/css/TM-9-243_122.htm"
+    },
+    "tm-wrench": {
+      "title": "Army TM 9-243, wrench safety",
+      "url": "https://shopequipment.tpub.com/TM-9-243/css/TM-9-243_147.htm"
+    },
+    "tm-torque": {
+      "title": "Army TM 9-243, using a torque wrench",
+      "url": "https://shopequipment.tpub.com/TM-9-243/css/TM-9-243_150.htm"
+    },
+    "tm-hammer": {
+      "title": "Army TM 9-243, hammer safety",
+      "url": "https://shopequipment.tpub.com/TM-9-243/css/TM-9-243_113.htm"
+    },
+    "tm-hacksaw": {
+      "title": "Army TM 9-243, using a hacksaw",
+      "url": "https://shopequipment.tpub.com/TM-9-243/css/TM-9-243_251.htm"
+    },
+    "tm-file": {
+      "title": "Army TM 9-243, choosing a file",
+      "url": "https://shopequipment.tpub.com/TM-9-243/css/TM-9-243_167.htm"
+    },
+    "tm-vise": {
+      "title": "Army TM 9-243, using a bench vise",
+      "url": "https://shopequipment.tpub.com/TM-9-243/css/TM-9-243_92.htm"
+    },
+    "tm-clamp": {
+      "title": "Army TM 9-243, C-clamps",
+      "url": "https://shopequipment.tpub.com/TM-9-243/css/TM-9-243_95.htm"
+    },
+    "tm-drill": {
+      "title": "Army TM 9-243, drilling safety",
+      "url": "https://shopequipment.tpub.com/TM-9-243/css/TM-9-243_278.htm"
+    },
+    "navy-tools": {
+      "title": "Navy, Tools and Their Uses (NAVEDTRA 14256)",
+      "url": "https://www.constructionknowledge.net/public_domain_documents/Div_1_General/Basic_Skills/Tools%20&%20their%20Uses%20NAVEDTRA%2014256.pdf"
+    },
+    "navy-metal": {
+      "title": "Navy, Steelworker Basic, chapter 1 (NAVEDTRA 14250A)",
+      "url": "https://media.defense.gov/2014/Jun/20/2002655935/-1/-1/1/140620-N-ZZ182-6575.pdf"
+    },
+    "neets-strip": {
+      "title": "US Navy NEETS Module 4, stripping wire",
+      "url": "https://rfcafe.com/references/electrical/neets-modules/NEETS-Module-04-2-1-2-10.htm"
+    },
+    "neets-crimp": {
+      "title": "US Navy NEETS Module 4, crimping and heat-shrink",
+      "url": "https://rfcafe.com/references/electrical/neets-modules/NEETS-Module-04-2-11-2-20.htm"
+    },
+    "neets-solder": {
+      "title": "US Navy NEETS Module 4, soldering tools",
+      "url": "https://rfcafe.com/references/electrical/neets-modules/NEETS-Module-04-2-21-2-30.htm"
+    },
+    "neets-flux": {
+      "title": "US Navy NEETS Module 4, solder and flux",
+      "url": "https://rfcafe.com/references/electrical/neets-modules/NEETS-Module-04-2-41-2-53.htm"
+    },
+    "army-vehicle": {
+      "title": "Army OD1002, Wheeled Vehicle Electrical Systems",
+      "url": "https://archive.org/download/MManuals/UsArmyMechanicWheeledVehicleElectricalSystemsI.pdf"
+    },
+    "osha-tools": {
+      "title": "OSHA 3080, Hand and Power Tools",
+      "url": "https://osha.gov/Publications/osha3080.pdf"
+    },
+    "osha-ppe": {
+      "title": "OSHA 3151, Personal Protective Equipment",
+      "url": "https://www.osha.gov/sites/default/files/publications/OSHA3151.pdf"
+    },
+    "osha-press": {
+      "title": "OSHA, drill press trainer script",
+      "url": "https://www.osha.gov/sites/default/files/2021-04/Drill%20Press%20-%20Trainer%20Script.pdf"
+    },
+    "nasa-fastener": {
+      "title": "NASA RP-1228, Fastener Design Manual",
+      "url": "https://ntrs.nasa.gov/citations/19900009424"
+    },
+    "stanford-solder": {
+      "title": "Stanford, soldering safety",
+      "url": "https://ehs.stanford.edu/wp-content/uploads/Soldering-Safety-Fact-Sheet.pdf"
+    },
+    "sparkfun-wire": {
+      "title": "SparkFun, Working with Wire",
+      "url": "https://learn.sparkfun.com/tutorials/working-with-wire/all"
+    },
+    "sparkfun-board": {
+      "title": "SparkFun, How to Use a Breadboard",
+      "url": "https://learn.sparkfun.com/tutorials/how-to-use-a-breadboard"
+    },
+    "digikey-supply": {
+      "title": "DigiKey, bench power supply basics",
+      "url": "https://www.digikey.com/en/maker/tutorials/2025/benchtop-power-supply-basics-you-need-to-know"
+    },
+    "iewc-tape": {
+      "title": "IEWC, electrical tape guide",
+      "url": "https://www.iewc.com/resources/educational-resources/electrical-tape-guide"
+    },
+    "bsb-test": {
+      "title": "BodyShop Business, electrical diagnosis",
+      "url": "https://www.bodyshopbusiness.com/diagnosing-electrical-problems-post-collision/"
+    },
+    "cfr-obd": {
+      "title": "40 CFR 85.2231, on-board diagnostic test equipment",
+      "url": "https://www.law.cornell.edu/cfr/text/40/85.2231"
+    },
+    "epa-obd": {
+      "title": "EPA, on-board diagnostics (2021 archive)",
+      "url": "https://19january2021snapshot.epa.gov/state-and-local-transportation/vehicle-emissions-board-diagnostics-obd_.html"
+    },
+    "uark-plastic": {
+      "title": "University of Arkansas, plastic materials",
+      "url": "https://uark.pressbooks.pub/mechanicaldesign/chapter/plastic-materials/"
+    },
+    "k-safety": {
+      "title": "Kuphaldt, Electrical Safety",
+      "url": "https://ibiblio.org/kuphaldt/electricCircuits/DC/DC_3.html"
+    },
+    "k-ohm": {
+      "title": "Kuphaldt, Ohm's Law",
+      "url": "https://ibiblio.org/kuphaldt/electricCircuits/DC/DC_2.html"
+    },
+    "k-conductors": {
+      "title": "Kuphaldt, conductors and fuses",
+      "url": "https://ibiblio.org/kuphaldt/electricCircuits/DC/DC_12.html"
+    },
+    "k-cap": {
+      "title": "Kuphaldt, Capacitors",
+      "url": "https://ibiblio.org/kuphaldt/electricCircuits/DC/DC_13.html"
+    },
+    "k-exp": {
+      "title": "Kuphaldt, Basic Concepts and Test Equipment",
+      "url": "https://ibiblio.org/kuphaldt/electricCircuits/Exper/EXP_2.html"
+    },
+    "k-diode": {
+      "title": "Kuphaldt, Diodes and Rectifiers",
+      "url": "https://ibiblio.org/kuphaldt/electricCircuits/Semi/SEMI_3.html"
+    },
+    "k-color": {
+      "title": "Kuphaldt, Color Codes",
+      "url": "https://ibiblio.org/kuphaldt/electricCircuits/Ref/REF_2.html"
+    }
+  },
+  "items": [
+    {
+      "id": "multimeter",
+      "name": "Multimeter",
+      "group": "measure",
+      "tracks": [
+        "shared"
+      ],
+      "use": "Measures voltage, current and resistance, and checks whether a path is complete. It is the first tool to buy.",
+      "choose": "For the labs here, any digital meter that reads DC volts, DC milliamps and ohms will do. For cars, pick one with an input of 10 megohms or more, so that it barely loads sensitive electronics.",
+      "safe": "Measure ohms only with the power off. Move the red lead back to the volts socket after measuring current, because in the current socket the meter acts as a short circuit across whatever you touch. Test it on a source you know before and after you rely on it.",
+      "src": [
+        "k-safety",
+        "bsb-test"
+      ],
+      "own": "Which meter suits the labs.",
+      "need": "multimeter",
+      "guide": true
+    },
+    {
+      "id": "test-light",
+      "name": "12 V test light",
+      "group": "measure",
+      "tracks": [
+        "electrical",
+        "automotive"
+      ],
+      "use": "A bulb with a probe and a ground clip. It lights when the point you touch has power, which makes it quick for checking fuses and feeds in a car.",
+      "choose": "Get one made for 12 V vehicles. For anything connected to a computer or a sensor, use a digital multimeter instead.",
+      "safe": "An ordinary bulb type draws enough current to damage sensitive electronics. Never use it on building wiring, and leave airbag wiring to a trained technician.",
+      "src": [
+        "bsb-test"
+      ],
+      "own": "The advice about building wiring and airbags."
+    },
+    {
+      "id": "scan-tool",
+      "name": "Scan tool",
+      "group": "measure",
+      "tracks": [
+        "electrical",
+        "automotive"
+      ],
+      "use": "Plugs into a vehicle's diagnostic connector and reads stored trouble codes and which self-tests have finished. Cars sold in the United States have had this system since the 1996 model year.",
+      "choose": "A basic reader shows engine codes. One that also shows live data tells you much more. Check that it lists your vehicle.",
+      "safe": "A code names a circuit or a symptom, not the part to replace, so test before you buy anything. Route the cable clear of the pedals, and do not watch the screen while driving.",
+      "src": [
+        "epa-obd",
+        "cfr-obd"
+      ],
+      "own": "How to choose one, what a code tells you, and the driving advice."
+    },
+    {
+      "id": "bench-supply",
+      "name": "Bench power supply",
+      "group": "measure",
+      "tracks": [
+        "electrical"
+      ],
+      "use": "Gives a steady DC voltage you can set, in place of a battery. It can also limit the current.",
+      "choose": "Look for a voltage range that covers 0 to 24 V, separate voltage and current settings, and a display for both. None of the labs need one.",
+      "safe": "Set the voltage and a low current limit before you connect the circuit. If the display changes to CC, the limit has been reached, so look for a mistake before raising it. Stay at 24 V or below, and never open the case.",
+      "src": [
+        "digikey-supply"
+      ],
+      "own": "The setup order, the 24 V limit and the warning about the case."
+    },
+    {
+      "id": "caliper",
+      "name": "Calipers",
+      "group": "measure",
+      "tracks": [
+        "mechanical",
+        "automotive"
+      ],
+      "use": "Measure outside sizes, inside sizes and often depth. They are the everyday tool for checking a bolt, a hole or a printed part.",
+      "choose": "A 6 inch (150 mm) digital or dial caliper covers most small work. Use a micrometer when a thousandth of an inch matters.",
+      "safe": "Never measure a part that is moving. Close the jaws gently, check that they read zero when shut, and store them in their case. A small nick or a drop can ruin the accuracy.",
+      "src": [
+        "navy-tools"
+      ],
+      "own": "The size suggestion, the zero check and the warning about moving parts."
+    },
+    {
+      "id": "micrometer",
+      "name": "Micrometer",
+      "group": "measure",
+      "tracks": [
+        "mechanical"
+      ],
+      "use": "Measures thickness or diameter to about a thousandth of an inch by turning a fine screw.",
+      "choose": "Each one covers a small range, such as 0 to 1 inch, so measure roughly with a rule first and pick the size that covers it.",
+      "safe": "Never measure a part that is moving. Do not drop it or overtighten it. Wipe it clean, oil it lightly and store it in its case.",
+      "src": [
+        "navy-tools"
+      ],
+      "own": "The warnings about moving parts and overtightening."
+    },
+    {
+      "id": "tape-rule",
+      "name": "Rule and tape measure",
+      "group": "measure",
+      "tracks": [
+        "mechanical"
+      ],
+      "use": "For lengths where high accuracy is not needed, such as cutting stock or laying out a panel.",
+      "choose": "A steel rule suits bench work. A tape with a hook on the end lets one person measure longer pieces. Folding rules loosen with use, so do not trust them for close work.",
+      "safe": "Support a long tape along its length, or it sags and reads wrong. A metal tape conducts, so keep it away from batteries and live parts.",
+      "src": [
+        "navy-tools"
+      ],
+      "own": "The warning about metal tapes near live parts."
+    },
+    {
+      "id": "screwdrivers",
+      "name": "Screwdrivers",
+      "group": "hand",
+      "tracks": [
+        "shared"
+      ],
+      "use": "Drive and remove screws. Slotted and cross-tip are the two common shapes.",
+      "choose": "Match the tip to both the shape and the size of the screw head. A small precision set covers electronics, and a few larger ones cover everything else.",
+      "safe": "Do not turn a screwdriver with pliers, or use it as a chisel or pry bar. An insulated handle does not make live work safe, so switch off first.",
+      "src": [
+        "tm-screw",
+        "tm-cross",
+        "tm-screw-use"
+      ],
+      "own": "The size suggestions, and the warnings about prying and live work."
+    },
+    {
+      "id": "pliers",
+      "name": "Pliers",
+      "group": "hand",
+      "tracks": [
+        "shared"
+      ],
+      "use": "Grip, bend and twist. Slip-joint pliers hold general work, flat-nose pliers bend wire and light sheet, round-nose pliers make loops, and lineman's pliers twist and cut electrical wire.",
+      "choose": "For electronics, start with a small pair of narrow-nose pliers. For a car or a workshop, add slip-joint pliers.",
+      "safe": "Do not use pliers on nuts and bolts or for prying. Handle sleeves are not a reason to touch a live circuit.",
+      "src": [
+        "tm-pliers",
+        "tm-lineman"
+      ],
+      "own": "Which pair to buy first, and the warning about live circuits."
+    },
+    {
+      "id": "cutters",
+      "name": "Diagonal cutters",
+      "group": "hand",
+      "tracks": [
+        "electrical",
+        "automotive"
+      ],
+      "use": "Cut wire, component leads and cable ties close to the surface.",
+      "choose": "Small flush cutters suit electronics. Use a larger pair for vehicle wire. Do not use either on steel wire or bolts.",
+      "safe": "Wear eye protection, because cut ends fly. Point the end down and away. Use them for cutting only, not gripping. Disconnect the battery before you cut any wire in a car.",
+      "src": [
+        "tm-cutters",
+        "tm-pliers"
+      ],
+      "own": "The size suggestions, which way to point the end, and the advice to disconnect the battery."
+    },
+    {
+      "id": "wire-stripper",
+      "name": "Wire strippers",
+      "group": "hand",
+      "tracks": [
+        "electrical",
+        "automotive"
+      ],
+      "use": "Remove insulation without cutting the metal inside.",
+      "choose": "Pick a pair with marked notches that cover your wire sizes. 22 AWG is common on breadboards, and vehicle wire is usually thicker.",
+      "safe": "Use the notch that matches the wire. One that is too small nicks the conductor, and a nicked wire can break. If you see a nick, cut it off and strip again. Do not use a knife.",
+      "src": [
+        "neets-strip",
+        "sparkfun-wire"
+      ],
+      "own": "The note on vehicle wire sizes."
+    },
+    {
+      "id": "crimper",
+      "name": "Crimping tool",
+      "group": "hand",
+      "tracks": [
+        "electrical",
+        "automotive"
+      ],
+      "use": "Squeezes a metal terminal onto a wire so that it holds without solder.",
+      "choose": "The tool must match the terminal type and size. A ratchet type will not let go until the crimp is complete, which makes good joints easier.",
+      "safe": "Tug each finished crimp firmly. If it moves, cut it off and do it again. Keep fingers out of the jaws, and work with the power disconnected.",
+      "src": [
+        "neets-crimp",
+        "sparkfun-wire"
+      ],
+      "own": "The advice on fingers and power."
+    },
+    {
+      "id": "wrenches",
+      "name": "Wrenches and sockets",
+      "group": "hand",
+      "tracks": [
+        "mechanical",
+        "automotive"
+      ],
+      "use": "Turn nuts and bolts. Box wrenches and sockets grip all the way round, open-end wrenches slide in from the side, and adjustable wrenches fill the gaps.",
+      "choose": "Use the exact size, in the right system (metric or inch). Choose a box wrench or socket over an adjustable one when you can.",
+      "safe": "Pull rather than push, so that your knuckles are safe if it slips. Do not slide a pipe over the handle or hit it with a hammer. With an adjustable wrench, keep the pulling force off the movable jaw. Near a car battery, a wrench that bridges the terminals can cause severe burns.",
+      "src": [
+        "tm-wrench",
+        "osha-tools"
+      ],
+      "own": "The comparison of types, the advice on choosing, and the battery warning."
+    },
+    {
+      "id": "torque-wrench",
+      "name": "Torque wrench",
+      "group": "hand",
+      "tracks": [
+        "mechanical",
+        "automotive"
+      ],
+      "use": "Shows or limits how hard you tighten a bolt. Use it wherever the maker gives a figure, such as wheels and cylinder heads.",
+      "choose": "Choose one whose range covers your figure somewhere in the middle, with a drive that fits your sockets.",
+      "safe": "Use the maker's figure for that exact bolt, and note whether it is for dry or oiled threads, because oil changes the result. Pull smoothly. Do not use it to loosen bolts.",
+      "src": [
+        "tm-torque",
+        "nasa-fastener"
+      ],
+      "own": "The range advice, the wheel example, and the advice on pulling and loosening."
+    },
+    {
+      "id": "hammer",
+      "name": "Hammers and mallets",
+      "group": "hand",
+      "tracks": [
+        "mechanical"
+      ],
+      "use": "A ball-peen hammer is for metal and for striking punches. A claw hammer is for nails. A soft mallet moves parts without marking them.",
+      "choose": "Match the head to the job, and pick a weight you can control.",
+      "safe": "Check that the head is tight before every use. Replace a cracked handle, do not tape it. Strike squarely, keep the face free of oil, and wear eye protection.",
+      "src": [
+        "tm-hammer",
+        "osha-tools"
+      ],
+      "own": "The descriptions of each type, and the advice on weight."
+    },
+    {
+      "id": "hacksaw",
+      "name": "Hacksaw",
+      "group": "hand",
+      "tracks": [
+        "mechanical"
+      ],
+      "use": "Cuts metal and plastic by hand.",
+      "choose": "Use a fine-toothed blade for thin metal and a coarser one for thick or soft metal. Fit it with the teeth pointing away from the handle.",
+      "safe": "Clamp the work. Cut on the push stroke, at no more than 40 to 50 strokes a minute, and do not force it, because a blade can snap. The cut edge is sharp, so file it smooth.",
+      "src": [
+        "tm-hacksaw"
+      ],
+      "own": "The blade choice, which way the teeth point, and the sharp-edge warning."
+    },
+    {
+      "id": "file",
+      "name": "Files",
+      "group": "hand",
+      "tracks": [
+        "mechanical"
+      ],
+      "use": "Smooth and shape metal, and take the sharp edge off a cut.",
+      "choose": "Use a coarse double-cut file to remove metal quickly and a smooth single-cut file to finish. Aluminum clogs ordinary files, so use a curved-tooth one.",
+      "safe": "Fit a handle before you use it, because the bare point can cause serious injury. Never pry with a file or hit it. It is brittle and can shatter.",
+      "src": [
+        "tm-file"
+      ],
+      "own": "The note that aluminum clogs ordinary files."
+    },
+    {
+      "id": "vise-clamps",
+      "name": "Vises and clamps",
+      "group": "hand",
+      "tracks": [
+        "mechanical",
+        "automotive"
+      ],
+      "use": "Hold the work so that both your hands are free and nothing spins or slips.",
+      "choose": "A bench vise suits repeated work. C-clamps suit work that will not fit in a vise. Pick a clamp that opens a little wider than the work.",
+      "safe": "Put soft metal or wood between the jaws and anything that marks easily. Tighten by hand, not with a wrench or a bar. Do not hit the vise with a heavy object.",
+      "src": [
+        "tm-vise",
+        "tm-clamp"
+      ]
+    },
+    {
+      "id": "drill",
+      "name": "Drill and bits",
+      "group": "power",
+      "tracks": [
+        "mechanical",
+        "automotive"
+      ],
+      "use": "Makes holes. A hand-held drill suits most jobs, and a drill press makes straighter, more repeatable ones.",
+      "choose": "Use sharp, straight bits meant for the material. High-speed steel is a good general choice for metal, wood and plastic.",
+      "safe": "Clamp the work, and never hold it by hand. Wear safety glasses. Tie back long hair, and take off gloves, rings and loose clothing, because a spinning bit can catch them. Unplug it or remove the battery before you change a bit.",
+      "src": [
+        "tm-drill",
+        "osha-press"
+      ],
+      "own": "The comparison of drill types, the bit material, and the advice to unplug it."
+    },
+    {
+      "id": "soldering-iron",
+      "name": "Soldering iron",
+      "group": "power",
+      "tracks": [
+        "electrical",
+        "automotive"
+      ],
+      "use": "Heats a joint so that solder flows and bonds the parts.",
+      "choose": "For electronics, choose one with temperature control, a stand and a tip about as wide as the joint. Do not use a soldering gun on small electronic parts.",
+      "safe": "The tip is hot enough to burn at once, so keep it in its stand. Solder with the power off. Wear safety glasses, use local exhaust so that you do not breathe the fumes, and wash your hands afterward. Do not eat or drink where you solder.",
+      "src": [
+        "neets-flux",
+        "stanford-solder"
+      ],
+      "own": "How to choose an iron, and the advice to work with the power off."
+    },
+    {
+      "id": "heat-gun",
+      "name": "Heat gun",
+      "group": "power",
+      "tracks": [
+        "electrical",
+        "automotive"
+      ],
+      "use": "Blows hot air to shrink tubing around a wire.",
+      "choose": "One with a low setting and a narrow nozzle is easier to control. A hair dryer is usually not hot enough.",
+      "safe": "Keep it moving, and stop when the tubing has gripped the wire. The nozzle stays hot after you switch off. Keep it away from fuel, battery gas and anything that burns.",
+      "src": [
+        "neets-crimp"
+      ],
+      "own": "How to choose one, and the burn and fire warnings."
+    },
+    {
+      "id": "safety-glasses",
+      "name": "Safety glasses",
+      "group": "protect",
+      "tracks": [
+        "shared"
+      ],
+      "use": "Stop flying chips, wire ends, solder splashes and battery acid from reaching your eyes.",
+      "choose": "Look for the Z87 mark, and choose a pair with side shields. Ordinary glasses are not enough, so wear safety eyewear that fits over them or has your prescription. For acid, use splash goggles or a face shield.",
+      "safe": "Put them on before you cut, drill, grind, solder or work on a car battery. Replace scratched ones.",
+      "src": [
+        "osha-ppe"
+      ],
+      "own": "The advice on splash goggles and on replacing scratched pairs."
+    },
+    {
+      "id": "gloves",
+      "name": "Gloves",
+      "group": "protect",
+      "tracks": [
+        "shared"
+      ],
+      "use": "Leather or canvas protects against cuts and heat. Rubber types such as nitrile protect against oils and chemicals.",
+      "choose": "Pick the glove for the hazard, and check the maker's chart for chemicals.",
+      "safe": "Take gloves off near drills, lathes and other spinning tools, because they can pull your hand in. Work gloves do not protect you from electric shock. Rubber insulating gloves for live work are for qualified people.",
+      "src": [
+        "osha-ppe",
+        "osha-press"
+      ],
+      "own": "The warnings about work gloves and shock."
+    },
+    {
+      "id": "solid-wire",
+      "name": "Jumper and hookup wire",
+      "group": "wiring",
+      "tracks": [
+        "electrical"
+      ],
+      "use": "Wire with one solid conductor. It pushes neatly into a breadboard and stays where you bend it.",
+      "choose": "22 AWG suits breadboards. A smaller AWG number means a thicker wire.",
+      "safe": "It breaks if it is bent again and again, so do not use it where things move or vibrate. Wire that is too thin for its current gets hot.",
+      "src": [
+        "sparkfun-wire",
+        "k-conductors"
+      ],
+      "need": "jumper wire"
+    },
+    {
+      "id": "stranded-wire",
+      "name": "Stranded wire",
+      "group": "wiring",
+      "tracks": [
+        "electrical",
+        "automotive"
+      ],
+      "use": "Many fine strands twisted together, so that it bends without breaking. Most vehicle wiring is stranded.",
+      "choose": "Choose the size from the current and the length of the run. In a car, match the size and type of the wire you are replacing.",
+      "safe": "The fuse must suit the wire, so never fit a bigger one to stop it blowing. Loose strands can touch the next terminal and cause a short.",
+      "src": [
+        "sparkfun-wire",
+        "army-vehicle",
+        "k-conductors"
+      ],
+      "own": "The advice on matching vehicle wire and on loose strands."
+    },
+    {
+      "id": "breadboard",
+      "name": "Breadboard",
+      "group": "wiring",
+      "tracks": [
+        "electrical"
+      ],
+      "use": "A plastic board with spring clips inside, for building circuits without solder.",
+      "choose": "A full-size or half-size board is enough for every lab here.",
+      "safe": "Each short row of five holes is connected, and the gap down the middle separates the two sides. The long rails may be split halfway, so check with a meter. Keep to small currents and battery voltages.",
+      "src": [
+        "sparkfun-board"
+      ],
+      "own": "The size suggestion and the limit on current and voltage.",
+      "need": "breadboard"
+    },
+    {
+      "id": "clip-leads",
+      "name": "Clip leads",
+      "group": "wiring",
+      "tracks": [
+        "electrical",
+        "automotive"
+      ],
+      "use": "Wires with a spring clip at each end, for quick temporary connections.",
+      "choose": "Get a mixed pack with covered clips.",
+      "safe": "Connect the battery last and disconnect it first. Keep the clips from touching each other. They are too thin for starting a car, so never use them as jumper cables.",
+      "src": [
+        "k-exp"
+      ],
+      "own": "How to choose them, and all the safety advice."
+    },
+    {
+      "id": "crimp-terminals",
+      "name": "Crimp terminals and splices",
+      "group": "wiring",
+      "tracks": [
+        "electrical",
+        "automotive"
+      ],
+      "use": "Join a wire to a screw, a post or another wire without solder.",
+      "choose": "Match the terminal to the wire. On the common insulated kind, red is for 22 to 18 AWG, blue for 16 to 14, and yellow for 12 to 10.",
+      "safe": "Use the matching crimper, then tug-test. Do not coat the wire with solder first. In a car, use sealed ones wherever water can reach.",
+      "src": [
+        "neets-crimp",
+        "neets-solder",
+        "sparkfun-wire"
+      ],
+      "own": "The advice on sealed terminals."
+    },
+    {
+      "id": "heat-shrink",
+      "name": "Heat-shrink tubing",
+      "group": "wiring",
+      "tracks": [
+        "electrical",
+        "automotive"
+      ],
+      "use": "Shrinks when heated to cover and insulate a joint.",
+      "choose": "Pick a size that slides over the joint and shrinks to less than its width. Many types shrink to about half. The adhesive-lined kind also keeps water out.",
+      "safe": "Slide it on before you join the wires. Heat it evenly, stop once it grips, and let it cool before you touch it. Disconnect the power first.",
+      "src": [
+        "neets-crimp"
+      ],
+      "own": "The note on adhesive-lined tubing, and the advice on order and power."
+    },
+    {
+      "id": "electrical-tape",
+      "name": "Electrical tape",
+      "group": "wiring",
+      "tracks": [
+        "electrical",
+        "automotive"
+      ],
+      "use": "Vinyl tape that insulates and bundles wires.",
+      "choose": "Buy tape sold as electrical tape, with a temperature rating that suits the place. Heat-shrink lasts better in an engine bay.",
+      "safe": "It is not a repair for a damaged power cord. Replace the cord. Never use masking tape or duct tape as insulation.",
+      "src": [
+        "iewc-tape"
+      ],
+      "own": "The comparison with heat-shrink, and all the safety advice."
+    },
+    {
+      "id": "solder",
+      "name": "Solder",
+      "group": "wiring",
+      "tracks": [
+        "electrical",
+        "automotive"
+      ],
+      "use": "A metal alloy that melts to join parts, both electrically and mechanically.",
+      "choose": "Use solder made for electronics, with a rosin core. Leaded 60/40 melts easily. Lead-free avoids the lead but needs a hotter iron. Never use plumbing solder on a circuit.",
+      "safe": "Lead is poisonous if it gets from your hands to your mouth, so wash with soap and water afterward. Use lead-free where you can. Work with fume extraction.",
+      "src": [
+        "neets-flux",
+        "stanford-solder"
+      ],
+      "own": "The comparison of melting temperatures and the plumbing solder warning."
+    },
+    {
+      "id": "flux",
+      "name": "Flux",
+      "group": "wiring",
+      "tracks": [
+        "electrical",
+        "automotive"
+      ],
+      "use": "Cleans the metal and keeps air off it while you solder, so that the solder sticks.",
+      "choose": "Use rosin or another type sold for electronics. Acid flux for plumbing corrodes circuits.",
+      "safe": "Its smoke irritates the eyes and lungs, and repeated exposure can cause asthma. Use fume extraction, not just an open window.",
+      "src": [
+        "neets-flux",
+        "stanford-solder"
+      ],
+      "own": "The warning about plumbing flux."
+    },
+    {
+      "id": "nine-volt",
+      "name": "9 V battery and clip",
+      "group": "parts",
+      "tracks": [
+        "electrical"
+      ],
+      "use": "Powers the real-parts labs here. It is far too low a voltage to shock you through dry skin.",
+      "choose": "An alkaline battery with a snap-on clip is all you need.",
+      "safe": "Never join its two terminals. A shorted battery heats up, and loose keys or coins in a pocket can do it. Cover the terminals when you store it.",
+      "src": [
+        "k-exp"
+      ],
+      "own": "The statement about shock, how to choose one, and the storage advice.",
+      "need": "9 v battery"
+    },
+    {
+      "id": "resistors",
+      "name": "Resistors",
+      "group": "parts",
+      "tracks": [
+        "electrical",
+        "automotive"
+      ],
+      "use": "Limit current and divide voltage.",
+      "choose": "A mixed kit of quarter-watt resistors covers the labs. Read the value from the color bands, then check it with a meter.",
+      "safe": "A resistor turns power into heat. Work out the watts first, and stay below its rating, or it can burn you or fail.",
+      "src": [
+        "k-ohm",
+        "k-color"
+      ],
+      "own": "The suggestion of a mixed kit.",
+      "need": "resistor"
+    },
+    {
+      "id": "leds",
+      "name": "LEDs",
+      "group": "parts",
+      "tracks": [
+        "electrical",
+        "automotive"
+      ],
+      "use": "Give light from a small current, in one direction only.",
+      "choose": "Red 5 mm LEDs are cheap and easy to see. Buy extra, because beginners burn a few.",
+      "safe": "Always put a resistor in series, or the LED can burn out. The short lead, on the flat side of the case, is the negative one. Do not stare into bright ones.",
+      "src": [
+        "k-diode"
+      ],
+      "own": "The size suggestion and the advice about staring.",
+      "need": "leds?\\b"
+    },
+    {
+      "id": "capacitors",
+      "name": "Capacitors",
+      "group": "parts",
+      "tracks": [
+        "electrical",
+        "automotive"
+      ],
+      "use": "Store a small charge, and give it back when the supply drops.",
+      "choose": "Pick a voltage rating above your supply. The labs use 16 V or more on a 9 V battery.",
+      "safe": "Many types, such as electrolytics, must go in the right way round, so find the marked negative lead. A capacitor can hold its charge after the power is off. Leave the large ones in power supplies and hybrid cars alone.",
+      "src": [
+        "k-cap"
+      ],
+      "own": "The warning about power supplies and hybrid cars.",
+      "need": "capacitor"
+    },
+    {
+      "id": "switch",
+      "name": "Switch",
+      "group": "parts",
+      "tracks": [
+        "electrical",
+        "automotive"
+      ],
+      "use": "Opens and closes a circuit without pulling wires.",
+      "choose": "A small slide or toggle switch with pins that fit a breadboard is easiest. Its voltage and current ratings must be above what you use.",
+      "safe": "A switch that is off does not prove that a circuit is dead. Check with a meter, and disconnect the battery before you change anything.",
+      "src": [
+        "k-safety"
+      ],
+      "own": "How to choose one.",
+      "need": "switch"
+    },
+    {
+      "id": "fuses",
+      "name": "Fuses",
+      "group": "parts",
+      "tracks": [
+        "electrical",
+        "automotive"
+      ],
+      "use": "Melt and open the circuit when the current is too high. They protect the wiring.",
+      "choose": "Match the current rating, the type (fast or slow), and a voltage rating at or above the circuit. In a car, use the rating printed on the fuse box cover.",
+      "safe": "Never fit a higher rating or bridge a fuse with wire or foil, because the wiring can catch fire. Find out why it blew before you replace it.",
+      "src": [
+        "k-conductors"
+      ],
+      "own": "The advice on cars, on bridging a fuse and on finding the cause."
+    },
+    {
+      "id": "copper",
+      "name": "Copper",
+      "group": "metal",
+      "tracks": [
+        "shared"
+      ],
+      "use": "Carries electricity and heat very well. Used for wire, circuit boards and bus bars.",
+      "choose": "Copper has less resistance than aluminum, so a copper wire can be thinner for the same job.",
+      "safe": "Where copper touches another metal and gets wet, the other metal can corrode. Use suitable connectors and keep joints dry.",
+      "src": [
+        "k-conductors",
+        "nasa-fastener"
+      ],
+      "own": "The list of uses and the advice on joints."
+    },
+    {
+      "id": "aluminum",
+      "name": "Aluminum",
+      "group": "metal",
+      "tracks": [
+        "shared"
+      ],
+      "use": "Light and easy to shape. Used for panels, frames, heat sinks and enclosures.",
+      "choose": "Pure aluminum is soft, so structural parts use alloys. Look for the alloy number.",
+      "safe": "It corrodes faster where it touches a metal such as copper and gets wet. Drilling leaves sharp edges and hot chips, so clamp it and wear eye protection.",
+      "src": [
+        "navy-metal",
+        "nasa-fastener"
+      ],
+      "own": "The list of uses and the drilling advice."
+    },
+    {
+      "id": "carbon-steel",
+      "name": "Carbon steel",
+      "group": "metal",
+      "tracks": [
+        "mechanical",
+        "automotive"
+      ],
+      "use": "Strong and cheap. Used for frames, brackets, bolts and tools.",
+      "choose": "Low-carbon steel is easy to cut, bend and weld. More carbon makes it harder and stronger, but less easy to weld.",
+      "safe": "It rusts, so paint, plate or oil it. Cut edges and chips are sharp. A magnet sticks to it.",
+      "src": [
+        "navy-metal"
+      ],
+      "own": "The list of uses, and the advice on rust and sharp edges."
+    },
+    {
+      "id": "stainless-steel",
+      "name": "Stainless steel",
+      "group": "metal",
+      "tracks": [
+        "mechanical",
+        "automotive"
+      ],
+      "use": "Resists rust. Used for fasteners, food equipment and parts that get wet.",
+      "choose": "The 300 series resists corrosion well and is usually not magnetic. The 400 series is magnetic, and some types can be hardened.",
+      "safe": "It hardens as you drill it, so use a sharp bit, slow speed and steady pressure. A magnet test alone cannot identify it.",
+      "src": [
+        "navy-metal"
+      ],
+      "own": "The list of uses and the drilling advice."
+    },
+    {
+      "id": "cast-iron",
+      "name": "Cast iron",
+      "group": "metal",
+      "tracks": [
+        "mechanical",
+        "automotive"
+      ],
+      "use": "Poured into shape. Used for engine blocks, cylinder heads, pipes and gearbox cases.",
+      "choose": "Choose it for heavy parts that are pressed on rather than bent or struck.",
+      "safe": "Most cast iron is brittle, so it can crack if you hit it or tighten it unevenly. Castings are heavy, so get help or a hoist.",
+      "src": [
+        "navy-metal"
+      ],
+      "own": "How to choose it, and the advice on tightening and lifting."
+    },
+    {
+      "id": "brass-bronze",
+      "name": "Brass and bronze",
+      "group": "metal",
+      "tracks": [
+        "mechanical"
+      ],
+      "use": "Copper alloys. Brass is copper and zinc, and bronze is traditionally copper and tin. Used for fittings, terminals, bushings and valves.",
+      "choose": "Brass is easy to machine. Bronze is a common choice for bearings that slide.",
+      "safe": "Some brass contains lead, so wash your hands after cutting it, and use only fittings marked lead-free for drinking water.",
+      "src": [
+        "navy-metal"
+      ],
+      "own": "The uses, the comparison and the lead warning."
+    },
+    {
+      "id": "plastics",
+      "name": "Plastics",
+      "group": "metal",
+      "tracks": [
+        "shared"
+      ],
+      "use": "Light, and most do not conduct electricity. Thermoplastics such as PVC and nylon soften with heat. Thermosets such as epoxy and phenolic set once and do not melt again.",
+      "choose": "Nylon and acetal suit gears and bearings, polycarbonate suits clear shields, PVC suits pipe and wire covering, and phenolic suits electrical insulation.",
+      "safe": "Check the temperature limit, and whether sunlight or chemicals will weaken it. Never heat or burn PVC on purpose, because the smoke is toxic.",
+      "src": [
+        "uark-plastic"
+      ],
+      "own": "The statement on conducting and the PVC smoke warning."
+    },
+    {
+      "id": "bolts",
+      "name": "Bolts, screws and nuts",
+      "group": "fasten",
+      "tracks": [
+        "mechanical",
+        "automotive"
+      ],
+      "use": "Hold parts together, and let you take them apart again.",
+      "choose": "Match the diameter, thread, length and strength grade of the original. Marks on the bolt head show its grade. Metric and inch threads do not mix.",
+      "safe": "Never swap in a weaker bolt on brakes, steering, seats or lifting gear. Start threads by hand, so that they do not cross. Then tighten to the maker's figure.",
+      "src": [
+        "nasa-fastener"
+      ],
+      "own": "How to match a bolt, and all the safety advice."
+    },
+    {
+      "id": "washers",
+      "name": "Washers",
+      "group": "fasten",
+      "tracks": [
+        "mechanical",
+        "automotive"
+      ],
+      "use": "A flat washer spreads the load and protects the surface. A toothed washer bites in to resist turning.",
+      "choose": "Do not count on a split spring washer to stop a nut from loosening. NASA's fastener manual says it is flat by the time the bolt is tight, and calls it useless for locking.",
+      "safe": "Toothed washers scratch the surface, which can let corrosion start. Put back the same type the maker used.",
+      "src": [
+        "nasa-fastener"
+      ],
+      "own": "What a flat washer does, and the advice to use the same type."
+    },
+    {
+      "id": "threadlocker",
+      "name": "Threadlocker",
+      "group": "fasten",
+      "tracks": [
+        "mechanical",
+        "automotive"
+      ],
+      "use": "A liquid that sets between the threads, so that vibration does not loosen them.",
+      "choose": "A medium-strength type comes off with hand tools. A high-strength type often needs heat. Check the color code on the label, because it varies by brand.",
+      "safe": "Clean off the oil first. Heat weakens many types, so check the temperature limit. Keep it off your skin and away from plastics it can crack.",
+      "src": [
+        "nasa-fastener"
+      ],
+      "own": "The strength types, and the advice on cleaning, skin and plastics."
+    },
+    {
+      "id": "lubricants",
+      "name": "Oil, grease and anti-seize",
+      "group": "fasten",
+      "tracks": [
+        "mechanical",
+        "automotive"
+      ],
+      "use": "Oil and grease reduce friction and wear. Anti-seize keeps threads from sticking together.",
+      "choose": "Use the type the maker names. Some anti-seize products should not be used on aluminum, so read the label.",
+      "safe": "Oil on threads makes a bolt tighter for the same torque, so do not add it unless the instructions say so. Never get any on brakes. Keep oily rags in a closed metal can, because some can catch fire by themselves.",
+      "src": [
+        "nasa-fastener"
+      ],
+      "own": "The advice on brakes and oily rags."
+    }
+  ]
+}

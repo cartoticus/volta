@@ -7,6 +7,7 @@ import { mountBench } from './bench.mjs';
 import { GATE_CIRCUIT } from './circuit.mjs';
 import { LABS, labById, labFor } from './labs.mjs';
 import { mountLab, labCards, resetLabs } from './lab-view.mjs';
+import { mountKit } from './kit-view.mjs';
 import { bandSVG } from './figures.mjs';
 import { FOCUS, focus, setFocus, inFocus, termInFocus } from './focus.mjs';
 import { VERSION, CHANGES } from './version.mjs';
@@ -36,15 +37,15 @@ function status(id) {
 }
 
 /* ================= views ================= */
-let view = 'home', labId = '', glossary = null, reading = {}, rules = null, rulesField = null;
-const VIEWS = { home, modules: modulesView, bench: benchView, labs: labView, glossary: glossaryView, rules: rulesView, progress: progressView };
+let view = 'home', labId = '', glossary = null, reading = {}, rules = null, rulesField = null, kit = null;
+const VIEWS = { home, modules: modulesView, bench: benchView, labs: labView, glossary: glossaryView, rules: rulesView, kit: kitView, progress: progressView };
 /** Where the address bar should point. A lab has its own address, such as #labs/light-a-lamp. */
 const route = () => (view === 'labs' ? `labs/${labId}` : view);
 function show(name, focus = true) {
   const [first, rest] = name.split('/');
   view = VIEWS[first] ? first : 'home'; labId = rest || '';
   if (view === 'labs' && !labById(labId)) view = 'bench';
-  const tab = { rules: 'modules', labs: 'bench' }[view] || view;
+  const tab = { rules: 'modules', kit: 'modules', labs: 'bench' }[view] || view;
   $$('.tab').forEach(t => { if (t.dataset.view === tab) t.setAttribute('aria-current', 'page'); else t.removeAttribute('aria-current'); });
   if (location.hash.slice(1) !== route()) history.replaceState(null, '', '#' + route());
   refresh();
@@ -67,9 +68,9 @@ const OWN = {                              // does this field have lessons of it
 };
 function drawFocus() {
   const bar = $('#focusBar'), on = focus() !== 'all', hidden = arc.modules.length - shown().length;
-  bar.hidden = !['home', 'modules', 'bench', 'glossary'].includes(view);
+  bar.hidden = !['home', 'modules', 'bench', 'glossary', 'kit'].includes(view);
   const ready = arc.modules.some(m => OWN[focus()]?.(m));
-  $('#focusNote').textContent = !on ? '' : `${NOTE[focus()]}${ready ? '' : ` ${FOCUS[focus()]} lessons are not built yet, so for now you will see the shared lessons and ${FOCUS[focus()].toLowerCase()} glossary terms.`}${hidden ? ` ${plural(hidden, 'lesson')} hidden.` : ''}`;
+  $('#focusNote').textContent = !on ? '' : view === 'kit' ? `Tools and materials for ${FOCUS[focus()].toLowerCase()} work, and the ones every field shares.` : `${NOTE[focus()]}${ready ? '' : ` ${FOCUS[focus()]} lessons are not built yet, so for now you will see the shared lessons and ${FOCUS[focus()].toLowerCase()} glossary terms.`}${hidden ? ` ${plural(hidden, 'lesson')} hidden.` : ''}`;
   $$('[data-focus]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.focus === focus())));
 }
 $('#focusSeg').innerHTML = Object.entries(FOCUS).map(([k, v]) => `<button data-focus="${k}" aria-pressed="false">${v}</button>`).join('');
@@ -108,6 +109,7 @@ function modulesView() {
   const units = [...new Set(shown().map(m => m.unit))];
   main.innerHTML = `<div class="view-head"><h1>Modules</h1><p>Every lesson is open to read at any time. Gates open in order, because later ones rely on earlier ones. Percentages come from gates and reviews, not from reading.</p></div>
     <article class="mod rules-card"><div><h3>OSHA and governance</h3><p>Who sets the safety rules for electrical and mechanical work, and what the main ones say.</p></div><button class="btn quiet" id="toRules">Read the rules</button></article>
+    <article class="mod rules-card"><div><h3>Tools and materials</h3><p>What common tools and materials are for, how to choose them, and how to use them safely.</p></div><button class="btn quiet" id="toKit">See tools and materials</button></article>
     ${units.map(u => `<section class="unit"><div class="unit-head"><h2>${esc(u)}</h2>${pct(arc.topicCompletion(shown().filter(m => m.unit === u)), u)}</div>${shown().filter(m => m.unit === u).map(m => {
       const s = status(m.id);
       return `<article class="mod"><div><h3>${esc(m.content.title)}</h3><p>${esc(m.summary)}</p><p class="st${s.wait ? ' wait' : ''}">${esc(s.text)}</p>${pct(arc.completion(m.id), m.content.title)}</div>
@@ -117,6 +119,7 @@ function modulesView() {
   $$('[data-read]').forEach(b => { b.onclick = () => openReader(b.dataset.read); });
   openLabs();
   $('#toRules').onclick = () => show('rules');
+  $('#toKit').onclick = () => show('kit');
 }
 
 /* A lab is listed wherever its lesson is. */
@@ -176,6 +179,18 @@ async function rulesView() {
     <div class="seg fields" role="group" aria-label="Field">${rules.fields.map(x => `<button class="btn${x.id === f.id ? '' : ' quiet'}" data-field="${esc(x.id)}" aria-pressed="${x.id === f.id}">${esc(x.name)}</button>`).join('')}</div>
     ${f.sections.map(s => `<section class="section rules"><h2>${esc(s.h)}${s.kind ? ` <span class="kind">${KIND[s.kind]}</span>` : ''}</h2>${s.items.map(x => `<article class="gl"><h3>${esc(x.t)}</h3><p>${esc(x.p)}</p>${x.table ? table(x.table) : ''}<p class="small sources">${[x, x.also].filter(Boolean).map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.src)}</a>`).join(' and ')}</p></article>`).join('')}</section>`).join('')}`;
   $$('[data-field]').forEach(b => { b.onclick = () => { rulesField = b.dataset.field; rulesView(); $(`[data-field="${rulesField}"]`).focus(); }; });
+}
+
+async function kitView() {
+  if (!kit) {
+    main.innerHTML = '<div class="view-head"><h1>Tools and materials</h1><p>Loading…</p></div>';
+    try { kit = await getJSON('./data/kit.json'); }
+    catch { if (view === 'kit') $('.view-head p').textContent = 'This section could not be loaded. Try again when you are online.'; return; }
+    if (view !== 'kit') return;
+  }
+  // The multimeter guide is its own page once it exists; until then the lesson does the job.
+  mountKit(main, kit, { items: kit.items.filter(i => inFocus(i)), labs: labsShown(), onLab: id => show('labs/' + id),
+    guideLabel: VIEWS.meter ? 'How to use a multimeter' : 'Read the multimeter lesson', onGuide: () => (VIEWS.meter ? show('meter') : openReader('volta.ee.multimeter')) });
 }
 
 const CONF = { 1: 'Guessing', 2: 'Shaky', 3: 'Fairly sure', 4: 'Confident', 5: 'Certain' };

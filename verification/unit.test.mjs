@@ -4,6 +4,8 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { tidyNumber, withSynonyms } from '../js/numeric.mjs';
 import { measure, lampLevel, practiceCircuit, decodeBands, encodeOhms, GATE_CIRCUIT } from '../js/circuit.mjs';
 import { inFocus, AUTOMOTIVE_TERMS, AUTOMOTIVE_TOPICS } from '../js/focus.mjs';
+import { labsUsing } from '../js/kit-view.mjs';
+import { LABS } from '../js/labs.mjs';
 import { FIGURE_IDS } from '../js/figures.mjs';
 import { scoreAccuracy, computeQ } from '../arc-core.mjs';
 
@@ -105,6 +107,23 @@ test('no view ever hides a lesson that a listed one needs, and the automotive gl
 test('master electrician terms are all marked as theory', () => {
   const terms = Object.entries(json('data/glossary.json')).filter(([, t]) => t.d === 'Master electrician theory');
   assert.ok(terms.length >= 62); for (const [slug, t] of terms) assert.equal(t.theory, true, slug);
+});
+test('tools and materials: every entry is complete and sourced, and the lab links match the labs', () => {
+  const { items, groups, sources } = json('data/kit.json'), ids = items.map(i => i.id);
+  assert.equal(new Set(ids).size, ids.length);
+  for (const i of items) {
+    assert.ok(groups.some(g => g.id === i.group), i.id);
+    assert.ok(i.tracks.length && i.tracks.every(t => ['shared', 'electrical', 'automotive', 'mechanical'].includes(t)), i.id);
+    for (const k of ['use', 'choose', 'safe']) assert.match(i[k], /^[A-Z0-9].*\.$/, `${i.id} ${k}`);
+    assert.ok(i.src.length && i.src.every(s => sources[s]), i.id);
+    if (i.need) assert.ok(labsUsing(i, LABS).length, `${i.id} is in no lab`);
+    for (const [, v] of `${i.use} ${i.choose} ${i.safe}`.matchAll(/(\d+) V\b/g)) assert.ok(+v <= 24, `${i.id}: ${v} V`);
+  }
+  for (const s of Object.values(sources)) assert.match(s.url, /^https:/);
+  const count = id => labsUsing(items.find(i => i.id === id), LABS).length, real = LABS.filter(l => l.real);
+  assert.equal(count('multimeter'), real.length); assert.ok(count('leds') >= 2 && count('leds') < real.length);
+  for (const f of ['electrical', 'automotive', 'mechanical']) for (const kind of ['tools', 'materials'])
+    assert.ok(items.some(i => inFocus(i, f) && groups.find(g => g.id === i.group).kind === kind), `${f} ${kind}`);
 });
 test('sources and figures resolve', () => {
   const known = new Set(json('docs/sources-registry.json').sources.map(s => s.id));
