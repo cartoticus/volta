@@ -5,15 +5,18 @@ import { practiceCircuit, decodeBands, encodeOhms, formatOhms, COLORS, TOLERANCE
 import { bandSVG } from './figures.mjs';
 import { tidyNumber, canonical } from './numeric.mjs';
 import { bumpStreak } from './arc.mjs';
+import { inFocus } from './focus.mjs';
 
 const PART = { F1: 'fuse F1', S1: 'switch S1', R1: 'resistor R1', L1: 'lamp L1', W1: 'return wire W1' };
 const HOW = { open: 'open', short: 'shorted', value: 'the wrong value' };
 const pick = a => a[Math.floor(Math.random() * a.length)];
 
 export function mountTools(root) {
+  const fault = inFocus({ tracks: ['electrical', 'automotive'] }), bands = inFocus({ tracks: ['electrical'] });
   root.innerHTML = `<div class="view-head"><h1>Bench</h1><p>Labs and practice tools with fresh problems every time. Nothing here is gated or counted against you.</p></div>
-    <div class="tools"><section class="tool" id="tFault"></section><section class="tool" id="tOhm"></section><section class="tool" id="tBands"></section></div>`;
-  faultTool($('#tFault', root)); ohmTool($('#tOhm', root)); bandTool($('#tBands', root));
+    <div class="tools">${fault ? '<section class="tool" id="tFault"></section>' : ''}<section class="tool" id="tOhm"></section>${bands ? '<section class="tool" id="tBands"></section>' : ''}</div>`;
+  if (fault) faultTool($('#tFault', root));
+  ohmTool($('#tOhm', root)); if (bands) bandTool($('#tBands', root));
 }
 
 function faultTool(root) {

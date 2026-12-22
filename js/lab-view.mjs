@@ -114,6 +114,7 @@ export function mountLab(root, lab, opts) {
     const trip = $('#labTrip', root), fuse = $('#labFuse', root);
     if (trip) trip.onclick = () => { board.tripped = false; say('Battery pack reset.'); change(); };
     if (fuse) fuse.onclick = () => { m.blown = false; say('New fuse in the meter.'); change(); };
+    readout();
   }
   function readout() {
     const { view } = ctx, m = board.meter, r = view.meter, unit = { volts: 'V', amps: 'mA', ohms: 'Ω' }[m.mode];
@@ -133,7 +134,7 @@ export function mountLab(root, lab, opts) {
     if (said.length) say(said.join(' '));
     ctx = context(board, measured);
     if (!said.length) { const h = hot(board, ctx.view)[0]; if (h) say(`${h.id} is running at ${h.watts.toFixed(2)} W. Common small resistors are rated for 0.25 W, so a real one would overheat.`); }
-    paint(); readout(); check();
+    paint(); check();
   }
   function tap(t) {
     say('');

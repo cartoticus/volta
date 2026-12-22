@@ -12,7 +12,10 @@
       "summary": "The three quantities behind every circuit, and how to tell them apart.",
       "profile": "CONCEPT",
       "dag_branch": "ee.circuits",
-      "prerequisites": []
+      "prerequisites": [],
+      "tracks": [
+        "shared"
+      ]
     },
     {
       "file": "e1-01-electrical-safety.arc-module.json",
@@ -24,6 +27,9 @@
       "dag_branch": "ee.safety",
       "prerequisites": [
         "volta.ee.basics"
+      ],
+      "tracks": [
+        "shared"
       ]
     },
     {
@@ -36,6 +42,9 @@
       "dag_branch": "ee.circuits",
       "prerequisites": [
         "volta.ee.basics"
+      ],
+      "tracks": [
+        "shared"
       ]
     },
     {
@@ -48,6 +57,10 @@
       "dag_branch": "ee.components",
       "prerequisites": [
         "volta.ee.basics"
+      ],
+      "tracks": [
+        "electrical",
+        "automotive"
       ]
     },
     {
@@ -60,6 +73,10 @@
       "dag_branch": "ee.circuits",
       "prerequisites": [
         "volta.ee.ohms-law"
+      ],
+      "tracks": [
+        "electrical",
+        "automotive"
       ]
     },
     {
@@ -72,6 +89,9 @@
       "dag_branch": "ee.components",
       "prerequisites": [
         "volta.ee.components"
+      ],
+      "tracks": [
+        "electrical"
       ]
     },
     {
@@ -85,6 +105,10 @@
       "prerequisites": [
         "volta.ee.safety",
         "volta.ee.ohms-law"
+      ],
+      "tracks": [
+        "electrical",
+        "automotive"
       ]
     },
     {
@@ -98,6 +122,10 @@
       "prerequisites": [
         "volta.ee.multimeter",
         "volta.ee.series-parallel"
+      ],
+      "tracks": [
+        "electrical",
+        "automotive"
       ]
     }
   ]

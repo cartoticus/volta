@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { tidyNumber, withSynonyms } from '../js/numeric.mjs';
 import { measure, lampLevel, practiceCircuit, decodeBands, encodeOhms, GATE_CIRCUIT } from '../js/circuit.mjs';
+import { inFocus, AUTOMOTIVE_TERMS, AUTOMOTIVE_TOPICS } from '../js/focus.mjs';
 import { FIGURE_IDS } from '../js/figures.mjs';
 import { scoreAccuracy, computeQ } from '../arc-core.mjs';
 
@@ -89,6 +90,17 @@ test('the module index matches the modules', () => {
   for (const { entry, m } of mods) {
     assert.equal(entry.id, m.id); assert.equal(entry.title, m.content.title); assert.deepEqual(entry.prerequisites, m.prerequisites);
   }
+});
+test('no view ever hides a lesson that a listed one needs, and the automotive glossary picks exist', () => {
+  for (const view of ['electrical', 'automotive', 'mechanical']) for (const m of index.modules) {
+    const listed = index.modules.filter(x => inFocus(x, view)).map(x => x.id);
+    assert.ok(listed.length > 0, view);
+    assert.ok(m.tracks.length && m.tracks.every(t => ['shared', 'electrical', 'automotive', 'mechanical'].includes(t)), m.id);
+    if (listed.includes(m.id)) for (const p of m.prerequisites) assert.ok(listed.includes(p), `${m.id} needs ${p}`);
+  }
+  const g = json('data/glossary.json'), topics = new Set(Object.values(g).map(t => t.d));
+  for (const s of AUTOMOTIVE_TERMS) assert.ok(g[s], s);
+  for (const t of AUTOMOTIVE_TOPICS) assert.ok(topics.has(t), t);
 });
 test('sources and figures resolve', () => {
   const known = new Set(json('docs/sources-registry.json').sources.map(s => s.id));
