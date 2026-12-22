@@ -11,7 +11,7 @@ const HOW = { open: 'open', short: 'shorted', value: 'the wrong value' };
 const pick = a => a[Math.floor(Math.random() * a.length)];
 
 export function mountTools(root) {
-  root.innerHTML = `<div class="view-head"><h1>Bench</h1><p>Practice tools with fresh problems every time. Nothing here is gated or counted against you.</p></div>
+  root.innerHTML = `<div class="view-head"><h1>Bench</h1><p>Labs and practice tools with fresh problems every time. Nothing here is gated or counted against you.</p></div>
     <div class="tools"><section class="tool" id="tFault"></section><section class="tool" id="tOhm"></section><section class="tool" id="tBands"></section></div>`;
   faultTool($('#tFault', root)); ohmTool($('#tOhm', root)); bandTool($('#tBands', root));
 }

@@ -5,6 +5,8 @@ import { $, $$, esc, markdown, toast, announce, plural, duration } from './ui.mj
 import { mountTools } from './tools.mjs';
 import { mountBench } from './bench.mjs';
 import { GATE_CIRCUIT } from './circuit.mjs';
+import { LABS, labById, labFor } from './labs.mjs';
+import { mountLab, labCards, resetLabs } from './lab-view.mjs';
 import { bandSVG } from './figures.mjs';
 import { VERSION, CHANGES } from './version.mjs';
 
@@ -32,13 +34,17 @@ function status(id) {
 }
 
 /* ================= views ================= */
-let view = 'home', glossary = null, reading = {}, rules = null, rulesField = 'electrical';
-const VIEWS = { home, modules: modulesView, bench: () => mountTools(main), glossary: glossaryView, rules: rulesView, progress: progressView };
+let view = 'home', labId = '', glossary = null, reading = {}, rules = null, rulesField = 'electrical';
+const VIEWS = { home, modules: modulesView, bench: benchView, labs: labView, glossary: glossaryView, rules: rulesView, progress: progressView };
+/** Where the address bar should point. A lab has its own address, such as #labs/light-a-lamp. */
+const route = () => (view === 'labs' ? `labs/${labId}` : view);
 function show(name, focus = true) {
-  view = VIEWS[name] ? name : 'home';
-  const tab = view === 'rules' ? 'modules' : view;
+  const [first, rest] = name.split('/');
+  view = VIEWS[first] ? first : 'home'; labId = rest || '';
+  if (view === 'labs' && !labById(labId)) view = 'bench';
+  const tab = { rules: 'modules', labs: 'bench' }[view] || view;
   $$('.tab').forEach(t => { if (t.dataset.view === tab) t.setAttribute('aria-current', 'page'); else t.removeAttribute('aria-current'); });
-  if (location.hash.slice(1) !== view) history.replaceState(null, '', '#' + view);
+  if (location.hash.slice(1) !== route()) history.replaceState(null, '', '#' + route());
   refresh();
   if (focus) { scrollTo(0, 0); main.focus({ preventScroll: true }); }
 }
@@ -84,11 +90,25 @@ function modulesView() {
     ${units.map(u => `<section class="unit"><h2>${esc(u)}</h2>${arc.modules.filter(m => m.unit === u).map(m => {
       const s = status(m.id);
       return `<article class="mod"><div><h3>${esc(m.content.title)}</h3><p>${esc(m.summary)}</p><p class="st${s.wait ? ' wait' : ''}">${esc(s.text)}</p></div>
-        <div class="row">${s.cta ? `<button class="btn" data-open="${esc(m.id)}">${s.cta}<span class="sr">: ${esc(m.content.title)}</span></button>` : ''}<button class="btn quiet" data-read="${esc(m.id)}">Read<span class="sr">: ${esc(m.content.title)}</span></button></div></article>`;
+        <div class="row">${s.cta ? `<button class="btn" data-open="${esc(m.id)}">${s.cta}<span class="sr">: ${esc(m.content.title)}</span></button>` : ''}<button class="btn quiet" data-read="${esc(m.id)}">Read<span class="sr">: ${esc(m.content.title)}</span></button>${labFor(m.id) ? `<button class="btn quiet" data-lab="${esc(labFor(m.id).id)}">Lab<span class="sr">: ${esc(labFor(m.id).title)}</span></button>` : ''}</div></article>`;
     }).join('')}</section>`).join('')}`;
   $$('[data-open]').forEach(b => { b.onclick = () => openModule(b.dataset.open); });
   $$('[data-read]').forEach(b => { b.onclick = () => openReader(b.dataset.read); });
+  openLabs();
   $('#toRules').onclick = () => show('rules');
+}
+
+const openLabs = () => $$('[data-lab]').forEach(b => { b.onclick = () => show('labs/' + b.dataset.lab); });
+function benchView() {
+  mountTools(main);
+  $('.view-head', main).insertAdjacentHTML('afterend', `<section class="section labs"><h2>Labs</h2><p class="muted">One lab for each lesson. Wire the circuit yourself, measure it, and get told when it is right. All are open now.</p>${labCards(LABS)}</section><h2 class="block-h">Quick tools</h2>`);
+  openLabs();
+}
+function labView() {
+  if ($('.lab', main)?.dataset.labOpen === labId) return;      // closing a lesson must not clear the board
+  const lab = labById(labId), m = lab.module && arc.byId(lab.module), after = LABS[LABS.indexOf(lab) + 1];
+  mountLab(main, lab, { lessonTitle: m?.content.title, sources: lab.module ? sourceList({ id: lab.module }) : '', next: after,
+    onBack: () => show('bench'), onLesson: () => openReader(lab.module), onNext: id => show('labs/' + id) });
 }
 
 async function glossaryView() {
@@ -136,7 +156,7 @@ function progressView() {
   const log = arc.state.log.filter(e => arc.byId(e.module_id) && e.computed_q !== undefined).slice(-15).reverse();
   main.innerHTML = `<div class="view-head"><h1>Progress</h1><p>Saved in this browser only. Clearing site data erases it.</p></div>
     <section class="section"><h2>How progress works</h2>
-      <p><b>Reading</b> shows what you have covered. It earns no credit on its own.</p>
+      <p><b>Reading</b> shows what you have covered. It earns no credit on its own. Labs and bench tools are practice, so they earn none either.</p>
       <p><b>A gate</b> is a task you have to get right. You record how sure you are before you see the result, so you find out when you only felt you knew it.</p>
       <p><b>Then you wait 24 hours</b> before the first review, and the next modules open. Recalling something after a night's sleep builds memory; repeating it the same afternoon mostly does not.</p>
       <p><b>Mastered</b> means your reviews have stretched to 60 days apart, or 30 for skill modules. If you forget, the module comes back sooner.</p>
@@ -145,7 +165,7 @@ function progressView() {
     <section class="section"><h2>What's new</h2>${CHANGES.map(c => `<p><b>${c.v}</b>, ${c.date}</p><ul>${c.items.map(i => `<li>${esc(i)}</li>`).join('')}</ul>`).join('')}</section>
     <section class="section"><h2>Start over</h2><p>This erases your VOLTA progress on this device. It cannot be undone.</p><button class="btn danger" id="reset">Erase my progress</button></section>`;
   const b = $('#reset'); let armed = false;
-  b.onclick = () => { if (!armed) { armed = true; b.textContent = 'Tap again to erase everything'; return; } arc.reset(); toast('Progress erased'); show('home'); };
+  b.onclick = () => { if (!armed) { armed = true; b.textContent = 'Tap again to erase everything'; return; } arc.reset(); resetLabs(); toast('Progress erased'); show('home'); };
 }
 
 /* ================= review notice and sources =================
@@ -336,7 +356,7 @@ function drawReview(m) {
 /* ================= boot ================= */
 $('#ver').textContent = VERSION;
 $$('.tab').forEach(t => { t.onclick = () => show(t.dataset.view); });
-addEventListener('hashchange', () => { if (location.hash.slice(1) !== view) show(location.hash.slice(1)); });
+addEventListener('hashchange', () => { if (location.hash.slice(1) !== route()) show(location.hash.slice(1)); });
 document.addEventListener('visibilitychange', () => { if (!document.hidden && overlay.hidden && ['home', 'modules'].includes(view) && arc.modules.length) refresh(); });
 try {
   [reading] = await Promise.all([getJSON('./docs/sources-registry.json').then(r => r.reading, () => ({})), arc.loadModules(getJSON)]);

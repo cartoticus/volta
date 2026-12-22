@@ -1,6 +1,7 @@
 /* Keep in step with sw.js and package.json; verification/version.mjs checks all of them. */
-export const VERSION = '0.2.0';
+export const VERSION = '0.3.0';
 export const CHANGES = [
+  { v: '0.3.0', date: 'December 2026', items: ['Eight practice labs, one for each lesson: wire a circuit, measure it, and find out whether you got it right.', 'A free-build board with every part and no instructions.', 'Optional steps for doing each lab with real parts and a 9 V battery.'] },
   { v: '0.2.0', date: 'December 2026', items: ['New section, OSHA and governance: who sets the safety rules for electrical and mechanical work, with a link to the source of each one.'] },
   { v: '0.1.2', date: 'December 2026', items: ['Every lesson now says it has been reviewed by AI only, and links to its sources.', 'Electrical Safety carries a stronger warning.'] },
   { v: '0.1.1', date: 'December 2026', items: ['Six glossary entries corrected.'] },
