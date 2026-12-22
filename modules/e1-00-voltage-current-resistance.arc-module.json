@@ -1,0 +1,212 @@
+{
+  "id": "volta.ee.basics",
+  "version": "1.0.0",
+  "domain": "VOLTA Electrical Foundations — Circuit basics",
+  "dag_branch": "ee.circuits",
+  "profile": "CONCEPT",
+  "prerequisites": [],
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "agent",
+    "generator_id": "claude-volta-foundations/4.3.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "neets-01",
+      "kuphaldt-dc"
+    ]
+  },
+  "content": {
+    "title": "Voltage, Current and Resistance",
+    "prequestion": {
+      "prompt": "Before reading: one bulb is lit by one battery. How does the current in the wire going to the bulb compare with the current in the wire coming back?",
+      "options": [
+        "Less comes back, because the bulb used some up",
+        "The same amount comes back",
+        "None comes back; it all became light",
+        "Not sure"
+      ]
+    },
+    "reading_markdown": "## A circuit is a loop\n\nElectricity does useful work only when it has a complete path: out of the source, through the parts, and back to the source. Break the path anywhere and everything in that loop stops.\n\n![fig:loop]\n\nThree quantities describe what is happening in the loop. Nearly every mistake a beginner makes comes from mixing them up.\n\n## Voltage is the push\n\n**Voltage** is the difference in electrical push between two points. It is measured in **volts (V)**. A 9 V battery holds its two terminals 9 volts apart whether or not anything is connected, the way a full water tank has pressure behind a closed tap. Batteries stacked end to end add their voltages: two 1.5 V cells give 3 V.\n\nBecause it is a difference, voltage always belongs to *two* points. \"The voltage at this wire\" only makes sense if you also say compared with what.\n\n## Current is the flow\n\n**Current** is how much electric charge passes a point each second. It is measured in **amperes**, or amps (A). Small circuits usually run on thousandths of an amp, called **milliamps (mA)**: 1000 mA = 1 A.\n\nCurrent needs a closed loop. Open the switch and the current is zero everywhere in that loop at once, not just past the switch.\n\n## Resistance is the opposition\n\n**Resistance** is how strongly a part opposes current. It is measured in **ohms (Ω)**. A long thin wire resists more than a short thick one. Resistance is a property of the part itself, so a resistor sitting in a drawer still has it.\n\n## The bulb does not use up current\n\nHere is the trap. In a single loop, the current is the same at every point. The bulb does not swallow any of it. What the bulb takes is **energy**: each bit of charge arrives with a lot of energy and leaves with little, because it gave the difference to the bulb as heat and light.\n\nThink of a bicycle chain. The same chain passes the pedals and the wheel at the same rate. No links are lost at the wheel, yet the wheel receives all the effort.\n\n## Worked example\n\nA garden light has a battery, a switch and a lamp in one loop. With the switch open, a meter across the battery still reads about 6 V: the push is there, but no current flows. Close the switch and 200 mA flows. Test the wire before the lamp and the wire after it: 200 mA in both.\n\nNow corrosion builds up on one battery contact. That adds resistance to the loop. The battery pushes just as hard, but less current flows, and the lamp goes dim. Voltage at the source, resistance in the way, current as the result."
+  },
+  "gate": {
+    "type": "CLASSIFY",
+    "scoring_class": "B",
+    "expected_duration_s": 240,
+    "pass_threshold": {
+      "min_correct": 11,
+      "item_count": 12
+    },
+    "prompt": "Each line describes something people notice about real circuits. Sort each one by the quantity that \"this\" refers to. You need 11 of 12.",
+    "hints": [
+      "For each line, ask what kind of thing it is: a difference between two places, a rate of flow, or a property of an object.",
+      "Imagine disconnecting the battery completely. Decide whether the thing described would still be there, and where it would be."
+    ],
+    "validation_payload": {
+      "accuracy_metric": "bucket_assignment",
+      "buckets": {
+        "Voltage": [
+          "A battery on a shelf, wired to nothing, still has this between its terminals",
+          "Stack two flashlight batteries end to end, wired to nothing, and there is twice as much of this from one end to the other",
+          "You can only state this by naming two points to compare",
+          "A bench supply's label promises 12 of this between its output terminals, whether or not anything is connected"
+        ],
+        "Current": [
+          "A fuse melts because too much of this went through it",
+          "In a single unbroken loop, this is the same before the lamp and after it",
+          "The moment a switch opens, this drops to zero everywhere in the loop",
+          "This is the amount of charge passing one spot in the wire each second"
+        ],
+        "Resistance": [
+          "A long, thin wire has more of this than a short, thick wire of the same metal",
+          "Corrosion on a battery contact adds this to the loop and dims the lamp",
+          "A part keeps this even when it is loose in a drawer, away from any battery",
+          "With the same battery, adding more of this to the loop makes less charge flow"
+        ]
+      },
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "A keyboard-operated list that pairs each item with one category; scored the same way."
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "SPATIAL",
+    "prompt": "On paper, draw one loop with a battery, a switch and a lamp. Mark the current at four places around the loop with arrows. Then mark two points where a meter would read the full battery voltage while the switch is open.",
+    "calibration_question": "Which two points did you choose, and what would a meter across the lamp read while the switch is open?",
+    "accessible_equivalent": "Describe the loop aloud in order, starting at the battery, saying at each part whether current flows and which two points show the battery voltage."
+  },
+  "drills": [
+    {
+      "id": "volta.ee.basics.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 45,
+      "pass_threshold": {
+        "min_correct": 3,
+        "item_count": 3
+      },
+      "prompt": "Complete the three statements.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "voltage",
+            "voltage difference",
+            "potential difference",
+            "potential"
+          ],
+          [
+            "amperes",
+            "amps",
+            "amp",
+            "ampere",
+            "a",
+            "milliamps"
+          ],
+          [
+            "ohms",
+            "ohm",
+            "ω"
+          ]
+        ],
+        "slot_labels": [
+          "The push between two points is called",
+          "The flow of charge is measured in",
+          "Opposition to flow is measured in"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+      "explanation": "Voltage is a push between two points, current is a flow in amps, and resistance is opposition in ohms."
+    },
+    {
+      "id": "volta.ee.basics.d7.set",
+      "type": "CONSTRUCT_SET",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 75,
+      "pass_threshold": {
+        "ratio": 1
+      },
+      "prompt": "A lamp in a single loop goes out. Select the three statements that must be true if the only fault is a broken wire.",
+      "validation_payload": {
+        "accuracy_metric": "set_f1",
+        "correct_set": [
+          "No current flows anywhere in the loop",
+          "The battery still has a voltage between its terminals",
+          "The lamp still has resistance"
+        ],
+        "distractors": [
+          "The current stops only after the break",
+          "The battery has lost its voltage",
+          "The lamp has used up the current",
+          "The wire before the break still carries current",
+          "The lamp is burned out",
+          "The break adds a small resistance, so the lamp glows dimly"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A labelled checkbox list; scored the same way.",
+      "explanation": "A break stops the current everywhere at once. The push at the battery and the resistance of the lamp do not depend on current flowing."
+    },
+    {
+      "id": "volta.ee.basics.d30.recall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 6,
+        "item_count": 8
+      },
+      "prompt": "Without notes: explain voltage, current and resistance to a friend. Say what each is measured in, what happens when the loop is broken, and what the lamp takes from the circuit.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "voltage",
+          "current",
+          "resistance",
+          "volts",
+          "amps",
+          "ohms",
+          "loop",
+          "energy"
+        ],
+        "keyword_synonyms": {
+          "amps": [
+            "amperes",
+            "ampere",
+            "amp",
+            "milliamps"
+          ],
+          "volts": [
+            "volt"
+          ],
+          "ohms": [
+            "ohm"
+          ],
+          "loop": [
+            "circuit",
+            "path",
+            "everywhere"
+          ],
+          "energy": [
+            "heat",
+            "light"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A spoken answer turned into text by the device; scored the same way.",
+      "explanation": "A push in volts drives a flow in amps through opposition in ohms, only around a complete loop. The lamp takes energy, not current."
+    }
+  ]
+}

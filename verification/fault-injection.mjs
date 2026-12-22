@@ -1,0 +1,50 @@
+/* A test only counts if it fails when the thing it guards is removed.
+   Each case breaks one line in a scratch copy and expects the named test to go red.
+   Run: node verification/fault-injection.mjs */
+import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { spawn } from 'node:child_process';
+
+const ROOT = new URL('..', import.meta.url).pathname;
+const U = 'unit', B = 'browser';
+const CASES = [
+  ['hints forgotten on reopen', 'js/arc.mjs', 'if (a && Date.now() - a.started < ATTEMPT_LIFE) return a;', '', B, 'skill gate'],
+  ['confidence not required', 'js/arc.mjs', "return { error: 'Record your confidence first.' }", '{}', B, 'unfinished or unreadable'],
+  ['blanks accepted', 'js/arc.mjs', "if (!raw) return { error: 'Fill in every blank.' };", '', B, 'unfinished or unreadable'],
+  ['unreadable numbers scored', 'js/arc.mjs', 'if (!t.ok) return', 'if (false) return', B, 'unfinished or unreadable'],
+  ['retake skips the day-1 wait', 'js/arc.mjs', 'state.cards[id].due = new Date(Date.now() + DAY).toISOString();', ';', B, 'slipped review'],
+  ['every lapse counted as recalled', 'js/arc.mjs', "{ type: 'DRILL', q, next", "{ type: 'DRILL', q: 5, next", B, 'slipped review'],
+  ['other apps\' caches deleted', 'sw.js', "k.startsWith('volta-') && k !== CACHE", 'k !== CACHE', B, 'offline'],
+  ['no cache refill', 'sw.js', "if (e.data === 'ensure')", 'if (false)', B, 'offline'],
+  ['a module missing offline', 'sw.js', 'modules.map(m => need', 'modules.slice(1).map(m => need', B, 'offline'],
+  ['content wider than a phone', 'css/app.css', 'main.wrap{', '.trace{min-width:420px}main.wrap{', B, 'layout holds at 300px'],
+  ['ohms allowed on a live circuit', 'js/circuit.mjs', "if (power) return { kind: 'live' };", '', U, 'healthy loop'],
+  ['meter ignores polarity', 'js/circuit.mjs', 'return [0, ...G.map((row, i) => row[n] / row[i])];', 'return [0, ...G.map((row, i) => -row[n] / row[i])];', U, 'healthy loop'],
+  ['gate circuit fault moved', 'js/circuit.mjs', "part: 'L1'", "part: 'R1'", U, 'fault gate'],
+  ['wrong gate key', 'modules/e1-05-resistor-color-code.arc-module.json', '"accept": [', '"accept": [["1"],', U, 'color code gate'],
+  ['unknown source', 'docs/sources-registry.json', 'kuphaldt-dc', 'nobody', U, 'sources and figures'],
+  ['prefixes ignored', 'js/numeric.mjs', 'm: 1e-3', 'm: 1', U, 'numbers are tidied'],
+];
+const run = (dir, suite, name) => new Promise(done => {
+  const p = spawn('node', ['--test', `--test-name-pattern=${name}`, `verification/${suite}.test.mjs`], { cwd: dir });
+  let out = ''; p.stdout.on('data', d => { out += d; });
+  p.on('close', code => done({ code, ran: !/(# |ℹ )tests 0\b/.test(out) }));
+});
+const copy = () => { const d = mkdtempSync(join(tmpdir(), 'volta-fi-')); cpSync(ROOT, d, { recursive: true, filter: s => !/\/(\.git|node_modules)(\/|$)/.test(s) }); return d; };
+const only = process.argv[2], queue = CASES.filter(c => !only || new RegExp(only).test(c[0])), total = queue.length, bad = [];
+await Promise.all([1, 2, 3].map(async () => {
+  for (let c; (c = queue.shift());) {
+    const [label, file, from, to, suite, name] = c, dir = copy(), path = join(dir, file), src = readFileSync(path, 'utf8');
+    let note = '';
+    const clean = await run(dir, suite, name);
+    if (clean.code || !clean.ran) note = 'the test does not pass on the unbroken copy';
+    else if (!src.includes(from)) note = 'the line to break was not found';
+    else { writeFileSync(path, src.replace(from, to)); if ((await run(dir, suite, name)).code === 0) note = 'the test still passed'; }
+    console.log(`${note ? 'MISS  ' : 'caught'}  ${label}${note ? ': ' + note : ''}`);
+    if (note) bad.push(label);
+    rmSync(dir, { recursive: true, force: true });
+  }
+}));
+console.log(`${total - bad.length} of ${total} caught`);
+process.exit(bad.length ? 1 : 0);

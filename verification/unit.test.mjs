@@ -1,0 +1,123 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, readdirSync } from 'node:fs';
+import { tidyNumber, withSynonyms } from '../js/numeric.mjs';
+import { measure, lampLevel, practiceCircuit, decodeBands, encodeOhms, GATE_CIRCUIT } from '../js/circuit.mjs';
+import { FIGURE_IDS } from '../js/figures.mjs';
+import { scoreAccuracy, computeQ } from '../arc-core.mjs';
+
+const root = new URL('..', import.meta.url);
+const json = f => JSON.parse(readFileSync(new URL(f, root), 'utf8'));
+const index = json('modules/index.json');
+const mods = index.modules.map(e => ({ entry: e, m: json('modules/' + e.file) }));
+const specs = mods.flatMap(({ m }) => [['gate', m.gate], ...m.drills.map(d => [d.id, d])].map(([site, o]) => ({ m, site, o, vp: o.validation_payload })));
+
+test('numbers are tidied to the slot unit, and only numbers', () => {
+  const same = [['4.50 V', 'V', '4.5'], ['0.02 A', 'mA', '20'], ['20 MA', 'mA', '20'], ['4.7k', 'Ω', '4700'], ['4,700 ohms', 'Ω', '4700'],
+    ['1M', 'Ω', '1000000'], ['600 milliwatts', 'W', '0.6'], ['.6', 'W', '0.6'], ['±5 %', '%', '5'], ['0.0', 'V', '0'], ['400 mA', 'mA', '400']];
+  for (const [raw, unit, want] of same) assert.deepEqual(tidyNumber(raw, unit), { ok: true, text: want }, raw);
+  for (const raw of ['', 'abc', 'five', '1e3', 'V']) assert.equal(tidyNumber(raw, 'V').ok, false, raw);
+  assert.equal(tidyNumber('20 V', 'mA').text, '20 V', 'the wrong kind of unit stays wrong');
+});
+
+const at = (c, mode, red, black, power, switchClosed = true) => measure(c, { mode, red, black, power, switchClosed });
+test('bench: a healthy loop divides the supply', () => {
+  const c = { volts: 12, r1: 470, l1: 730, fault: null };
+  assert.equal(at(c, 'volts', 3, 4, true).value, 4.7);
+  assert.equal(at(c, 'volts', 4, 5, true).value, 7.3);
+  assert.equal(at(c, 'volts', 5, 4, true).value, -7.3);
+  assert.equal(at(c, 'ohms', 1, 6, false).value, 1200);
+  assert.equal(at(c, 'volts', 1, 6, false).value, 0);
+  assert.equal(at(c, 'ohms', 3, 4, true).kind, 'live');
+  assert.equal(Math.round(lampLevel(c, true) * 100), 100);
+});
+test('bench: every fault shows the signature the lesson teaches', () => {
+  const base = { volts: 12, r1: 470, l1: 730 }, ends = { F1: [1, 2], S1: [2, 3], R1: [3, 4], L1: [4, 5], W1: [5, 6] };
+  for (const [part, [a, b]] of Object.entries(ends)) {
+    const c = { ...base, fault: { part, how: 'open' } };
+    assert.equal(at(c, 'volts', a, b, true).value, 12, `${part} open takes the whole supply`);
+    assert.equal(at(c, 'ohms', a, b, false).kind, 'open');
+    assert.equal(lampLevel(c, true), 0);
+  }
+  const shorted = { ...base, fault: { part: 'R1', how: 'short' } };
+  assert.equal(at(shorted, 'volts', 3, 4, true).value, 0);
+  assert.equal(at(shorted, 'volts', 4, 5, true).value, 12);
+  assert.ok(lampLevel(shorted, true) > 1.3);
+});
+test('fault gate: its answer key is what the bench really reads, and voltage alone cannot settle it', () => {
+  const key = mods.find(x => x.m.id.endsWith('fault-finding')).m.gate.validation_payload.accept.map(a => a[0]);
+  const read = [at(GATE_CIRCUIT, 'volts', 3, 4, true), at(GATE_CIRCUIT, 'volts', 4, 5, true), at(GATE_CIRCUIT, 'ohms', 3, 4, false), at(GATE_CIRCUIT, 'ohms', 4, 5, false)];
+  assert.deepEqual(read.map(r => String(r.value)), key.slice(0, 4));
+  assert.equal(lampLevel(GATE_CIRCUIT, true), 0);
+  const r1Open = { ...GATE_CIRCUIT, fault: { part: 'R1', how: 'open' } };
+  for (const [a, b] of [[3, 4], [4, 5]]) assert.equal(at(r1Open, 'volts', a, b, true).value, at(GATE_CIRCUIT, 'volts', a, b, true).value);
+});
+test('practice faults are always findable', () => {
+  for (let i = 0; i < 400; i++) {
+    const c = practiceCircuit(), healthy = { ...c, fault: null };
+    const seen = [[1, 2], [2, 3], [3, 4], [4, 5], [5, 6]].some(([a, b]) => JSON.stringify(at(c, 'ohms', a, b, false)) !== JSON.stringify(at(healthy, 'ohms', a, b, false)));
+    assert.ok(seen, JSON.stringify(c));
+  }
+});
+test('resistor bands decode and encode', () => {
+  assert.deepEqual(decodeBands(['red', 'violet', 'gold', 'gold']), { ohms: 2.7, tolerance: 5 });
+  assert.deepEqual(decodeBands(['brown', 'black', 'black', 'red', 'brown']), { ohms: 10000, tolerance: 1 });
+  for (const n of [1, 2.7, 10, 56, 220, 4700, 10000, 1e6]) assert.equal(decodeBands(encodeOhms(n)).ohms, n);
+});
+test('a right answer in other words is recalled, an empty one is not', () => {
+  const answers = {
+    safety: "How much current and for how long. Breakers protect cables and equipment; a GFCI protects people. Switch off, unplug, let the charge drain, check for zero volts.",
+    'fault-finding': 'An open part has the whole battery voltage across it, a shorted part has 0 V, a wrong value takes the wrong share. Work out expected readings, check the battery, measure, then power off and use ohms.',
+    'color-code': 'The first two bands are the numbers, the third is how many zeros to put after them, and the last is the tolerance, gold for 5% and silver for 10%. Black there means you do not add any zeros.',
+  };
+  for (const [slug, text] of Object.entries(answers)) {
+    const d = mods.find(x => x.m.id.endsWith(slug)).m.drills.find(x => x.type === 'FREE_RECALL'), vp = d.validation_payload;
+    const at = t => scoreAccuracy('keyword_density', { response: withSynonyms(t, vp.keyword_synonyms), required_keywords: vp.required_keywords }).correct_count;
+    assert.ok(at(text) >= d.pass_threshold.min_correct, `${slug}: ${at(text)}`);
+    assert.ok(at('It is about electricity and being careful with things.') < 2, slug);
+  }
+  assert.equal(withSynonyms('shortly', { zero: ['short'] }), 'shortly', 'whole words only');
+});
+
+test('color code gate: the picture and the key agree', () => {
+  const g = mods.find(x => x.m.id.endsWith('color-code')).m.gate, [a, b, c] = g.bands.map(x => decodeBands(x.colors));
+  assert.deepEqual([a.ohms, a.tolerance, b.ohms, c.ohms].map(String), g.validation_payload.accept.map(x => x[0]));
+});
+
+test('the module index matches the modules', () => {
+  assert.equal(readdirSync(new URL('modules/', root)).filter(f => f.includes('arc-module')).length, mods.length);
+  for (const { entry, m } of mods) {
+    assert.equal(entry.id, m.id); assert.equal(entry.title, m.content.title); assert.deepEqual(entry.prerequisites, m.prerequisites);
+  }
+});
+test('sources and figures resolve', () => {
+  const known = new Set(json('docs/sources-registry.json').sources.map(s => s.id));
+  for (const { m } of mods) {
+    assert.ok(m.provenance.sources.length >= 2, m.id);
+    for (const s of m.provenance.sources) assert.ok(known.has(s), `${m.id}: ${s}`);
+    for (const [, f] of m.content.reading_markdown.matchAll(/!\[fig:([\w-]+)\]/g)) assert.ok(FIGURE_IDS.includes(f), f);
+  }
+});
+test('selecting everything never counts as recalled', () => {
+  for (const { site, o, vp } of specs.filter(s => s.vp.accuracy_metric === 'set_f1')) {
+    assert.equal(o.pass_threshold.ratio, 1, site);
+    const s = scoreAccuracy('set_f1', { selected: [...vp.correct_set, ...vp.distractors], correct_set: vp.correct_set });
+    assert.ok(computeQ({ scoring_class: 'B', raw_accuracy: s.raw_accuracy, cumulative_attempts: 1, hints_used: 0, latency_ms: 0, expected_duration_s: 60 }) < 3, site);
+  }
+});
+test('ordering questions do not start in the right order', () => {
+  for (const { site, vp } of specs.filter(s => s.vp.accuracy_metric === 'kendall_tau'))
+    assert.notDeepEqual(vp.correct.slice().sort((x, y) => x.length - y.length || x.localeCompare(y)), vp.correct, site);
+});
+test('numeric keys are already in the form the tidier produces, and option keys are on the list', () => {
+  for (const { site, vp } of specs.filter(s => s.vp.accept)) vp.accept.forEach((keys, i) => {
+    if (vp.slot_units?.[i]) assert.equal(tidyNumber(keys[0], vp.slot_units[i]).text, keys[0], site);
+    if (vp.slot_options?.[i]) assert.ok(vp.slot_options[i].includes(keys[0]), site);
+  });
+});
+test('each recall explanation would itself score as recalled', () => {
+  for (const { site, o, vp } of specs.filter(s => s.vp.accuracy_metric === 'keyword_density')) {
+    const s = scoreAccuracy('keyword_density', { response: withSynonyms(o.explanation, vp.keyword_synonyms), required_keywords: vp.required_keywords });
+    assert.ok(s.raw_accuracy >= 0.6, `${site}: ${s.correct_count}/${s.item_count}`);
+  }
+});

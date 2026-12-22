@@ -1,0 +1,104 @@
+{
+  "corpus_version": "1.0.0",
+  "spec_version": "4.3.0",
+  "domain": "ee",
+  "generated_for": "VOLTA 0.1.0",
+  "modules": [
+    {
+      "file": "e1-00-voltage-current-resistance.arc-module.json",
+      "id": "volta.ee.basics",
+      "title": "Voltage, Current and Resistance",
+      "unit": "Circuit basics",
+      "summary": "The three quantities behind every circuit, and how to tell them apart.",
+      "profile": "CONCEPT",
+      "dag_branch": "ee.circuits",
+      "prerequisites": []
+    },
+    {
+      "file": "e1-01-electrical-safety.arc-module.json",
+      "id": "volta.ee.safety",
+      "title": "Electrical Safety",
+      "unit": "Safety and measuring",
+      "summary": "What current does to a body, and how to decide whether a job is yours to do.",
+      "profile": "CONCEPT",
+      "dag_branch": "ee.safety",
+      "prerequisites": [
+        "volta.ee.basics"
+      ]
+    },
+    {
+      "file": "e1-02-ohms-law-power.arc-module.json",
+      "id": "volta.ee.ohms-law",
+      "title": "Ohm's Law and Power",
+      "unit": "Circuit basics",
+      "summary": "Work out any one of voltage, current, resistance and power from the others.",
+      "profile": "SKILL",
+      "dag_branch": "ee.circuits",
+      "prerequisites": [
+        "volta.ee.basics"
+      ]
+    },
+    {
+      "file": "e1-03-components-symbols.arc-module.json",
+      "id": "volta.ee.components",
+      "title": "Components and Symbols",
+      "unit": "Components",
+      "summary": "Recognize the common parts by the job they do and the symbol that stands for them.",
+      "profile": "CONCEPT",
+      "dag_branch": "ee.components",
+      "prerequisites": [
+        "volta.ee.basics"
+      ]
+    },
+    {
+      "file": "e1-04-series-parallel.arc-module.json",
+      "id": "volta.ee.series-parallel",
+      "title": "Series and Parallel Circuits",
+      "unit": "Circuit basics",
+      "summary": "Predict the voltage and current at every part before you pick up a meter.",
+      "profile": "SKILL",
+      "dag_branch": "ee.circuits",
+      "prerequisites": [
+        "volta.ee.ohms-law"
+      ]
+    },
+    {
+      "file": "e1-05-resistor-color-code.arc-module.json",
+      "id": "volta.ee.color-code",
+      "title": "Resistor Color Code",
+      "unit": "Components",
+      "summary": "Read a resistor's value and tolerance straight from its bands.",
+      "profile": "SKILL",
+      "dag_branch": "ee.components",
+      "prerequisites": [
+        "volta.ee.components"
+      ]
+    },
+    {
+      "file": "e1-06-multimeter.arc-module.json",
+      "id": "volta.ee.multimeter",
+      "title": "Using a Multimeter",
+      "unit": "Safety and measuring",
+      "summary": "Connect the meter the right way for each quantity, in an order that protects you and it.",
+      "profile": "CONCEPT",
+      "dag_branch": "ee.measurement",
+      "prerequisites": [
+        "volta.ee.safety",
+        "volta.ee.ohms-law"
+      ]
+    },
+    {
+      "file": "e1-07-finding-a-fault.arc-module.json",
+      "id": "volta.ee.fault-finding",
+      "title": "Finding a Fault",
+      "unit": "Safety and measuring",
+      "summary": "Track down which part has failed, and how, from a few well-chosen measurements.",
+      "profile": "CONCEPT",
+      "dag_branch": "ee.measurement",
+      "prerequisites": [
+        "volta.ee.multimeter",
+        "volta.ee.series-parallel"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,245 @@
+{
+  "id": "volta.ee.safety",
+  "version": "1.0.0",
+  "domain": "VOLTA Electrical Foundations — Safety and measuring",
+  "dag_branch": "ee.safety",
+  "profile": "CONCEPT",
+  "prerequisites": [
+    "volta.ee.basics"
+  ],
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "agent",
+    "generator_id": "claude-volta-foundations/4.3.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "osha-3075",
+      "kuphaldt-dc"
+    ]
+  },
+  "content": {
+    "title": "Electrical Safety",
+    "prequestion": {
+      "prompt": "Before reading: what is a circuit breaker in a home panel mainly there to protect?",
+      "options": [
+        "The person touching a wire",
+        "The wiring and equipment",
+        "The power company's meter",
+        "Not sure"
+      ]
+    },
+    "reading_markdown": "## It is the current that hurts you\n\nA shock happens when your body becomes part of the loop. What does the damage is the current that flows through you, how long it flows, and the path it takes. OSHA's figures for a one-second shock from hand to foot, on household AC, are sobering because they are so small:\n\n- About **1 mA**: a faint tingle.\n- About **5 mA**: a slight shock, unpleasant, and most people can let go.\n- Roughly **6 to 30 mA**: painful, and you may lose control of your muscles and be unable to let go.\n- **50 to 150 mA**: extreme pain, breathing can stop, and death is possible.\n\nA small indicator lamp runs on about 20 mA. An amount of current that barely lights a lamp can stop you letting go of a wire.\n\nVoltage matters because it is what pushes that current through you. Dry skin resists fairly well; **wet or broken skin resists far less**, so the same voltage becomes much more dangerous.\n\n## What the protective devices really do\n\n**Fuses and circuit breakers** protect wiring and equipment from overheating. In a home they react to 15 amps or more, about a hundred times the current that can kill. They are not there to save you from a shock.\n\nA **GFCI** outlet, the kind with test and reset buttons, does protect people. It compares the current going out with the current coming back. If more than about 5 mA has gone missing, perhaps through a person, it cuts the power in as little as 1/40 of a second. It cannot help if you touch both wires at once, because then nothing goes missing.\n\n## The rule for this course\n\nAll hands-on work here uses **batteries and plug-in supplies of 24 V DC or less**. Household wiring is taught as theory only. **Never open the case of anything that plugs into the wall**, including a low-voltage supply: parts inside can hold hundreds of volts after it is unplugged. Sort every job into one of three groups:\n\n- **Go ahead.** A battery or a low-voltage supply, dry hands, sound equipment, and nothing about the job calls for the power to be off.\n- **Make it safe first.** It is still low voltage, but as things stand something could hurt you or the circuit. Fix that first: switch off, disconnect, let stored charge drain, then check.\n- **Leave it to an electrician.** Any work on a building's wiring: outlets, breakers, panels, wires in walls. That stays true with the breaker off, because a mistake there can start a fire or kill the next person.\n\n## Making a circuit safe\n\n1. Take off rings and metal watchbands **before you reach in**. A battery cannot be switched off, and even 12 V can heat a ring red-hot if the ring bridges the terminals.\n2. Switch the supply off **and disconnect it**. A switch can fail or be bumped.\n3. Wait for stored charge to drain. **Capacitors** hold charge after the power is gone.\n4. **Check with a meter** that no voltage is left where you are about to work. If the reading is not falling, leave the circuit alone and ask someone experienced. Never short a capacitor with a tool.\n\nLow voltage does not mean no hazard. A 12 V car battery will not normally shock you, but it can deliver hundreds of amps into a dropped wrench.\n\n## Worked example\n\nRosa is building a 12 V fan controller and wants to move one wire. The supply is on. Twelve volts is unlikely to shock Rosa, but a slipped wire could short the supply and burn a part. This is a \"make it safe first\" job: disconnect, check for zero volts, then move the wire. If Rosa's plan were to replace the wall outlet the supply plugs into, the answer would be an electrician, whatever Rosa's skill with 12 V."
+  },
+  "gate": {
+    "type": "CLASSIFY",
+    "scoring_class": "B",
+    "expected_duration_s": 300,
+    "pass_threshold": {
+      "min_correct": 12,
+      "item_count": 12
+    },
+    "prompt": "You are working at home under this course's rules. Decide which group each job belongs to, exactly as it is described. This one is about safety, so you need all 12.",
+    "hints": [
+      "Ask two questions in order: would you be working on the building's own wiring, and if not, is there something you should change before your hands or tools go in?",
+      "Picture the worst slip you could make in each situation as it stands. If one simple action beforehand would remove that risk, that tells you which group it belongs to."
+    ],
+    "validation_payload": {
+      "accuracy_metric": "bucket_assignment",
+      "buckets": {
+        "Go ahead": [
+          "Measure the voltage of a loose AA battery on a dry table",
+          "Measure the resistance of a loose resistor lying on the bench",
+          "Measure the voltage across a lamp in a running 12 V bench circuit, using undamaged probes",
+          "Push the first parts into an empty breadboard, with the 9 V battery still in its box"
+        ],
+        "Make it safe first": [
+          "Swap a resistor on a 12 V bench circuit while its supply is still on",
+          "Solder a wire to a battery-powered board with the battery still connected",
+          "Touch the leads of a large capacitor on a 24 V bench circuit that was disconnected a second ago",
+          "Tighten a car battery's terminals while wearing a metal ring"
+        ],
+        "Leave it to an electrician": [
+          "Open up a kitchen outlet to find out why its breaker keeps tripping",
+          "Replace a wall outlet that feels warm and smells burnt",
+          "Add a new outlet to a bedroom wall, with the breaker switched off",
+          "Look for a loose wire behind the cover of the home's breaker panel"
+        ]
+      },
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "A keyboard-operated list that pairs each item with one category; scored the same way."
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "REDUCTIVE",
+    "prompt": "On a card you could tape above a workbench, write your own safety check: one line for deciding if a job is yours at all, and the steps you would take before touching a circuit. Write it from memory, then compare it with the reading.",
+    "calibration_question": "Which step did you leave out or put in the wrong place when you wrote it from memory?",
+    "accessible_equivalent": "Type or dictate the same card in 250 characters or fewer, then compare it with the reading."
+  },
+  "drills": [
+    {
+      "id": "volta.ee.safety.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 60,
+      "pass_threshold": {
+        "min_correct": 3,
+        "item_count": 3
+      },
+      "prompt": "Complete the statements.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "the wiring"
+          ],
+          [
+            "gfci",
+            "gfi",
+            "ground fault circuit interrupter",
+            "ground-fault circuit interrupter",
+            "gfci outlet",
+            "a gfci",
+            "a gfci outlet",
+            "gfci receptacle",
+            "gfci outlets",
+            "ground fault",
+            "rcd",
+            "residual current device"
+          ],
+          [
+            "capacitor",
+            "capacitors",
+            "a capacitor"
+          ]
+        ],
+        "slot_labels": [
+          "Fuses and breakers are mainly there to protect",
+          "The outlet type that protects people by comparing current out and back",
+          "The part that can hold a charge after power is removed"
+        ],
+        "slot_options": [
+          [
+            "the wiring",
+            "people"
+          ],
+          null,
+          null
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+      "explanation": "Breakers act at many amps to protect wiring. A GFCI acts at about 5 mA to protect people. Capacitors store charge after power-off."
+    },
+    {
+      "id": "volta.ee.safety.d7.order",
+      "type": "ORDER_SEQUENCE",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 90,
+      "pass_threshold": {
+        "min_correct": 9,
+        "item_count": 10
+      },
+      "prompt": "You need to replace a part on a 24 V bench circuit that has a large capacitor. Put the steps in order.",
+      "validation_payload": {
+        "accuracy_metric": "kendall_tau",
+        "correct": [
+          "Switch off the supply and disconnect it",
+          "Wait for the capacitor to drain",
+          "Use a meter to confirm the voltage has reached zero",
+          "Remove the old part and fit the new one",
+          "Reconnect the supply and test the circuit"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "Keyboard-operated move up and move down buttons, with each new position announced; scored the same way.",
+      "explanation": "Disconnect, let stored charge drain, prove it is gone, and only then put your hands in. Checking before the wait would only tell you to wait longer."
+    },
+    {
+      "id": "volta.ee.safety.d30.recall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 7
+      },
+      "prompt": "Without notes: explain what makes a shock dangerous, what breakers and GFCI outlets each protect, and how you make a low-voltage circuit safe to work on.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "current",
+          "wiring",
+          "people",
+          "gfci",
+          "disconnect",
+          "drain",
+          "meter"
+        ],
+        "keyword_synonyms": {
+          "wiring": [
+            "wires",
+            "wire",
+            "cable",
+            "cables",
+            "equipment"
+          ],
+          "people": [
+            "person",
+            "you",
+            "someone"
+          ],
+          "gfci": [
+            "gfcis",
+            "gfi",
+            "rcd",
+            "ground fault"
+          ],
+          "disconnect": [
+            "disconnected",
+            "disconnecting",
+            "unplug",
+            "unplugged",
+            "unplugging",
+            "switch off",
+            "switch it off",
+            "turn off",
+            "power off"
+          ],
+          "drain": [
+            "drained",
+            "draining",
+            "drains",
+            "discharge",
+            "discharged",
+            "capacitor",
+            "capacitors",
+            "stored charge",
+            "empty"
+          ],
+          "meter": [
+            "multimeter",
+            "measure",
+            "measuring",
+            "zero volts",
+            "0 v"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A spoken answer turned into text by the device; scored the same way.",
+      "explanation": "Current through the body does the harm, and wet skin lets more flow. Breakers protect wiring; GFCIs protect people. Disconnect, drain, check with a meter, and leave building wiring to an electrician."
+    }
+  ]
+}

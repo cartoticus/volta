@@ -1,0 +1,13 @@
+{
+  "registry_version": "1.0.0",
+  "last_reviewed": "2026-12-22",
+  "note": "Every id in a module's provenance.sources must appear here. Lessons are original writing; these were used for facts and cross-checking.",
+  "sources": [
+    { "id": "osha-3075", "title": "Controlling Electrical Hazards (OSHA 3075)", "publisher": "US Occupational Safety and Health Administration", "url": "https://osha.gov/sites/default/files/publications/osha3075.pdf", "tier": "A", "license": "Public domain" },
+    { "id": "neets-01", "title": "NEETS Module 1: Introduction to Matter, Energy, and Direct Current (NAVEDTRA 14173)", "publisher": "US Navy", "url": "https://everyspec.com/USN/NAVEDTRA/NAVEDTRA_14173_SEP1998_18392/", "tier": "A", "license": "Distribution Statement A: approved for public release, distribution unlimited" },
+    { "id": "kuphaldt-dc", "title": "Lessons in Electric Circuits, Volume I: DC", "publisher": "Tony R. Kuphaldt", "url": "https://ibiblio.org/kuphaldt/electricCircuits/DC/index.html", "tier": "B", "license": "CC BY 4.0" },
+    { "id": "kuphaldt-semi", "title": "Lessons in Electric Circuits, Volume III: Semiconductors", "publisher": "Tony R. Kuphaldt", "url": "https://ibiblio.org/kuphaldt/electricCircuits/Semi/index.html", "tier": "B", "license": "CC BY 4.0" },
+    { "id": "kuphaldt-ref", "title": "Lessons in Electric Circuits, Volume V: Reference", "publisher": "Tony R. Kuphaldt", "url": "https://ibiblio.org/kuphaldt/electricCircuits/Ref/index.html", "tier": "B", "license": "CC BY 4.0" },
+    { "id": "kuphaldt-exp", "title": "Lessons in Electric Circuits, Volume VI: Experiments", "publisher": "Tony R. Kuphaldt", "url": "https://ibiblio.org/kuphaldt/electricCircuits/Exper/index.html", "tier": "B", "license": "CC BY 4.0" }
+  ]
+}

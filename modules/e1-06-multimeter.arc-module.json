@@ -1,0 +1,232 @@
+{
+  "id": "volta.ee.multimeter",
+  "version": "1.0.0",
+  "domain": "VOLTA Electrical Foundations — Safety and measuring",
+  "dag_branch": "ee.measurement",
+  "profile": "CONCEPT",
+  "prerequisites": [
+    "volta.ee.safety",
+    "volta.ee.ohms-law"
+  ],
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "agent",
+    "generator_id": "claude-volta-foundations/4.3.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "kuphaldt-dc",
+      "kuphaldt-exp",
+      "neets-01"
+    ]
+  },
+  "content": {
+    "title": "Using a Multimeter",
+    "prequestion": {
+      "prompt": "Before reading: a meter is set to measure current, and someone touches its probes to the two ends of a battery. What happens?",
+      "options": [
+        "It reads the battery's voltage",
+        "It reads zero, because nothing else is connected",
+        "A very large current flows through the meter",
+        "Not sure"
+      ]
+    },
+    "reading_markdown": "## Three quantities, three ways to connect\n\nA multimeter is three instruments in one case. The dial and the red lead decide which one you are holding, and each has to meet the circuit differently.\n\n![fig:meter]\n\n## Voltage: across, power on\n\nVoltage is a difference between two points, so touch one probe to each side of the part. The circuit stays complete and running. Choose **DC volts** (V with a straight line) for batteries and everything in this course. The AC setting (V with a wave) gives a wrong reading on steady DC. On volts, the meter has a very high resistance, millions of ohms, so it barely disturbs the circuit.\n\n## Current: in the path, power on\n\nCurrent is a flow, so it has to pass *through* the meter. Switch off, open the circuit, connect the meter into the gap, then switch on. On amps, the meter has almost **no** resistance.\n\nThat is the danger. Put a meter set to amps **across** a battery and you have built a short circuit. A huge current flows, and at best a fuse inside the meter blows. Always move the red lead back to the volts jack when you finish a current measurement.\n\n## Resistance: across, power off\n\nOn ohms, the meter pushes its own small current through the part and works out the resistance. Any other voltage in the circuit ruins the reading and can damage the meter. So the circuit must be **dead**, and you must have **checked** that it is.\n\nNeighboring parts can also mislead you. If another path runs beside the one you are testing, the meter measures both together and reads low. Lift one leg of the part so that only one path is left. Do that only once the circuit is proven dead.\n\n**Continuity** is a quick resistance test that beeps when the path is nearly zero ohms. Use it for wires, switches and fuses, also with the power off.\n\n## Trust the meter only after testing it\n\nA zero on the display can mean \"no voltage\", \"broken lead\" or \"flat meter battery\". Before you rely on a zero, prove the meter on something you know: a good battery for volts, or the probes touched together for ohms, which should show close to zero.\n\n## Reading the display\n\n- **OL** on ohms means the resistance is too high to read. If your meter has ranges, try the highest one. If it still shows OL, the path is open.\n- A **minus sign** on volts means the red probe is on the more negative point. Usually the probes are swapped; if they are not, the supply is connected backward.\n- On volts and amps, start on the highest range and step down.\n\n## Worked example\n\nDev's 9 V circuit has one 450 Ω resistor and seems weak. By Ohm's law the current should be 9 ÷ 450 = 0.02 A, or 20 mA. Dev wants to see the real figure.\n\nDev switches off, moves the red lead to the mA jack, opens the loop at one wire and connects the meter into the gap. Switched on, it reads 12 mA. So the loop's resistance must be 9 ÷ 0.012 = 750 Ω, far more than 450.\n\nDev switches off, rejoins the wire and moves the red lead **back to the volts jack** before anything else. The spare fuse from the drawer is loose, so it can be tested straight away on continuity: probes together, beep; probes on the fuse, beep. The leads are fine and so is the fuse. The extra 300 Ω is somewhere else in the loop."
+  },
+  "gate": {
+    "type": "ORDER_SEQUENCE",
+    "scoring_class": "B",
+    "expected_duration_s": 180,
+    "pass_threshold": {
+      "min_correct": 15,
+      "item_count": 15
+    },
+    "prompt": "You need the true resistance of R1, which is soldered into a 12 V circuit that has just been running. Other parts are connected beside it. Put the steps in a safe order that you could trust. Prove the meter before you go near the circuit, keep tools off the board until it is proven dead, and check the leads just before the final reading.",
+    "hints": [
+      "For each step, ask what would make its result untrustworthy or unsafe, then make sure the step that rules that out comes earlier.",
+      "Work backward from the final reading: list what must already be true for that number to mean anything."
+    ],
+    "validation_payload": {
+      "accuracy_metric": "kendall_tau",
+      "correct": [
+        "Prove that the meter reads volts correctly on a battery you know is good",
+        "Switch off the 12 V supply and disconnect it",
+        "Measure volts across the supply rails and across R1, and confirm that both are zero",
+        "Free one leg of R1 from the board",
+        "Turn the dial to ohms and touch the probes together",
+        "Hold the probes across R1 and read the display"
+      ],
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "Keyboard-operated move up and move down buttons, with each new position announced; scored the same way."
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "SEQUENTIAL",
+    "prompt": "If you have a multimeter, measure the voltage of three batteries and the resistance of any loose part, saying each step aloud before you do it. Without a meter, sketch three small circuits on paper and draw in exactly where the probes go for voltage, for current and for resistance, and whether the power is on.",
+    "calibration_question": "In which of the three measurements is the circuit cut open, and what would happen if you forgot to do it?",
+    "accessible_equivalent": "Use the simulated meter on the Bench tab with the keyboard, or put the steps for each measurement in order as a spoken list."
+  },
+  "drills": [
+    {
+      "id": "volta.ee.multimeter.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 60,
+      "pass_threshold": {
+        "min_correct": 4,
+        "item_count": 4
+      },
+      "prompt": "Choose the right words.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "across the part"
+          ],
+          [
+            "into a gap in the circuit"
+          ],
+          [
+            "off"
+          ],
+          [
+            "open"
+          ]
+        ],
+        "slot_labels": [
+          "To measure voltage, connect the probes",
+          "To measure current, connect the meter",
+          "To measure resistance, the power must be",
+          "On ohms, a display of OL means the path is"
+        ],
+        "slot_options": [
+          [
+            "across the part",
+            "into a gap in the circuit"
+          ],
+          [
+            "across the part",
+            "into a gap in the circuit"
+          ],
+          [
+            "on",
+            "off"
+          ],
+          [
+            "open",
+            "shorted"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+      "explanation": "Voltage across, current through a gap, resistance with the power off. OL means the resistance is too high to read, so the path is open."
+    },
+    {
+      "id": "volta.ee.multimeter.d7.classify",
+      "type": "CLASSIFY",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 100,
+      "pass_threshold": {
+        "min_correct": 6,
+        "item_count": 7
+      },
+      "prompt": "Sort each action by what it would do. If more than one result is possible, choose the most serious.",
+      "validation_payload": {
+        "accuracy_metric": "bucket_assignment",
+        "buckets": {
+          "Gives a useful reading": [
+            "Meter on DC volts, probes across a lamp that is lit",
+            "Meter on continuity, probes on both ends of a loose fuse",
+            "Meter on milliamps, wired into a gap in a low-current LED circuit"
+          ],
+          "Gives a misleading reading": [
+            "Meter on ohms, across a resistor with another resistor still connected beside it",
+            "Meter on AC volts, probes across a 9 V battery"
+          ],
+          "Could damage the meter or blow its fuse": [
+            "Meter on amps, probes straight across a car battery",
+            "Meter on ohms, probes across the terminals of a running 24 V supply"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A keyboard-operated list that pairs each item with one category; scored the same way.",
+      "explanation": "Amps across a source is a short circuit, and ohms on a live circuit can harm the meter. A second path makes ohms read low, and the AC setting does not show a steady DC voltage correctly."
+    },
+    {
+      "id": "volta.ee.multimeter.d30.recall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 7
+      },
+      "prompt": "Without notes: explain how to connect a multimeter for voltage, for current and for resistance, whether the power is on or off for each, and the mistake that can blow the meter's fuse.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "across",
+          "gap",
+          "voltage",
+          "current",
+          "resistance",
+          "off",
+          "amps"
+        ],
+        "keyword_synonyms": {
+          "across": [
+            "each side",
+            "either side",
+            "both sides",
+            "two ends"
+          ],
+          "gap": [
+            "in line",
+            "in series",
+            "break the circuit",
+            "open the circuit",
+            "in the path",
+            "into the circuit",
+            "through the meter"
+          ],
+          "voltage": [
+            "volts"
+          ],
+          "current": [
+            "amps"
+          ],
+          "resistance": [
+            "ohms"
+          ],
+          "off": [
+            "dead",
+            "disconnected",
+            "no power"
+          ],
+          "amps": [
+            "current setting",
+            "amp",
+            "short",
+            "short circuit"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A spoken answer turned into text by the device; scored the same way.",
+      "explanation": "Voltage across with power on; current through a gap with power on; resistance across with power off. A meter on amps placed across a battery is a short circuit."
+    }
+  ]
+}

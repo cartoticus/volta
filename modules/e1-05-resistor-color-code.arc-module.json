@@ -1,0 +1,256 @@
+{
+  "id": "volta.ee.color-code",
+  "version": "1.0.0",
+  "domain": "VOLTA Electrical Foundations — Components",
+  "dag_branch": "ee.components",
+  "profile": "SKILL",
+  "prerequisites": [
+    "volta.ee.components"
+  ],
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "agent",
+    "generator_id": "claude-volta-foundations/4.3.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "neets-01",
+      "kuphaldt-ref"
+    ]
+  },
+  "content": {
+    "title": "Resistor Color Code",
+    "prequestion": {
+      "prompt": "Before reading: a resistor has bands brown, black, black, gold. What is its value?",
+      "options": [
+        "0 Ω",
+        "10 Ω",
+        "100 Ω",
+        "Not sure"
+      ]
+    },
+    "reading_markdown": "## Why colors\n\nA small resistor is too tiny for readable print, so its value is painted on as colored bands. The gold or silver band, or the band set slightly apart, goes on the **right**. Then read from the left.\n\n![fig:bands]\n\n## The ten digits\n\n- black **0**, brown **1**, red **2**, orange **3**, yellow **4**\n- green **5**, blue **6**, violet **7**, gray **8**, white **9**\n\nThe middle of the list follows the rainbow, from red to violet. Darkest is at the bottom and lightest is at the top.\n\n## Reading four bands\n\n1. First band: first digit.\n2. Second band: second digit.\n3. Third band: the **multiplier**, which is how many zeros to add.\n4. Fourth band: the **tolerance**, which is how far the real value may be from the marked one. Gold is ±5%, silver is ±10%.\n\n## The black band trap\n\nAs a multiplier, black means **no zeros**. It does not mean \"add a zero\", and it does not make the value zero. So brown, black, black is 1, 0, and no zeros: 10 Ω.\n\nFor values from 1 Ω up to 10 Ω the third band is gold, meaning divide by 10. Red, violet, gold is 2.7 Ω. Below 1 Ω it is silver, meaning divide by 100.\n\n## Five bands\n\nPrecision resistors have five bands: **three** digits, then the multiplier, then the tolerance, often brown for ±1%. Brown, black, black, red, brown is 1, 0, 0, two zeros: 10,000 Ω at ±1%.\n\n## Check against the meter\n\nTolerance tells you what reading to accept. A 1000 Ω resistor at ±5% may measure anywhere from 950 to 1050 Ω and still be good. Bands can also fade or burn, and brown, red and orange are easy to confuse. If a value matters, measure it.\n\n## Worked example\n\nBands: orange, white, brown, gold. Orange is 3, white is 9, brown adds one zero: 390 Ω. Gold is ±5%, and 5% of 390 is 19.5, so a good one measures between about 370 and 410 Ω."
+  },
+  "gate": {
+    "type": "CLOZE",
+    "scoring_class": "B",
+    "expected_duration_s": 180,
+    "pass_threshold": {
+      "min_correct": 4,
+      "item_count": 4
+    },
+    "prompt": "Read these three resistors from their bands.",
+    "workspace": "bands",
+    "bands": [
+      {
+        "label": "A",
+        "colors": [
+          "yellow",
+          "violet",
+          "red",
+          "gold"
+        ]
+      },
+      {
+        "label": "B",
+        "colors": [
+          "green",
+          "blue",
+          "black",
+          "gold"
+        ]
+      },
+      {
+        "label": "C",
+        "colors": [
+          "brown",
+          "black",
+          "orange",
+          "silver"
+        ]
+      }
+    ],
+    "hints": [
+      "Write the digit under each of the first two bands before you look at the third at all, then deal with the third as a separate step.",
+      "Say the third band aloud as an instruction about zeros rather than as a digit."
+    ],
+    "validation_payload": {
+      "accuracy_metric": "correct_slot_ratio",
+      "accept": [
+        [
+          "4700"
+        ],
+        [
+          "5"
+        ],
+        [
+          "56"
+        ],
+        [
+          "10000"
+        ]
+      ],
+      "slot_labels": [
+        "Resistor A: value in Ω",
+        "Resistor A: tolerance in %, without the ±",
+        "Resistor B: value in Ω",
+        "Resistor C: value in Ω"
+      ],
+      "slot_units": [
+        "Ω",
+        "%",
+        "Ω",
+        "Ω"
+      ],
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way."
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "REDUCTIVE",
+    "prompt": "From memory, write the ten colors and their digits on a small card. Then draw five made-up resistors with colored pens, or with the color names written in, and decode them. Check with the resistor decoder on the Bench tab.",
+    "calibration_question": "Which two colors did you hesitate over, and what will you use to keep them apart next time?",
+    "accessible_equivalent": "Type or dictate the ten color and digit pairs in order, then decode five resistors given as lists of color names."
+  },
+  "drills": [
+    {
+      "id": "volta.ee.color-code.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 75,
+      "pass_threshold": {
+        "min_correct": 4,
+        "item_count": 4
+      },
+      "prompt": "Decode these resistors.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "220"
+          ],
+          [
+            "68"
+          ],
+          [
+            "5",
+            "five"
+          ],
+          [
+            "7",
+            "seven"
+          ]
+        ],
+        "slot_labels": [
+          "Red, red, brown, gold: value in Ω",
+          "Blue, gray, black, gold: value in Ω",
+          "Digit for green",
+          "Digit for violet"
+        ],
+        "slot_units": [
+          "Ω",
+          "Ω",
+          null,
+          null
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+      "explanation": "Red red brown is 2, 2 and one zero. Blue gray black is 6, 8 and no zeros. Green is 5 and violet is 7."
+    },
+    {
+      "id": "volta.ee.color-code.d7.set",
+      "type": "CONSTRUCT_SET",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 120,
+      "pass_threshold": {
+        "ratio": 1
+      },
+      "prompt": "Each line gives the bands and a meter reading. Select the three resistors that are within their tolerance.",
+      "validation_payload": {
+        "accuracy_metric": "set_f1",
+        "correct_set": [
+          "Brown, black, red, gold; reads 1040 Ω",
+          "Orange, orange, brown, gold; reads 322 Ω",
+          "Yellow, violet, brown, silver; reads 432 Ω"
+        ],
+        "distractors": [
+          "Red, red, red, gold; reads 2480 Ω",
+          "Brown, green, brown, gold; reads 175 Ω",
+          "Green, blue, brown, gold; reads 515 Ω",
+          "Brown, black, orange, gold; reads 11,200 Ω",
+          "Blue, gray, brown, gold; reads 68 Ω",
+          "Brown, red, brown, silver; reads 140 Ω"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A labelled checkbox list; scored the same way.",
+      "explanation": "Limits for the good ones: 950 to 1050, 313.5 to 346.5, and 423 to 517 Ω. The others fall outside their limits."
+    },
+    {
+      "id": "volta.ee.color-code.d30.recall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 7
+      },
+      "prompt": "Without notes: explain what each of the four bands means, which colors mark 5% and 10% tolerance, and what a black third band does. Then list the ten colors from zero to nine and compare your list with the reading.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "digit",
+          "multiplier",
+          "zeros",
+          "tolerance",
+          "gold",
+          "silver",
+          "no zeros"
+        ],
+        "keyword_synonyms": {
+          "digit": [
+            "digits",
+            "number",
+            "numbers"
+          ],
+          "multiplier": [
+            "multiply",
+            "multiplies",
+            "times",
+            "power of ten"
+          ],
+          "zeros": [
+            "zeroes",
+            "zero"
+          ],
+          "no zeros": [
+            "no zeroes",
+            "add nothing",
+            "times 1",
+            "times one",
+            "multiply by 1",
+            "multiply by one",
+            "zero zeros",
+            "adds nothing",
+            "any zeros"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A spoken answer turned into text by the device; scored the same way.",
+      "explanation": "Two digits, then a multiplier that says how many zeros to add, then the tolerance: gold is 5% and silver is 10%. A black third band adds no zeros. The order is black, brown, red, orange, yellow, green, blue, violet, gray, white."
+    }
+  ]
+}

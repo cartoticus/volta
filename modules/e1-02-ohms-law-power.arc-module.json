@@ -1,0 +1,223 @@
+{
+  "id": "volta.ee.ohms-law",
+  "version": "1.0.0",
+  "domain": "VOLTA Electrical Foundations — Circuit basics",
+  "dag_branch": "ee.circuits",
+  "profile": "SKILL",
+  "prerequisites": [
+    "volta.ee.basics"
+  ],
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "agent",
+    "generator_id": "claude-volta-foundations/4.3.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "neets-01",
+      "kuphaldt-dc"
+    ]
+  },
+  "content": {
+    "title": "Ohm's Law and Power",
+    "prequestion": {
+      "prompt": "Before reading: you double the voltage across a resistor and change nothing else. What happens to the power it turns into heat?",
+      "options": [
+        "It stays the same",
+        "It doubles",
+        "It becomes four times as large",
+        "Not sure"
+      ]
+    },
+    "reading_markdown": "## One relationship, three forms\n\nPush harder and more flows; resist more and less flows. **Ohm's law** puts numbers on that:\n\n- **V = I × R** to find voltage\n- **I = V ÷ R** to find current\n- **R = V ÷ I** to find resistance\n\nV is in volts, I is current in **amps**, R is in ohms. You only need to remember one form, because the other two are the same statement rearranged.\n\n## The unit trap\n\nThe formula works in amps, not milliamps. Convert before you calculate:\n\n- mA to A: divide by 1000. So 25 mA is 0.025 A.\n- A to mA: multiply by 1000. So 0.15 A is 150 mA.\n- kΩ to Ω: multiply by 1000. So 2.2 kΩ is 2200 Ω.\n\nAn answer that is exactly 1000 times too big or too small is nearly always a missed conversion.\n\n## Power is the rate of heating\n\n**P = V × I**, in **watts (W)**. For a resistor, that power becomes heat, and every resistor has a limit. Common small ones are rated 1/4 W. Exceed the rating and it scorches.\n\nDoubling the voltage across a resistor also doubles the current, so the power goes up **four times**. That is why connecting a part to twice its intended voltage can destroy it, even if it looked comfortably rated.\n\n## A routine that works every time\n\n1. Write down what you know, **with units**.\n2. Convert to volts, amps and ohms.\n3. Choose the form with the unknown on its own.\n4. Calculate, then convert to the unit you were asked for.\n5. Ask whether the size is sensible.\n\n## Worked example\n\nA 9 V battery feeds an 180 Ω resistor. What current flows, and is a 1/4 W resistor enough?\n\nI = V ÷ R = 9 ÷ 180 = 0.05 A, which is **50 mA**.\n\nP = V × I = 9 × 0.05 = **0.45 W**. That is well over 1/4 W, so this resistor would overheat. Choose a 1 W part, or a larger resistance so that less current flows."
+  },
+  "gate": {
+    "type": "CLOZE",
+    "scoring_class": "B",
+    "expected_duration_s": 300,
+    "pass_threshold": {
+      "min_correct": 4,
+      "item_count": 4
+    },
+    "prompt": "Three separate circuits. Circuit 1: a 12 V supply feeds a 400 Ω resistor. Circuit 2: a current of 20 mA flows through a 450 Ω resistor. Circuit 3: a part has 5 V across it while 0.25 A flows through it.",
+    "hints": [
+      "Before calculating, rewrite every quantity you were given in volts, amps and ohms, with the unit beside it.",
+      "Check each answer by running it backward: use your result with one given number and see whether you get the other given number."
+    ],
+    "validation_payload": {
+      "accuracy_metric": "correct_slot_ratio",
+      "accept": [
+        [
+          "30"
+        ],
+        [
+          "0.36"
+        ],
+        [
+          "9"
+        ],
+        [
+          "20"
+        ]
+      ],
+      "slot_labels": [
+        "Circuit 1: current, in mA",
+        "Circuit 1: power turned into heat, in W",
+        "Circuit 2: voltage across the resistor, in V",
+        "Circuit 3: resistance of the part, in Ω"
+      ],
+      "slot_units": [
+        "mA",
+        "W",
+        "V",
+        "Ω"
+      ],
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way."
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "GENERATIVE",
+    "prompt": "With pencil and paper, and no calculator until the end, make up three circuits of your own: one that asks for current, one for voltage and one for resistance. Use milliamps in at least one. Solve each, then check them by working backward. Say each step aloud as you do it.",
+    "calibration_question": "In which of your three problems did you have to convert units, and at which step did you do it?",
+    "accessible_equivalent": "Dictate the three problems and solve them aloud step by step, stating the unit after every number."
+  },
+  "drills": [
+    {
+      "id": "volta.ee.ohms-law.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 75,
+      "pass_threshold": {
+        "min_correct": 3,
+        "item_count": 3
+      },
+      "prompt": "Work these out.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "20"
+          ],
+          [
+            "8"
+          ],
+          [
+            "5"
+          ]
+        ],
+        "slot_labels": [
+          "6 V across 300 Ω: current in mA",
+          "2 A through 4 Ω: voltage in V",
+          "10 V and 0.5 A: power in W"
+        ],
+        "slot_units": [
+          "mA",
+          "V",
+          "W"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+      "explanation": "I = 6 ÷ 300 = 0.02 A = 20 mA. V = 2 × 4 = 8 V. P = 10 × 0.5 = 5 W."
+    },
+    {
+      "id": "volta.ee.ohms-law.d7.set",
+      "type": "CONSTRUCT_SET",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 120,
+      "pass_threshold": {
+        "ratio": 1
+      },
+      "prompt": "A 1/4 W resistor is safe only at 0.25 W or less. Select the three cases where it is safe.",
+      "validation_payload": {
+        "accuracy_metric": "set_f1",
+        "correct_set": [
+          "5 V across 1000 Ω",
+          "10 mA through 1000 Ω",
+          "3 V across 100 Ω"
+        ],
+        "distractors": [
+          "12 V across 100 Ω",
+          "9 V across 150 Ω",
+          "100 mA through 100 Ω",
+          "24 V across 1000 Ω",
+          "50 mA through 220 Ω",
+          "20 V across 470 Ω"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A labelled checkbox list; scored the same way.",
+      "explanation": "The safe cases give 0.025 W, 0.1 W and 0.09 W. All the others are above 0.25 W; the closest is 9 V across 150 Ω at 0.54 W."
+    },
+    {
+      "id": "volta.ee.ohms-law.d30.recall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 7
+      },
+      "prompt": "Without notes: state Ohm's law in words, say which units it needs, explain how to handle milliamps, and explain why doubling the voltage across a resistor makes it so much hotter.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "voltage",
+          "current",
+          "resistance",
+          "amps",
+          "1000",
+          "power",
+          "four"
+        ],
+        "keyword_synonyms": {
+          "1000": [
+            "1,000",
+            "thousand",
+            "thousandths",
+            "0.001"
+          ],
+          "voltage": [
+            "volts"
+          ],
+          "current": [
+            "amps"
+          ],
+          "resistance": [
+            "ohms"
+          ],
+          "amps": [
+            "amperes",
+            "ampere",
+            "amp"
+          ],
+          "power": [
+            "heat",
+            "watts"
+          ],
+          "four": [
+            "4",
+            "quadruple",
+            "quadruples",
+            "4x"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A spoken answer turned into text by the device; scored the same way.",
+      "explanation": "Voltage equals current times resistance, in volts, amps and ohms; divide milliamps by 1000. Doubling voltage doubles current too, so power in watts rises four times."
+    }
+  ]
+}

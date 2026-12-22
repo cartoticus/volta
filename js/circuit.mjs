@@ -1,0 +1,132 @@
+/* A small DC solver and the simulated bench circuit used by the meter bench.
+   Pure functions, no DOM, so the tests can check every fault against hand calculation. */
+
+const METER_OHMS = 10e6;   // input resistance of a typical digital meter on volts
+const LEAK = 1e-12;        // ties floating nodes to the reference so the matrix is solvable
+
+/** Nodal analysis. parts: {a, b, ohms} | {a, b, amps}; node 0 is the reference. */
+export function solve(nodeCount, parts) {
+  const n = nodeCount - 1;
+  const G = Array.from({ length: n }, () => new Float64Array(n + 1));
+  for (let i = 0; i < n; i++) G[i][i] += LEAK;
+  for (const p of parts) {
+    const a = p.a - 1, b = p.b - 1;
+    if (p.ohms !== undefined) {
+      if (p.ohms === Infinity) continue;
+      const g = 1 / Math.max(p.ohms, 1e-3);
+      if (a >= 0) G[a][a] += g;
+      if (b >= 0) G[b][b] += g;
+      if (a >= 0 && b >= 0) { G[a][b] -= g; G[b][a] -= g; }
+    } else {                                   // current flows a -> b inside the source
+      if (a >= 0) G[a][n] -= p.amps;
+      if (b >= 0) G[b][n] += p.amps;
+    }
+  }
+  for (let c = 0; c < n; c++) {
+    let piv = c;
+    for (let r = c + 1; r < n; r++) if (Math.abs(G[r][c]) > Math.abs(G[piv][c])) piv = r;
+    [G[c], G[piv]] = [G[piv], G[c]];
+    for (let r = 0; r < n; r++) {
+      if (r === c || !G[r][c]) continue;
+      const f = G[r][c] / G[c][c];
+      for (let k = c; k <= n; k++) G[r][k] -= f * G[c][k];
+    }
+  }
+  return [0, ...G.map((row, i) => row[n] / row[i])];
+}
+
+/* One loop with six test points:
+   TP1 --F1-- TP2 --S1-- TP3 --R1-- TP4 --L1-- TP5 --W1-- TP6, supply + at TP1, - at TP6. */
+export const LOOP = [
+  { id: 'F1', name: 'fuse', a: 1, b: 2 },
+  { id: 'S1', name: 'switch', a: 2, b: 3 },
+  { id: 'R1', name: 'resistor', a: 3, b: 4 },
+  { id: 'L1', name: 'lamp', a: 4, b: 5 },
+  { id: 'W1', name: 'return wire', a: 5, b: 6 },
+];
+
+/** circuit: {volts, r1, l1, fault: null | {part, how: 'open'|'short'|'value', ohms?}} */
+export function partOhms(circuit, id, switchClosed = true) {
+  const f = circuit.fault;
+  if (id === 'S1' && !switchClosed) return Infinity;
+  if (f && f.part === id) return f.how === 'open' ? Infinity : f.how === 'short' ? 0 : f.ohms;
+  return { F1: 0, S1: 0, W1: 0, R1: circuit.r1, L1: circuit.l1 }[id];
+}
+
+const node = tp => (tp === 6 ? 0 : tp);
+const loopParts = (circuit, closed) =>
+  LOOP.map(p => ({ a: node(p.a), b: node(p.b), ohms: partOhms(circuit, p.id, closed) }));
+
+/**
+ * What the meter shows. mode: 'volts' | 'ohms'. red/black: test point 1-6.
+ * Returns {kind: 'value', value} | {kind: 'open'} (OL) | {kind: 'live'} | {kind: 'none'}.
+ */
+export function measure(circuit, { mode, red, black, power, switchClosed = true }) {
+  if (!red || !black) return { kind: 'none' };
+  const parts = loopParts(circuit, switchClosed);
+  if (mode === 'ohms') {
+    if (power) return { kind: 'live' };                       // never ohms on a live circuit
+    if (red === black) return { kind: 'value', value: 0 };
+    const amps = 1e-6;                                        // supply off = disconnected
+    const v = solve(6, [...parts, { a: node(black), b: node(red), amps }]);
+    const ohms = (v[node(red)] - v[node(black)]) / amps;
+    return ohms > 20e6 ? { kind: 'open' } : { kind: 'value', value: Math.round(ohms * 10) / 10 };
+  }
+  if (red === black) return { kind: 'value', value: 0 };
+  const source = power ? [{ a: 0, b: 1, amps: circuit.volts / 0.01 }, { a: 1, b: 0, ohms: 0.01 }] : [];
+  const v = solve(6, [...parts, ...source, { a: node(red), b: node(black), ohms: METER_OHMS }]);
+  return { kind: 'value', value: Math.round((v[node(red)] - v[node(black)]) * 100) / 100 };
+}
+
+/** Lamp brightness 0..1.6 relative to a healthy circuit, from real loop current. */
+export function lampLevel(circuit, power, switchClosed = true) {
+  if (!power) return 0;
+  const total = LOOP.reduce((s, p) => s + partOhms(circuit, p.id, switchClosed), 0);
+  if (total === Infinity) return 0;
+  const watts = (circuit.volts / Math.max(total, 1)) ** 2 * partOhms(circuit, 'L1');
+  const healthy = (circuit.volts / (circuit.r1 + circuit.l1)) ** 2 * circuit.l1;
+  return Math.min(1.6, watts / healthy);
+}
+
+/** The fixed circuit in the fault-finding gate. The voltages look the same as an open
+    resistor would give across R1, so the learner has to confirm with a dead-circuit check. */
+export const GATE_CIRCUIT = { volts: 12, r1: 470, l1: 730, fault: { part: 'L1', how: 'short' } };
+
+const PRACTICE = [
+  { volts: 9, r1: 220, l1: 680 }, { volts: 12, r1: 330, l1: 870 },
+  { volts: 24, r1: 1000, l1: 1400 }, { volts: 6, r1: 100, l1: 200 },
+];
+export function practiceCircuit(rand = Math.random) {
+  const pick = list => list[Math.floor(rand() * list.length)];
+  const c = { ...pick(PRACTICE) };
+  c.fault = pick([
+    { part: 'F1', how: 'open' }, { part: 'S1', how: 'open' }, { part: 'R1', how: 'open' },
+    { part: 'L1', how: 'open' }, { part: 'W1', how: 'open' }, { part: 'L1', how: 'short' },
+    { part: 'R1', how: 'short' }, { part: 'R1', how: 'value', ohms: c.r1 * 10 },
+  ]);
+  return c;
+}
+
+/* ---- resistor color code ---- */
+export const COLORS = ['black', 'brown', 'red', 'orange', 'yellow', 'green', 'blue', 'violet', 'gray', 'white'];
+export const TOLERANCE = { brown: 1, red: 2, gold: 5, silver: 10 };
+const MULT = { ...Object.fromEntries(COLORS.map((c, i) => [c, i])), gold: -1, silver: -2 };
+/** 4 bands: digit digit multiplier tolerance. 5 bands: three digits first. */
+export function decodeBands(bands) {
+  const digits = bands.slice(0, bands.length - 2).map(c => COLORS.indexOf(c));
+  const exp = MULT[bands.at(-2)];
+  const n = Number(digits.join(''));
+  return { ohms: exp < 0 ? n / 10 ** -exp : n * 10 ** exp, tolerance: TOLERANCE[bands.at(-1)] };
+}
+export function encodeOhms(ohms, tolerance = 'gold') {
+  let exp = Math.floor(Math.log10(ohms)) - 1;
+  let two = Math.round(ohms / 10 ** exp);
+  if (two === 100) { two = 10; exp++; }
+  const m = Object.keys(MULT).find(k => MULT[k] === exp);
+  return [COLORS[Math.floor(two / 10)], COLORS[two % 10], m, tolerance];
+}
+export function formatOhms(n) {
+  if (n >= 1e6) return Number((n / 1e6).toPrecision(4)) + ' MΩ';
+  if (n >= 1e3) return Number((n / 1e3).toPrecision(4)) + ' kΩ';
+  return Number(n.toPrecision(4)) + ' Ω';
+}

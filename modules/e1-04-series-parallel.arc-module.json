@@ -1,0 +1,237 @@
+{
+  "id": "volta.ee.series-parallel",
+  "version": "1.0.0",
+  "domain": "VOLTA Electrical Foundations — Circuit basics",
+  "dag_branch": "ee.circuits",
+  "profile": "SKILL",
+  "prerequisites": [
+    "volta.ee.ohms-law"
+  ],
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "agent",
+    "generator_id": "claude-volta-foundations/4.3.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "neets-01",
+      "kuphaldt-dc"
+    ]
+  },
+  "content": {
+    "title": "Series and Parallel Circuits",
+    "prequestion": {
+      "prompt": "Before reading: a battery feeds one resistor. You connect a second resistor side by side with the first. What happens to the total resistance the battery sees?",
+      "options": [
+        "It goes up",
+        "It goes down",
+        "It stays the same",
+        "Not sure"
+      ]
+    },
+    "reading_markdown": "## Two ways to connect parts\n\n![fig:series-parallel]\n\nIn **series**, parts are in one line, so there is only one path. In **parallel**, parts sit side by side between the same two points, so the current has a choice of paths.\n\n## Series: same current, shared voltage\n\n- The **current is the same** through every part.\n- Resistances **add**: R total = R1 + R2 + …\n- The supply voltage is **divided** between the parts. The bigger resistance takes the bigger share, and the shares add up to the supply.\n\n## Parallel: same voltage, shared current\n\n- The **voltage is the same** across every branch.\n- Each branch draws its own current, as if the others were not there. The branch currents **add** up to the total.\n- The total resistance is **smaller than the smallest branch**. Adding another path always makes it easier for current to flow, never harder.\n\nFor two resistors in parallel: **R total = (R1 × R2) ÷ (R1 + R2)**.\n\n## Which rule applies?\n\nTrace with a finger from one supply terminal to the other. If you must pass through both parts, they are in series. If both ends of one part connect directly to both ends of the other, they are in parallel.\n\n## Quick checks\n\n- Series total: bigger than the biggest resistor.\n- Parallel total: smaller than the smallest resistor.\n- Series voltages add up to the supply. If yours do not, recheck.\n\n## Worked example\n\n**Series.** A 9 V battery feeds 100 Ω and 350 Ω in one line. Total = 450 Ω. Current = 9 ÷ 450 = 0.02 A, or 20 mA, everywhere. Across the 100 Ω: 0.02 × 100 = 2 V. Across the 350 Ω: 7 V. Check: 2 + 7 = 9.\n\n**Parallel.** The same 9 V feeds 90 Ω and 180 Ω side by side. Total = (90 × 180) ÷ (90 + 180) = 16200 ÷ 270 = 60 Ω, smaller than 90 as it should be. Each has the full 9 V. The 90 Ω branch takes 100 mA and the 180 Ω branch takes 50 mA, so the battery supplies 150 mA."
+  },
+  "gate": {
+    "type": "CLOZE",
+    "scoring_class": "B",
+    "expected_duration_s": 360,
+    "pass_threshold": {
+      "min_correct": 4,
+      "item_count": 4
+    },
+    "prompt": "Two separate circuits. Circuit A: a 12 V supply with R1 = 100 Ω and R2 = 200 Ω in series. Circuit B: a 12 V supply with R3 = 60 Ω and R4 = 30 Ω in parallel.",
+    "hints": [
+      "Sketch each circuit first and write beside it which quantity is shared by both parts and which one splits.",
+      "Test each answer against the size you would expect: should a total be larger or smaller than the single parts, and do the shares add back up?"
+    ],
+    "validation_payload": {
+      "accuracy_metric": "correct_slot_ratio",
+      "accept": [
+        [
+          "300"
+        ],
+        [
+          "8"
+        ],
+        [
+          "20"
+        ],
+        [
+          "400"
+        ]
+      ],
+      "slot_labels": [
+        "Circuit A: total resistance, in Ω",
+        "Circuit A: voltage across R2, in V",
+        "Circuit B: total resistance, in Ω",
+        "Circuit B: current through R4 only, in mA"
+      ],
+      "slot_units": [
+        "Ω",
+        "V",
+        "Ω",
+        "mA"
+      ],
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way."
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "SPATIAL",
+    "prompt": "Draw both circuits from the reading with different values that you choose. On each drawing, label every resistor with its voltage and its current. Then draw a third circuit that mixes the two: one resistor in series with a parallel pair.",
+    "calibration_question": "In your third drawing, which resistor carries the largest current, and how could you tell without calculating?",
+    "accessible_equivalent": "Describe each circuit as a spoken or typed list of paths from one supply terminal to the other, then state the voltage and current for each part."
+  },
+  "drills": [
+    {
+      "id": "volta.ee.series-parallel.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 60,
+      "pass_threshold": {
+        "min_correct": 4,
+        "item_count": 4
+      },
+      "prompt": "Complete each statement.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "the same"
+          ],
+          [
+            "the same"
+          ],
+          [
+            "shared"
+          ],
+          [
+            "120"
+          ]
+        ],
+        "slot_labels": [
+          "In series, the current is",
+          "In parallel, the voltage is",
+          "In series, the supply voltage is",
+          "50 Ω and 70 Ω in series: total in Ω"
+        ],
+        "slot_units": [
+          null,
+          null,
+          null,
+          "Ω"
+        ],
+        "slot_options": [
+          [
+            "the same",
+            "shared"
+          ],
+          [
+            "the same",
+            "shared"
+          ],
+          [
+            "the same",
+            "shared"
+          ],
+          null
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+      "explanation": "Series shares voltage and keeps current the same. Parallel shares current and keeps voltage the same. Series resistances add."
+    },
+    {
+      "id": "volta.ee.series-parallel.d7.set",
+      "type": "CONSTRUCT_SET",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 120,
+      "pass_threshold": {
+        "ratio": 1
+      },
+      "prompt": "Two 100 Ω resistors are in parallel across a 10 V supply. Select the three true statements.",
+      "validation_payload": {
+        "accuracy_metric": "set_f1",
+        "correct_set": [
+          "The supply delivers 200 mA in total",
+          "Each resistor has 10 V across it",
+          "The total resistance is 50 Ω"
+        ],
+        "distractors": [
+          "Each resistor has 5 V across it",
+          "The total resistance is 200 Ω",
+          "Removing one resistor stops the current in the other",
+          "The supply delivers 50 mA in total",
+          "Each resistor carries 50 mA",
+          "Adding a third resistor would raise the total resistance"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A labelled checkbox list; scored the same way.",
+      "explanation": "Each branch gets the full 10 V and draws 100 mA, so the total is 200 mA and the pair acts like 50 Ω. The branches do not depend on each other."
+    },
+    {
+      "id": "volta.ee.series-parallel.d30.recall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 6,
+        "item_count": 8
+      },
+      "prompt": "Without notes: compare series and parallel circuits. Say what is the same and what is shared in each, how the total resistance behaves, and how you tell them apart on a diagram.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "series",
+          "parallel",
+          "current",
+          "voltage",
+          "path",
+          "add",
+          "smaller",
+          "branch"
+        ],
+        "keyword_synonyms": {
+          "path": [
+            "line",
+            "loop",
+            "paths"
+          ],
+          "add": [
+            "adds",
+            "added",
+            "sum"
+          ],
+          "smaller": [
+            "less",
+            "lower",
+            "lowers",
+            "goes down",
+            "drops",
+            "smallest"
+          ],
+          "branch": [
+            "branches",
+            "side by side",
+            "same two points"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A spoken answer turned into text by the device; scored the same way.",
+      "explanation": "Series has one path: same current, voltage shared, resistances add. Parallel has more than one branch: same voltage, current shared, total smaller than the smallest."
+    }
+  ]
+}

@@ -1,0 +1,203 @@
+/* Drives the real page. Time is moved with Playwright's clock, so the 24-hour wait is tested, not skipped. */
+import test, { before, after } from 'node:test';
+import assert from 'node:assert/strict';
+import { createServer } from 'node:http';
+import { readFile } from 'node:fs/promises';
+import { readFileSync } from 'node:fs';
+import { extname, join, normalize } from 'node:path';
+import { createRequire } from 'node:module';
+const { chromium } = createRequire(import.meta.url)('playwright');
+
+const ROOT = new URL('..', import.meta.url).pathname;
+const TYPE = { '.html': 'text/html', '.mjs': 'text/javascript', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.webmanifest': 'application/manifest+json' };
+const index = JSON.parse(readFileSync(join(ROOT, 'modules/index.json')));
+const mods = index.modules.map(e => JSON.parse(readFileSync(join(ROOT, 'modules', e.file))));
+const HOUR = 36e5, DAY = 24 * HOUR, T0 = Date.parse('2027-01-04T15:00:00Z');
+let server, browser, base;
+before(async () => {
+  server = createServer(async (q, r) => {                 // served under /volta/, as on GitHub Pages
+    let p = new URL(q.url, 'http://x').pathname.replace(/^\/volta/, '');
+    if (p.endsWith('/')) p += 'index.html';
+    try { const b = await readFile(join(ROOT, normalize(p))); r.writeHead(200, { 'Content-Type': TYPE[extname(p)] || 'text/plain' }); r.end(b); }
+    catch { r.writeHead(404); r.end(); }
+  }).listen(0);
+  base = `http://localhost:${server.address().port}/volta/`;
+  browser = await chromium.launch();
+});
+after(async () => { await browser.close(); server.close(); });
+
+async function openPage({ width = 390, height = 844, sw = 'block', state, otherCache } = {}) {
+  const ctx = await browser.newContext({ viewport: { width, height }, serviceWorkers: sw, hasTouch: width < 700 });
+  await ctx.route(/fonts\.(googleapis|gstatic)/, r => r.abort());
+  const page = await ctx.newPage(); page.setDefaultTimeout(5000);
+  page.errors = []; page.on('pageerror', e => page.errors.push(e.message));
+  if (sw === 'block') await page.clock.install({ time: T0 });
+  if (state) await page.addInitScript(s => { if (!localStorage.getItem('volta.state.v1')) localStorage.setItem('volta.state.v1', JSON.stringify(s)); }, state);
+  if (otherCache) { await page.goto(base + 'README.md'); await page.evaluate(n => caches.open(n), otherCache); }   // another app got here first
+  await page.goto(base); await page.waitForSelector('.today');
+  return page;
+}
+const saved = page => page.evaluate(() => JSON.parse(localStorage.getItem('volta.state.v1')));
+const phaseOf = async (page, id) => (await saved(page)).fsm[id]?.state || 'LOCKED';
+const phases = (over, dueAt = T0 + 400 * DAY) => ({
+  fsm: Object.fromEntries(Object.entries(over).map(([id, state]) => [id, { state, gate_attempts: 0, cumulative_attempts: 0, consecutive_failures: 0, repetitions: 1, lapses: 0, has_lapsed: false, previously_mastered: false, consolidation_until: null, interval_days: 5 }])),
+  cards: Object.fromEntries(Object.keys(over).filter(id => /PHASE_4|MASTERED/.test(over[id])).map(id => [id, { stability: 5, difficulty: 5, due: new Date(dueAt).toISOString(), state: 'review', reps: 1, lapses: 0, last_review: new Date(dueAt - 5 * DAY).toISOString() }])),
+});
+
+/** Answers whatever question is on screen, through its real controls. */
+async function answer(page, spec, right) {
+  const vp = spec.validation_payload, root = page.locator('#answer');
+  if (vp.buckets) {
+    const names = Object.keys(vp.buckets);
+    for (const [b, items] of Object.entries(vp.buckets)) for (const it of items)
+      await root.locator('label.item', { has: page.getByText(it, { exact: true }) }).locator('select').selectOption(right ? b : names.find(n => n !== b));
+  } else if (vp.accept) {
+    for (const [i, keys] of vp.accept.entries()) {
+      const el = root.locator(`[data-i="${i}"]`), opts = vp.slot_options?.[i];
+      if (opts) await el.selectOption(right ? keys[0] : opts.find(o => o !== keys[0]));
+      else await el.fill(right ? keys[0] + (vp.slot_units?.[i] ? ' ' + vp.slot_units[i] : '') : '987654');
+    }
+  } else if (vp.correct_set) {
+    for (const it of right ? vp.correct_set : vp.distractors) await root.locator('label.check', { has: page.getByText(it, { exact: true }) }).locator('input').check();
+  } else if (vp.correct) {
+    const want = right ? vp.correct : vp.correct.slice().reverse();
+    for (let i = 0; i < want.length; i++) for (;;) {
+      const now = await root.locator('.order li > span:first-child').allTextContents(), j = now.indexOf(want[i]);
+      if (j <= i) break;
+      await root.locator(`[data-m="${j},-1"]`).click();
+    }
+  } else await root.locator('textarea').fill(right ? vp.required_keywords.join(' and ') + ' all matter here' : 'I cannot remember any of this at all');
+}
+const gate = async (page, m, right, conf = 4) => { await answer(page, m.gate, right); await page.click(`[data-c="${conf}"]`); await page.click('#submit'); await page.waitForSelector('#next'); };
+const openMod = async (page, id) => { await page.click('[data-view=home]'); await page.click(`.trace [data-open="${id}"]`); };
+
+for (const m of mods) test(`full loop: ${m.content.title}`, async () => {
+  const page = await openPage({ state: phases(Object.fromEntries(m.prerequisites.map(p => [p, 'PHASE_4_SPACED_QUEUE']))) });
+  await openMod(page, m.id); await page.click('#begin');
+  await page.locator('.choice').first().click();
+  await page.click('#toGate');
+  await gate(page, m, false);
+  assert.equal(await phaseOf(page, m.id), 'PHASE_2_GATE', 'a wrong answer stays at the gate');
+  await page.click('#next'); await gate(page, m, true);
+  assert.equal(await phaseOf(page, m.id), 'PHASE_3_SYNTHESIS', 'a right answer passes');
+  await page.click('#next'); await page.click('#didIt');
+  assert.equal(await phaseOf(page, m.id), 'CONSOLIDATION_PENDING');
+  await page.click('#closeSheet');
+  await page.clock.fastForward(23 * HOUR); await openMod(page, m.id);
+  assert.equal(await phaseOf(page, m.id), 'CONSOLIDATION_PENDING', '23 hours is not enough');
+  await page.click('#closeSheet'); await page.clock.fastForward(2 * HOUR);
+  const tiers = new Set();
+  for (let n = 0; n < 9 && await phaseOf(page, m.id) !== 'MASTERED'; n++) {
+    await openMod(page, m.id);
+    const prompt = await page.locator('.ask').textContent(), drill = m.drills.find(d => d.prompt === prompt);
+    assert.ok(drill, 'a review is on screen'); tiers.add(drill.interval_tier);
+    await answer(page, drill, true); await page.click('#submit'); await page.waitForSelector('#reread'); await page.click('#closeSheet');
+    const card = (await saved(page)).cards[m.id];
+    await page.clock.fastForward(Date.parse(card.due) - await page.evaluate(() => Date.now()) + 1000);
+  }
+  assert.equal(await phaseOf(page, m.id), 'MASTERED');
+  assert.ok(tiers.has('RECOGNITION') && tiers.size >= 2, [...tiers].join());
+  assert.deepEqual(page.errors, []); await page.context().close();
+});
+
+const ohm = mods.find(m => m.id.endsWith('ohms-law')), atGate = m => phases({ ...Object.fromEntries(m.prerequisites.map(p => [p, 'PHASE_4_SPACED_QUEUE'])), [m.id]: 'PHASE_2_GATE' });
+test('skill gate: a hint or a slow answer cannot clear it, even after closing and reopening', async () => {
+  let page = await openPage({ state: atGate(ohm) });
+  await openMod(page, ohm.id); await page.click('#hint'); await page.click('#closeSheet'); await openMod(page, ohm.id);
+  assert.equal(await page.locator('#hints .note').count(), 1, 'the hint is still on record');
+  await gate(page, ohm, true);
+  assert.equal(await phaseOf(page, ohm.id), 'PHASE_2_GATE'); assert.match(await page.locator('.note.bad').textContent(), /used a hint/);
+  await page.click('#next'); await page.click('#closeSheet'); await page.clock.fastForward(6 * 60e3); await openMod(page, ohm.id);
+  await gate(page, ohm, true);
+  assert.equal(await phaseOf(page, ohm.id), 'PHASE_2_GATE'); assert.match(await page.locator('.note.bad').textContent(), /took/);
+  await page.click('#next'); await gate(page, ohm, true);
+  assert.equal(await phaseOf(page, ohm.id), 'PHASE_3_SYNTHESIS'); await page.context().close();
+});
+test('unfinished or unreadable answers are refused and cost nothing', async () => {
+  const page = await openPage({ state: atGate(ohm) }); await openMod(page, ohm.id);
+  await page.click('[data-c="3"]'); await page.click('#submit'); assert.match(await page.locator('#why').textContent(), /blank/);
+  await page.click('#closeSheet'); await openMod(page, ohm.id); await answer(page, ohm.gate, true); await page.click('#submit'); assert.match(await page.locator('#why').textContent(), /sure|confidence/i);
+  await page.click('[data-c="3"]'); await page.locator('#answer [data-i="0"]').fill('fifty'); await page.click('#submit');
+  assert.match(await page.locator('#why').textContent(), /number/);
+  const s = await saved(page); assert.equal(s.fsm[ohm.id].cumulative_attempts, 0); assert.equal(s.log.length, 0); await page.context().close();
+});
+test('three misses send the learner back to the lesson, and overconfidence is named', async () => {
+  const m = mods[0], page = await openPage({ state: atGate(m) }); await openMod(page, m.id);
+  for (let i = 0; i < 3; i++) { await gate(page, m, false, 5); assert.match(await page.locator('#sheetBody').textContent(), /did not hold up/); if (i < 2) await page.click('#next'); }
+  assert.equal(await phaseOf(page, m.id), 'PHASE_1_CHUNK'); await page.context().close();
+});
+test('a slipped review returns to the gate, then to the queue a day later', async () => {
+  const m = mods[0], page = await openPage({ state: phases({ [m.id]: 'PHASE_4_SPACED_QUEUE' }, T0 - HOUR) });
+  await openMod(page, m.id); await answer(page, m.drills[0], false); await page.click('#submit'); await page.click('#next');
+  assert.equal(await phaseOf(page, m.id), 'NEEDS_RECALIBRATION');
+  await page.click('#closeSheet'); await page.clock.fastForward(3 * DAY); await openMod(page, m.id);   // retaken days later, still due a day after the retake
+  await gate(page, m, true); assert.equal(await phaseOf(page, m.id), 'PHASE_4_SPACED_QUEUE');
+  const due = Date.parse((await saved(page)).cards[m.id].due) - await page.evaluate(() => Date.now()); assert.ok(due > 0.9 * DAY && due < 1.1 * DAY); await page.context().close();
+});
+test('late reviews pause new modules but never reading', async () => {
+  const page = await openPage({ state: phases({ [mods[0].id]: 'PHASE_4_SPACED_QUEUE' }, T0 - 3 * DAY) });
+  await openMod(page, mods[1].id); assert.equal(await page.locator('#begin').count(), 0); assert.equal(await page.locator('#reviewFirst').count(), 1);
+  await page.click('#readOnly'); assert.ok(await page.locator('.read h3').count() > 3); await page.context().close();
+});
+test('locked modules cannot be started but every lesson can be read', async () => {
+  const page = await openPage(); await page.click('[data-view=modules]');
+  assert.equal(await page.locator('[data-open]').count(), 1); assert.equal(await page.locator('[data-read]').count(), mods.length);
+  for (let i = 0; i < mods.length; i++) { await page.locator('[data-read]').nth(i).click(); assert.ok(await page.locator('.read p').count() >= 5); await page.keyboard.press('Escape'); }
+  assert.deepEqual((await saved(page)).fsm, {}); assert.deepEqual(page.errors, []); await page.context().close();
+});
+test('bench: the fault can be found with taps, and with the keyboard', async () => {
+  const m = mods.at(-1), page = await openPage({ state: atGate(m) }); await openMod(page, m.id);
+  const lcd = () => page.locator('.lcd').textContent();
+  await page.click('[data-power="1"]'); await page.click('[data-tp="3"] .hit'); await page.click('[data-tp="4"] .hit'); assert.match(await lcd(), /12\.00 V/);
+  await page.locator('[data-tp="4"]').focus(); await page.keyboard.press('Enter'); await page.locator('[data-tp="5"]').focus(); await page.keyboard.press(' '); assert.match(await lcd(), /0\.00 V/);
+  await page.click('[data-mode="ohms"]'); assert.match(await lcd(), /POWER ON/);
+  await page.click('[data-power="0"]'); assert.match(await lcd(), /0\.0 Ω/);
+  await page.selectOption('[data-probe=red]', '3'); await page.selectOption('[data-probe=black]', '4'); assert.match(await lcd(), /470\.0 Ω/); await page.context().close();
+});
+test('Ohm\'s law drill and decoder respond', async () => {
+  const page = await openPage(); await page.click('[data-view=bench]');
+  await page.fill('#tOhm input', '0.0001'); await page.click('#tOhm form button'); assert.match(await page.locator('#tOhm .note').textContent(), /=/);
+  await page.fill('#bForm input', '4.7k'); await page.click('#bForm button'); assert.match(await page.locator('#bOut').textContent(), /4\.7 kΩ ±5%/);
+  await page.fill('#bForm input', '12345'); await page.click('#bForm button'); assert.match(await page.locator('#bMsg').textContent(), /12 kΩ/);
+  await page.click('[data-view=glossary]'); await page.fill('#gQ', 'ohm'); assert.match(await page.locator('.gl h3').first().textContent(), /^Ohm/);
+  assert.deepEqual(page.errors, []); await page.context().close();
+});
+
+for (const width of [300, 320, 360, 390, 1280]) test(`layout holds at ${width}px`, async () => {
+  const all = {}; for (const m of mods) all[m.id] = 'PHASE_2_GATE';
+  const page = await openPage({ width, state: phases(all) }), bad = [];
+  const check = async where => bad.push(...await page.evaluate(w => {
+    const W = document.documentElement.clientWidth, o = document.querySelector('#overlay'), root = o.hidden ? document.body : o, out = [];
+    if (document.documentElement.scrollWidth > W || o.scrollWidth > o.clientWidth) out.push(`${w}: scrolls sideways`);
+    for (const e of root.querySelectorAll('button,select,input,textarea,p,h1,h2,h3,li,svg,.lcd')) {
+      if (e.closest('nav.tabs') || e.closest('.sr') || e.classList.contains('sr') || !e.getClientRects().length) continue;
+      const r = e.getBoundingClientRect(); if (r.right > W + 1 || r.left < -1) out.push(`${w}: ${e.tagName} ${e.textContent.slice(0, 30)}`);
+      if (e.tagName === 'BUTTON' && r.height < 43) out.push(`${w}: small button ${e.textContent}`);
+    }
+    return out; }, where));
+  for (const v of ['home', 'modules', 'bench', 'glossary', 'progress']) { await page.click(`[data-view=${v}]`); if (v === 'glossary') await page.waitForSelector('.gl'); await check(v); }
+  for (const m of mods) { await openMod(page, m.id); await check(m.id + ' gate'); await page.click('#closeSheet'); }
+  await page.click('[data-view=modules]');
+  for (let i = 0; i < mods.length; i++) { await page.locator('[data-read]').nth(i).click(); await check(`lesson ${i}`); await page.click('#closeSheet'); }
+  assert.deepEqual([...new Set(bad)], []); await page.context().close();
+});
+
+test('offline: works after one visit, survives another app clearing the cache, and leaves other caches alone', async () => {
+  const page = await openPage({ sw: 'allow', otherCache: 'aegis-v1.8.0' }), ctx = page.context();
+  const keys = () => page.evaluate(async () => { const o = {}; for (const k of await caches.keys()) o[k] = (await (await caches.open(k)).keys()).length; return o; });
+  const full = async () => { for (let i = 0; i < 50; i++) { const k = await keys(); const n = k[Object.keys(k).find(x => x.startsWith('volta-'))] || 0; if (n >= 17 + mods.length) return true; await new Promise(r => setTimeout(r, 100)); } return false; };
+  await page.evaluate(() => navigator.serviceWorker.ready); assert.ok(await full(), 'first visit fills the cache');
+  await page.waitForFunction(() => navigator.serviceWorker.controller?.state === 'activated');
+  await page.evaluate(async () => { for (const k of await caches.keys()) if (k.startsWith('volta-')) await caches.delete(k); });   // what an AEGIS update does
+  await page.reload(); await page.waitForSelector('.today'); assert.ok(await full(), 'the next online visit refills it');
+  assert.ok('aegis-v1.8.0' in await keys());
+  await ctx.setOffline(true); await page.reload(); await page.waitForSelector('.trace li');
+  assert.equal(await page.locator('.trace li').count(), mods.length);
+  await page.click('[data-view=glossary]'); await page.waitForSelector('.gl'); assert.deepEqual(page.errors, []); await ctx.close();
+});
+test('a damaged module is left out without breaking the course', async () => {
+  const page = await openPage(); await page.route('**/e1-02-*', r => r.fulfill({ status: 200, contentType: 'application/json', body: '{"id":"broken"}' }));
+  await page.reload(); await page.waitForSelector('.trace li');
+  assert.equal(await page.locator('.trace li').count(), 4, 'Ohm\'s law and the three that depend on it are out');
+  assert.match(await page.locator('.note.bad').textContent(), /4 of 8/); await page.context().close();
+});

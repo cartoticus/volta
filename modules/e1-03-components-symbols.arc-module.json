@@ -1,0 +1,225 @@
+{
+  "id": "volta.ee.components",
+  "version": "1.0.0",
+  "domain": "VOLTA Electrical Foundations — Components",
+  "dag_branch": "ee.components",
+  "profile": "CONCEPT",
+  "prerequisites": [
+    "volta.ee.basics"
+  ],
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "agent",
+    "generator_id": "claude-volta-foundations/4.3.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "kuphaldt-semi",
+      "kuphaldt-dc",
+      "neets-01"
+    ]
+  },
+  "content": {
+    "title": "Components and Symbols",
+    "prequestion": {
+      "prompt": "Before reading: a toy stops working after someone puts the battery in backward, but once the battery is turned around it works again. What kind of part most likely saved it?",
+      "options": [
+        "A resistor",
+        "A diode",
+        "A capacitor",
+        "Not sure"
+      ]
+    },
+    "reading_markdown": "## Know the job, not just the shape\n\nParts come in many sizes and packages, so appearance can mislead you. A small blue disc could be one of several things. What stays constant is the **job** a part does and the **symbol** used for it on a circuit diagram, called a **schematic**.\n\n![fig:symbols]\n\n## Resistor: limits\n\nA **resistor** opposes current by a set amount. Use one to keep current down to a safe level, or use two in a row to divide a voltage into smaller shares. It works the same in both directions.\n\n## Capacitor: stores and smooths\n\nA **capacitor** holds a small charge and can give it back quickly. Placed across a supply, it fills in brief dips. Once it has charged up, steady DC can no longer pass, but a changing signal still gets through. Many large ones are **polarized**: they must go in the right way around and can burst if reversed. Can-shaped ones usually have a stripe on the negative side, but some other types mark the positive side, so look for a + or − sign.\n\n## Diode: one way only\n\nA **diode** lets current through in one direction and blocks it in the other. The band on its body marks the end the current leaves by, called the **cathode**. That makes it useful for guarding against a reversed battery, and for turning AC into one-way pulses. An **LED** is a diode that gives off light, so it also works only one way around. It always needs something to limit its current. Plain resistors, fuses, wires and simple switches do not care which way around they go.\n\n## Transistor: a small signal controls a large one\n\nA **transistor** has three legs. A small current or voltage at one leg controls a much larger current between the other two. It can act as an electronic switch, letting a tiny chip run a motor, or as an amplifier that makes a weak signal stronger.\n\n## Switch: opens and closes the loop\n\nA **switch** makes or breaks the path mechanically. Something physical moves: a finger, a lid, a magnet.\n\n## Fuse: a deliberate weak point\n\nA **fuse** is a thin link that melts when the current is too high, opening the circuit for good. It must be replaced, and always with the same rating. Swapping in a bigger one removes the protection.\n\n## Telling similar jobs apart\n\n- Resistor or fuse? Both sit in the current's path. A resistor limits *all the time*; a fuse does nothing until something goes wrong, then opens.\n- Switch or transistor? Both turn things on and off. A switch is moved physically; a transistor is moved by an electrical signal.\n- Diode or fuse? Both protect. A diode blocks the wrong *direction*; a fuse stops too much *current*.\n\n## Worked example\n\nOpen a battery-powered bike light and follow the current. A **switch** under the rubber button closes the loop. A **transistor**, told what to do by a small chip, flashes the light. A **resistor** sets how bright it can get, and the **LED** makes the light. One look at the schematic tells you all of this before you identify a single physical part."
+  },
+  "gate": {
+    "type": "CLASSIFY",
+    "scoring_class": "B",
+    "expected_duration_s": 300,
+    "pass_threshold": {
+      "min_correct": 11,
+      "item_count": 12
+    },
+    "prompt": "Each line describes a job in a real device. Choose the one part that does it. You need 11 of 12.",
+    "hints": [
+      "For each line, decide what is making the part act: a movement, an electrical signal, a direction, an excess, or nothing at all because it works constantly.",
+      "If two parts both seem possible, ask whether the job happens all the time or only at a particular moment, and whether the part survives doing it."
+    ],
+    "validation_payload": {
+      "accuracy_metric": "bucket_assignment",
+      "buckets": {
+        "Resistor": [
+          "Keeps the current through an indicator light down to a safe level whenever it is on",
+          "Works as one of a pair that divides 12 V, so a sensor receives only 4 V"
+        ],
+        "Capacitor": [
+          "Fills in brief dips in a supply by giving back charge it stored a moment earlier",
+          "Lets a changing audio signal through but blocks the steady DC underneath it"
+        ],
+        "Diode": [
+          "Stops any current from flowing if the battery is put in backward",
+          "Passes current in one direction only, turning AC into one-way pulses"
+        ],
+        "Transistor": [
+          "Lets the tiny signal from a chip turn a motor's much larger current on and off",
+          "Makes the weak signal from a microphone stronger"
+        ],
+        "Switch": [
+          "Is pressed by a refrigerator door to turn the light off as the door closes",
+          "Breaks the loop when someone slides a lever on the case"
+        ],
+        "Fuse": [
+          "Melts and opens the circuit for good when something downstream shorts out",
+          "Does nothing in normal use, then has to be replaced after far too much current flows"
+        ]
+      },
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "A keyboard-operated list that pairs each item with one category; scored the same way."
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "COMPARATIVE",
+    "prompt": "Use a clear photo of a circuit board, or open a simple toy or flashlight that runs on AA or AAA cells, with the cells taken out first. Do not open cameras, bug zappers, anything that plugs into the wall, or anything with a built-in rechargeable battery. Make a two-column table on paper: what the part looks like, and what job you think it does. Draw the schematic symbol beside each one from memory.",
+    "calibration_question": "Which part were you least sure about, and what would you look for on the board to settle it?",
+    "accessible_equivalent": "Make the same two-column table as a typed or dictated list, using a board photo with a written description if that is easier."
+  },
+  "drills": [
+    {
+      "id": "volta.ee.components.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 60,
+      "pass_threshold": {
+        "min_correct": 3,
+        "item_count": 3
+      },
+      "prompt": "Name the part.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "diode",
+            "a diode",
+            "led",
+            "diodes"
+          ],
+          [
+            "capacitor",
+            "a capacitor",
+            "capacitors",
+            "cap"
+          ],
+          [
+            "transistor",
+            "a transistor",
+            "transistors",
+            "mosfet",
+            "bjt"
+          ]
+        ],
+        "slot_labels": [
+          "The basic part that lets current through one way only",
+          "Stores charge and smooths a supply",
+          "Has three legs; a small signal controls a large current"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+      "explanation": "Diode for direction, capacitor for storage and smoothing, transistor for control."
+    },
+    {
+      "id": "volta.ee.components.d7.set",
+      "type": "CONSTRUCT_SET",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 90,
+      "pass_threshold": {
+        "ratio": 1
+      },
+      "prompt": "You are fixing a battery toy. Select the three parts that can stop working, or be damaged, if you fit them the wrong way around.",
+      "validation_payload": {
+        "accuracy_metric": "set_f1",
+        "correct_set": [
+          "An LED",
+          "A diode",
+          "A polarized capacitor"
+        ],
+        "distractors": [
+          "A resistor",
+          "A fuse",
+          "A length of wire",
+          "A two-wire on/off switch",
+          "A small lamp with a filament"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A labelled checkbox list; scored the same way.",
+      "explanation": "LEDs and diodes conduct one way only, and a polarized capacitor can fail if reversed. Resistors, fuses, wire, simple switches and filament lamps work either way."
+    },
+    {
+      "id": "volta.ee.components.d30.recall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 6,
+        "item_count": 8
+      },
+      "prompt": "Without notes: name the six parts from this module and say what job each one does.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "resistor",
+          "capacitor",
+          "diode",
+          "transistor",
+          "switch",
+          "fuse",
+          "stores",
+          "direction"
+        ],
+        "keyword_synonyms": {
+          "resistor": [
+            "resistors"
+          ],
+          "capacitor": [
+            "capacitors"
+          ],
+          "diode": [
+            "diodes"
+          ],
+          "transistor": [
+            "transistors"
+          ],
+          "fuse": [
+            "fuses"
+          ],
+          "stores": [
+            "store",
+            "stored",
+            "holds",
+            "smooths",
+            "smooth"
+          ],
+          "direction": [
+            "one way",
+            "way"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A spoken answer turned into text by the device; scored the same way.",
+      "explanation": "Resistor limits, capacitor stores and smooths, diode allows one direction, transistor lets a small signal control a large current, switch opens and closes by movement, fuse melts on too much current."
+    }
+  ]
+}

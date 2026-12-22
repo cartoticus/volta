@@ -1,0 +1,41 @@
+/* Small shared helpers for the screens. */
+import { figure } from './figures.mjs';
+
+export const $ = (sel, root = document) => root.querySelector(sel);
+export const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+export const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+export const plural = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
+
+let toastTimer;
+export function toast(text) {
+  const t = $('#toast');
+  t.textContent = text; t.hidden = false;
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.hidden = true; }, 3500);
+}
+export const announce = text => { $('#live').textContent = text; };
+
+/** The markdown the modules use: ## headings, lists, bold, italic, and ![fig:id]. */
+export function markdown(md) {
+  const inline = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/(^|[^\w*])\*([^*]+)\*/g, '$1<i>$2</i>');
+  const out = []; let list = null;
+  const close = () => { if (list) { out.push(`</${list}>`); list = null; } };
+  for (const line of md.split('\n')) {
+    const ul = line.match(/^- (.*)/), ol = line.match(/^\d+\. (.*)/), fig = line.match(/^!\[fig:([\w-]+)\]$/);
+    if (ul || ol) {
+      const kind = ul ? 'ul' : 'ol';
+      if (list !== kind) { close(); out.push(`<${kind}>`); list = kind; }
+      out.push(`<li>${inline((ul || ol)[1])}</li>`); continue;
+    }
+    close();
+    if (fig) out.push(figure(fig[1]));
+    else if (line.startsWith('## ')) out.push(`<h3>${inline(line.slice(3))}</h3>`);
+    else if (line.trim()) out.push(`<p>${inline(line)}</p>`);
+  }
+  close();
+  return out.join('');
+}
+
+export function duration(ms) {
+  const min = Math.max(1, Math.ceil(ms / 60000)), h = Math.floor(min / 60);
+  return h ? `${h} h ${min % 60} min` : `${min} min`;
+}

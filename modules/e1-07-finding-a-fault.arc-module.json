@@ -1,0 +1,269 @@
+{
+  "id": "volta.ee.fault-finding",
+  "version": "1.0.0",
+  "domain": "VOLTA Electrical Foundations — Safety and measuring",
+  "dag_branch": "ee.measurement",
+  "profile": "CONCEPT",
+  "prerequisites": [
+    "volta.ee.multimeter",
+    "volta.ee.series-parallel"
+  ],
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "agent",
+    "generator_id": "claude-volta-foundations/4.3.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "kuphaldt-dc",
+      "kuphaldt-exp"
+    ]
+  },
+  "content": {
+    "title": "Finding a Fault",
+    "prequestion": {
+      "prompt": "Before reading: in a series circuit with a 9 V battery, one resistor has gone open. What voltage would you measure across that broken resistor?",
+      "options": [
+        "0 V, because no current flows",
+        "9 V, the whole supply",
+        "Half of the supply",
+        "Not sure"
+      ]
+    },
+    "reading_markdown": "## Predict, then measure\n\nSwapping parts until something works is slow, and it can destroy the new part too. Fault-finding means knowing what a healthy circuit *should* read, measuring what it *does* read, and following the difference.\n\nWork out the expected voltages first. Without a prediction, a reading is only a number.\n\n## Three ways a part fails\n\n- **Open**: the path is broken. No current can pass. Ohms reads OL.\n- **Shorted**: the part has become like a plain wire. Ohms reads close to zero.\n- **Wrong value**: it still conducts, but its resistance has drifted or the wrong part was fitted.\n\n## What each one does to a series circuit\n\n![fig:fault]\n\n**An open part takes the whole supply voltage.** That surprises people. No current flows, so the healthy parts have no voltage across them (V = I × R, and I is zero). The entire supply appears across the gap.\n\n**A shorted part has no voltage across it.** Current still flows, more than before, and the remaining parts share the supply between them.\n\n**A part of the wrong value** takes the wrong share: too much if its resistance is too high, too little if it is too low.\n\n## One reading can fit two stories\n\nSuppose a circuit has only two parts, and you find the full supply across the first and nothing across the second. Two different faults fit:\n\n- the first part is open, so no current flows and the second has nothing across it\n- the second part is shorted, so the first is left with everything\n\nVoltage alone cannot separate these. Do not guess. Switch off, make the circuit dead, and measure the **resistance** of each suspect. One of them will be plainly wrong.\n\n## Split the circuit in half\n\nIn a long chain with an **open** somewhere, no current flows, so every point before the break sits at the full supply voltage and every point after it at zero. Put the black probe on the supply's negative terminal and the red one on the **middle** of the chain:\n\n- Full supply voltage: the break is further on, toward the negative end.\n- 0 V: the break is earlier, toward the positive end.\n\nEach test removes half of what is left. This works only for an open. If current is still flowing, measure across each part and compare with your prediction.\n\n## A routine to follow\n\n1. Note the symptom: dead, dim, or too bright.\n2. Predict the healthy readings.\n3. Check the supply first. Many faults are a flat battery.\n4. Power on: measure voltages. For a dead chain, split it in half.\n5. List **every** fault that fits what you have seen.\n6. Power off. Use ohms to separate the ones that remain.\n7. Replace the part, then ask why it failed.\n\n## Worked example\n\nA 9 V battery feeds a switch, a 300 Ω resistor and a relay, all in series. A relay is a switch worked by a coil of wire, and this coil should measure 600 Ω. With power on, the relay does not click. Healthy readings would be 3 V across the resistor and 6 V across the coil.\n\nThe supply reads 9 V. Across the coil: 9 V. Across the resistor: 0 V. Across the closed switch: 0 V.\n\nWhat fits? The coil could be open. Or the resistor could be shorted, but then current would flow and the relay would click. It does not, so an open coil fits best. Power off, and one lead of the coil lifted: it reads OL. The resistor reads 300 Ω. Confirmed: the coil is open.\n\nOne caution. Know what a good part reads before you condemn it. An ordinary filament lamp, for example, measures far lower cold than its resistance when lit."
+  },
+  "gate": {
+    "type": "CLOZE",
+    "scoring_class": "B",
+    "expected_duration_s": 480,
+    "pass_threshold": {
+      "min_correct": 6,
+      "item_count": 6
+    },
+    "prompt": "A 12 V supply feeds a fuse F1, a switch S1 (closed), a 470 Ω resistor R1 and an indicator lamp L1 in series. This type of lamp should measure about 730 Ω, hot or cold. It is dark. Use the meter to find out why, then report what you found. Only your findings are scored, not your probing.",
+    "workspace": "meter-bench",
+    "hints": [
+      "Before you decide on a part, write down every single fault that would give the voltages you measured. There may be more than one.",
+      "Turn the power off and compare each suspect part with the resistance it is supposed to have."
+    ],
+    "validation_payload": {
+      "accuracy_metric": "correct_slot_ratio",
+      "accept": [
+        [
+          "12"
+        ],
+        [
+          "0"
+        ],
+        [
+          "470"
+        ],
+        [
+          "0"
+        ],
+        [
+          "L1 (lamp)"
+        ],
+        [
+          "shorted"
+        ]
+      ],
+      "slot_labels": [
+        "Power on: voltage across R1, in V",
+        "Power on: voltage across L1, in V",
+        "Power off: resistance of R1, in Ω",
+        "Power off: resistance of L1, in Ω",
+        "Which part has failed?",
+        "How has it failed?"
+      ],
+      "slot_units": [
+        "V",
+        "V",
+        "Ω",
+        "Ω",
+        null,
+        null
+      ],
+      "slot_options": [
+        null,
+        null,
+        null,
+        null,
+        [
+          "F1 (fuse)",
+          "S1 (switch)",
+          "R1 (resistor)",
+          "L1 (lamp)",
+          "W1 (return wire)"
+        ],
+        [
+          "open",
+          "shorted",
+          "wrong value"
+        ]
+      ],
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way."
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "SEQUENTIAL",
+    "prompt": "On paper, draw a series circuit with a battery and two resistors of your own choosing, and write the healthy voltage across each. Then roll a die to pick a fault: 1 to 3 means the first resistor, 4 to 6 the second. Roll again: odd is open, even is shorted. Write the voltages it would cause. Do this for all four possible faults.",
+    "calibration_question": "Which of the possible faults would give the same voltages as another one, and what extra measurement would tell them apart?",
+    "accessible_equivalent": "Do the same exercise as a spoken or typed list: healthy voltages first, then the voltages for each of the four faults."
+  },
+  "drills": [
+    {
+      "id": "volta.ee.fault-finding.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 75,
+      "pass_threshold": {
+        "min_correct": 3,
+        "item_count": 3
+      },
+      "prompt": "A healthy series circuit has a 12 V supply and three parts. Consider each failure on its own.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "12"
+          ],
+          [
+            "0"
+          ],
+          [
+            "OL"
+          ]
+        ],
+        "slot_labels": [
+          "If the part goes open, the voltage across it becomes, in V",
+          "If the part shorts, the voltage across it becomes, in V",
+          "On ohms, power off, an open part reads"
+        ],
+        "slot_units": [
+          "V",
+          "V",
+          null
+        ],
+        "slot_options": [
+          null,
+          null,
+          [
+            "OL",
+            "near zero",
+            "its normal value"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+      "explanation": "An open part takes the full supply because no current flows elsewhere. A shorted part acts like wire, so nothing is across it."
+    },
+    {
+      "id": "volta.ee.fault-finding.d7.classify",
+      "type": "CLASSIFY",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 120,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 6
+      },
+      "prompt": "A 12 V supply feeds R1 and R2, equal resistors in series. Sort each set of readings by the fault that fits. Each line is a separate case with exactly one fault.",
+      "validation_payload": {
+        "accuracy_metric": "bucket_assignment",
+        "buckets": {
+          "R1 is open": [
+            "Power on: 12 V across R1. Power off: R1 reads OL",
+            "Power on: no current. Power off: R2 reads normal, R1 does not conduct at all"
+          ],
+          "R2 is shorted": [
+            "Power on: 12 V across R1. Power off: R1 reads normal",
+            "Power on: current is double the healthy value, and R2 has 0 V across it"
+          ],
+          "R1 has drifted high": [
+            "Power on: 9 V across R1 and 3 V across R2",
+            "Power on: a little current flows, but less than it should. Power off: R2 reads normal"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A keyboard-operated list that pairs each item with one category; scored the same way.",
+      "explanation": "The same 12 V across R1 fits two faults, and the power-off ohms reading decides. Uneven shares with some current still flowing point to a changed value."
+    },
+    {
+      "id": "volta.ee.fault-finding.d30.recall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 7
+      },
+      "prompt": "Without notes: describe how open, shorted and wrong-value parts each show up in a series circuit, and the routine you would follow to find one.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "open",
+          "shorted",
+          "supply",
+          "voltage",
+          "zero",
+          "resistance",
+          "predict"
+        ],
+        "keyword_synonyms": {
+          "open": [
+            "opened",
+            "break"
+          ],
+          "shorted": [
+            "short",
+            "shorts"
+          ],
+          "supply": [
+            "battery",
+            "full voltage",
+            "whole voltage"
+          ],
+          "voltage": [
+            "volts"
+          ],
+          "zero": [
+            "0 v",
+            "0",
+            "no voltage",
+            "nothing"
+          ],
+          "resistance": [
+            "ohms",
+            "ohm"
+          ],
+          "predict": [
+            "expect",
+            "expected",
+            "should be",
+            "should read",
+            "work out",
+            "calculate",
+            "predicted"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A spoken answer turned into text by the device; scored the same way.",
+      "explanation": "Predict first. An open part takes the full supply voltage, a shorted one has zero, a wrong value takes the wrong share. Compare with your readings, then confirm with resistance, power off."
+    }
+  ]
+}

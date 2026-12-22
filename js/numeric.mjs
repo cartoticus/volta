@@ -1,0 +1,60 @@
+/* Numeric answers, tidied before they reach the engine.
+   arc-core compares text, so against a key of "4.5" it would reject "4.50" and "4.5 V".
+   A slot that declares a unit has its answer converted to that unit and written in one
+   canonical form. The engine then does the comparison, unmodified. */
+
+const PREFIX = { '': 1, p: 1e-12, n: 1e-9, u: 1e-6, 'µ': 1e-6, 'μ': 1e-6, m: 1e-3, k: 1e3, K: 1e3, M: 1e6 };
+const FAMILY = {
+  V: /^(?:v|volts?)$/i,
+  A: /^(?:a|amps?|amperes?)$/i,
+  W: /^(?:w|watts?)$/i,
+  'Ω': /^(?:Ω|Ω|ohms?|r)$/i,
+  '%': /^(?:%|percent)$/i,
+};
+const WORDS = [[/^milli\s*/i, 'm'], [/^kilo\s*/i, 'k'], [/^mega\s*/i, 'M'], [/^meg\s*(?=o|Ω|Ω|$)/i, 'M'], [/^micro\s*/i, 'u']];
+
+/** arc-core looks for exact keywords. A learner who writes "battery" where the key says
+    "supply" is right, so each synonym found adds its keyword to the text being scored. */
+export function withSynonyms(text, synonyms = {}) {
+  const has = w => new RegExp(`(?<![\\p{L}\\p{N}])${w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\p{L}\\p{N}])`, 'iu').test(text);
+  return [text, ...Object.keys(synonyms).filter(k => synonyms[k].some(has))].join(' ');
+}
+
+export const canonical = n => String(Number(Number(n).toPrecision(6)));
+
+/** "mA" -> {scale: 0.001, family: "A"}; null when it is not a unit we know. */
+export function parseUnit(text) {
+  let t = String(text || '').trim();
+  for (const [re, sym] of WORDS) if (re.test(t)) { t = sym + t.replace(re, ''); break; }
+  for (const [family, re] of Object.entries(FAMILY)) if (re.test(t)) return { scale: 1, family };
+  const p = t[0], rest = t.slice(1).trim();
+  if (p in PREFIX) {
+    for (const [family, re] of Object.entries(FAMILY)) {
+      if (family === '%' || !re.test(rest)) continue;
+      // Phone keyboards capitalise. "MA" is milliamps in this course; "M" is mega only for ohms.
+      const sym = p === 'M' && family !== 'Ω' ? 'm' : p;
+      return { scale: PREFIX[sym], family };
+    }
+    // "4.7k" and "1M" with the ohms left off, as printed on parts and schematics
+    if (!rest && /[kKM]/.test(p)) return { scale: PREFIX[p], family: 'Ω' };
+  }
+  return null;
+}
+
+/**
+ * Returns {ok, text}. ok is false when the input holds no readable number, so the
+ * screen can ask again instead of spending an attempt. A number in the wrong kind of
+ * unit (volts for amps) is a real wrong answer and is passed through as typed.
+ */
+export function tidyNumber(input, unit) {
+  const raw = String(input ?? '').trim();
+  const m = raw.replace(/^[±+]\s*/, '').match(/^(-?(?:\d{1,3}(?:,\d{3})+|\d+)?(?:\.\d+)?)\s*(.*)$/);
+  if (!m || !/\d/.test(m[1])) return { ok: false, text: raw };
+  const value = Number(m[1].replace(/,/g, ''));
+  const tail = m[2].trim();
+  if (!tail) return { ok: true, text: canonical(value) };
+  const got = parseUnit(tail), want = parseUnit(unit);
+  if (!got) return { ok: false, text: raw };
+  if (!want || got.family !== want.family) return { ok: true, text: raw };
+  return { ok: true, text: canonical(value * got.scale / want.scale) };
+}

@@ -1,2 +1,39 @@
-# volta
-VOLTA: electrical engineering learning platform on the ARC engine
+# VOLTA
+
+A free course in electrical basics that asks you to prove each step. Live at **https://cartoticus.github.io/volta/**
+
+Eight beginner modules go from "what is voltage?" to finding a fault with a meter. It runs in the browser, works offline after one visit, needs no account and no kit, and keeps your progress on your own device.
+
+- **Learn:** short lessons, each ending in a gate you have to get right.
+- **Bench:** a simulated multimeter on a faulty circuit, an Ohm's law drill, and a resistor color decoder.
+- **Glossary:** 870 electrical and mechanical terms, always open.
+
+Hands-on work here stays at 24 V DC or below. Household wiring is an electrician's job. VOLTA is an independent study tool, not a license or a qualification.
+
+## How it works
+
+VOLTA runs on the ARC learning engine v4.3.0 (`arc-core.mjs`, the same file AEGIS uses, unmodified) with FSRS-6 spaced review (`js/fsrs6.mjs`). Reading earns no credit. Credit comes from passing a gate, waiting 24 hours, and then recalling the material at growing intervals.
+
+| Path | What it is |
+|---|---|
+| `modules/` | The eight modules, one JSON file each, and their index |
+| `data/glossary.json` | Glossary |
+| `js/` | App, engine adapter, circuit solver, tools |
+| `docs/` | Source registry and build reports |
+| `verification/` | Tests |
+
+## Run and test
+
+No build step. Serve the folder with any static server.
+
+```
+npm run test:unit                          # schema, ARC rules, live scoring, content
+npm run test:browser                       # real page: every module, phone widths, offline (needs Playwright)
+node verification/fault-injection.mjs      # breaks 16 things and expects a test to notice each one
+```
+
+When you release, change the version in `js/version.mjs`, `sw.js` and `package.json` together. `verification/version.mjs` checks that they match.
+
+## Sources
+
+Facts are cross-checked against the works in `docs/sources-registry.json`. The lessons are original writing.
