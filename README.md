@@ -8,7 +8,7 @@ Eight beginner modules go from "what is voltage?" to finding a fault with a mete
 - **Labs:** one for each lesson. Wire a circuit on screen, measure it, and get told when it is right. Each has optional steps for a 9 V battery and real parts. There is also a free-build board.
 - **Bench:** a simulated multimeter on a faulty circuit, an Ohm's law drill, and a resistor color decoder.
 - **OSHA and governance:** who sets the safety rules for electrical and mechanical work, with a source for each.
-- **Glossary:** 870 electrical and mechanical terms, always open.
+- **Glossary:** 932 electrical and mechanical terms, always open.
 
 Hands-on work here stays at 24 V DC or below. Labs above that may only be theory on the screen, with a voltage warning and no real-parts steps. Household wiring is an electrician's job. VOLTA is an independent study tool, not a license or a qualification.
 
@@ -33,7 +33,7 @@ No build step. Serve the folder with any static server.
 ```
 npm run test:unit                          # schema, ARC rules, live scoring, content
 npm run test:browser                       # real page: every module, phone widths, offline (needs Playwright)
-node verification/fault-injection.mjs      # breaks 26 things and expects a test to notice each one
+node verification/fault-injection.mjs      # breaks 27 things and expects a test to notice each one
 ```
 
 When you release, change the version in `js/version.mjs`, `sw.js` and `package.json` together. `verification/version.mjs` checks that they match.

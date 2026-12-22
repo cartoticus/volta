@@ -102,6 +102,10 @@ test('no view ever hides a lesson that a listed one needs, and the automotive gl
   for (const s of AUTOMOTIVE_TERMS) assert.ok(g[s], s);
   for (const t of AUTOMOTIVE_TOPICS) assert.ok(topics.has(t), t);
 });
+test('master electrician terms are all marked as theory', () => {
+  const terms = Object.entries(json('data/glossary.json')).filter(([, t]) => t.d === 'Master electrician theory');
+  assert.ok(terms.length >= 62); for (const [slug, t] of terms) assert.equal(t.theory, true, slug);
+});
 test('sources and figures resolve', () => {
   const known = new Set(json('docs/sources-registry.json').sources.map(s => s.id));
   for (const { m } of mods) {

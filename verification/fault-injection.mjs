@@ -28,6 +28,7 @@ const CASES = [
   ['capacitors never drain', 'js/lab-view.mjs', 'advance(board, dt / 5)', 'advance(board, 0)', B, 'prove it dead'],
   ['reading a lesson wipes the lab', 'js/app.mjs', "if ($('.lab', main)?.dataset.labOpen === labId) return;", '', B, 'light a lamp'],
   ['a lab over 24 V', 'js/labs.mjs', 'const V = 9;', 'const V = 48;', 'labs', 'no lab goes over'],
+  ['voltage warning missing', 'js/app.mjs', "g.theory ? DANGER", "false ? DANGER", B, 'dangerous-voltage'],
   ['review notice missing', 'js/app.mjs', '`${reviewNotice(m)}<div', '`<div', B, 'reviewed by AI only'],
   ['ohms allowed on a live circuit', 'js/circuit.mjs', "if (power) return { kind: 'live' };", '', U, 'healthy loop'],
   ['meter ignores polarity', 'js/circuit.mjs', 'return [0, ...G.map((row, i) => row[n] / row[i])];', 'return [0, ...G.map((row, i) => -row[n] / row[i])];', U, 'healthy loop'],

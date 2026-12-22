@@ -134,6 +134,8 @@ function labView() {
     onBack: () => show('bench'), onLesson: () => openReader(lab.module), onNext: id => show('labs/' + id) });
 }
 
+/* On every term that involves dangerous voltage. Theory only: never suggest trying it. */
+const DANGER = '<p class="danger"><b>Dangerous voltage. Study only.</b> Contact can kill. This is work for licensed electricians and other qualified workers, not a project to try. Hands-on practice in VOLTA stays at 24 V DC or below.</p>';
 async function glossaryView() {
   main.innerHTML = '<div class="view-head"><h1>Glossary</h1><p>Loading terms…</p></div>';
   try { glossary ||= Object.entries(await getJSON('./data/glossary.json')).map(([slug, g]) => ({ slug, ...g })).sort((a, b) => a.t.localeCompare(b.t)); }
@@ -154,7 +156,7 @@ async function glossaryView() {
     if (q) hits = hits.map(g => [rank(g), g]).filter(x => x[0] < 9).sort((a, b) => a[0] - b[0]).map(x => x[1]);
     const cap = 80;
     $('#gN').textContent = hits.length > cap ? `Showing ${cap} of ${hits.length}. Search or pick a topic to narrow it.` : plural(hits.length, 'term');
-    $('#gList').innerHTML = hits.slice(0, cap).map(g => `<article class="gl"><h3>${esc(g.t)}${g.sym ? ` <span class="sym">${esc(g.sym)}</span>` : ''}</h3>${g.aka?.length ? `<p class="small">Related: ${esc(g.aka.join(', '))}</p>` : ''}<p>${esc(g.def)}</p>${g.why ? `<p>${esc(g.why)}</p>` : ''}${g.ex ? `<p><i>${esc(g.ex)}</i></p>` : ''}</article>`).join('') || '<p>No match. Try a shorter word.</p>';
+    $('#gList').innerHTML = hits.slice(0, cap).map(g => `<article class="gl"><h3>${esc(g.t)}${g.sym ? ` <span class="sym">${esc(g.sym)}</span>` : ''}</h3>${g.theory ? DANGER : ''}${g.aka?.length ? `<p class="small">Related: ${esc(g.aka.join(', '))}</p>` : ''}<p>${esc(g.def)}</p>${g.why ? `<p>${esc(g.why)}</p>` : ''}${g.ex ? `<p><i>${esc(g.ex)}</i></p>` : ''}</article>`).join('') || '<p>No match. Try a shorter word.</p>';
   };
   $('#gQ').oninput = draw; $('#gD').onchange = draw; $('#gF').onchange = draw; draw();
 }

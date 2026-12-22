@@ -329,6 +329,17 @@ test('completion percentages: reading and opening earn nothing, proof does, and 
   for (const [name, n] of Object.entries(want)) assert.equal(await pct(name), n, name);
   await page.context().close();
 });
+test('every dangerous-voltage term carries the warning, at phone width too, and safe terms do not', async () => {
+  const g = Object.values(JSON.parse(readFileSync(join(ROOT, 'data/glossary.json')))), page = await openPage({ width: 300 });
+  await page.click('[data-view=glossary]'); await page.waitForSelector('.gl');
+  const topic = 'Master electrician theory', count = g.filter(t => t.d === topic).length;
+  await page.selectOption('#gD', topic);
+  assert.equal(await page.locator('.gl').count(), count); assert.equal(await page.locator('.gl .danger').count(), count);
+  assert.match(await page.locator('.danger').first().textContent(), /Study only.*24 V DC or below/s);
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth), false);
+  await page.selectOption('#gD', 'Electricity basics'); assert.equal(await page.locator('.gl .danger').count(), g.filter(t => t.d === 'Electricity basics' && t.theory).length);
+  await page.context().close();
+});
 test('OSHA and governance: both fields load, warn, and link every rule to a source', async () => {
   const data = JSON.parse(readFileSync(join(ROOT, 'data/governance.json'))), page = await openPage();
   await page.click('[data-view=modules]'); await page.click('#toRules');
