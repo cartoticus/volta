@@ -1,13 +1,13 @@
 {
   "name": "volta",
-  "version": "0.2.2",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
   "description": "VOLTA: electrical engineering learning platform on the ARC engine. Static PWA, no build step.",
   "scripts": {
     "serve": "python3 -m http.server 8080",
     "test": "npm run test:unit && npm run test:browser",
-    "test:unit": "node verification/version.mjs && node verification/fsrs-oracle.mjs && node verification/arc-module-probe.mjs --expect-root volta.ee.basics --policy REVIEW && node --test verification/unit.test.mjs",
+    "test:unit": "node verification/version.mjs && node verification/fsrs-oracle.mjs && node verification/arc-module-probe.mjs --expect-root volta.ee.basics --policy REVIEW && node --test verification/unit.test.mjs verification/labs.test.mjs",
     "test:browser": "node --test verification/browser.test.mjs"
   },
   "devDependencies": { "playwright": "^1.47.0" }

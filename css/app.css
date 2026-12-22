@@ -156,6 +156,18 @@ textarea{min-height:170px;resize:vertical}
 .filters{display:grid;gap:10px;margin-bottom:12px} @media(min-width:620px){.filters{grid-template-columns:2fr 1fr 1fr}}
 .log{width:100%;border-collapse:collapse;font-size:15px} .log th,.log td{text-align:left;padding:10px 8px 10px 0;border-bottom:1px solid var(--line-2);vertical-align:top} .log th{color:var(--muted);font-weight:500}
 .section{margin-bottom:36px} .section h2{font-size:20px;margin-bottom:10px} .section p{max-width:65ch}
+/* labs */
+.labs{max-width:none} .lab .view-head{margin:18px 0 16px}
+.lab-grid{display:grid;gap:18px;align-items:start} .lab-grid>*{min-width:0} @media(min-width:900px){.lab-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:32px}.lab-step{position:sticky;top:120px}}
+.lab-step .phase{margin-bottom:4px} .lab-step .ask{margin-bottom:14px} .lab-step form{margin-bottom:14px} .lab-ok{color:var(--mask);margin-bottom:10px} .lab-step .note p{margin:8px 0 0}
+.lab-say{min-height:24px;margin:8px 0;color:var(--text)} .lab-say .btn{margin-left:8px}
+.lab-tools{margin-top:4px} .lab-tools button{font-size:14.5px;padding:8px 4px} .lab-model{margin:16px 0 0}
+.lab-step .choice{width:auto;display:inline-block;margin:0 8px 10px 0} .lab-label{pointer-events:none} .lab-label text{paint-order:stroke;stroke:var(--board-2);stroke-width:4px;stroke-linejoin:round}
+.lab-wire{cursor:pointer} .lab-wire path{fill:none;stroke-width:3.5;stroke-linecap:round} .lab-wire .lab-hit{stroke:transparent;stroke-width:20}
+.tp.from .ring{fill:var(--copper);stroke:var(--text)} svg .probe-tag{font-size:12px;font-weight:700;paint-order:stroke;stroke:var(--board-2);stroke-width:4px}
+.lab-more{border-top:1px solid var(--line-2);margin-top:12px} .lab summary{padding:11px 0;min-height:44px;cursor:pointer;font-weight:600} .lab-more ul{list-style:none;margin:0;padding:0}
+.lab-more li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 0;font-size:15px} .lab-more li span{min-width:0}
+.lab-real{border:1px solid var(--line);border-radius:9px;padding:2px 16px;margin:24px 0} .lab-real .note p{margin:0 0 8px}
 footer{border-top:1px solid var(--line-2);padding:22px 0 40px;font-size:14px;color:var(--muted)}
 #toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--text);color:var(--board);padding:12px 18px;border-radius:9px;font-weight:500;z-index:60;max-width:calc(100vw - 32px);width:max-content}
 @media(prefers-reduced-motion:no-preference){.bar i{transition:width .4s ease}.lamp-glow{transition:opacity .15s}}

@@ -21,7 +21,7 @@ export const SYMBOL = {
 };
 const put = (name, x, y, deg = 0) => turn(x, y, deg, SYMBOL[name]);
 
-const BAND = { black: '#1b1b1b', brown: '#7b4a26', red: '#d63a35', orange: '#f0852d', yellow: '#f3cf3a', green: '#3f9d55', blue: '#3b6fd1', violet: '#8c56c9', gray: '#8f9499', white: '#f6f6f2', gold: '#c9a13b', silver: '#c3c8cc' };
+export const BAND = { black: '#1b1b1b', brown: '#7b4a26', red: '#d63a35', orange: '#f0852d', yellow: '#f3cf3a', green: '#3f9d55', blue: '#3b6fd1', violet: '#8c56c9', gray: '#8f9499', white: '#f6f6f2', gold: '#c9a13b', silver: '#c3c8cc' };
 /** One resistor with its bands, plus the band names as text so color is never the only cue. */
 export function bandSVG(colors, label = '') {
   const x5 = [56, 80, 104, 128, 164], x4 = [60, 88, 116, 160];

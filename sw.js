@@ -6,9 +6,9 @@
      - this worker only ever deletes caches whose name starts with "volta-";
      - AEGIS deletes every cache but its own when it updates, so the page asks this worker
        to refill the cache on each online visit ("ensure" below). */
-const CACHE = 'volta-v0.2.2';
+const CACHE = 'volta-v0.3.0';
 const SHELL = ['./', './css/app.css', './js/app.mjs', './js/arc.mjs', './js/tools.mjs', './js/bench.mjs', './js/ui.mjs',
-  './js/fsrs6.mjs', './js/numeric.mjs', './js/circuit.mjs', './js/figures.mjs', './js/version.mjs', './js/focus.mjs', './arc-core.mjs',
+  './js/fsrs6.mjs', './js/numeric.mjs', './js/circuit.mjs', './js/board.mjs', './js/labs.mjs', './js/lab-view.mjs', './js/figures.mjs', './js/version.mjs', './js/focus.mjs', './arc-core.mjs',
   './modules/index.json', './data/glossary.json', './data/governance.json', './docs/sources-registry.json', './manifest.webmanifest', './icons/icon.svg'];
 
 async function fill() {

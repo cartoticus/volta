@@ -163,6 +163,76 @@ test('Ohm\'s law drill and decoder respond', async () => {
   assert.deepEqual(page.errors, []); await page.context().close();
 });
 
+/* ---- labs: worked through the real controls ---- */
+const openLab = async (page, id) => { await page.click('[data-view=bench]'); await page.click(`.labs [data-lab="${id}"]`); await page.waitForSelector('.lab'); };
+const tapT = (page, t) => page.click(`[data-t="${t}"] .hit`);
+const wireUp = async (page, ...list) => { await page.click('[data-tool=wire]'); for (const w of list) for (const t of w.split(' ')) await tapT(page, t); };
+const probes = async (page, mode, red, black) => { await page.click(`.bench [data-mode=${mode}]`); await page.click('[data-tool=red]'); await tapT(page, red); await page.click('[data-tool=black]'); await tapT(page, black); };
+const unwire = async (page, name) => { const d = page.locator('.lab-more').nth(1); if (!await d.evaluate(e => e.open)) await d.locator('summary').click(); await d.locator('li', { hasText: name }).getByRole('button').click(); };
+const lcdOf = page => page.locator('#labLcd').textContent();
+const stepNow = page => page.locator('#labStep .phase').textContent();
+
+test('lab: light a lamp from start to finish, and the finish is remembered as practice only', async () => {
+  const page = await openPage(); await openLab(page, 'light-a-lamp');
+  assert.match(await page.locator('.ai-notice').textContent(), /AI only/); assert.ok(await page.locator('.sources a').count() >= 2);
+  await wireUp(page, 'BAT1.a S1.a', 'S1.b L1.a', 'L1.b BAT1.b'); assert.match(await stepNow(page), /1 of 4/, 'wired but not switched on');
+  await page.click('#labSwitch'); assert.match(await stepNow(page), /2 of 4/); await page.click('[data-tool=red]'); assert.ok(Number(await page.locator('[data-glow=L1]').getAttribute('opacity')) > 0.5);
+  await probes(page, 'volts', 'L1.a', 'L1.b'); assert.match(await lcdOf(page), /9\.00 V|8\.99 V/);
+  await page.click('#labSwitch'); await probes(page, 'volts', 'S1.a', 'S1.b');
+  await page.click('[data-o="9 V"]'); assert.match(await page.locator('#labOut').textContent(), /Not that one/);
+  await page.click('#labLesson'); await page.waitForSelector('.sheet'); await page.keyboard.press('Escape');
+  assert.equal(await page.locator('.lab-wire').count(), 3, 'reading the lesson keeps the board'); assert.match(await stepNow(page), /4 of 4/);
+  await page.click('[data-o="0 V"]'); assert.match(await page.locator('#labStep').textContent(), /Lab complete/);
+  assert.deepEqual((await saved(page)).fsm, {}, 'no module credit');
+  await page.click('#labNext'); assert.match(await page.locator('h1').textContent(), /Prove it dead/); assert.match(page.url(), /#labs\/prove-it-dead/);
+  await page.click('#labBack'); assert.match(await page.locator('.labs .mod').first().textContent(), /Practiced/);
+  await page.click('[data-view=progress]'); await page.click('#reset'); await page.click('#reset'); await page.click('[data-view=bench]');
+  assert.doesNotMatch(await page.locator('.labs').textContent(), /Practiced/); assert.deepEqual(page.errors, []); await page.context().close();
+});
+test('lab: prove it dead, with a capacitor that drains in real time', async () => {
+  const page = await openPage(); await openLab(page, 'prove-it-dead');
+  await probes(page, 'volts', 'BAT1.a', 'BAT1.b'); await page.click('#labSwitch'); await unwire(page, 'BAT1 plus to S1 left'); assert.match(await stepNow(page), /3 of 5/);
+  await probes(page, 'volts', 'C1.a', 'C1.b'); const v = async () => parseFloat((await lcdOf(page)).match(/(-?[\d.]+) V$/)[1]), first = await v(); assert.ok(first > 3, `still charged: ${first}`);
+  await page.click('.bench [data-mode=ohms]'); assert.match(await lcdOf(page), /POWER ON/); await page.click('.bench [data-mode=volts]');
+  await page.clock.runFor(3000); assert.ok(await v() < first); assert.match(await stepNow(page), /3 of 5/);
+  await page.clock.runFor(20000); assert.match(await stepNow(page), /4 of 5/);
+  await probes(page, 'volts', 'BAT1.a', 'BAT1.b'); await probes(page, 'ohms', 'R1.a', 'R1.b'); assert.match(await page.locator('#labStep').textContent(), /Lab complete/);
+  assert.deepEqual(page.errors, []); await page.context().close();
+});
+test('lab: mistakes have consequences you can undo', async () => {
+  const page = await openPage(); await openLab(page, 'light-an-led');
+  await page.fill('#labStep input', 'lots'); await page.click('#labStep form button'); assert.match(await page.locator('#labOut').textContent(), /Type a number/);
+  await page.fill('#labStep input', '100'); await page.click('#labStep form button'); assert.match(await page.locator('#labOut').textContent(), /Not quite/);
+  await page.click('#labStep form button'); assert.match(await page.locator('#labOut').textContent(), /467/, 'the second miss shows the working');
+  await page.fill('#labStep input', '0.467k'); await page.click('#labStep form button'); assert.match(await stepNow(page), /2 of 5/);
+  await wireUp(page, 'BAT1.a S1.a', 'S1.b R1.a', 'R1.b D1.a', 'D1.b BAT1.b'); await page.click('#labSwitch');
+  assert.match(await page.locator('#labSay').textContent(), /burned out/);
+  await page.click('[data-swap=D1]'); assert.match(await page.locator('#labSay').textContent(), /Open the switch/);
+  await page.click('#labSwitch'); await page.click('[data-swap=D1]'); assert.equal(await page.locator('[data-swap=D1]').count(), 0);
+  await wireUp(page, 'BAT1.a BAT1.b'); assert.match(await page.locator('#labSay').textContent(), /Short circuit/);
+  await wireUp(page, 'BAT1.b BAT1.a'); assert.equal(await page.locator('.lab-wire').count(), 4, 'the same two terminals again removes the wire');
+  await page.getByRole('button', { name: 'Undo' }).click(); assert.equal(await page.locator('.lab-wire').count(), 5); await unwire(page, 'BAT1 plus to BAT1 minus');
+  await page.click('#labTrip'); await probes(page, 'amps', 'BAT1.a', 'BAT1.b'); assert.match(await lcdOf(page), /FUSE/);
+  await page.click('#labClear'); await page.click('#labFuse'); assert.match(await lcdOf(page), /- - -/); assert.deepEqual(page.errors, []); await page.context().close();
+});
+test('lab: a circuit can be wired and measured with the keyboard alone', async () => {
+  const page = await openPage(); await openLab(page, 'light-a-lamp');
+  const key = async (sel, k = 'Enter') => { await page.locator(sel).focus(); await page.keyboard.press(k); };
+  for (const t of ['BAT1.a', 'S1.a', 'S1.b', 'L1.a', 'L1.b', 'BAT1.b']) await key(`[data-t="${t}"]`, t.endsWith('a') ? 'Enter' : ' ');
+  assert.equal(await page.evaluate(() => document.activeElement.dataset.t), 'BAT1.b', 'focus stays where the learner is');
+  assert.match(await page.locator('[data-t="S1.a"]').getAttribute('aria-label'), /S1 left, wired to BAT1 plus/);
+  await key('#labSwitch'); await key('[data-tool=red]'); await key('[data-t="L1.a"]'); await key('[data-t="L1.b"]');
+  assert.match(await stepNow(page), /3 of 4/); await page.clock.runFor(1000); assert.match(await page.locator('#live').textContent(), /V\. L1 is lit/); await page.context().close();
+});
+test('labs follow the field switch, open from their lesson, and a bad address falls back to the bench', async () => {
+  const page = await openPage(); await page.click('[data-view=bench]'); const all = await page.locator('.labs .mod').count(); assert.equal(all, mods.length + 1);
+  await page.click('[data-focus=automotive]'); assert.equal(await page.locator('.labs [data-lab=odd-one-out]').count(), 0); assert.equal(await page.locator('.labs .mod').count(), all - 1);
+  await page.click('[data-focus=all]'); await page.click('[data-view=modules]'); assert.equal(await page.locator('[data-lab]').count(), mods.length);
+  await page.click('[data-lab=odd-one-out]'); assert.match(await page.locator('h1').textContent(), /resistor that lies/);
+  await page.reload(); await page.waitForSelector('.lab'); await page.evaluate(() => { location.hash = 'labs/nothing'; }); await page.waitForSelector('.labs');
+  assert.deepEqual(page.errors, []); await page.context().close();
+});
+
 for (const width of [300, 320, 360, 390, 1280]) test(`layout holds at ${width}px`, async () => {
   const all = {}; for (const m of mods) all[m.id] = 'PHASE_2_GATE';
   const page = await openPage({ width, state: phases(all) }), bad = [];
@@ -178,6 +248,8 @@ for (const width of [300, 320, 360, 390, 1280]) test(`layout holds at ${width}px
   await page.click('[data-focus=mechanical]'); await check('mechanical'); await page.click('[data-focus=all]');
   for (const v of ['home', 'modules', 'bench', 'glossary', 'progress']) { await page.click(`[data-view=${v}]`); if (v === 'glossary') await page.waitForSelector('.gl'); await check(v); }
   for (const m of mods) { await openMod(page, m.id); await check(m.id + ' gate'); await page.click('#closeSheet'); }
+  const labs = await page.click('[data-view=bench]').then(() => page.locator('.labs [data-lab]').evaluateAll(b => b.map(x => x.dataset.lab)));
+  for (const id of labs) { await openLab(page, id); await page.evaluate(() => document.querySelectorAll('details').forEach(d => { d.open = true; })); if (id !== 'free-build') await page.click('#labHint'); await check('lab ' + id); }
   await page.click('[data-view=modules]'); await page.click('#toRules');
   for (const f of ['electrical', 'mechanical']) { await page.click(`[data-field=${f}]`); await check('rules ' + f); }
   await page.click('[data-view=modules]');
@@ -188,7 +260,7 @@ for (const width of [300, 320, 360, 390, 1280]) test(`layout holds at ${width}px
 test('offline: works after one visit, survives another app clearing the cache, and leaves other caches alone', async () => {
   const page = await openPage({ sw: 'allow', otherCache: 'aegis-v1.8.0' }), ctx = page.context();
   const keys = () => page.evaluate(async () => { const o = {}; for (const k of await caches.keys()) o[k] = (await (await caches.open(k)).keys()).length; return o; });
-  const full = async () => { for (let i = 0; i < 50; i++) { const k = await keys(); const n = k[Object.keys(k).find(x => x.startsWith('volta-'))] || 0; if (n >= 20 + mods.length) return true; await new Promise(r => setTimeout(r, 100)); } return false; };
+  const full = async () => { for (let i = 0; i < 50; i++) { const k = await keys(); const n = k[Object.keys(k).find(x => x.startsWith('volta-'))] || 0; if (n >= 23 + mods.length) return true; await new Promise(r => setTimeout(r, 100)); } return false; };
   await page.evaluate(() => navigator.serviceWorker.ready); assert.ok(await full(), 'first visit fills the cache');
   await page.waitForFunction(() => navigator.serviceWorker.controller?.state === 'activated');
   await page.evaluate(async () => { for (const k of await caches.keys()) if (k.startsWith('volta-')) await caches.delete(k); });   // what an AEGIS update does

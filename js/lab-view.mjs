@@ -1,0 +1,220 @@
+/* The lab screen: a board the learner wires by tapping terminals, a meter, and one step at a
+   time. The simulation is in board.mjs and the labs themselves in labs.mjs. */
+import { $, $$, esc, announce, toast } from './ui.mjs';
+import { SYMBOL, BAND } from './figures.mjs';
+import { formatOhms } from './circuit.mjs';
+import { tidyNumber } from './numeric.mjs';
+import { bumpStreak } from './arc.mjs';
+import { REAL_CARE, context } from './labs.mjs';
+import { NAME, advance, findWire, glow, hot, partOf, replacePart, stress, terminalName, terminals } from './board.mjs';
+
+/* ---- which labs have been done; practice only, never credit ---- */
+const KEY = 'volta.labs.v1';
+let memory = {};
+export const labsDone = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return memory; } };
+const store = d => { memory = d; try { localStorage.setItem(KEY, JSON.stringify(d)); } catch { /* kept in memory for this visit */ } };
+export const resetLabs = () => store({});
+
+const X = [95, 265], ROW = 88, WIRE = ['#6fd3a4', '#f3cf3a', '#7fb2ff', '#e58cd8', '#e8935a', '#c3c8cc'];
+const DIAL = { volts: 'Volts', amps: 'mA', ohms: 'Ohms' };
+
+export function labCards(labs) {
+  const done = labsDone();
+  return labs.map(l => `<article class="mod"><div><h3>${esc(l.title)}</h3><p>${esc(l.goal)}</p><p class="st${done[l.id] ? '' : ' wait'}">${done[l.id] ? 'Practiced. Values change each time.' : l.time ? `About ${l.time} minutes` : 'No time limit, no steps'}</p></div>
+    <button class="btn${done[l.id] ? ' quiet' : ''}" data-lab="${esc(l.id)}">${l.steps.length ? (done[l.id] ? 'Practice again' : 'Start lab') : 'Open board'}<span class="sr">: ${esc(l.title)}</span></button></article>`).join('');
+}
+
+/** opts: {lessonTitle, sources (html), next (lab), onBack, onLesson, onNext(id)} */
+export function mountLab(root, lab, opts) {
+  const board = lab.setup(Math.random), measured = new Set(), modes = lab.modes || ['volts', 'amps', 'ohms'];
+  const at = Object.fromEntries(board.parts.map((p, i) => [p.id, [X[i % 2], 46 + Math.floor(i / 2) * ROW]]));
+  const height = 46 + Math.floor((board.parts.length - 1) / 2) * ROW + 44;
+  const free = !lab.steps.length, hasCap = board.parts.some(p => p.type === 'capacitor'), hasSwitch = board.parts.some(p => p.type === 'switch');
+  let tool = board.wires.length || !hasSwitch ? 'red' : 'wire', from = null, step = 0, misses = 0, undo = null, ctx, spoken = '', speakTimer;
+  board.meter.mode = modes[0];
+
+  root.innerHTML = `<div class="lab" data-lab-open="${esc(lab.id)}">
+    <button class="btn quiet" id="labBack">All labs</button>
+    <div class="view-head"><h1>${esc(lab.title)}</h1><p>${esc(lab.goal)}</p></div>
+    <div class="note ai-notice"><b>Reviewed by AI only.</b> No qualified person has checked this lab, so it may contain mistakes.${free ? '' : ' Its sources are listed at the end.'}</div>
+    <div class="lab-grid">
+      <section id="labStep" class="lab-step" aria-label="Current step"${free ? ' hidden' : ''}></section>
+      <section class="bench" aria-label="Lab board">
+        <div class="lcd" id="labLcd"></div>
+        <svg class="bench-svg" id="labSvg" viewBox="0 0 360 ${height}" role="group" aria-label="Parts and terminals"></svg>
+        <p class="small lab-say" id="labSay" role="status"></p>
+        <div class="seg lab-tools" role="group" aria-label="What a tap does"><button type="button" data-tool="wire">Wire</button><button type="button" data-tool="red">Red probe</button><button type="button" data-tool="black">Black probe</button></div>
+        <div class="bench-ctl">
+          <div class="seg" role="group" aria-label="Meter dial">${modes.map(m => `<button type="button" data-mode="${m}">${DIAL[m]}</button>`).join('')}</div>
+          ${hasSwitch ? '<button type="button" class="btn quiet" id="labSwitch"></button>' : ''}
+          <button type="button" class="btn quiet" id="labClear">Clear probes</button>
+        </div>
+        <div class="row" id="labFix"></div>
+        <details class="lab-more"><summary>Parts</summary><ul id="labParts"></ul></details>
+        <details class="lab-more"><summary>Wires (<span id="labCount"></span>)</summary><ul id="labWires"></ul></details>
+      </section>
+    </div>
+    <div class="row"><button class="btn quiet" id="labAgain">${free ? 'Clear the board' : 'Start over with new values'}</button>${opts.lessonTitle ? `<button class="btn quiet" id="labLesson">Read the lesson: ${esc(opts.lessonTitle)}</button>` : ''}</div>
+    <p class="small muted lab-model">The board is a simplified model. Real parts vary, and a real lamp changes resistance as it heats up.</p>
+    ${free ? '' : `<details class="lab-real"><summary>Do it with real parts (optional)</summary>
+      <div class="note bad"><h3>Before you start</h3><p>${esc(REAL_CARE)}</p><p>${esc(lab.real.note)}</p><p><b>Only AI has reviewed these steps.</b> If you are unsure about any of them, stay with the simulation or ask a qualified person.</p></div>
+      <div class="read"><h3>What you need</h3><ul>${lab.real.need.map(x => `<li>${esc(x)}</li>`).join('')}</ul><h3>What to do</h3><ol>${lab.real.steps.map(x => `<li>${esc(x)}</li>`).join('')}</ol></div></details>
+      <div class="read sources"><h3>Sources</h3><p class="small muted">These cover the ideas in this lab. The lab steps and part values are VOLTA's own.</p>${opts.sources}</div>`}
+  </div>`;
+  const say = text => { $('#labSay', root).textContent = text; };
+
+  /* ---- drawing ---- */
+  const spot = t => { const [id, side] = t.split('.'), [x, y] = at[id]; return [x + (side === 'a' ? -48 : 48), y]; };
+  const wirePath = w => {
+    const [x1, y1] = spot(w.a), [x2, y2] = spot(w.b), d = Math.hypot(x2 - x1, y2 - y1), sag = 14 + d * 0.16;
+    if (x1 === x2) {                     // same column: bow aside, or it would seem to touch the terminals between
+      const left = x1 < X[0] || (x1 > 180 && x1 < X[1]), out = (left ? -1 : 1) * (12 + d * 0.12);
+      return `M${x1} ${y1}C${x1 + out} ${y1 + (y2 - y1) * 0.25} ${x1 + out} ${y2 - (y2 - y1) * 0.25} ${x2} ${y2}`;
+    }
+    return `M${x1} ${y1}C${x1 + (x2 - x1) * 0.2} ${y1 + sag} ${x1 + (x2 - x1) * 0.8} ${y2 + sag} ${x2} ${y2}`;
+  };
+  const value = p => ({ battery: `${p.volts} V`, resistor: p.bands ? 'see bands' : p.hidden ? '? Ω' : formatOhms(p.ohms || 0), lamp: `${p.ohms} Ω`, led: 'LED', fuse: '250 mA fuse', capacitor: '1000 µF', switch: board.closed ? 'closed' : 'open' }[p.type]);
+  const body = p => {
+    if (p.bands) return `<path class="w" d="M-30 0H30"/><rect class="body" x="-27" y="-11" width="54" height="22" rx="7"/>${p.bands.map((c, i) => `<rect x="${[-20, -9, 2, 16][i]}" y="-11" width="6" height="22" fill="${BAND[c]}"/>`).join('')}`;
+    return SYMBOL[p.type === 'switch' ? (board.closed ? 'switchClosed' : 'switchOpen') : p.type];
+  };
+  function paint() {
+    const focus = document.activeElement?.dataset?.t, m = board.meter;
+    $('#labSvg', root).innerHTML = board.parts.map(p => {
+      const [x, y] = at[p.id];
+      return `<g transform="translate(${x} ${y})">${/lamp|led/.test(p.type) ? `<circle class="lamp-glow" data-glow="${p.id}" r="25" opacity="0"/>` : ''}<path class="w" d="M-48 0H-30M30 0H48"/>${body(p)}
+        ${p.damaged ? '<path class="bad" d="M-12 -12L12 12M12 -12L-12 12"/>' : ''}
+        ${p.type === 'battery' ? '<text x="-24" y="-9" text-anchor="middle">+</text><text x="24" y="-9" text-anchor="middle">−</text>' : p.type === 'capacitor' ? '<text x="-16" y="-9" text-anchor="middle">+</text>' : ''}
+        </g>`;
+    }).join('')
+      + board.wires.map((w, i) => `<g class="lab-wire" data-w="${i}"><path class="lab-hit" d="${wirePath(w)}"/><path d="${wirePath(w)}" stroke="${WIRE[i % WIRE.length]}"/></g>`).join('')
+      + board.parts.map(p => `<g class="lab-label" transform="translate(${at[p.id].join(' ')})"><text y="-22" text-anchor="middle" class="tag">${esc(p.id)}</text><text y="29" text-anchor="middle" class="small">${esc(value(p))}</text></g>`).join('')
+      + board.parts.flatMap(terminals).map(t => {
+        const [x, y] = spot(t), red = m.red === t, black = m.black === t, joined = board.wires.filter(w => w.a === t || w.b === t).map(w => terminalName(board, w.a === t ? w.b : w.a));
+        const label = `${terminalName(board, t)}${joined.length ? `, wired to ${joined.join(' and ')}` : ', no wire'}${red ? ', red probe here' : ''}${black ? ', black probe here' : ''}${from === t ? ', wire started here' : ''}`;
+        return `<g class="tp${red ? ' red' : ''}${black ? ' black' : ''}${from === t ? ' from' : ''}" data-t="${t}" role="button" tabindex="0" aria-label="${esc(label)}"><circle class="hit" cx="${x}" cy="${y}" r="25"/><circle class="ring" cx="${x}" cy="${y}" r="8.5"/>${red || black ? `<text class="probe-tag" x="${x}" y="${y - 14}" text-anchor="middle">${red ? 'red' : ''}${red && black ? '/' : ''}${black ? 'black' : ''}</text>` : ''}</g>`;
+      }).join('');
+    $$('[data-t]', root).forEach(g => {
+      g.onclick = () => tap(g.dataset.t);
+      g.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tap(g.dataset.t); } };
+    });
+    $$('[data-w]', root).forEach(g => { g.onclick = () => { if (tool === 'wire') cut(+g.dataset.w); }; });
+    if (focus) $(`[data-t="${focus}"]`, root)?.focus({ preventScroll: true });
+    $$('[data-tool]', root).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.tool === tool)));
+    $$('[data-mode]', root).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === m.mode)));
+    if (hasSwitch) $('#labSwitch', root).textContent = board.closed ? 'Open switch' : 'Close switch';
+
+    const swaps = board.parts.filter(p => p.damaged || (lab.repair && step > 0 && p.type !== 'battery'));
+    $('#labFix', root).innerHTML = `${board.tripped ? '<button class="btn" id="labTrip">Reset the battery pack</button>' : ''}${m.blown ? '<button class="btn" id="labFuse">Replace the meter fuse</button>' : ''}${swaps.filter(p => p.damaged).map(p => `<button class="btn" data-swap="${p.id}">Replace ${p.id}</button>`).join('')}`;
+    $('#labParts', root).innerHTML = board.parts.map(p => `<li><span><b>${esc(p.id)}</b>, ${NAME[p.type]}${p.type === 'led' ? '' : `, ${p.bands ? `bands ${esc(p.bands.join(', '))}` : esc(value(p))}`}</span>${swaps.includes(p) && !p.damaged ? `<button class="btn quiet" data-swap="${p.id}">Replace<span class="sr"> ${p.id}</span></button>` : ''}</li>`).join('');
+    $('#labCount', root).textContent = board.wires.length;
+    $('#labWires', root).innerHTML = board.wires.map((w, i) => `<li><span>${esc(terminalName(board, w.a))} to ${esc(terminalName(board, w.b))}</span><button class="btn quiet" data-cut="${i}">Remove<span class="sr"> wire ${esc(terminalName(board, w.a))} to ${esc(terminalName(board, w.b))}</span></button></li>`).join('') || '<li>No wires yet.</li>';
+    $$('[data-cut]', root).forEach(b => { b.onclick = () => { cut(+b.dataset.cut); $('.lab-more:last-of-type summary', root).focus(); }; });
+    $$('[data-swap]', root).forEach(b => { b.onclick = () => swap(b.dataset.swap); });
+    const trip = $('#labTrip', root), fuse = $('#labFuse', root);
+    if (trip) trip.onclick = () => { board.tripped = false; say('Battery pack reset.'); change(); };
+    if (fuse) fuse.onclick = () => { m.blown = false; say('New fuse in the meter.'); change(); };
+    readout();
+  }
+  function readout() {
+    const { view } = ctx, m = board.meter, r = view.meter, unit = { volts: 'V', amps: 'mA', ohms: 'Ω' }[m.mode];
+    const big = { none: '- - -', live: 'POWER ON', open: 'OL', blown: 'FUSE' }[r.kind] ?? `${r.value.toFixed(m.mode === 'ohms' ? 1 : 2)} ${unit}`;
+    const why = { none: 'Place both probes', live: 'There is voltage here. Make it dead before using ohms.', blown: 'The meter fuse has blown' }[r.kind] ?? `${DIAL[m.mode]}: red on ${terminalName(board, m.red)}, black on ${terminalName(board, m.black)}`;
+    const html = `<small>${esc(why)}</small>${esc(big)}`, lcd = $('#labLcd', root);
+    if (lcd.innerHTML !== html) lcd.innerHTML = html;
+    $$('[data-glow]', root).forEach(g => g.setAttribute('opacity', String(Math.min(0.85, glow(board, view, g.dataset.glow) * 0.6))));
+    const lit = board.parts.filter(p => /lamp|led/.test(p.type)).map(p => { const g = glow(board, view, p.id); return `${p.id} is ${g < 0.02 ? 'dark' : g < 0.6 ? 'dim' : 'lit'}.`; }).join(' ');
+    const text = `${r.kind === 'none' ? '' : `Meter: ${big}.`} ${lit}`.trim();
+    if (text !== spoken) { spoken = text; clearTimeout(speakTimer); speakTimer = setTimeout(() => announce(spoken), 700); }   // once it settles
+  }
+
+  /* ---- actions ---- */
+  function change() {
+    const said = stress(board);
+    if (said.length) say(said.join(' '));
+    ctx = context(board, measured);
+    if (!said.length) { const h = hot(board, ctx.view)[0]; if (h) say(`${h.id} is running at ${h.watts.toFixed(2)} W. Common small resistors are rated for 0.25 W, so a real one would overheat.`); }
+    paint(); check();
+  }
+  function tap(t) {
+    say('');
+    if (tool !== 'wire') { board.meter[tool] = t; if (tool === 'red' && !board.meter.black) tool = 'black'; change(); return; }
+    if (!from) { from = t; say(`Wire started at ${terminalName(board, t)}. Tap where it should end.`); paint(); return; }
+    if (from === t) { from = null; say('Wire cancelled.'); paint(); return; }
+    const a = from, i = findWire(board, a, t); from = null;
+    if (i >= 0) { cut(i); return; }
+    board.wires.push({ a, b: t }); say(`Wired ${terminalName(board, a)} to ${terminalName(board, t)}.`); change();
+  }
+  function cut(i) {
+    const [w] = board.wires.splice(i, 1); from = null; undo = w;
+    change();
+    say(`Removed the wire from ${terminalName(board, w.a)} to ${terminalName(board, w.b)}. `);
+    const b = document.createElement('button'); b.className = 'btn quiet'; b.textContent = 'Undo';
+    b.onclick = () => { if (undo && findWire(board, undo.a, undo.b) < 0) board.wires.push(undo); undo = null; say('Wire put back.'); change(); };
+    $('#labSay', root).append(b);
+  }
+  function swap(id) {
+    if (board.closed) { say('Open the switch before you replace a part.'); return; }
+    replacePart(board, id); say(`New ${NAME[partOf(board, id).type]} fitted at ${id}.`); change();
+  }
+  $$('[data-tool]', root).forEach(b => { b.onclick = () => { tool = b.dataset.tool; from = null; say(tool === 'wire' ? 'Tap two terminals to join them. Tap a wire to remove it.' : `Tap a terminal to place the ${tool} probe.`); paint(); }; });
+  $$('[data-mode]', root).forEach(b => { b.onclick = () => { board.meter.mode = b.dataset.mode; say(''); change(); }; });
+  if (hasSwitch) $('#labSwitch', root).onclick = () => { board.closed = !board.closed; say(''); change(); };
+  $('#labClear', root).onclick = () => { board.meter.red = board.meter.black = null; tool = 'red'; say('Probes off the board.'); change(); };
+  $('#labBack', root).onclick = opts.onBack;
+  $('#labAgain', root).onclick = () => { mountLab(root, lab, opts); $('#labAgain', root).focus({ preventScroll: true }); scrollTo(0, 0); };
+  if (opts.lessonTitle) $('#labLesson', root).onclick = opts.onLesson;
+
+  /* ---- steps ---- */
+  function check() {
+    const s = lab.steps[step];
+    if (s?.kind === 'do' && s.test(ctx)) advanceStep('Done.');
+  }
+  function advanceStep(note) {
+    step++; misses = 0;
+    const over = step >= lab.steps.length;
+    if (over) { const d = labsDone(); store({ ...d, [lab.id]: (d[lab.id] || 0) + 1 }); bumpStreak(); }
+    drawStep(note);
+    toast(over ? 'Lab complete' : `Step ${step} done`);
+    paint();                        // a new step can bring new controls
+    check();
+  }
+  function drawStep(note = '') {
+    if (free) return;
+    const box = $('#labStep', root), s = lab.steps[step], n = lab.steps.length;
+    if (!s) {
+      box.innerHTML = `<div class="note good"><h3 tabindex="-1" id="labDone">Lab complete</h3>${note !== 'Done.' ? `<p class="work">${esc(note)}</p>` : ''}<p>${esc(lab.learned)}</p><p class="small muted">This is practice. Credit comes from the module's gate and reviews.</p></div>
+        <div class="row">${opts.next ? `<button class="btn" id="labNext">Next lab: ${esc(opts.next.title)}</button>` : ''}</div>`;
+      if (opts.next) $('#labNext', box).onclick = () => opts.onNext(opts.next.id);
+      return;
+    }
+    box.innerHTML = `${note ? `<p class="small lab-ok"><b>Step ${step} done.</b>${note !== 'Done.' ? ` ${esc(note)}` : ''}</p>` : ''}<p class="phase">Step ${step + 1} of ${n}</p><p class="ask">${esc(s.text)}</p>
+      ${s.kind === 'answer' ? `<form><label class="slot"><span>Your answer, in ${s.unit} or with its unit</span><input type="text" autocomplete="off" autocapitalize="off"></label><button class="btn">Check</button></form>` : ''}
+      ${s.kind === 'choice' ? s.options(board).map(o => `<button class="choice" data-o="${esc(o)}">${esc(o)}</button>`).join('') : ''}
+      <div aria-live="polite" id="labOut"></div><button class="btn quiet" id="labHint">Show a hint</button>`;
+    const out = $('#labOut', box), hint = (lead = '', extra = '') => { out.innerHTML = `<div class="note${lead ? ' bad' : ''}">${lead ? `<b>${lead}</b> ` : ''}${esc(s.hint)}${extra ? `<p class="work">${esc(extra)}</p>` : ''}</div>`; };
+    $('#labHint', box).onclick = () => hint();
+    if (s.kind === 'answer') $('form', box).onsubmit = e => {
+      e.preventDefault();
+      const t = tidyNumber($('input', box).value, s.unit), want = s.want(board);
+      if (!t.ok) { out.textContent = `Type a number, in ${s.unit} or with its unit.`; return; }
+      if (Math.abs(Number(t.text) - want) <= Math.abs(want) * s.tol) { advanceStep(s.work(board)); $('#labStep .ask, #labDone', root)?.scrollIntoView({ block: 'nearest' }); return; }
+      misses++; hint('Not quite.', misses > 1 ? s.work(board) : '');
+    };
+    $$('[data-o]', box).forEach(b => { b.onclick = () => { if (b.dataset.o === s.want(board)) advanceStep('Done.'); else { b.disabled = !lab.repair; hint('Not that one.'); } }; });
+  }
+
+  change(); drawStep();
+  if (hasCap) {
+    const mine = $('#labLcd', root);
+    let last = Date.now();
+    const timer = setInterval(() => {
+      if (!root.contains(mine)) { clearInterval(timer); return; }
+      const now = Date.now(), dt = Math.min(1, (now - last) / 1000); last = now;
+      if (dt <= 0) return;
+      for (let i = 0; i < 5; i++) advance(board, dt / 5);
+      if (board.parts.some(p => p.type === 'capacitor' && board.charge[p.id] < -1)) { change(); return; }   // backward: let it fail
+      ctx = context(board, measured); readout(); check();
+    }, 100);
+  }
+}
