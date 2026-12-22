@@ -1,13 +1,204 @@
 {
-  "registry_version": "1.0.0",
+  "registry_version": "1.1.0",
   "last_reviewed": "2026-12-22",
-  "note": "Every id in a module's provenance.sources must appear here. Lessons are original writing; these were used for facts and cross-checking.",
+  "note": "Every id in a module's provenance.sources must appear here. Lessons are original writing; these were used for facts and cross-checking. 'reading' is what each lesson shows the learner: where to check it, and what the links do not cover.",
   "sources": [
-    { "id": "osha-3075", "title": "Controlling Electrical Hazards (OSHA 3075)", "publisher": "US Occupational Safety and Health Administration", "url": "https://osha.gov/sites/default/files/publications/osha3075.pdf", "tier": "A", "license": "Public domain" },
-    { "id": "neets-01", "title": "NEETS Module 1: Introduction to Matter, Energy, and Direct Current (NAVEDTRA 14173)", "publisher": "US Navy", "url": "https://everyspec.com/USN/NAVEDTRA/NAVEDTRA_14173_SEP1998_18392/", "tier": "A", "license": "Distribution Statement A: approved for public release, distribution unlimited" },
-    { "id": "kuphaldt-dc", "title": "Lessons in Electric Circuits, Volume I: DC", "publisher": "Tony R. Kuphaldt", "url": "https://ibiblio.org/kuphaldt/electricCircuits/DC/index.html", "tier": "B", "license": "CC BY 4.0" },
-    { "id": "kuphaldt-semi", "title": "Lessons in Electric Circuits, Volume III: Semiconductors", "publisher": "Tony R. Kuphaldt", "url": "https://ibiblio.org/kuphaldt/electricCircuits/Semi/index.html", "tier": "B", "license": "CC BY 4.0" },
-    { "id": "kuphaldt-ref", "title": "Lessons in Electric Circuits, Volume V: Reference", "publisher": "Tony R. Kuphaldt", "url": "https://ibiblio.org/kuphaldt/electricCircuits/Ref/index.html", "tier": "B", "license": "CC BY 4.0" },
-    { "id": "kuphaldt-exp", "title": "Lessons in Electric Circuits, Volume VI: Experiments", "publisher": "Tony R. Kuphaldt", "url": "https://ibiblio.org/kuphaldt/electricCircuits/Exper/index.html", "tier": "B", "license": "CC BY 4.0" }
-  ]
+    {
+      "id": "osha-3075",
+      "title": "Controlling Electrical Hazards (OSHA 3075)",
+      "publisher": "US Occupational Safety and Health Administration",
+      "url": "https://osha.gov/sites/default/files/publications/osha3075.pdf",
+      "tier": "A",
+      "license": "Public domain"
+    },
+    {
+      "id": "neets-01",
+      "title": "NEETS Module 1: Introduction to Matter, Energy, and Direct Current (NAVEDTRA 14173)",
+      "publisher": "US Navy",
+      "url": "https://everyspec.com/USN/NAVEDTRA/NAVEDTRA_14173_SEP1998_18392/",
+      "tier": "A",
+      "license": "Distribution Statement A: approved for public release, distribution unlimited"
+    },
+    {
+      "id": "kuphaldt-dc",
+      "title": "Lessons in Electric Circuits, Volume I: DC",
+      "publisher": "Tony R. Kuphaldt",
+      "url": "https://ibiblio.org/kuphaldt/electricCircuits/DC/index.html",
+      "tier": "B",
+      "license": "CC BY 4.0"
+    },
+    {
+      "id": "kuphaldt-semi",
+      "title": "Lessons in Electric Circuits, Volume III: Semiconductors",
+      "publisher": "Tony R. Kuphaldt",
+      "url": "https://ibiblio.org/kuphaldt/electricCircuits/Semi/index.html",
+      "tier": "B",
+      "license": "CC BY 4.0"
+    },
+    {
+      "id": "kuphaldt-ref",
+      "title": "Lessons in Electric Circuits, Volume V: Reference",
+      "publisher": "Tony R. Kuphaldt",
+      "url": "https://ibiblio.org/kuphaldt/electricCircuits/Ref/index.html",
+      "tier": "B",
+      "license": "CC BY 4.0"
+    },
+    {
+      "id": "kuphaldt-exp",
+      "title": "Lessons in Electric Circuits, Volume VI: Experiments",
+      "publisher": "Tony R. Kuphaldt",
+      "url": "https://ibiblio.org/kuphaldt/electricCircuits/Exper/index.html",
+      "tier": "B",
+      "license": "CC BY 4.0"
+    }
+  ],
+  "reading": {
+    "volta.ee.basics": {
+      "links": [
+        {
+          "source": "kuphaldt-dc",
+          "title": "Kuphaldt, Basic Concepts of Electricity",
+          "url": "https://ibiblio.org/kuphaldt/electricCircuits/DC/DC_1.html",
+          "covers": "voltage, current, resistance"
+        },
+        {
+          "source": "neets-01",
+          "title": "US Navy NEETS Module 1",
+          "url": "https://everyspec.com/USN/NAVEDTRA/NAVEDTRA_14173_SEP1998_18392/",
+          "covers": "matter, energy and direct current"
+        }
+      ]
+    },
+    "volta.ee.safety": {
+      "links": [
+        {
+          "source": "osha-3075",
+          "title": "OSHA 3075, Controlling Electrical Hazards",
+          "url": "https://osha.gov/sites/default/files/publications/osha3075.pdf",
+          "covers": "shock current table (page 7), GFCIs, fuses and breakers (page 14)"
+        },
+        {
+          "source": "kuphaldt-dc",
+          "title": "Kuphaldt, Electrical Safety",
+          "url": "https://ibiblio.org/kuphaldt/electricCircuits/DC/DC_3.html",
+          "covers": "wet skin, metal jewelry, shutting off power, checking with a meter"
+        },
+        {
+          "source": "kuphaldt-dc",
+          "title": "Kuphaldt, Capacitors",
+          "url": "https://ibiblio.org/kuphaldt/electricCircuits/DC/DC_13.html",
+          "covers": "charge that stays after power is removed"
+        }
+      ],
+      "not_covered": "The 24 V limit and the three job groups are this course's own rules. The advice on not opening plug-in supplies, on breakers in homes, and on what a GFCI cannot do is not taken from these links."
+    },
+    "volta.ee.ohms-law": {
+      "links": [
+        {
+          "source": "kuphaldt-dc",
+          "title": "Kuphaldt, Ohm's Law",
+          "url": "https://ibiblio.org/kuphaldt/electricCircuits/DC/DC_2.html",
+          "covers": "Ohm's law and power"
+        },
+        {
+          "source": "neets-01",
+          "title": "US Navy NEETS Module 1",
+          "url": "https://everyspec.com/USN/NAVEDTRA/NAVEDTRA_14173_SEP1998_18392/",
+          "covers": "direct current calculations"
+        }
+      ]
+    },
+    "volta.ee.components": {
+      "links": [
+        {
+          "source": "kuphaldt-semi",
+          "title": "Kuphaldt, Diodes and Rectifiers",
+          "url": "https://ibiblio.org/kuphaldt/electricCircuits/Semi/SEMI_3.html",
+          "covers": "diodes and LEDs"
+        },
+        {
+          "source": "kuphaldt-semi",
+          "title": "Kuphaldt, Bipolar Junction Transistors",
+          "url": "https://ibiblio.org/kuphaldt/electricCircuits/Semi/SEMI_4.html",
+          "covers": "transistors"
+        },
+        {
+          "source": "kuphaldt-dc",
+          "title": "Kuphaldt, Capacitors",
+          "url": "https://ibiblio.org/kuphaldt/electricCircuits/DC/DC_13.html",
+          "covers": "capacitors and polarity"
+        },
+        {
+          "source": "kuphaldt-ref",
+          "title": "Kuphaldt, Circuit Schematic Symbols",
+          "url": "https://ibiblio.org/kuphaldt/electricCircuits/Ref/REF_9.html",
+          "covers": "symbols"
+        }
+      ]
+    },
+    "volta.ee.series-parallel": {
+      "links": [
+        {
+          "source": "kuphaldt-dc",
+          "title": "Kuphaldt, Series and Parallel Circuits",
+          "url": "https://ibiblio.org/kuphaldt/electricCircuits/DC/DC_5.html",
+          "covers": "both circuit types and their rules"
+        },
+        {
+          "source": "neets-01",
+          "title": "US Navy NEETS Module 1",
+          "url": "https://everyspec.com/USN/NAVEDTRA/NAVEDTRA_14173_SEP1998_18392/",
+          "covers": "direct current circuits"
+        }
+      ]
+    },
+    "volta.ee.color-code": {
+      "links": [
+        {
+          "source": "kuphaldt-ref",
+          "title": "Kuphaldt, Color Codes",
+          "url": "https://ibiblio.org/kuphaldt/electricCircuits/Ref/REF_2.html",
+          "covers": "worked examples with gold and silver bands"
+        },
+        {
+          "source": "neets-01",
+          "title": "US Navy NEETS Module 1",
+          "url": "https://everyspec.com/USN/NAVEDTRA/NAVEDTRA_14173_SEP1998_18392/",
+          "covers": "resistors"
+        }
+      ]
+    },
+    "volta.ee.multimeter": {
+      "links": [
+        {
+          "source": "kuphaldt-exp",
+          "title": "Kuphaldt, Basic Concepts and Test Equipment",
+          "url": "https://ibiblio.org/kuphaldt/electricCircuits/Exper/EXP_2.html",
+          "covers": "using a voltmeter, ohmmeter and ammeter"
+        },
+        {
+          "source": "kuphaldt-dc",
+          "title": "Kuphaldt, Electrical Safety",
+          "url": "https://ibiblio.org/kuphaldt/electricCircuits/DC/DC_3.html",
+          "covers": "proving the meter on a known source"
+        }
+      ]
+    },
+    "volta.ee.fault-finding": {
+      "links": [
+        {
+          "source": "kuphaldt-dc",
+          "title": "Kuphaldt, Series and Parallel Circuits",
+          "url": "https://ibiblio.org/kuphaldt/electricCircuits/DC/DC_5.html",
+          "covers": "open and shorted parts, under Component failure analysis"
+        },
+        {
+          "source": "kuphaldt-ref",
+          "title": "Kuphaldt, Troubleshooting: Theory and Practice",
+          "url": "https://ibiblio.org/kuphaldt/electricCircuits/Ref/REF_8.html",
+          "covers": "troubleshooting method"
+        }
+      ]
+    }
+  }
 }

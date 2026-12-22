@@ -10,6 +10,8 @@ Eight beginner modules go from "what is voltage?" to finding a fault with a mete
 
 Hands-on work here stays at 24 V DC or below. Household wiring is an electrician's job. VOLTA is an independent study tool, not a license or a qualification.
 
+> **Reviewed by AI only.** No qualified person has checked these lessons yet, including the electrical safety module. They may contain mistakes. Check them against the linked sources, and ask a qualified person before doing electrical work.
+
 ## How it works
 
 VOLTA runs on the ARC learning engine v4.3.0 (`arc-core.mjs`, the same file AEGIS uses, unmodified) with FSRS-6 spaced review (`js/fsrs6.mjs`). Reading earns no credit. Credit comes from passing a gate, waiting 24 hours, and then recalling the material at growing intervals.
@@ -29,7 +31,7 @@ No build step. Serve the folder with any static server.
 ```
 npm run test:unit                          # schema, ARC rules, live scoring, content
 npm run test:browser                       # real page: every module, phone widths, offline (needs Playwright)
-node verification/fault-injection.mjs      # breaks 16 things and expects a test to notice each one
+node verification/fault-injection.mjs      # breaks 17 things and expects a test to notice each one
 ```
 
 When you release, change the version in `js/version.mjs`, `sw.js` and `package.json` together. `verification/version.mjs` checks that they match.

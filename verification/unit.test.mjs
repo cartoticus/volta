@@ -95,6 +95,8 @@ test('sources and figures resolve', () => {
   for (const { m } of mods) {
     assert.ok(m.provenance.sources.length >= 2, m.id);
     for (const s of m.provenance.sources) assert.ok(known.has(s), `${m.id}: ${s}`);
+    const { links } = json('docs/sources-registry.json').reading[m.id];
+    for (const l of links) { assert.ok(m.provenance.sources.includes(l.source), `${m.id}: ${l.source}`); assert.match(l.url, /^https:/); }
     for (const [, f] of m.content.reading_markdown.matchAll(/!\[fig:([\w-]+)\]/g)) assert.ok(FIGURE_IDS.includes(f), f);
   }
 });

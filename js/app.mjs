@@ -32,7 +32,7 @@ function status(id) {
 }
 
 /* ================= views ================= */
-let view = 'home', glossary = null;
+let view = 'home', glossary = null, reading = {};
 const VIEWS = { home, modules: modulesView, bench: () => mountTools(main), glossary: glossaryView, progress: progressView };
 function show(name, focus = true) {
   view = VIEWS[name] ? name : 'home';
@@ -95,7 +95,7 @@ async function glossaryView() {
   if (view !== 'glossary') return;
   const fields = [...new Set(glossary.map(g => g.f))], groups = [...new Set(glossary.map(g => g.d))].sort();
   const names = { electrical: 'Electrical', mechanical: 'Mechanical', both: 'Both' };
-  main.innerHTML = `<div class="view-head"><h1>Glossary</h1><p>${plural(glossary.length, 'term')} from electrical and mechanical engineering, always open.</p></div>
+  main.innerHTML = `<div class="view-head"><h1>Glossary</h1><p>${plural(glossary.length, 'term')} from electrical and mechanical engineering, always open. Written and reviewed by AI, so check anything important elsewhere.</p></div>
     <div class="filters"><label class="small">Search<input type="search" id="gQ" autocomplete="off"></label>
       <label class="small">Topic<select id="gD"><option value="">All topics</option>${groups.map(d => `<option>${esc(d)}</option>`).join('')}</select></label>
       <label class="small"${fields.length > 1 ? '' : ' hidden'}>Field<select id="gF"><option value="">Both fields</option>${fields.filter(f => f !== 'both').map(f => `<option value="${esc(f)}"${f === 'electrical' ? ' selected' : ''}>${esc(names[f] || f)}</option>`).join('')}</select></label></div>
@@ -129,6 +129,21 @@ function progressView() {
   b.onclick = () => { if (!armed) { armed = true; b.textContent = 'Tap again to erase everything'; return; } arc.reset(); toast('Progress erased'); show('home'); };
 }
 
+/* ================= review notice and sources =================
+   Shown until a person signs the module off in provenance.reviewed_by. */
+const SAFETY = 'ee.safety';
+const sourceList = m => {
+  const r = reading[m.id];
+  if (!r) return '<p>The source list could not be loaded. Reload the page when you are online.</p>';
+  return `<ul>${r.links.map(l => `<li><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.title)}</a>: ${esc(l.covers)}</li>`).join('')}</ul>${r.not_covered ? `<p>${esc(r.not_covered)}</p>` : ''}`;
+};
+function reviewNotice(m) {
+  if (m.provenance.reviewed_by) return '';
+  if (m.dag_branch === SAFETY) return `<div class="note bad ai-notice"><h3>Warning: reviewed by AI only</h3><p>No electrician, engineer or other qualified person has checked this safety lesson. It may contain mistakes, and a mistake about electricity can injure or kill.</p><p>Do not rely on it alone. Check it against the sources below, and ask a qualified person before doing electrical work.</p>${sourceList(m)}</div>`;
+  return '<div class="note ai-notice"><b>Reviewed by AI only.</b> No qualified person has checked this lesson yet, so it may contain mistakes. The sources are listed at the end.</div>';
+}
+const lesson = m => `${reviewNotice(m)}<div class="read">${markdown(m.content.reading_markdown)}</div>${m.dag_branch === SAFETY && !m.provenance.reviewed_by ? '' : `<div class="read sources"><h3>Sources</h3>${sourceList(m)}</div>`}`;
+
 /* ================= overlay ================= */
 let open = null, back = null;           // open: {id, reader, draft, confidence, result, started, order}
 function sheet(phase, heading, body) {
@@ -147,7 +162,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && !overlay.h
 
 function openReader(id) {
   open = { id, reader: true };
-  sheet('Lesson', title(id), `<div class="read">${markdown(arc.byId(id).content.reading_markdown)}</div><div class="foot"><button class="btn quiet" id="readDone">Mark as read</button></div>`);
+  sheet('Lesson', title(id), `${lesson(arc.byId(id))}<div class="foot"><button class="btn quiet" id="readDone">Mark as read</button></div>`);
   $('#readDone').onclick = () => { arc.markRead(id); closeSheet(); };
 }
 function openModule(id) { open = { id }; arc.tick(); draw(); }
@@ -167,7 +182,7 @@ function draw() {
   }
   if (p === 'PHASE_1_CHUNK') {
     const t0 = Date.now();
-    sheet('Read', title(id), `<div class="read">${markdown(m.content.reading_markdown)}</div>${m.profile === 'SKILL' ? `<div class="note">Next is a <b>skill gate</b>. The clock starts when you open it, and you get ${Math.round(m.gate.expected_duration_s / 60)} minutes. Have paper ready.</div>` : ''}<div class="foot"><button class="btn" id="toGate">Go to the gate</button></div>`);
+    sheet('Read', title(id), `${lesson(m)}${m.profile === 'SKILL' ? `<div class="note">Next is a <b>skill gate</b>. The clock starts when you open it, and you get ${Math.round(m.gate.expected_duration_s / 60)} minutes. Have paper ready.</div>` : ''}<div class="foot"><button class="btn" id="toGate">Go to the gate</button></div>`);
     go('#toGate', () => { arc.finishReading(id, Date.now() - t0); draw(); });
     return;
   }
@@ -305,7 +320,7 @@ $$('.tab').forEach(t => { t.onclick = () => show(t.dataset.view); });
 addEventListener('hashchange', () => { if (location.hash.slice(1) !== view) show(location.hash.slice(1)); });
 document.addEventListener('visibilitychange', () => { if (!document.hidden && overlay.hidden && ['home', 'modules'].includes(view) && arc.modules.length) refresh(); });
 try {
-  await arc.loadModules(getJSON);
+  [reading] = await Promise.all([getJSON('./docs/sources-registry.json').then(r => r.reading, () => ({})), arc.loadModules(getJSON)]);
   show(location.hash.slice(1) || 'home', false);
   if (!arc.save()) toast('This browser is not saving data, so progress will be lost when you close the page.');
 } catch {

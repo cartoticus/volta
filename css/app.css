@@ -105,6 +105,8 @@ svg text{fill:var(--text);font-family:var(--body);font-size:13px} svg .small{fon
 .choice:hover{border-color:var(--copper)}
 .note{background:var(--panel);border-radius:9px;padding:13px 16px;margin:0 0 18px;font-size:15px}
 .note.bad{border:1px solid var(--bad)} .note.good{border:1px solid var(--mask)}
+.ai-notice{border:1px solid var(--line)} .ai-notice.bad{border:2px solid var(--bad)} .ai-notice ul{padding-left:20px;margin:0 0 10px} .ai-notice li{margin-bottom:8px} .ai-notice p{margin:0 0 10px}
+.ai-notice a,.sources a{padding:4px 0;color:var(--copper);overflow-wrap:anywhere}
 .note h3{font-size:19px;margin-bottom:6px}
 .item{display:grid;gap:8px;padding:13px 0;border-bottom:1px solid var(--line-2)}
 .item span{overflow-wrap:anywhere}

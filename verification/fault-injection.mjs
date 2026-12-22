@@ -19,6 +19,7 @@ const CASES = [
   ['no cache refill', 'sw.js', "if (e.data === 'ensure')", 'if (false)', B, 'offline'],
   ['a module missing offline', 'sw.js', 'modules.map(m => need', 'modules.slice(1).map(m => need', B, 'offline'],
   ['content wider than a phone', 'css/app.css', 'main.wrap{', '.trace{min-width:420px}main.wrap{', B, 'layout holds at 300px'],
+  ['review notice missing', 'js/app.mjs', '`${reviewNotice(m)}<div', '`<div', B, 'reviewed by AI only'],
   ['ohms allowed on a live circuit', 'js/circuit.mjs', "if (power) return { kind: 'live' };", '', U, 'healthy loop'],
   ['meter ignores polarity', 'js/circuit.mjs', 'return [0, ...G.map((row, i) => row[n] / row[i])];', 'return [0, ...G.map((row, i) => -row[n] / row[i])];', U, 'healthy loop'],
   ['gate circuit fault moved', 'js/circuit.mjs', "part: 'L1'", "part: 'R1'", U, 'fault gate'],
