@@ -18,10 +18,11 @@ Hands-on work here stays at 24 V DC or below. Labs above that may only be theory
 
 ## How it works
 
-VOLTA runs on the ARC learning engine v4.3.0 (`arc-core.mjs`, the same file AEGIS uses, unmodified) with FSRS-6 spaced review (`js/fsrs6.mjs`). Reading earns no credit. Credit comes from passing a gate, waiting 24 hours, and then recalling the material at growing intervals.
+VOLTA runs on the [ARC](https://github.com/cartoticus/arc) learning engine v4.4.0 with FSRS-6 spaced review. Both are unmodified copies of the tagged release, kept in `arc/`. Reading earns no credit. Credit comes from passing a gate, waiting 24 hours, and then recalling the material at growing intervals.
 
 | Path | What it is |
 |---|---|
+| `arc/` | The ARC release: engine, scheduler, module schema, checksums and the tool that checks them. Never edit these |
 | `modules/` | The eight modules, one JSON file each, and their index |
 | `data/` | Glossary, the multimeter guide, the OSHA and governance section, and tools and materials |
 | `js/` | App, engine adapter, circuit solver, tools, and the labs (`labs.mjs`, `board.mjs`, `lab-view.mjs`, `meter-view.mjs`) |
@@ -33,10 +34,13 @@ VOLTA runs on the ARC learning engine v4.3.0 (`arc-core.mjs`, the same file AEGI
 No build step. Serve the folder with any static server.
 
 ```
-npm run test:unit                          # schema, ARC rules, live scoring, content
+npm run test:arc                           # the arc/ files match the ARC release
+npm run test:unit                          # that check, schema, ARC rules, live scoring, content
 npm run test:browser                       # real page: every module, phone widths, offline (needs Playwright)
-node verification/fault-injection.mjs      # breaks 33 things and expects a test to notice each one
+node verification/fault-injection.mjs      # breaks 45 things and expects a test to notice each one
 ```
+
+To move to a new ARC version, copy the same files from its tag into `arc/`, then run the tests.
 
 When you release, change the version in `js/version.mjs`, `sw.js` and `package.json` together. `verification/version.mjs` checks that they match.
 

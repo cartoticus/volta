@@ -1,5 +1,5 @@
 /**
- * ARC v4.3.0 — Reference Engine (ARC-Core)
+ * ARC v4.4.0 — Reference Engine (ARC-Core)
  *
  * PURE LIBRARY. No side effects on import, no process.exit, no I/O.
  * (v4.0.1 shipped these functions inside the test runner, which executed the
@@ -11,7 +11,7 @@
  * below is asserted by the conformance runner.
  */
 
-export const SPEC_VERSION = "4.3.0";
+export const SPEC_VERSION = "4.4.0";
 
 /* ══════════════════════════ §4.6 — Determinism ═════════════════════════ */
 
@@ -55,13 +55,17 @@ export const ACCURACY_METRICS = {
     return { raw_accuracy: accept.length ? c / accept.length : 0, correct_count: c, item_count: accept.length };
   },
 
-  /** set_f1 — {selected: string[], correct_set: string[]}. D2 exact form; D3 guard. */
+  /**
+   * set_f1 — {selected: string[], correct_set: string[]}. D2 exact form; D3 guard.
+   * D16: correct_count is net of wrong picks. Counting right picks alone let a
+   * learner pass any min_correct set gate by selecting every option.
+   */
   set_f1({ selected, correct_set, normalisation = {} }) {
     const sel = new Set((selected || []).map((x) => normalise(x, normalisation)));
     const cor = new Set((correct_set || []).map((x) => normalise(x, normalisation)));
     let tp = 0;
     for (const x of sel) if (cor.has(x)) tp++;
-    return { raw_accuracy: tp === 0 ? 0.0 : (2 * tp) / (sel.size + cor.size), correct_count: tp, item_count: cor.size };
+    return { raw_accuracy: tp === 0 ? 0.0 : (2 * tp) / (sel.size + cor.size), correct_count: Math.max(0, tp - (sel.size - tp)), item_count: cor.size };
   },
 
   /** kendall_tau — {response: T[], correct: T[]}. D4 pairwise counts; D5 rejects n<=1. */
@@ -230,6 +234,15 @@ function ARC_initial(prev) {
   return z;
 }
 
+const SUBMISSION_FIELDS = ["raw_accuracy", "correct_count", "item_count", "hints_used", "latency_ms"];
+
+/** §3.3.1. Refuse what cannot be recomputed; never fall back on the caller's own verdict. */
+function requireSubmission(event) {
+  if (!event.gate?.pass_threshold) throw new Error("§3.3.1: GATE_SUBMIT needs the gate, with its pass_threshold");
+  const bad = SUBMISSION_FIELDS.filter((k) => !Number.isFinite(event.submission?.[k]));
+  if (bad.length) throw new Error(`§3.3.1: GATE_SUBMIT needs a submission with numeric ${bad.join(", ")}`);
+}
+
 export function step(s, event, ctx = {}) {
   const profile = ctx.profile ?? "CONCEPT";
   const p = { ...PROFILE_DEFAULTS[profile], ...(ctx.params || {}) };
@@ -267,13 +280,9 @@ export function step(s, event, ctx = {}) {
       // §5.2: SKILL gates additionally require the fluency guard. This MUST be a
       // real call to fluencyCleared() — in 4.0.1 the rule existed but nothing
       // invoked it, so a hinted, over-time SKILL submission advanced anyway.
-      const passed = event.submission && event.gate
-        ? isPassed(event.submission, event.gate.pass_threshold)
-        : event.passed;
-      const fluent = profile !== "SKILL" ? true
-        : event.submission && event.gate
-          ? fluencyCleared(event.submission, event.gate)
-          : event.fluency_cleared === true;
+      requireSubmission(event);
+      const passed = isPassed(event.submission, event.gate.pass_threshold);
+      const fluent = profile !== "SKILL" ? true : fluencyCleared(event.submission, event.gate);
       const clears = passed && fluent;
       if (gateSubmit(clears)) { n.state = "PHASE_3_SYNTHESIS"; return n; }
       if (n.consecutive_failures >= p.remediation_threshold) { // row 7 remediation
@@ -307,16 +316,14 @@ export function step(s, event, ctx = {}) {
       n.lapses++;
       n.repetitions = 0;
       n.has_lapsed = true;
-      if (wasMastered) n.previously_mastered = true;    // §3.6: ONLY on exit from MASTERED
+      if (wasMastered) n.previously_mastered = true;    // §3.6: only on exit from MASTERED (also row 18, REVIEW)
       n.state = "NEEDS_RECALIBRATION";
       return n;
     }
 
     case "NEEDS_RECALIBRATION|GATE_SUBMIT": {            // rows 15-17
-      const rcPassed = event.submission && event.gate
-        ? isPassed(event.submission, event.gate.pass_threshold)
-        : event.passed;
-      if (gateSubmit(rcPassed)) {
+      requireSubmission(event);
+      if (gateSubmit(isPassed(event.submission, event.gate.pass_threshold))) {
         n.interval_days = 1;
         n.state = "PHASE_4_SPACED_QUEUE";
         return n;
@@ -339,7 +346,11 @@ export function step(s, event, ctx = {}) {
           z.state = "LOCKED";
           return z;
         }
-        // REVIEW: back into the queue at Day 1, mastery history retained.
+        // REVIEW reschedules credit that was EARNED; it never creates any. Before
+        // 4.3.1 it forced every state into the queue, so even a LOCKED module
+        // could reach MASTERED on reviews alone, with no gate ever passed.
+        if (s.state !== "PHASE_4_SPACED_QUEUE" && s.state !== "MASTERED") return s;
+        if (s.state === "MASTERED") n.previously_mastered = true;   // §3.6: it is leaving MASTERED
         n.state = "PHASE_4_SPACED_QUEUE";
         n.interval_days = 1;
         n.gate_attempts = 0;
@@ -393,7 +404,7 @@ export function tierForInterval(interval_days) {
   return "GENERATIVE";
 }
 
-/* ══════════════════ §11 — Semantic validation V1-V12 ═══════════════ */
+/* ══════════════════ §11 — Semantic validation V1-V15 ═══════════════ */
 
 const CLASS_OF = {
   EXACT_MATCH: "A", REGEX: "A",
@@ -417,7 +428,7 @@ function thresholdErrors(where, cls, pt) {
   return e;
 }
 
-/** §11 V1-V12. `corpus` enables V11's cross-module DAG checks. */
+/** §11 V1-V15. `corpus` enables V11's cross-module DAG checks. */
 export function validateSemantics(m, corpus = null) {
   const e = [];
   const words = (m.content?.reading_markdown || "").trim().split(/\s+/).filter(Boolean).length;
@@ -448,10 +459,20 @@ export function validateSemantics(m, corpus = null) {
   // fluencyCleared() enforces hints and latency but delegates correctness to
   // pass_threshold, so the perfect-set requirement must be validated here or it
   // is unenforced - the exact "normative rule nothing checks" class of defect.
-  if (m.profile === "SKILL") {
+  // Class A is excluded: V6 already demands ratio 1.0, and V4 forbids declaring both.
+  if (m.profile === "SKILL" && m.gate?.scoring_class !== "A") {
     const pt = m.gate?.pass_threshold || {};
     if (pt.min_correct === undefined || pt.min_correct !== pt.item_count)
       e.push(`V13: SKILL gate pass_threshold must be a perfect set (min_correct === item_count), got ${JSON.stringify(pt)}`);
+  }
+
+  for (const [where, o] of [["gate", m.gate], ...(m.drills || []).map((d) => [`drill ${d.id}`, d])]) {
+    const vp = o?.validation_payload || {};
+    if (vp.accuracy_metric === "kendall_tau"
+      && !(Array.isArray(vp.correct) && vp.correct.length >= 2 && new Set(vp.correct).size === vp.correct.length))
+      e.push(`V14 ${where}: kendall_tau needs at least two entries in correct, with no repeats`);
+    if (o?.type === "CLASSIFY" && vp.accuracy_metric !== "bucket_assignment")
+      e.push(`V15 ${where}: CLASSIFY must be scored with bucket_assignment`);
   }
 
   const tiers = new Set((m.drills || []).map((d) => d.interval_tier));

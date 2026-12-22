@@ -1,0 +1,344 @@
+{
+ "saved_at": "2027-01-31T18:01:12.000Z",
+ "state": {
+  "v": 1,
+  "fsm": {
+   "volta.ee.basics": {
+    "state": "MASTERED",
+    "gate_attempts": 0,
+    "cumulative_attempts": 1,
+    "consecutive_failures": 0,
+    "pacing_flag": false,
+    "repetitions": 3,
+    "lapses": 0,
+    "has_lapsed": false,
+    "previously_mastered": false,
+    "consolidation_until": 1798210800000,
+    "interval_days": 137
+   },
+   "volta.ee.ohms-law": {
+    "state": "PHASE_4_SPACED_QUEUE",
+    "gate_attempts": 0,
+    "cumulative_attempts": 1,
+    "consecutive_failures": 0,
+    "pacing_flag": false,
+    "repetitions": 1,
+    "lapses": 0,
+    "has_lapsed": false,
+    "previously_mastered": false,
+    "consolidation_until": 1801324872000,
+    "interval_days": 8
+   },
+   "volta.ee.safety": {
+    "state": "NEEDS_RECALIBRATION",
+    "gate_attempts": 0,
+    "cumulative_attempts": 1,
+    "consecutive_failures": 0,
+    "pacing_flag": false,
+    "repetitions": 0,
+    "lapses": 1,
+    "has_lapsed": true,
+    "previously_mastered": false,
+    "consolidation_until": 1801414872000,
+    "interval_days": 0
+   },
+   "volta.ee.components": {
+    "state": "CONSOLIDATION_PENDING",
+    "gate_attempts": 0,
+    "cumulative_attempts": 1,
+    "consecutive_failures": 0,
+    "pacing_flag": false,
+    "repetitions": 0,
+    "lapses": 0,
+    "has_lapsed": false,
+    "previously_mastered": false,
+    "consolidation_until": 1801504872000,
+    "interval_days": 0
+   },
+   "volta.ee.series-parallel": {
+    "state": "PHASE_2_GATE",
+    "gate_attempts": 0,
+    "cumulative_attempts": 0,
+    "consecutive_failures": 0,
+    "pacing_flag": false,
+    "repetitions": 0,
+    "lapses": 0,
+    "has_lapsed": false,
+    "previously_mastered": false,
+    "consolidation_until": null,
+    "interval_days": 0
+   }
+  },
+  "cards": {
+   "volta.ee.basics": {
+    "stability": 136.52358469856043,
+    "difficulty": 1.994461961754711,
+    "due": "2027-06-15T16:01:12.000Z",
+    "state": "review",
+    "reps": 3,
+    "lapses": 0,
+    "last_review": "2027-01-29T16:01:12.000Z"
+   },
+   "volta.ee.ohms-law": {
+    "stability": 8.2956,
+    "difficulty": 1,
+    "due": "2027-02-07T17:01:12.000Z",
+    "state": "review",
+    "reps": 1,
+    "lapses": 0,
+    "last_review": "2027-01-30T17:01:12.000Z"
+   },
+   "volta.ee.safety": {
+    "stability": 0.212,
+    "difficulty": 6.4133,
+    "due": "2027-02-01T18:01:12.000Z",
+    "state": "relearning",
+    "reps": 1,
+    "lapses": 0,
+    "last_review": "2027-01-31T18:01:12.000Z"
+   }
+  },
+  "ver": {
+   "volta.ee.basics": "1.0.0",
+   "volta.ee.ohms-law": "1.0.0",
+   "volta.ee.safety": "1.0.0",
+   "volta.ee.components": "1.0.0",
+   "volta.ee.series-parallel": "1.0.0"
+  },
+  "attempt": {
+   "volta.ee.series-parallel": {
+    "started": 1801418472000,
+    "hints": 1
+   }
+  },
+  "log": [
+   {
+    "ts": "2026-12-24T15:00:00.000Z",
+    "module_version": "1.0.0",
+    "dag_branch": "ee.circuits",
+    "module_id": "volta.ee.basics",
+    "site": "prequestion",
+    "answer": 0
+   },
+   {
+    "ts": "2026-12-24T15:00:00.000Z",
+    "module_version": "1.0.0",
+    "dag_branch": "ee.circuits",
+    "module_id": "volta.ee.basics",
+    "site": "gate",
+    "raw_accuracy": 1,
+    "correct_count": 12,
+    "item_count": 12,
+    "passed": true,
+    "computed_q": 5,
+    "hints_used": 0,
+    "latency_ms": 0,
+    "cumulative_attempts": 1,
+    "predicted_confidence": 4,
+    "calibration_alert": null,
+    "state_after": "PHASE_3_SYNTHESIS"
+   },
+   {
+    "ts": "2026-12-25T16:00:00.000Z",
+    "module_version": "1.0.0",
+    "dag_branch": "ee.circuits",
+    "module_id": "volta.ee.basics",
+    "site": "consolidation"
+   },
+   {
+    "ts": "2026-12-25T16:00:00.000Z",
+    "module_version": "1.0.0",
+    "dag_branch": "ee.circuits",
+    "module_id": "volta.ee.basics",
+    "site": "volta.ee.basics.d1.cloze",
+    "raw_accuracy": 1,
+    "correct_count": 3,
+    "item_count": 3,
+    "passed": true,
+    "computed_q": 5,
+    "latency_ms": 20000,
+    "interval_days": 8,
+    "scheduler_version": "fsrs-6",
+    "state_after": "PHASE_4_SPACED_QUEUE"
+   },
+   {
+    "ts": "2027-01-02T16:00:36.000Z",
+    "module_version": "1.0.0",
+    "dag_branch": "ee.circuits",
+    "module_id": "volta.ee.basics",
+    "site": "volta.ee.basics.d7.set",
+    "raw_accuracy": 0.6666666666666666,
+    "correct_count": 2,
+    "item_count": 3,
+    "passed": false,
+    "computed_q": 3.333333333333333,
+    "latency_ms": 20000,
+    "interval_days": 27,
+    "scheduler_version": "fsrs-6",
+    "state_after": "PHASE_4_SPACED_QUEUE"
+   },
+   {
+    "ts": "2027-01-29T16:01:12.000Z",
+    "module_version": "1.0.0",
+    "dag_branch": "ee.circuits",
+    "module_id": "volta.ee.basics",
+    "site": "volta.ee.basics.d7.set",
+    "raw_accuracy": 1,
+    "correct_count": 3,
+    "item_count": 3,
+    "passed": true,
+    "computed_q": 5,
+    "latency_ms": 20000,
+    "interval_days": 137,
+    "scheduler_version": "fsrs-6",
+    "state_after": "MASTERED"
+   },
+   {
+    "ts": "2027-01-29T16:01:12.000Z",
+    "module_version": "1.0.0",
+    "dag_branch": "ee.circuits",
+    "module_id": "volta.ee.ohms-law",
+    "site": "prequestion",
+    "answer": 0
+   },
+   {
+    "ts": "2027-01-29T16:01:12.000Z",
+    "module_version": "1.0.0",
+    "dag_branch": "ee.circuits",
+    "module_id": "volta.ee.ohms-law",
+    "site": "gate",
+    "raw_accuracy": 1,
+    "correct_count": 4,
+    "item_count": 4,
+    "passed": true,
+    "computed_q": 5,
+    "hints_used": 0,
+    "latency_ms": 0,
+    "cumulative_attempts": 1,
+    "predicted_confidence": 4,
+    "calibration_alert": null,
+    "state_after": "PHASE_3_SYNTHESIS"
+   },
+   {
+    "ts": "2027-01-30T17:01:12.000Z",
+    "module_version": "1.0.0",
+    "dag_branch": "ee.circuits",
+    "module_id": "volta.ee.ohms-law",
+    "site": "consolidation"
+   },
+   {
+    "ts": "2027-01-30T17:01:12.000Z",
+    "module_version": "1.0.0",
+    "dag_branch": "ee.circuits",
+    "module_id": "volta.ee.ohms-law",
+    "site": "volta.ee.ohms-law.d1.cloze",
+    "raw_accuracy": 1,
+    "correct_count": 3,
+    "item_count": 3,
+    "passed": true,
+    "computed_q": 5,
+    "latency_ms": 20000,
+    "interval_days": 8,
+    "scheduler_version": "fsrs-6",
+    "state_after": "PHASE_4_SPACED_QUEUE"
+   },
+   {
+    "ts": "2027-01-30T17:01:12.000Z",
+    "module_version": "1.0.0",
+    "dag_branch": "ee.safety",
+    "module_id": "volta.ee.safety",
+    "site": "prequestion",
+    "answer": 0
+   },
+   {
+    "ts": "2027-01-30T17:01:12.000Z",
+    "module_version": "1.0.0",
+    "dag_branch": "ee.safety",
+    "module_id": "volta.ee.safety",
+    "site": "gate",
+    "raw_accuracy": 1,
+    "correct_count": 12,
+    "item_count": 12,
+    "passed": true,
+    "computed_q": 5,
+    "hints_used": 0,
+    "latency_ms": 0,
+    "cumulative_attempts": 1,
+    "predicted_confidence": 4,
+    "calibration_alert": null,
+    "state_after": "PHASE_3_SYNTHESIS"
+   },
+   {
+    "ts": "2027-01-31T18:01:12.000Z",
+    "module_version": "1.0.0",
+    "dag_branch": "ee.safety",
+    "module_id": "volta.ee.safety",
+    "site": "consolidation"
+   },
+   {
+    "ts": "2027-01-31T18:01:12.000Z",
+    "module_version": "1.0.0",
+    "dag_branch": "ee.safety",
+    "module_id": "volta.ee.safety",
+    "site": "volta.ee.safety.d1.cloze",
+    "raw_accuracy": 0,
+    "correct_count": 0,
+    "item_count": 3,
+    "passed": false,
+    "computed_q": 0,
+    "latency_ms": 20000,
+    "interval_days": 1,
+    "scheduler_version": "fsrs-6",
+    "state_after": "NEEDS_RECALIBRATION"
+   },
+   {
+    "ts": "2027-01-31T18:01:12.000Z",
+    "module_version": "1.0.0",
+    "dag_branch": "ee.components",
+    "module_id": "volta.ee.components",
+    "site": "prequestion",
+    "answer": 0
+   },
+   {
+    "ts": "2027-01-31T18:01:12.000Z",
+    "module_version": "1.0.0",
+    "dag_branch": "ee.components",
+    "module_id": "volta.ee.components",
+    "site": "gate",
+    "raw_accuracy": 1,
+    "correct_count": 12,
+    "item_count": 12,
+    "passed": true,
+    "computed_q": 5,
+    "hints_used": 0,
+    "latency_ms": 0,
+    "cumulative_attempts": 1,
+    "predicted_confidence": 4,
+    "calibration_alert": null,
+    "state_after": "PHASE_3_SYNTHESIS"
+   },
+   {
+    "ts": "2027-01-31T18:01:12.000Z",
+    "module_version": "1.0.0",
+    "dag_branch": "ee.circuits",
+    "module_id": "volta.ee.series-parallel",
+    "site": "prequestion",
+    "answer": 0
+   }
+  ],
+  "read": {
+   "volta.ee.basics": true,
+   "volta.ee.ohms-law": true,
+   "volta.ee.safety": true,
+   "volta.ee.components": true,
+   "volta.ee.series-parallel": true,
+   "volta.ee.multimeter": true
+  },
+  "bench": {},
+  "focus": "electrical",
+  "streak": {
+   "count": 3,
+   "last": "2027-1-31"
+  }
+ }
+}

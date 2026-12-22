@@ -26,12 +26,12 @@ before(async () => {
 });
 after(async () => { await browser.close(); server.close(); });
 
-async function openPage({ width = 390, height = 844, sw = 'block', state, otherCache } = {}) {
+async function openPage({ width = 390, height = 844, sw = 'block', state, otherCache, now = T0 } = {}) {
   const ctx = await browser.newContext({ viewport: { width, height }, serviceWorkers: sw, hasTouch: width < 700 });
   await ctx.route(/fonts\.(googleapis|gstatic)/, r => r.abort());
   const page = await ctx.newPage(); page.setDefaultTimeout(5000);
   page.errors = []; page.on('pageerror', e => page.errors.push(e.stack));
-  if (sw === 'block') await page.clock.install({ time: T0 });
+  if (sw === 'block') await page.clock.install({ time: now });
   if (state) await page.addInitScript(s => { if (!localStorage.getItem('volta.state.v1')) localStorage.setItem('volta.state.v1', JSON.stringify(s)); }, state);
   if (otherCache) { await page.goto(base + 'README.md'); await page.evaluate(n => caches.open(n), otherCache); }   // another app got here first
   await page.goto(base); await page.waitForSelector('.today');
@@ -133,6 +133,33 @@ test('a slipped review returns to the gate, then to the queue a day later', asyn
   await page.click('#closeSheet'); await page.clock.fastForward(3 * DAY); await openMod(page, m.id);   // retaken days later, still due a day after the retake
   await gate(page, m, true); assert.equal(await phaseOf(page, m.id), 'PHASE_4_SPACED_QUEUE');
   const due = Date.parse((await saved(page)).cards[m.id].due) - await page.evaluate(() => Date.now()); assert.ok(due > 0.9 * DAY && due < 1.1 * DAY); await page.context().close();
+});
+test('set questions: right and wrong picks are both shown, in the review result and in the attempts table', async () => {
+  const drills = mods.flatMap(m => m.drills.filter(d => d.validation_payload.correct_set).map(d => [m, d])); assert.equal(drills.length, 5);
+  for (const [m, d] of drills) {
+    const { correct_set: good, distractors: bad } = d.validation_payload, n = good.length;
+    for (const [picks, want] of [[[...good.slice(1), bad[0]], `${n - 1} of ${n} right, and 1 wrong pick.`], [[...good, ...bad], `${n} of ${n} right, and ${bad.length} wrong picks.`], [good, `${n} of ${n} right.`]]) {
+      const st = phases({ [m.id]: 'PHASE_4_SPACED_QUEUE' }, T0 - HOUR); st.cards[m.id].last_review = new Date(T0 - HOUR - 10 * DAY).toISOString();
+      const page = await openPage({ state: st }); await openMod(page, m.id); assert.equal(await page.locator('.ask').textContent(), d.prompt);
+      for (const it of picks) await page.locator('#answer label.check', { has: page.getByText(it, { exact: true }) }).locator('input').check();
+      await page.click('#submit'); await page.waitForSelector('#reread');
+      assert.ok((await page.locator('#sheetBody .note').textContent()).includes(want), `${d.id}: ${want}`);
+      await page.click('#closeSheet'); await page.click('[data-view=progress]');
+      assert.equal(await page.locator('.log tbody td').nth(1).textContent(), want.replace(' right', '').slice(0, -1)); await page.context().close();
+    }
+  }
+});
+test('progress saved by 0.5.0 loads unchanged, old attempts read as before, and the open gate carries on', async () => {
+  const old = JSON.parse(readFileSync(join(ROOT, 'verification/state-0.5.0.json'))), now = Date.parse(old.saved_at);
+  assert.equal(new Set(Object.values(old.state.fsm).map(f => f.state)).size, 5, 'the save covers five different phases');
+  const page = await openPage({ state: old.state, now });
+  assert.deepEqual(await saved(page), old.state);
+  await page.click('[data-view=progress]'); const set = old.state.log.findIndex(e => /\.set$/.test(e.site) && e.raw_accuracy < 1), shown = old.state.log.filter(e => e.computed_q !== undefined).slice(-15).reverse();
+  assert.equal(await page.locator('.log tbody tr').nth(shown.indexOf(old.state.log[set])).locator('td').nth(1).textContent(), '2 of 3');
+  const m = mods.find(x => x.id === 'volta.ee.series-parallel'); await openMod(page, m.id); assert.equal(await page.locator('#hints .note').count(), 1);
+  await gate(page, m, true); assert.match(await page.locator('.note.bad').textContent(), /used a hint/); await page.click('#next'); await gate(page, m, true);
+  assert.equal(await phaseOf(page, m.id), 'PHASE_3_SYNTHESIS'); assert.deepEqual((await saved(page)).log.slice(0, old.state.log.length), old.state.log);
+  assert.deepEqual(page.errors, []); await page.context().close();
 });
 test('late reviews pause new modules but never reading', async () => {
   const page = await openPage({ state: phases({ [mods[0].id]: 'PHASE_4_SPACED_QUEUE' }, T0 - 3 * DAY) });

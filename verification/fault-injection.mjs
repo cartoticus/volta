@@ -41,10 +41,23 @@ const CASES = [
   ['gate circuit fault moved', 'js/circuit.mjs', "part: 'L1'", "part: 'R1'", U, 'fault gate'],
   ['wrong gate key', 'modules/e1-05-resistor-color-code.arc-module.json', '"accept": [', '"accept": [["1"],', U, 'color code gate'],
   ['unknown source', 'docs/sources-registry.json', 'kuphaldt-dc', 'nobody', U, 'sources and figures'],
+  ['the engine copy edited', 'arc/engine/arc-core.mjs', 'n.consecutive_failures = 0;', 'n.consecutive_failures = 1;', 'release'],
+  ['the scheduler copy edited', 'arc/engine/arc-fsrs6.mjs', 'return q<3?1', 'return q<2?1', 'release'],
+  ['the schema copy edited', 'arc/schema/arc-module.schema.json', '4.4.0', '4.3.0', 'release'],
+  ['module overrides not passed', 'js/arc.mjs', ', params: params(m) }', ' }', 'arc', 'sets its own wait'],
+  ['undeclared overrides hide the defaults', 'js/arc.mjs', '.filter(k => m[k] != null)', '', 'arc', 'sets none, or only one'],
+  ['gate left out of a submission', 'js/arc.mjs', 'hints_used, latency_ms }, gate });', 'hints_used, latency_ms } });', 'arc', 'submissions are complete'],
+  ['time left out of a submission', 'js/arc.mjs', '{ ...r.scored, hints_used, latency_ms }, gate', '{ ...r.scored, hints_used }, gate', 'arc', 'submissions are complete'],
+  ['hints left out of a submission', 'js/arc.mjs', '{ ...r.scored, hints_used, latency_ms }, gate', '{ ...r.scored, latency_ms }, gate', 'arc', 'submissions are complete'],
+  ['net count shown in the review result', 'js/app.mjs', "tally(r.scored, drill.type", "tally({ ...r.scored, right_picks: undefined }, drill.type", B, 'set questions'],
+  ['net count shown in the attempts table', 'js/app.mjs', '<td>${tally(e)}</td>', '<td>${e.correct_count} of ${e.item_count}</td>', B, 'set questions'],
+  ['old attempts shown without their count', 'js/app.mjs', 'r.right_picks ?? r.correct_count', 'r.right_picks', B, 'saved by 0.5.0'],
+  ['engine missing offline', 'sw.js', "'./arc/engine/arc-core.mjs', ", '', 'arc', 'offline copy holds'],
   ['prefixes ignored', 'js/numeric.mjs', 'm: 1e-3', 'm: 1', U, 'numbers are tidied'],
 ];
 const run = (dir, suite, name) => new Promise(done => {
-  const p = spawn('node', ['--test', `--test-name-pattern=${name}`, `verification/${suite}.test.mjs`], { cwd: dir });
+  const p = suite === 'release' ? spawn('npm', ['run', '-s', 'test:arc'], { cwd: dir })
+    : spawn('node', ['--test', `--test-name-pattern=${name}`, `verification/${suite}.test.mjs`], { cwd: dir });
   let out = ''; p.stdout.on('data', d => { out += d; });
   p.on('close', code => done({ code, ran: !/(# |ℹ )tests 0\b/.test(out) }));
 });

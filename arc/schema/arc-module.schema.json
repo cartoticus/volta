@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://arc-spec.org/schema/4.3.0/arc-module.schema.json",
+  "$id": "https://arc-spec.org/schema/4.4.0/arc-module.schema.json",
   "title": "ARCv430_ModuleInterchange",
   "type": "object",
   "required": [

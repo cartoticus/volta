@@ -1,8 +1,8 @@
 /* The ARC runtime: saved state, transitions, scoring and scheduling. No DOM.
    Every transition goes through arc-core's step(), and every score through its
    scoreAccuracy(). This file builds the inputs and keeps the record. */
-import * as engine from '../arc-core.mjs';
-import { fsrsNew, fsrsReview } from './fsrs6.mjs';
+import * as engine from '../arc/engine/arc-core.mjs';
+import { fsrsNew, fsrsReview } from '../arc/engine/arc-fsrs6.mjs';
 import { tidyNumber, withSynonyms } from './numeric.mjs';
 
 export const KEY = 'volta.state.v1';
@@ -44,9 +44,11 @@ export async function loadModules(getJSON) {
 
 export const fsm = id => state.fsm[id] || engine.initialState('LOCKED');
 export const phase = id => fsm(id).state;
+/** The module's own timing and threshold overrides (ARC 5.3). Only declared ones: an undefined value would hide the default. */
+const params = m => Object.fromEntries(['consolidation_hours', 'mastery_interval_days', 'remediation_threshold'].filter(k => m[k] != null).map(k => [k, m[k]]));
 function step(id, event) {
   const m = byId(id);
-  state.fsm[id] = engine.step(fsm(id), event, { profile: m.profile, now: Date.now(), has_prequestion: !!m.content.prequestion });
+  state.fsm[id] = engine.step(fsm(id), event, { profile: m.profile, now: Date.now(), has_prequestion: !!m.content.prequestion, params: params(m) });
   state.ver[id] = m.version;
   save();
   return state.fsm[id];
@@ -152,10 +154,16 @@ export function prepare(spec, draft) {
     default: return { error: 'This question type is not supported.' };
   }
 }
+/** Right and wrong picks on a "select all" question. The engine's correct_count is right minus wrong (ARC D16), so it cannot be shown as the number right. */
+function picks({ selected, correct_set }) {
+  if (!selected) return {};
+  const right_picks = selected.filter(x => correct_set.includes(x)).length;
+  return { right_picks, wrong_picks: selected.length - right_picks };
+}
 function score(spec, draft) {
   const p = prepare(spec, draft);
   if (p.error) return p;
-  try { return { scored: engine.scoreAccuracy(spec.validation_payload.accuracy_metric, p.submission) }; }
+  try { return { scored: { ...engine.scoreAccuracy(spec.validation_payload.accuracy_metric, p.submission), ...picks(p.submission) } }; }
   catch { return { error: 'That answer could not be scored, so nothing was recorded. Please try again.' }; }
 }
 

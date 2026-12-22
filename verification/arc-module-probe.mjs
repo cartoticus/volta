@@ -7,7 +7,7 @@
  * Three layers, because each catches a class of defect the others cannot:
  *
  *   1. SCHEMA     — structural. Missing keys, bad enums, wrong types.
- *   2. SEMANTICS  — ARC rules V1-V13 via the real engine's validateSemantics()
+ *   2. SEMANTICS  — ARC rules V1-V15 via the real engine's validateSemantics()
  *                   plus validateCorpus() for DAG resolvability and acyclicity.
  *   3. LIVE SCORE — every gate and drill payload is actually executed through
  *                   scoreAccuracy() / isPassed() / computeQ() with a perfect,
@@ -16,7 +16,7 @@
  * Layer 3 is the one that earns its keep. validateSemantics() proves a module is
  * LEGAL — that its metric name is permitted for its scoring class. It never
  * proves the payload is SHAPED correctly for the function that will consume it
- * at runtime. A module can be schema-valid, pass V1-V13, and still throw the
+ * at runtime. A module can be schema-valid, pass V1-V15, and still throw the
  * first time a learner submits. That is precisely the failure a green suite
  * hides, and it is the same lesson ARC's own changelog keeps relearning.
  *
@@ -34,8 +34,8 @@ const argv = process.argv.slice(2);
 const flag = (name, dflt) => { const i = argv.indexOf(name); return i === -1 ? dflt : argv[i + 1]; };
 const DIR = resolve(argv.find(a => !a.startsWith('--') && argv[argv.indexOf(a) - 1]?.startsWith('--') !== true)
   || import.meta.dirname + '/../modules/');
-const ENGINE = resolve(flag('--engine', import.meta.dirname + '/../arc-core.mjs'));
-const SCHEMA = resolve(flag('--schema', import.meta.dirname + '/schema/arc-module.schema.json'));
+const ENGINE = resolve(flag('--engine', import.meta.dirname + '/../arc/engine/arc-core.mjs'));
+const SCHEMA = resolve(flag('--schema', import.meta.dirname + '/../arc/schema/arc-module.schema.json'));
 const BLIND_OUT = flag('--blind', null);
 const EXPECT_ROOT = flag('--expect-root', null);   // corpus must have exactly this one root
 const EXPECT_POLICY = flag('--policy', null);      // every module must declare this invalidation_policy
@@ -125,7 +125,7 @@ for (const [i, m] of corpus.entries()) {
   const se = validate(moduleSchema, m);
   ok(`${L}: schema`, se.length === 0, se.join('; '));
   const sem = validateSemantics(m, corpus);
-  ok(`${L}: semantics V1-V13`, sem.length === 0, sem.join('; '));
+  ok(`${L}: semantics V1-V15`, sem.length === 0, sem.join('; '));
 
   for (const { what, o } of [{ what: 'gate', o: m.gate }, ...m.drills.map(d => ({ what: d.id, o: d }))]) {
     const vp = o.validation_payload, b = build[vp.accuracy_metric];

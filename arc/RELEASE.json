@@ -1,0 +1,24 @@
+{
+  "name": "arc",
+  "version": "4.4.0",
+  "files": {
+    "conformance/fault-inject.mjs": "4e0bc24139a4e7eedec2197ac7e9f96a0c84ef5e70ee6bdd80383bd903a904fe",
+    "conformance/fsm.mjs": "101558030999b4588103ecf3c0f3e4adc02611fd22ba5e0247426c94b0c40a04",
+    "conformance/fsrs6-oracle.json": "4e478c7c3f6f38eecdd7dc7f49e4a6d73350aae498428d305de84f05708cc192",
+    "conformance/package.mjs": "c7ce994f7c16e130ffeedddd5042bd05d46bb3bff5ba2a72cee7c8bf8173e24a",
+    "conformance/run-conformance.mjs": "157453cf78eb7f7e62ee1a930713c6cdbe2bdb4f2c35c846017531752d195e80",
+    "conformance/scheduler.mjs": "2f3f693dcc888cdb42745c3c14be4478e166d77e70e42cbb8f5849c4ffa719ed",
+    "conformance/schema-validator.mjs": "d13fe97a273e5666796bfdf908ce0c846aa23674f14fed0408405caecfe8df49",
+    "conformance/scoring.mjs": "551593e188633484a1cea63905325b41a1527b5995b2171720d3319a2400d288",
+    "conformance/validation.mjs": "9160e7d70e7c2d25c3f173f97e05557107ee0a44129a3440e9ae5343d0ce6d4d",
+    "engine/arc-core.mjs": "63a0ea684f420d4e3f5509a4ab4b0cf617bf9963b09e5c8cb525b185d6a018ac",
+    "engine/arc-fsrs6.mjs": "f0d34d3877b9bc82d640942c2121940160cfefbd39bf8167e64debff5b8c9400",
+    "modules/anatomy-heart-chambers.arc-module.json": "ba97207c2ea24be03c7bc8b5cf1e760651376d7a0cdf986065fee61cdf07f47b",
+    "modules/music-c-major-triad.arc-module.json": "8663b27469eb867be10992feb367181a53b84255dbd88e8978471aab91712404",
+    "modules/spanish-cafe-order.arc-module.json": "16c452a2b976757e231d4b5d158d26dc7bf5b5d805407c03ebb5353360d778df",
+    "schema/arc-attempt-log.schema.json": "3f273e88e4218b518cedfbc5ee81fca2329b38aabb20bf194cfa0ad7ced273aa",
+    "schema/arc-module.schema.json": "832cd283c9dfb9a934c73c54a51315fa6b44481d312d88377a900988725d9e96",
+    "spec/ARC-v4.4.0-Specification.md": "910b63b662f1eda0c51799474e1ae5a60da76fee5ab81a4c91aed26ba00cc4b8",
+    "tools/release.mjs": "ca7bddab4279e99637114287e4d57b9b800397c827fe13ca5f777fddf9a2f6f7"
+  }
+}

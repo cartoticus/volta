@@ -9,7 +9,7 @@ import { LABS } from '../js/labs.mjs';
 import { FIGURE_IDS } from '../js/figures.mjs';
 import { dialIcon } from '../js/meter-view.mjs';
 import { labById } from '../js/labs.mjs';
-import { scoreAccuracy, computeQ } from '../arc-core.mjs';
+import { scoreAccuracy, computeQ } from '../arc/engine/arc-core.mjs';
 
 const root = new URL('..', import.meta.url);
 const json = f => JSON.parse(readFileSync(new URL(f, root), 'utf8'));

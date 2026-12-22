@@ -1,4 +1,4 @@
-/* VOLTA: screens. The learning rules live in arc.mjs and arc-core.mjs; this file asks them
+/* VOLTA: screens. The learning rules live in arc.mjs and the ARC engine in arc/; this file asks them
    which phase a module is in, draws that phase, and reports what the learner did. */
 import * as arc from './arc.mjs';
 import { $, $$, esc, markdown, toast, announce, plural, duration, DANGER } from './ui.mjs';
@@ -208,6 +208,8 @@ async function kitView() {
     guideLabel: 'How to use a multimeter', onGuide: () => show('meter') });
 }
 
+/** "2 of 3", for a result or a saved attempt. Set questions also say how many picks were wrong; attempts saved before 0.5.1 have no pick counts. */
+const tally = (r, unit = '') => `${r.right_picks ?? r.correct_count} of ${r.item_count}${unit}${r.wrong_picks ? `, and ${plural(r.wrong_picks, 'wrong pick')}` : ''}`;
 const CONF = { 1: 'Guessing', 2: 'Shaky', 3: 'Fairly sure', 4: 'Confident', 5: 'Certain' };
 function progressView() {
   const log = arc.state.log.filter(e => arc.byId(e.module_id) && e.computed_q !== undefined).slice(-15).reverse();
@@ -219,7 +221,7 @@ function progressView() {
       <p><b>Mastered</b> means your reviews have stretched to 60 days apart, or 30 for skill modules. If you forget, the module comes back sooner.</p>
       <p><b>The percentages</b> count proof only. Passing a gate gives a module 25%. Each review you get right moves it closer to 100%, which means mastered. A module that slips in review shows 0% until you pass its gate again. A topic is the average of its modules.</p>
       <p><b>If 3 reviews are due, or one is over 48 hours late,</b> new modules pause until you catch up. Reading and the bench stay open.</p></section>
-    <section class="section"><h2>Recent attempts</h2>${log.length ? `<table class="log"><thead><tr><th>Module</th><th>Result</th><th>You said</th></tr></thead><tbody>${log.map(e => `<tr><td>${esc(title(e.module_id))}<br><span class="muted small">${e.site === 'gate' ? 'Gate' : 'Review'}, ${new Date(e.ts).toLocaleDateString()}</span></td><td>${e.correct_count} of ${e.item_count}</td><td>${e.predicted_confidence ? CONF[e.predicted_confidence] : '–'}</td></tr>`).join('')}</tbody></table>` : '<p class="muted">Your gate and review results will appear here.</p>'}</section>
+    <section class="section"><h2>Recent attempts</h2>${log.length ? `<table class="log"><thead><tr><th>Module</th><th>Result</th><th>You said</th></tr></thead><tbody>${log.map(e => `<tr><td>${esc(title(e.module_id))}<br><span class="muted small">${e.site === 'gate' ? 'Gate' : 'Review'}, ${new Date(e.ts).toLocaleDateString()}</span></td><td>${tally(e)}</td><td>${e.predicted_confidence ? CONF[e.predicted_confidence] : '–'}</td></tr>`).join('')}</tbody></table>` : '<p class="muted">Your gate and review results will appear here.</p>'}</section>
     <section class="section"><h2>What's new</h2>${CHANGES.map(c => `<p><b>${c.v}</b>, ${c.date}</p><ul>${c.items.map(i => `<li>${esc(i)}</li>`).join('')}</ul>`).join('')}</section>
     <section class="section"><h2>Start over</h2><p>This erases your VOLTA progress on this device. It cannot be undone.</p><button class="btn danger" id="reset">Erase my progress</button></section>`;
   const b = $('#reset'); let armed = false;
@@ -304,7 +306,7 @@ function drawLocked(m) {
   const need = arc.missingPrereqs(m.id), pause = need.length ? '' : arc.newMaterialPaused(), first = pause && arc.due()[0];
   const list = need.map(n => `<li><b>${esc(title(n))}</b>: ${esc(status(n).text)}</li>`).join('');
   sheet(need.length ? 'Not open yet' : 'Ready', title(m.id), `<p>${esc(m.summary)}</p>
-    ${need.length ? `<p>This gate opens once these modules are passed and their 24-hour wait is over:</p><ul class="read">${list}</ul><p>You can read the lesson now.</p>` : ''}
+    ${need.length ? `<p>This gate opens once these modules are passed and the wait after each one is over:</p><ul class="read">${list}</ul><p>You can read the lesson now.</p>` : ''}
     ${pause ? `<div class="note bad"><b>New modules are paused because ${esc(pause)}.</b> Clear your reviews first. Reading and the bench stay open.</div>` : ''}
     <div class="foot"><button class="btn quiet" id="readOnly">Read the lesson</button>${first ? `<button class="btn" id="reviewFirst">Review ${esc(title(first.id))}</button>` : need.length ? '' : '<button class="btn" id="begin">Begin</button>'}</div>`);
   go('#readOnly', () => openReader(m.id));
@@ -383,12 +385,12 @@ function drawGateResult(m) {
   const r = open.result, gate = m.gate, set = gate.pass_threshold, skillMiss = r.passed && !r.cleared;
   const what = gate.type === 'ORDER_SEQUENCE'
     ? (r.cleared ? 'Every step is in the right place.' : `${r.scored.correct_count} of ${r.scored.item_count} pairs of steps are in the right order. All of them must be.`)
-    : `${r.scored.correct_count} of ${r.scored.item_count} right. This gate needs ${set.min_correct}.`;
+    : `${tally(r.scored, ' right')}. This gate needs ${set.min_correct ?? r.scored.item_count}.${r.scored.wrong_picks ? ' Each wrong pick cancels a right one.' : ''}`;
   const why = [r.hints_used ? 'used a hint' : '', r.latency_ms > gate.expected_duration_s * 1000 ? `took ${duration(r.latency_ms)}` : ''].filter(Boolean).join(' and ');
   const again = r.state === 'PHASE_1_CHUNK';
   sheet(r.cleared ? 'Gate passed' : 'Not yet', title(m.id), `<div class="note ${r.cleared ? 'good' : 'bad'}"><h3>${r.cleared ? 'You passed' : 'Not yet'}</h3>${esc(what)}
       ${skillMiss ? ` But this attempt ${esc(why)}, and a skill gate needs no hints and at most ${Math.round(gate.expected_duration_s / 60)} minutes.` : ''}
-      ${again ? ' That is three misses in a row, so read the lesson again before the next try.' : r.cleared ? '' : ' Your next try is a fresh attempt.'}</div>
+      ${again ? ' That is too many misses in a row, so read the lesson again before the next try.' : r.cleared ? '' : ' Your next try is a fresh attempt.'}</div>
     ${r.alert === 'OVERCONFIDENCE' ? `<div class="note"><b>You said "${CONF[open.confidence].toLowerCase()}", but it did not hold up.</b> That gap is worth more attention than the score: it shows where knowing and feeling sure have come apart.</div>` : ''}
     ${r.alert === 'UNDERCONFIDENCE' ? '<div class="note"><b>You knew this better than you thought.</b></div>' : ''}
     <div class="foot"><button class="btn" id="next">${again ? 'Read again' : r.cleared ? 'Continue' : 'Try again'}</button></div>`);
@@ -403,7 +405,7 @@ function drawReview(m) {
     const r = arc.submitDrill(id, open.draft, Date.now() - started);
     if (r.error) { $('#why').textContent = r.error; return; }
     const slipped = !r.recalled, next = arc.due()[0];
-    sheet('Review result', title(id), `<div class="note ${slipped ? 'bad' : 'good'}"><h3>${slipped ? 'It slipped' : r.state === 'MASTERED' ? 'Mastered' : 'You recalled it'}</h3>${r.scored.correct_count} of ${r.scored.item_count}${drill.type === 'FREE_RECALL' ? ' key ideas mentioned' : drill.type === 'ORDER_SEQUENCE' ? ' pairs in order' : ' right'}. ${esc(drill.explanation)}</div>
+    sheet('Review result', title(id), `<div class="note ${slipped ? 'bad' : 'good'}"><h3>${slipped ? 'It slipped' : r.state === 'MASTERED' ? 'Mastered' : 'You recalled it'}</h3>${tally(r.scored, drill.type === 'FREE_RECALL' ? ' key ideas mentioned' : drill.type === 'ORDER_SEQUENCE' ? ' pairs in order' : ' right')}. ${esc(drill.explanation)}</div>
       <p>${slipped ? 'Pass the gate once more to put this back into your reviews.' : `Next review in ${plural(r.days, 'day')}.`}</p>
       <div class="foot"><button class="btn quiet" id="reread">Read the lesson</button>${slipped ? '<button class="btn" id="next">Retake the gate</button>' : next ? `<button class="btn" id="next">Next review: ${esc(title(next.id))}</button>` : ''}</div>`);
     go('#reread', () => openReader(id));
