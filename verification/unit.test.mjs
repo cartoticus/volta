@@ -7,6 +7,8 @@ import { inFocus, AUTOMOTIVE_TERMS, AUTOMOTIVE_TOPICS } from '../js/focus.mjs';
 import { labsUsing } from '../js/kit-view.mjs';
 import { LABS } from '../js/labs.mjs';
 import { FIGURE_IDS } from '../js/figures.mjs';
+import { dialIcon } from '../js/meter-view.mjs';
+import { labById } from '../js/labs.mjs';
 import { scoreAccuracy, computeQ } from '../arc-core.mjs';
 
 const root = new URL('..', import.meta.url);
@@ -141,6 +143,15 @@ test('selecting everything never counts as recalled', () => {
     const s = scoreAccuracy('set_f1', { selected: [...vp.correct_set, ...vp.distractors], correct_set: vp.correct_set });
     assert.ok(computeQ({ scoring_class: 'B', raw_accuracy: s.raw_accuracy, cumulative_attempts: 1, hints_used: 0, latency_ms: 0, expected_duration_s: 60 }) < 3, site);
   }
+});
+test('meter guide: every setting has a use, a source, a drawing and a station in a lab', () => {
+  const d = json('data/meter.json'), ids = d.settings.map(s => s.id); assert.equal(new Set(ids).size, ids.length);
+  for (const s of d.settings) {
+    assert.ok(s.uses.length && s.watch && s.place && s.jack && s.what, s.id); assert.ok(s.src.length && s.src.every(l => /^https:/.test(l.url)), s.id);
+    assert.doesNotMatch(dialIcon(s.id), /undefined/); const lab = labById(s.lab);
+    assert.equal(!!lab.theory, !!s.theory, `${s.id}: the warning in the guide and in the lab agree`); assert.equal(lab.steps.filter(x => x.at === s.id && x.board).length, 1, s.id);
+  }
+  for (const id of ['every-setting', 'ac-settings']) for (const x of labById(id).steps) if (x.at) assert.ok(ids.includes(x.at), x.at);
 });
 test('ordering questions do not start in the right order', () => {
   for (const { site, vp } of specs.filter(s => s.vp.accuracy_metric === 'kendall_tau'))

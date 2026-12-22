@@ -17,6 +17,9 @@ export const SYMBOL = {
   capacitor: '<path class="w" d="M-30 0H-4M4 0H30M-4 -13V13M4 -13V13"/>',
   diode: '<path class="w" d="M-30 0H-9M9 0H30M9 -11V11"/><path class="fill" d="M-9 -11L9 0L-9 11Z"/>',
   led: '<path class="w" d="M-30 0H-9M9 0H30M9 -11V11"/><path class="fill" d="M-9 -11L9 0L-9 11Z"/><path class="w" d="M4 -14L11 -22M11 -22L6.5 -20.5M11 -22L10 -17.5M12 -13L19 -21M19 -21L14.5 -19.5M19 -21L18 -16.5"/>',
+  motor: '<path class="w" d="M-30 0H-14M14 0H30"/><circle class="w" r="14"/><text y="5" text-anchor="middle">M</text>',
+  thermocouple: '<path class="w" d="M-30 0H-20Q-8 0 0 12M30 0H20Q8 0 0 12"/><circle class="dot" cy="12" r="3.5"/>',
+  outlet: '<path class="w" d="M-30 0H-15M15 0H30M-9 0Q-4.5 -9 0 0T9 0"/><circle class="w" r="15"/>',
   transistor: '<circle class="w faint" r="17"/><path class="w" d="M-30 0H-6M-6 -11V11M-6 -5L9 -14V-24M-6 5L9 14V24"/><path class="fill" d="M9 14L1.5 13L5.5 7Z"/>',
 };
 const put = (name, x, y, deg = 0) => turn(x, y, deg, SYMBOL[name]);

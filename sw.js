@@ -6,10 +6,10 @@
      - this worker only ever deletes caches whose name starts with "volta-";
      - AEGIS deletes every cache but its own when it updates, so the page asks this worker
        to refill the cache on each online visit ("ensure" below). */
-const CACHE = 'volta-v0.4.0';
+const CACHE = 'volta-v0.5.0';
 const SHELL = ['./', './css/app.css', './js/app.mjs', './js/arc.mjs', './js/tools.mjs', './js/bench.mjs', './js/ui.mjs',
-  './js/fsrs6.mjs', './js/numeric.mjs', './js/circuit.mjs', './js/board.mjs', './js/labs.mjs', './js/lab-view.mjs', './js/figures.mjs', './js/version.mjs', './js/focus.mjs', './js/kit-view.mjs', './arc-core.mjs',
-  './modules/index.json', './data/glossary.json', './data/governance.json', './data/kit.json', './docs/sources-registry.json', './manifest.webmanifest', './icons/icon.svg'];
+  './js/fsrs6.mjs', './js/numeric.mjs', './js/circuit.mjs', './js/board.mjs', './js/labs.mjs', './js/lab-view.mjs', './js/meter-view.mjs', './js/figures.mjs', './js/version.mjs', './js/focus.mjs', './js/kit-view.mjs', './arc-core.mjs',
+  './modules/index.json', './data/glossary.json', './data/governance.json', './data/meter.json', './data/kit.json', './docs/sources-registry.json', './manifest.webmanifest', './icons/icon.svg'];
 
 async function fill() {
   const cache = await caches.open(CACHE);

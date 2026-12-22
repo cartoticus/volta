@@ -1,12 +1,13 @@
 /* VOLTA: screens. The learning rules live in arc.mjs and arc-core.mjs; this file asks them
    which phase a module is in, draws that phase, and reports what the learner did. */
 import * as arc from './arc.mjs';
-import { $, $$, esc, markdown, toast, announce, plural, duration } from './ui.mjs';
+import { $, $$, esc, markdown, toast, announce, plural, duration, DANGER } from './ui.mjs';
 import { mountTools } from './tools.mjs';
 import { mountBench } from './bench.mjs';
 import { GATE_CIRCUIT } from './circuit.mjs';
 import { LABS, labById, labFor } from './labs.mjs';
 import { mountLab, labCards, resetLabs } from './lab-view.mjs';
+import { mountMeter } from './meter-view.mjs';
 import { mountKit } from './kit-view.mjs';
 import { bandSVG } from './figures.mjs';
 import { FOCUS, focus, setFocus, inFocus, termInFocus } from './focus.mjs';
@@ -37,15 +38,16 @@ function status(id) {
 }
 
 /* ================= views ================= */
-let view = 'home', labId = '', glossary = null, reading = {}, rules = null, rulesField = null, kit = null;
-const VIEWS = { home, modules: modulesView, bench: benchView, labs: labView, glossary: glossaryView, rules: rulesView, kit: kitView, progress: progressView };
+let view = 'home', labId = '', part = '', meter = null, kit = null, glossary = null, reading = {}, rules = null, rulesField = null;
+const VIEWS = { home, modules: modulesView, bench: benchView, labs: labView, meter: meterView, glossary: glossaryView, rules: rulesView, kit: kitView, progress: progressView };
 /** Where the address bar should point. A lab has its own address, such as #labs/light-a-lamp. */
-const route = () => (view === 'labs' ? `labs/${labId}` : view);
+const route = () => [view, view === 'labs' && labId, part].filter(Boolean).join('/');
 function show(name, focus = true) {
-  const [first, rest] = name.split('/');
-  view = VIEWS[first] ? first : 'home'; labId = rest || '';
-  if (view === 'labs' && !labById(labId)) view = 'bench';
-  const tab = { rules: 'modules', kit: 'modules', labs: 'bench' }[view] || view;
+  const [first, second = '', third = ''] = name.split('/');
+  view = VIEWS[first] ? first : 'home';
+  labId = view === 'labs' ? second : ''; part = view === 'labs' ? third : view === 'meter' ? second : '';      // part: one setting, in the meter guide or its labs
+  if (view === 'labs' && !labById(labId)) { view = 'bench'; part = ''; }
+  const tab = { rules: 'modules', kit: 'modules', labs: 'bench', meter: 'bench' }[view] || view;
   $$('.tab').forEach(t => { if (t.dataset.view === tab) t.setAttribute('aria-current', 'page'); else t.removeAttribute('aria-current'); });
   if (location.hash.slice(1) !== route()) history.replaceState(null, '', '#' + route());
   refresh();
@@ -109,6 +111,7 @@ function modulesView() {
   const units = [...new Set(shown().map(m => m.unit))];
   main.innerHTML = `<div class="view-head"><h1>Modules</h1><p>Every lesson is open to read at any time. Gates open in order, because later ones rely on earlier ones. Percentages come from gates and reviews, not from reading.</p></div>
     <article class="mod rules-card"><div><h3>OSHA and governance</h3><p>Who sets the safety rules for electrical and mechanical work, and what the main ones say.</p></div><button class="btn quiet" id="toRules">Read the rules</button></article>
+    ${inFocus(GUIDE) ? `<article class="mod rules-card"><div><h3>How to use a multimeter</h3><p>Every setting on the dial: what it measures, what it is commonly used for, and how to connect it.</p></div><button class="btn quiet" data-meter>Open the guide</button></article>` : ''}
     <article class="mod rules-card"><div><h3>Tools and materials</h3><p>What common tools and materials are for, how to choose them, and how to use them safely.</p></div><button class="btn quiet" id="toKit">See tools and materials</button></article>
     ${units.map(u => `<section class="unit"><div class="unit-head"><h2>${esc(u)}</h2>${pct(arc.topicCompletion(shown().filter(m => m.unit === u)), u)}</div>${shown().filter(m => m.unit === u).map(m => {
       const s = status(m.id);
@@ -117,7 +120,7 @@ function modulesView() {
     }).join('')}</section>`).join('')}`;
   $$('[data-open]').forEach(b => { b.onclick = () => openModule(b.dataset.open); });
   $$('[data-read]').forEach(b => { b.onclick = () => openReader(b.dataset.read); });
-  openLabs();
+  openLabs(); openMeter();
   $('#toRules').onclick = () => show('rules');
   $('#toKit').onclick = () => show('kit');
 }
@@ -127,18 +130,31 @@ const labsShown = () => LABS.filter(l => inFocus(arc.byId(l.module) || l));
 const openLabs = () => $$('[data-lab]').forEach(b => { b.onclick = () => show('labs/' + b.dataset.lab); });
 function benchView() {
   mountTools(main);
-  $('.view-head', main).insertAdjacentHTML('afterend', `<section class="section labs"><h2>Labs</h2><p class="muted">One lab for each lesson. Wire the circuit yourself, measure it, and get told when it is right. All are open now.</p>${labCards(labsShown())}</section><h2 class="block-h">Quick tools</h2>`);
-  openLabs();
+  $('.view-head', main).insertAdjacentHTML('afterend', `${inFocus(GUIDE) ? `<article class="mod rules-card"><div><h3>How to use a multimeter</h3><p>Every setting on the dial: what it measures, what it is commonly used for, and how to connect it.</p></div><button class="btn quiet" data-meter>Open the guide</button></article>` : ''}<section class="section labs"><h2>Labs</h2><p class="muted">One lab for each lesson, and two for the multimeter. Wire the circuit yourself, measure it, and get told when it is right. All are open now.</p>${labCards(labsShown())}</section><h2 class="block-h">Quick tools</h2>`);
+  openLabs(); openMeter();
 }
-function labView() {
+/* The multimeter guide goes with the multimeter lesson's fields. */
+const GUIDE = { tracks: ['electrical', 'automotive'] };
+const openMeter = () => $$('[data-meter]').forEach(b => { b.onclick = () => show('meter'); });
+async function loadMeter() {
+  if (!meter) { const from = route(); try { meter = await getJSON('./data/meter.json'); } catch { /* the screens below say so */ } if (route() !== from) return false; }
+  return true;
+}
+async function meterView() {
+  if (!meter) main.innerHTML = '<div class="view-head"><h1>How to use a multimeter</h1><p>Loading…</p></div>';
+  if (!await loadMeter()) return;
+  if (!meter) { $('.view-head p').textContent = 'This section could not be loaded. Try again when you are online.'; return; }
+  mountMeter(main, { data: meter, at: part, onLab: r => show('labs/' + r), onBack: () => show('bench') });
+}
+const meterSources = id => (meter ? `<ul>${meter.settings.filter(s => s.lab === id).map(s => `<li>${esc(s.name)}: ${s.src.map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.t)}</a>`).join(' and ')}</li>`).join('')}</ul>` : '<p>The source list could not be loaded. Reload the page when you are online.</p>');
+async function labView() {
   if ($('.lab', main)?.dataset.labOpen === labId) return;      // closing a lesson must not clear the board
+  if (labById(labId).guide && !await loadMeter()) return;
   const lab = labById(labId), m = lab.module && arc.byId(lab.module), after = labsShown().find(l => LABS.indexOf(l) > LABS.indexOf(lab));
-  mountLab(main, lab, { lessonTitle: m?.content.title, sources: lab.module ? sourceList({ id: lab.module }) : '', next: after,
-    onBack: () => show('bench'), onLesson: () => openReader(lab.module), onNext: id => show('labs/' + id) });
+  mountLab(main, lab, { lessonTitle: m?.content.title, sources: lab.module ? sourceList({ id: lab.module }) : lab.guide ? meterSources(lab.id) : '', next: after, start: part,
+    onBack: () => show('bench'), onLesson: () => openReader(lab.module), onGuide: at => show(at ? `meter/${at}` : 'meter'), onNext: id => show('labs/' + id) });
 }
 
-/* On every term that involves dangerous voltage. Theory only: never suggest trying it. */
-const DANGER = '<p class="danger"><b>Dangerous voltage. Study only.</b> Contact can kill. This is work for licensed electricians and other qualified workers, not a project to try. Hands-on practice in VOLTA stays at 24 V DC or below.</p>';
 async function glossaryView() {
   main.innerHTML = '<div class="view-head"><h1>Glossary</h1><p>Loading terms…</p></div>';
   try { glossary ||= Object.entries(await getJSON('./data/glossary.json')).map(([slug, g]) => ({ slug, ...g })).sort((a, b) => a.t.localeCompare(b.t)); }
@@ -188,9 +204,8 @@ async function kitView() {
     catch { if (view === 'kit') $('.view-head p').textContent = 'This section could not be loaded. Try again when you are online.'; return; }
     if (view !== 'kit') return;
   }
-  // The multimeter guide is its own page once it exists; until then the lesson does the job.
   mountKit(main, kit, { items: kit.items.filter(i => inFocus(i)), labs: labsShown(), onLab: id => show('labs/' + id),
-    guideLabel: VIEWS.meter ? 'How to use a multimeter' : 'Read the multimeter lesson', onGuide: () => (VIEWS.meter ? show('meter') : openReader('volta.ee.multimeter')) });
+    guideLabel: 'How to use a multimeter', onGuide: () => show('meter') });
 }
 
 const CONF = { 1: 'Guessing', 2: 'Shaky', 3: 'Fairly sure', 4: 'Confident', 5: 'Certain' };

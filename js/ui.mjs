@@ -6,6 +6,9 @@ export const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 export const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 export const plural = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
 
+/* On everything that involves dangerous voltage. Theory only: never suggest trying it. */
+export const DANGER = '<p class="danger"><b>Dangerous voltage. Study only.</b> Contact can kill. This is work for licensed electricians and other qualified workers, not a project to try. Hands-on practice in VOLTA stays at 24 V DC or below.</p>';
+
 let toastTimer;
 export function toast(text) {
   const t = $('#toast');

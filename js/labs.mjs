@@ -4,7 +4,13 @@
      do     - test(ctx) looks at the board itself, so any wiring that works is accepted
      answer - a number with a unit; want(board) is the right value, work(board) shows how
      choice - options(board) and want(board)
-   ctx is {board, view, across(partId), measured}. */
+   A lab can also be a row of stations: a step with board(rand) puts its own board on the bench,
+   which stays until the next step that has one. at names a station so a link can open it, and
+   use is said when the step is done.
+   ctx is {board, view, across(partId), measured}.
+
+   Voltage rule: hands-on work stays at 24 V DC or below. Anything above that is theory: true,
+   which shows the voltage warning, and has no real section. */
 import { makeBoard, look, glow, partOf } from './board.mjs';
 import { encodeOhms, formatOhms } from './circuit.mjs';
 
@@ -18,6 +24,11 @@ const num = x => String(Number(x.toPrecision(3)));
 const volts = (c, id) => c.board.meter.mode === 'volts' && c.across(id) && c.view.meter.kind === 'value' ? Math.abs(c.view.meter.value) : NaN;
 const mA = c => (c.board.meter.mode === 'amps' && c.view.meter.kind === 'value' ? Math.abs(c.view.meter.value) : NaN);
 const ohmsRead = (c, id) => (c.board.meter.mode === 'ohms' && c.across(id) && c.view.meter.kind === 'value' ? c.view.meter.value : NaN);
+/** The number showing, if the dial is on mode and (when id is given) the probes are across that part. */
+const reads = (c, mode, id) => (c.board.meter.mode === mode && (!id || c.across(id)) && c.view.meter.kind === 'value' ? c.view.meter.value : NaN);
+/** A loop with the load's return wire missing, for the meter to bridge. */
+const gap = load => makeBoard({ parts: [battery, sw, load], wires: ['BAT1.a S1.a', `S1.b ${load.id}.a`] });
+const mainsBoard = closed => makeBoard({ parts: [{ id: 'OUT1', type: 'outlet', volts: 120 }, sw, { id: 'L1', type: 'lamp', ohms: 240, watts: 60 }], closed, wires: ['OUT1.a S1.a', 'S1.b L1.a', 'L1.b OUT1.b'] });
 const flipped = (board, closed) => { const b = { ...board, closed }; return { b, view: look(b) }; };
 const litWhen = (board, closed) => { const { b, view } = flipped(board, closed); return glow(b, view, 'L1') > 0.8; };
 const batteryOff = b => ['BAT1.a', 'BAT1.b'].some(t => !b.wires.some(w => w.a === t || w.b === t));
@@ -195,22 +206,109 @@ export const LABS = [
       note: 'Hide only faults that stop or reduce the current. Do not hide a short across the battery.' },
   },
   {
+    id: 'every-setting', module: null, guide: true, tracks: ['electrical', 'automotive'], title: 'Every setting on the meter', time: 20,
+    goal: 'Use each battery-level setting once on something it is made for: the right dial position, the right jack, the right connection.',
+    modes: ['off', 'volts', 'mv', 'ohms', 'cont', 'diode', 'cap', 'temp', 'ua', 'amps', 'a10'], jacks: true,
+    steps: [
+      { at: 'dcv', name: 'DC volts', kind: 'do', text: 'DC volts. Is this battery pack any good? Turn the dial to DC volts, check that the red lead is in the VΩ jack, and measure across BAT1.',
+        board: () => makeBoard({ parts: [battery] }), hint: 'Dial to DC volts, then a probe on each side of BAT1. Red on plus gives a positive reading.', test: c => volts(c, 'BAT1') > 8.5,
+        use: 'Commonly used for batteries, plug-in DC supplies, and finding where the voltage stops in a circuit.' },
+      { at: 'mv', name: 'DC millivolts', kind: 'do', text: 'DC millivolts. This circuit is running. Without disconnecting anything, prove that current is flowing through fuse F1.',
+        board: () => makeBoard({ parts: [battery, { id: 'F1', type: 'fuse' }, sw, R('R1', 470)], closed: true, wires: ['BAT1.a F1.a', 'F1.b S1.a', 'S1.b R1.b', 'R1.a BAT1.b'] }),
+        hint: 'Dial to DC mV and put the probes on both sides of F1. The current makes a drop of about 2 mV across the fuse.', test: c => reads(c, 'mv', 'F1') > 1,
+        use: 'Commonly used to find which fuse in a car is passing current, without pulling any, and to check for drops across switches and connections.' },
+      { at: 'ohms', name: 'Resistance', kind: 'do', text: 'Ohms. R1 is loose, so there is no power to turn off. Measure its resistance.',
+        board: rand => makeBoard({ parts: [R('R1', 2200, { actual: pick([2130, 2170, 2240, 2280], rand) })] }), hint: 'Dial to Ω, and a probe on each side of R1.', test: c => ohmsRead(c, 'R1') > 0,
+        use: 'Commonly used to check resistors, heating elements, coils and sensors against the value they should have.' },
+      { at: 'cont', name: 'Continuity', kind: 'do', text: 'Continuity. One of these loose fuses has blown, and they look the same. Test them both.',
+        board: rand => { const b = makeBoard({ parts: [{ id: 'F1', type: 'fuse' }, { id: 'F2', type: 'fuse' }] }); pick(b.parts, rand).fault = 'open'; return b; },
+        hint: 'Dial to the sound symbol. Put the probes on both sides of F1, then on both sides of F2. A beep means a complete path.', test: c => c.measured.has('F1') && c.measured.has('F2') },
+      { name: 'Continuity', kind: 'choice', text: 'Which fuse has blown?', options: () => ['F1', 'F2'], want: b => b.parts.find(p => p.fault).id, hint: 'The good one beeps. The blown one shows OL and stays silent.',
+        use: 'Commonly used for fuses, switches, and finding a broken wire in a cable.' },
+      { at: 'diode', name: 'Diode test', kind: 'do', text: 'Diode test. Measure D1 with the red probe on its anode, the flat side of the triangle.',
+        board: () => makeBoard({ parts: [{ id: 'D1', type: 'diode' }] }), hint: 'Dial to the diode symbol. Red on the left side of D1, black on the right.', test: c => reads(c, 'diode', 'D1') > 0.4 },
+      { name: 'Diode test', kind: 'do', text: 'A good diode blocks the other way. Swap the probes.', hint: 'Red on the right side of D1, black on the left. A good diode shows OL.',
+        test: c => c.board.meter.mode === 'diode' && c.across('D1') && c.board.meter.red === 'D1.b' && c.view.meter.kind === 'open',
+        use: 'Commonly used to tell a good diode from an open one (OL both ways) or a shorted one (a low reading both ways).' },
+      { at: 'cap', name: 'Capacitance', kind: 'do', text: 'Capacitance. C1 is marked 100 µF and still holds a charge. Drain it by wiring R1 across it, then take R1 away and measure C1.',
+        board: rand => makeBoard({ parts: [{ id: 'C1', type: 'capacitor', farads: 1e-4, actual: pick([0.91e-4, 0.96e-4, 1.05e-4], rand) }, R('R1', 1000)], charge: { C1: 6 } }),
+        hint: 'Choose Wire and join both sides of R1 to both sides of C1. After a moment, remove a wire. Then dial to the capacitor symbol, with the probes on both sides of C1.', test: c => reads(c, 'cap', 'C1') > 50,
+        use: 'Commonly used to check a small capacitor against its printed value. One that has dried out reads low.' },
+      { at: 'temp', name: 'Temperature', kind: 'do', text: 'Temperature. TC1 is a thermocouple resting on a heat sink. Read how hot the heat sink is.',
+        board: rand => makeBoard({ parts: [{ id: 'TC1', type: 'thermocouple', temp: pick([54, 61, 68], rand) }] }), hint: 'Dial to °C. The plug has a plus side, so red goes on plus. If the reading goes below room temperature, the plug is in backward.',
+        test: c => reads(c, 'temp', 'TC1') > 40, use: 'Commonly used for heat sinks, parts that run hot, and air from a vent.' },
+      { at: 'ua', name: 'Microamps', kind: 'do', text: 'Microamps. R1 stands in for a gadget that is asleep. The loop has a gap between R1 and the battery. Move the red lead to the mA µA jack, put the meter in the gap, and close the switch.',
+        board: () => gap(R('R1', 82000)), hint: 'Jack: mA µA. Dial: µA. Probes on the right side of R1 and on battery minus. Then close the switch.', test: c => near(reads(c, 'ua'), V / 82000 * 1e6),
+        use: 'Commonly used to see what a battery gadget draws while it is asleep.' },
+      { at: 'ma', name: 'Milliamps', kind: 'do', text: 'Milliamps. The same gap, with a bigger current. Measure it.',
+        board: () => gap(R('R1', 680)), hint: 'Jack: mA µA. Dial: mA. Probes on the right side of R1 and on battery minus. Then close the switch.', test: c => near(mA(c), V / 680 * 1000),
+        use: 'Commonly used for LEDs, small circuits, and industrial sensors that send 4 to 20 mA.' },
+      { at: 'a10', name: 'Amps, 10 A jack', kind: 'do', text: 'Amps. Motor M1 draws close to 1 A, which is more than the mA jack\'s 400 mA fuse can take. Choose the right jack and dial position, then measure it.',
+        board: () => gap({ id: 'M1', type: 'motor', ohms: 12 }), hint: 'Jack: 10 A. Dial: 10 A. Probes on the right side of M1 and on battery minus. Then close the switch.', test: c => near(reads(c, 'a10'), V / 12),
+        use: 'Commonly used for small motors, fans and pumps, or any current you are not sure about.' },
+      { name: 'Put it away', kind: 'do', text: 'Leave the meter safe for the next person: probes off, red lead back in VΩ, dial off.', hint: 'Use Clear probes, then set the jack to VΩ, then turn the dial to Off.',
+        test: c => { const m = c.board.meter; return m.mode === 'off' && m.jack === 'V' && !m.red && !m.black; },
+        use: 'A lead left in a current jack turns the next voltage reading into a short circuit.' },
+      ...[
+        ['A car battery goes flat overnight. You want to see which fuses are passing current without pulling any out.', 'DC millivolts', 'Current through a fuse leaves a tiny voltage across it.'],
+        ['A lamp cord is unplugged and in your hand. You want to know whether one of its wires is broken inside.', 'Continuity', 'It is a yes-or-no question about a path, with the power off.'],
+        ['A resistor has no readable bands and you need its value.', 'Resistance', 'You want a number in ohms from a loose part.'],
+        ['A plug-in supply is marked 12 V DC. You want to check that it really gives 12 V.', 'DC volts', 'You want the voltage between its two output contacts.'],
+        ['A sensor should use about 50 µA while asleep.', 'Microamps', 'Look at the unit.'],
+      ].map(([text, want, hint]) => ({ name: 'Which setting?', kind: 'choice', text: `Which setting? ${text}`, options: () => ['DC volts', 'DC millivolts', 'Resistance', 'Continuity', 'Diode test', 'Microamps'], want: () => want, hint })),
+    ],
+    learned: 'Volts, millivolts, ohms, continuity, diode, capacitance and temperature all use the VΩ jack. Only current moves the red lead, and it always moves back afterward.',
+    real: { need: ['Multimeter. Not every meter has every setting', '9 V battery and clip', '680 Ω, 1 kΩ and 2.2 kΩ resistors', 'A spare glass or blade fuse', 'A 1N4001 diode', 'A 100 µF capacitor rated 16 V or more', 'Breadboard and jumper wires'],
+      steps: ['Measure the battery on DC volts.', 'Measure each resistor on ohms, loose.', 'Test the fuse on continuity, out of any holder.', 'Test the diode both ways on diode test.', 'Join the capacitor to the 1 kΩ resistor for a few seconds to drain it, check it with the voltmeter, then measure it on capacitance.',
+        'If the meter came with a temperature probe, read the air, then hold the tip between your fingers.', 'Put the battery, the 680 Ω resistor and the meter in one loop and read the current on mA. It should be about 13 mA.', 'Put the red lead back in VΩ and turn the dial off.'],
+      note: 'Skip the 10 A step, because a 9 V battery cannot supply it. Never put the probes across the battery with the red lead in a current jack. Use only a new small capacitor, not one taken from equipment. Never measure anything that plugs into the wall.' },
+  },
+  {
+    id: 'ac-settings', module: null, guide: true, theory: true, wiring: false, tracks: ['electrical', 'automotive'], title: 'The AC settings, on screen only', time: 8,
+    goal: 'See how AC volts, frequency, a non-contact tester and a clamp behave on a 120 V circuit, and how each one can fool you.',
+    modes: ['acv', 'volts', 'hz', 'ncv', 'clamp'],
+    steps: [
+      { at: 'ncv', name: 'Non-contact voltage', kind: 'do', text: 'Non-contact tester. The switch is open and the lamp is off. Hold the tester at the left side of S1, where the wire comes from the outlet.',
+        board: () => mainsBoard(false), hint: 'Dial to NCV, choose Tester tip, and tap the left side of S1.', test: c => c.board.meter.mode === 'ncv' && /^(S1\.a|OUT1\.a)$/.test(c.board.meter.red) && c.view.meter.value === 1,
+        use: 'It is live, though the lamp is off. Electricians use this for a first look before opening something up.' },
+      { name: 'Non-contact voltage', kind: 'do', text: 'Now hold it at the lamp, on the right side of S1.', hint: 'Tap the right side of S1, or the left side of L1.', test: c => c.board.meter.mode === 'ncv' && /^(S1\.b|L1\.a)$/.test(c.board.meter.red) && c.view.meter.value === 0 },
+      { name: 'Non-contact voltage', kind: 'choice', text: 'The tester is silent there. Does that prove the wire is dead?', options: () => ['Yes, silence means dead', 'No, silence is not proof'], want: () => 'No, silence is not proof',
+        hint: 'Think of a weak battery in the tester, a shielded cable, or someone closing the switch.', use: 'It can miss shielded or buried wires. Proof takes a meter that was checked on a known source before and after, with the power locked off.' },
+      { at: 'acv', name: 'AC volts', kind: 'do', text: 'AC volts. Measure across the outlet.', board: () => mainsBoard(false), hint: 'Dial to AC volts, with the probes on both sides of OUT1.', test: c => near(reads(c, 'acv', 'OUT1'), 120, 0.02),
+        use: 'Electricians use this to check outlets, panels and equipment, and to prove a circuit is dead.' },
+      { name: 'AC volts', kind: 'do', text: 'Leave the probes on the outlet and turn the dial to DC volts.', hint: 'Only the dial changes. Keep both probes on OUT1.', test: c => c.board.meter.mode === 'volts' && c.across('OUT1'),
+        use: 'It reads zero on a live 120 V outlet. This mistake can kill, so check the dial before you believe a zero.' },
+      { at: 'hz', name: 'Frequency', kind: 'do', text: 'Frequency. Read the outlet\'s frequency.', board: () => mainsBoard(false), hint: 'Dial to Hz, with the probes on both sides of OUT1.', test: c => reads(c, 'hz', 'OUT1') === 60,
+        use: 'Technicians use this on generators and motor drives.' },
+      { at: 'clamp', name: 'Clamp', kind: 'do', text: 'Clamp. Close the switch so the lamp lights, then clamp around one wire of the lamp and read the current.', board: () => mainsBoard(false),
+        hint: 'Dial to the clamp, choose Clamp, and tap one side of L1.', test: c => c.board.meter.mode === 'clamp' && !c.board.meter.black && near(c.view.meter.value, 0.5) },
+      { name: 'Clamp', kind: 'do', text: 'Now clamp around both of the lamp\'s wires at once, as if around the whole cord.', hint: 'Choose Second wire and tap the other side of L1.',
+        test: c => c.board.meter.mode === 'clamp' && c.board.closed && new Set([c.board.meter.red, c.board.meter.black, 'L1.a', 'L1.b']).size === 2 && c.view.meter.value === 0,
+        use: 'The current going out and the current coming back cancel, so it reads zero while the lamp is on. Electricians clamp one wire at a time.' },
+      { name: 'Which setting?', kind: 'choice', text: 'Which one lets an electrician read a motor\'s current without opening the circuit?', options: () => ['AC volts', 'Frequency', 'Non-contact voltage', 'Clamp'], want: () => 'Clamp', hint: 'It reads the magnetic field around a wire.' },
+    ],
+    learned: 'Each of these can show nothing on a live wire: a tester with a weak battery, a dial on DC, a clamp around both wires. That is why electricians check the tool on a known source before and after.',
+  },
+  {
     id: 'free-build', module: null, title: 'Free build', time: 0,
     goal: 'An open board with every part and no instructions. Try your own ideas.',
     setup: () => makeBoard({ parts: [battery, sw, R('R1', 470), R('R2', 1000), R('R3', 2200), { id: 'D1', type: 'led' }, { id: 'L1', type: 'lamp', ohms: 150, watts: V * V / 150 }, { id: 'C1', type: 'capacitor', farads: 1e-3 }] }),
     steps: [],
   },
 ];
+for (const l of LABS) l.setup ||= rand => l.steps[0].board(rand);
 export const labById = id => LABS.find(l => l.id === id);
 export const labFor = moduleId => LABS.find(l => l.module === moduleId);
+/** The step whose board step i is done on. */
+export const stationOf = (lab, i) => { while (i > 0 && !lab.steps[i]?.board) i--; return i; };
 
-/** What a step's test gets to see. measured collects the parts read on ohms so far. */
+/** What a step's test gets to see. measured collects the parts read on ohms or continuity so far. */
 export function context(board, measured = new Set()) {
   const view = look(board), { red, black } = board.meter;
   const across = id => {
     const a = view.net[`${id}.a`], b = view.net[`${id}.b`], r = view.net[red], k = view.net[black];
     return a !== b && ((r === a && k === b) || (r === b && k === a));
   };
-  if (board.meter.mode === 'ohms' && view.meter.kind === 'value') for (const p of board.parts) if (across(p.id)) measured.add(p.id);
+  if ((board.meter.mode === 'ohms' && view.meter.kind === 'value') || (board.meter.mode === 'cont' && /value|open/.test(view.meter.kind))) for (const p of board.parts) if (across(p.id)) measured.add(p.id);
   return { board, view, across, measured };
 }
