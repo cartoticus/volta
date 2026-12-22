@@ -295,6 +295,8 @@ for (const width of [300, 320, 360, 390, 1280]) test(`layout holds at ${width}px
   await page.click('[data-view=bench]'); await page.click('[data-meter]'); await page.waitForSelector('.setting'); await check('meter guide');
   await page.click('[data-view=modules]'); await page.click('#toRules');
   for (const f of ['electrical', 'mechanical']) { await page.click(`[data-field=${f}]`); await check('rules ' + f); }
+  await page.click('[data-view=modules]'); await page.click('#toKit'); await page.waitForSelector('.kit');
+  for (const k of ['tools', 'materials']) { await page.click(`[data-kind=${k}]`); await page.evaluate(() => document.querySelectorAll('.kit').forEach(d => { d.open = true; })); await check('kit ' + k); }
   await page.click('[data-view=modules]');
   for (let i = 0; i < mods.length; i++) { await page.locator('[data-read]').nth(i).click(); await check(`lesson ${i}`); await page.click('#closeSheet'); }
   assert.deepEqual([...new Set(bad)], []); await page.context().close();
@@ -303,7 +305,7 @@ for (const width of [300, 320, 360, 390, 1280]) test(`layout holds at ${width}px
 test('offline: works after one visit, survives another app clearing the cache, and leaves other caches alone', async () => {
   const page = await openPage({ sw: 'allow', otherCache: 'aegis-v1.8.0' }), ctx = page.context();
   const keys = () => page.evaluate(async () => { const o = {}; for (const k of await caches.keys()) o[k] = (await (await caches.open(k)).keys()).length; return o; });
-  const full = async () => { for (let i = 0; i < 50; i++) { const k = await keys(); const n = k[Object.keys(k).find(x => x.startsWith('volta-'))] || 0; if (n >= 25 + mods.length) return true; await new Promise(r => setTimeout(r, 100)); } return false; };
+  const full = async () => { for (let i = 0; i < 50; i++) { const k = await keys(); const n = k[Object.keys(k).find(x => x.startsWith('volta-'))] || 0; if (n >= 27 + mods.length) return true; await new Promise(r => setTimeout(r, 100)); } return false; };
   await page.evaluate(() => navigator.serviceWorker.ready); assert.ok(await full(), 'first visit fills the cache');
   await page.waitForFunction(() => navigator.serviceWorker.controller?.state === 'activated');
   await page.evaluate(async () => { for (const k of await caches.keys()) if (k.startsWith('volta-')) await caches.delete(k); });   // what an AEGIS update does
@@ -392,6 +394,24 @@ test('OSHA and governance: both fields load, warn, and link every rule to a sour
     assert.deepEqual(await page.locator('.rules a').evaluateAll(a => a.map(x => x.getAttribute('href'))), f.sections.flatMap(s => s.items.flatMap(i => [i, i.also].filter(Boolean).map(l => l.url))));
   }
   await page.reload(); await page.waitForSelector('.rules'); assert.deepEqual(page.errors, []); await page.context().close();
+});
+test('tools and materials: warns, follows the field switch, and links to labs and sources', async () => {
+  const kit = JSON.parse(readFileSync(join(ROOT, 'data/kit.json'))), page = await openPage();
+  const inField = f => kit.items.filter(i => i.tracks.includes('shared') || i.tracks.includes(f)).length;
+  const count = async () => { let n = 0; for (const k of ['tools', 'materials']) { await page.click(`[data-kind=${k}]`); n += await page.locator('.kit').count(); } return n; };
+  await page.click('[data-view=modules]'); await page.click('#toKit'); await page.waitForSelector('.kit');
+  assert.match(await page.locator('.ai-notice.bad').textContent(), /AI only.*24 V DC or below/s);
+  assert.equal(await count(), kit.items.length);
+  for (const f of ['electrical', 'automotive', 'mechanical']) { await page.click(`[data-focus=${f}]`); assert.equal(await count(), inField(f), f); }
+  assert.match(await page.locator('#focusNote').textContent(), /mechanical work/);
+  await page.click('[data-focus=all]'); await page.click('[data-kind=materials]');
+  await page.click('[data-kit-go=multimeter]'); const meter = page.locator('#kit-multimeter');
+  assert.equal(await meter.getAttribute('open'), ''); assert.ok(await meter.locator('.sources a').count() >= 1);
+  await meter.locator('[data-guide]').click(); await page.locator('#overlay h2, main h1').filter({ hasText: /multimeter/i }).first().waitFor(); await page.keyboard.press('Escape');
+  await page.evaluate(() => { location.hash = 'kit'; }); await page.waitForSelector('#kit-multimeter[open]');
+  await page.locator('#kit-multimeter [data-kit-lab=light-an-led]').click(); await page.waitForSelector('.lab'); assert.match(await page.locator('h1').textContent(), /Light an LED/);
+  await page.evaluate(() => { location.hash = 'kit'; }); await page.waitForSelector('.kit'); await page.reload(); await page.waitForSelector('.kit');
+  assert.deepEqual(page.errors, []); await page.context().close();
 });
 test('a damaged module is left out without breaking the course', async () => {
   const page = await openPage(); await page.route('**/e1-02-*', r => r.fulfill({ status: 200, contentType: 'application/json', body: '{"id":"broken"}' }));

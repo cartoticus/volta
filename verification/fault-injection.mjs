@@ -32,6 +32,8 @@ const CASES = [
   ['jack ignored', 'js/board.mjs', "const jackOf = m => m.jack || jackFor(m.mode);", "const jackOf = m => jackFor(m.mode);", 'labs', 'the jack decides'],
   ['a zero-volt AC trap gone', 'js/board.mjs', "show(isAC ? 0 : s.probe, 2)", "show(s.probe, 2)", 'labs', 'each setting reads'],
   ['a guide setting with no station', 'js/labs.mjs', "at: 'temp',", '', U, 'meter guide'],
+  ['tools ignore the field switch', 'js/app.mjs', 'kit.items.filter(i => inFocus(i))', 'kit.items', B, 'tools and materials'],
+  ['a tool over 24 V', 'data/kit.json', '12 V vehicles', '120 V outlets', U, 'tools and materials'],
   ['voltage warning missing', 'js/app.mjs', "g.theory ? DANGER", "false ? DANGER", B, 'dangerous-voltage'],
   ['review notice missing', 'js/app.mjs', '`${reviewNotice(m)}<div', '`<div', B, 'reviewed by AI only'],
   ['ohms allowed on a live circuit', 'js/circuit.mjs', "if (power) return { kind: 'live' };", '', U, 'healthy loop'],
