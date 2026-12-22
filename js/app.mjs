@@ -6,9 +6,11 @@ import { mountTools } from './tools.mjs';
 import { mountBench } from './bench.mjs';
 import { GATE_CIRCUIT } from './circuit.mjs';
 import { bandSVG } from './figures.mjs';
+import { FOCUS, focus, setFocus, inFocus, termInFocus } from './focus.mjs';
 import { VERSION, CHANGES } from './version.mjs';
 
 const main = $('#main'), overlay = $('#overlay');
+const shown = () => arc.modules.filter(m => inFocus(m));
 const title = id => arc.byId(id).content.title;
 const getJSON = async url => { const r = await fetch(url); if (!r.ok) throw new Error(`${r.status} ${url}`); return r.json(); };
 
@@ -32,7 +34,7 @@ function status(id) {
 }
 
 /* ================= views ================= */
-let view = 'home', glossary = null, reading = {}, rules = null, rulesField = 'electrical';
+let view = 'home', glossary = null, reading = {}, rules = null, rulesField = null;
 const VIEWS = { home, modules: modulesView, bench: () => mountTools(main), glossary: glossaryView, rules: rulesView, progress: progressView };
 function show(name, focus = true) {
   view = VIEWS[name] ? name : 'home';
@@ -46,19 +48,37 @@ function refresh() {
   arc.tick();
   const n = arc.state.streak.count;
   $('#streak').innerHTML = n ? `<b>${n}</b> day streak` : '';
+  drawFocus();
   VIEWS[view]();
 }
+
+/* The bar above the page that chooses the field. */
+const NOTE = { electrical: 'All electrical topics.', automotive: 'Automotive topics and the shared electrical basics they build on.', mechanical: 'Mechanical topics and what they share with electrical.' };
+const OWN = {                              // does this field have lessons of its own yet?
+  electrical: () => true,
+  automotive: m => m.dag_branch.startsWith('ee.auto'),
+  mechanical: m => m.dag_branch.startsWith('me.'),
+};
+function drawFocus() {
+  const bar = $('#focusBar'), on = focus() !== 'all', hidden = arc.modules.length - shown().length;
+  bar.hidden = !['home', 'modules', 'bench', 'glossary'].includes(view);
+  const ready = arc.modules.some(m => OWN[focus()]?.(m));
+  $('#focusNote').textContent = !on ? '' : `${NOTE[focus()]}${ready ? '' : ` ${FOCUS[focus()]} lessons are not built yet, so for now you will see the shared lessons and ${FOCUS[focus()].toLowerCase()} glossary terms.`}${hidden ? ` ${plural(hidden, 'lesson')} hidden.` : ''}`;
+  $$('[data-focus]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.focus === focus())));
+}
+$('#focusSeg').innerHTML = Object.entries(FOCUS).map(([k, v]) => `<button data-focus="${k}" aria-pressed="false">${v}</button>`).join('');
+$$('[data-focus]').forEach(b => { b.onclick = () => { setFocus(b.dataset.focus); rulesField = focus() === 'mechanical' ? 'mechanical' : 'electrical'; refresh(); announce(`Showing ${FOCUS[focus()]}`); }; });
 
 function today() {
   const due = arc.due();
   if (due.length) return { h: `${plural(due.length, 'review')} ready`, p: `Start with ${title(due[0].id)}. Recalling it now, just as it begins to fade, is what makes it last.`, id: due[0].id, cta: 'Review now' };
-  const mid = arc.modules.find(m => /^PHASE_[0-3]_|NEEDS/.test(arc.phase(m.id)));
+  const mid = shown().find(m => /^PHASE_[0-3]_|NEEDS/.test(arc.phase(m.id)));
   if (mid) return { h: 'Pick up where you left off', p: `${title(mid.id)} is part-way through.`, id: mid.id, cta: 'Resume' };
-  const next = arc.modules.find(m => arc.phase(m.id) === 'LOCKED' && !arc.missingPrereqs(m.id).length);
+  const next = shown().find(m => arc.phase(m.id) === 'LOCKED' && !arc.missingPrereqs(m.id).length);
   if (next) {
     const first = !arc.meters().passed;
     return { h: first ? 'Start with one loop and one battery' : `Next: ${title(next.id)}`,
-      p: first ? 'Eight modules take you from "what is voltage?" to finding a fault with a meter. Each one ends in a gate: a task you have to get right. No kit is needed.' : next.summary, id: next.id, cta: first ? 'Start the first module' : 'Start' };
+      p: first ? `${shown().length} modules take you from "what is voltage?" to ${shown().some(m => m.id === 'volta.ee.fault-finding') ? 'finding a fault with a meter' : 'Ohm\'s law and safe habits'}. Each one ends in a gate: a task you have to get right. No kit is needed.` : next.summary, id: next.id, cta: first ? 'Start the first module' : 'Start' };
   }
   const wait = arc.modules.filter(m => arc.phase(m.id) === 'CONSOLIDATION_PENDING').map(m => arc.waitMs(m.id));
   if (wait.length) return { h: 'Good work. Now let it settle', p: `Your next review opens in ${duration(Math.min(...wait))}. Until then, every lesson is open to read and the bench has fresh faults.`, view: 'bench', cta: 'Go to the bench' };
@@ -66,24 +86,25 @@ function today() {
 }
 
 function home() {
-  const t = today(), m = arc.meters(), pct = x => (m.n ? Math.round(x / m.n * 100) : 0);
+  const t = today(), m = arc.meters(shown()), pct = x => (m.n ? Math.round(x / m.n * 100) : 0);
   const bar = (name, x, note, cls = '') => `<div><div class="meter-top"><span>${name}</span><span>${x} of ${m.n}</span></div><div class="bar ${cls}"><i style="width:${pct(x)}%"></i></div><p>${note}</p></div>`;
   main.innerHTML = `<h1 class="sr">Home</h1>
     ${arc.loadProblem ? `<div class="note bad">${esc(arc.loadProblem)}</div>` : ''}
     <section class="today"><div><h2>${esc(t.h)}</h2><p>${esc(t.p)}</p></div><button class="btn" id="todayGo">${esc(t.cta)}</button></section>
-    <div class="home-grid"><section><h2>Your path</h2><ol class="trace">${arc.modules.map(x => { const s = status(x.id); return `<li class="${s.cls}"><i class="pad" aria-hidden="true"></i><button data-open="${esc(x.id)}"><b>${esc(x.content.title)}</b><span class="st">${esc(s.text)}</span></button></li>`; }).join('')}</ol></section>
+    <div class="home-grid"><section><h2>Your path</h2><ol class="trace">${shown().map(x => { const s = status(x.id); return `<li class="${s.cls}"><i class="pad" aria-hidden="true"></i><button data-open="${esc(x.id)}"><b>${esc(x.content.title)}</b><span class="st">${esc(s.text)}</span></button></li>`; }).join('')}</ol></section>
     <section><h2>Progress</h2><div class="meters">${bar('Read', m.read, 'Lessons you have finished reading.')}${bar('Gates passed', m.passed, 'You proved you understood it that day.')}${bar('Mastered', m.mastered, 'You kept recalling it over weeks: 60 days between reviews, or 30 for skill modules.', 'm')}</div></section></div>`;
   $('#todayGo').onclick = () => (t.id ? openModule(t.id) : show(t.view));
   $$('[data-open]').forEach(b => { b.onclick = () => openModule(b.dataset.open); });
 }
 
+const pct = (n, name) => `<div class="pct"><div class="bar${n === 100 ? ' m' : ''}" role="progressbar" aria-label="${esc(name)} completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${n}"><i style="width:${n}%"></i></div><span>${n}%</span></div>`;
 function modulesView() {
-  const units = [...new Set(arc.modules.map(m => m.unit))];
-  main.innerHTML = `<div class="view-head"><h1>Modules</h1><p>Every lesson is open to read at any time. Gates open in order, because later ones rely on earlier ones.</p></div>
+  const units = [...new Set(shown().map(m => m.unit))];
+  main.innerHTML = `<div class="view-head"><h1>Modules</h1><p>Every lesson is open to read at any time. Gates open in order, because later ones rely on earlier ones. Percentages come from gates and reviews, not from reading.</p></div>
     <article class="mod rules-card"><div><h3>OSHA and governance</h3><p>Who sets the safety rules for electrical and mechanical work, and what the main ones say.</p></div><button class="btn quiet" id="toRules">Read the rules</button></article>
-    ${units.map(u => `<section class="unit"><h2>${esc(u)}</h2>${arc.modules.filter(m => m.unit === u).map(m => {
+    ${units.map(u => `<section class="unit"><div class="unit-head"><h2>${esc(u)}</h2>${pct(arc.topicCompletion(shown().filter(m => m.unit === u)), u)}</div>${shown().filter(m => m.unit === u).map(m => {
       const s = status(m.id);
-      return `<article class="mod"><div><h3>${esc(m.content.title)}</h3><p>${esc(m.summary)}</p><p class="st${s.wait ? ' wait' : ''}">${esc(s.text)}</p></div>
+      return `<article class="mod"><div><h3>${esc(m.content.title)}</h3><p>${esc(m.summary)}</p><p class="st${s.wait ? ' wait' : ''}">${esc(s.text)}</p>${pct(arc.completion(m.id), m.content.title)}</div>
         <div class="row">${s.cta ? `<button class="btn" data-open="${esc(m.id)}">${s.cta}<span class="sr">: ${esc(m.content.title)}</span></button>` : ''}<button class="btn quiet" data-read="${esc(m.id)}">Read<span class="sr">: ${esc(m.content.title)}</span></button></div></article>`;
     }).join('')}</section>`).join('')}`;
   $$('[data-open]').forEach(b => { b.onclick = () => openModule(b.dataset.open); });
@@ -96,9 +117,10 @@ async function glossaryView() {
   try { glossary ||= Object.entries(await getJSON('./data/glossary.json')).map(([slug, g]) => ({ slug, ...g })).sort((a, b) => a.t.localeCompare(b.t)); }
   catch { if (view === 'glossary') $('.view-head p').textContent = 'The glossary could not be loaded. Try again when you are online.'; return; }
   if (view !== 'glossary') return;
-  const fields = [...new Set(glossary.map(g => g.f))], groups = [...new Set(glossary.map(g => g.d))].sort();
+  const terms = glossary.filter(g => termInFocus(g)), narrowed = focus() !== 'all';
+  const fields = narrowed ? [] : [...new Set(terms.map(g => g.f))], groups = [...new Set(terms.map(g => g.d))].sort();
   const names = { electrical: 'Electrical', mechanical: 'Mechanical', both: 'Both' };
-  main.innerHTML = `<div class="view-head"><h1>Glossary</h1><p>${plural(glossary.length, 'term')} from electrical and mechanical engineering, always open. Written and reviewed by AI, so check anything important elsewhere.</p></div>
+  main.innerHTML = `<div class="view-head"><h1>Glossary</h1><p>${plural(terms.length, 'term')} ${narrowed ? `under ${FOCUS[focus()]}` : 'from electrical and mechanical engineering'}, always open. Written and reviewed by AI, so check anything important elsewhere.</p></div>
     <div class="filters"><label class="small">Search<input type="search" id="gQ" autocomplete="off"></label>
       <label class="small">Topic<select id="gD"><option value="">All topics</option>${groups.map(d => `<option>${esc(d)}</option>`).join('')}</select></label>
       <label class="small"${fields.length > 1 ? '' : ' hidden'}>Field<select id="gF"><option value="">Both fields</option>${fields.filter(f => f !== 'both').map(f => `<option value="${esc(f)}"${f === 'electrical' ? ' selected' : ''}>${esc(names[f] || f)}</option>`).join('')}</select></label></div>
@@ -106,7 +128,7 @@ async function glossaryView() {
   const draw = () => {
     const q = $('#gQ').value.trim().toLowerCase(), d = $('#gD').value, f = $('#gF').value;
     const rank = g => { const n = [g.t, ...(g.aka || [])].map(x => x.toLowerCase()); return n.includes(q) ? 0 : n.some(x => x.startsWith(q)) ? 1 : n.some(x => x.includes(q)) ? 2 : g.def.toLowerCase().includes(q) ? 3 : 9; };
-    let hits = glossary.filter(g => (!d || g.d === d) && (!f || g.f === f || g.f === 'both'));
+    let hits = terms.filter(g => (!d || g.d === d) && (!f || g.f === f || g.f === 'both'));
     if (q) hits = hits.map(g => [rank(g), g]).filter(x => x[0] < 9).sort((a, b) => a[0] - b[0]).map(x => x[1]);
     const cap = 80;
     $('#gN').textContent = hits.length > cap ? `Showing ${cap} of ${hits.length}. Search or pick a topic to narrow it.` : plural(hits.length, 'term');
@@ -122,6 +144,7 @@ async function rulesView() {
     catch { if (view === 'rules') $('.view-head p').textContent = 'This section could not be loaded. Try again when you are online.'; return; }
     if (view !== 'rules') return;
   }
+  rulesField ||= focus() === 'mechanical' ? 'mechanical' : 'electrical';
   const f = rules.fields.find(x => x.id === rulesField), KIND = { law: 'The law', standard: 'Voluntary unless adopted' };
   const table = t => `<table class="log"><thead><tr>${t.head.map(h => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${t.rows.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
   main.innerHTML = `<div class="view-head"><h1>OSHA and governance</h1><p>${esc(f.lead)}</p></div>
@@ -140,6 +163,7 @@ function progressView() {
       <p><b>A gate</b> is a task you have to get right. You record how sure you are before you see the result, so you find out when you only felt you knew it.</p>
       <p><b>Then you wait 24 hours</b> before the first review, and the next modules open. Recalling something after a night's sleep builds memory; repeating it the same afternoon mostly does not.</p>
       <p><b>Mastered</b> means your reviews have stretched to 60 days apart, or 30 for skill modules. If you forget, the module comes back sooner.</p>
+      <p><b>The percentages</b> count proof only. Passing a gate gives a module 25%. Each review you get right moves it closer to 100%, which means mastered. A module that slips in review shows 0% until you pass its gate again. A topic is the average of its modules.</p>
       <p><b>If 3 reviews are due, or one is over 48 hours late,</b> new modules pause until you catch up. Reading and the bench stay open.</p></section>
     <section class="section"><h2>Recent attempts</h2>${log.length ? `<table class="log"><thead><tr><th>Module</th><th>Result</th><th>You said</th></tr></thead><tbody>${log.map(e => `<tr><td>${esc(title(e.module_id))}<br><span class="muted small">${e.site === 'gate' ? 'Gate' : 'Review'}, ${new Date(e.ts).toLocaleDateString()}</span></td><td>${e.correct_count} of ${e.item_count}</td><td>${e.predicted_confidence ? CONF[e.predicted_confidence] : '–'}</td></tr>`).join('')}</tbody></table>` : '<p class="muted">Your gate and review results will appear here.</p>'}</section>
     <section class="section"><h2>What's new</h2>${CHANGES.map(c => `<p><b>${c.v}</b>, ${c.date}</p><ul>${c.items.map(i => `<li>${esc(i)}</li>`).join('')}</ul>`).join('')}</section>

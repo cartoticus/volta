@@ -8,7 +8,7 @@ import { tidyNumber, withSynonyms } from './numeric.mjs';
 export const KEY = 'volta.state.v1';
 const DAY = 864e5, HOUR = 36e5;
 const ATTEMPT_LIFE = HOUR;            // a gate left open longer than this starts a fresh attempt
-const fresh = () => ({ v: 1, fsm: {}, cards: {}, ver: {}, attempt: {}, log: [], read: {}, bench: {}, streak: { count: 0, last: null } });
+const fresh = () => ({ v: 1, fsm: {}, cards: {}, ver: {}, attempt: {}, log: [], read: {}, bench: {}, focus: 'all', streak: { count: 0, last: null } });
 
 let memory = null;                    // used when the browser refuses storage
 export let state = load();
@@ -31,7 +31,7 @@ export async function loadModules(getJSON) {
   const index = await getJSON('./modules/index.json');
   const got = await Promise.allSettled(index.modules.map(e => getJSON('./modules/' + e.file)));
   let ok = got.map((r, i) => (r.status === 'fulfilled' && engine.validateSemantics(r.value).length === 0
-    ? { ...r.value, unit: index.modules[i].unit, summary: index.modules[i].summary } : null)).filter(Boolean);
+    ? { ...r.value, unit: index.modules[i].unit, summary: index.modules[i].summary, tracks: index.modules[i].tracks } : null)).filter(Boolean);
   for (let n = -1; n !== ok.length;) {
     n = ok.length;
     ok = ok.filter(m => m.prerequisites.every(p => ok.some(x => x.id === p)));
@@ -206,10 +206,21 @@ export function submitDrill(id, draft, latency_ms) {
 }
 
 /* ---- progress ---- */
-export function meters() {
-  const n = modules.length, count = f => modules.filter(f).length;
+export function meters(list = modules) {
+  const n = list.length, count = f => list.filter(f).length;
   return { n, read: count(m => state.read[m.id]), passed: count(m => PASSED.includes(phase(m.id))), mastered: count(m => phase(m.id) === 'MASTERED') };
 }
+/** Completion, 0 to 100. Only proof counts (ARC 3.1): nothing for reading, 25 for passing the gate,
+    and the rest as successful reviews stretch the interval toward the mastery interval.
+    A module that slips in review has no current proof, so it reads 0 until the gate is passed again. */
+export function completion(id) {
+  const m = byId(id), p = phase(id);
+  if (p === 'MASTERED') return 100;
+  if (!['PHASE_3_SYNTHESIS', 'CONSOLIDATION_PENDING', 'PHASE_4_SPACED_QUEUE'].includes(p)) return 0;
+  const goal = m.mastery_interval_days ?? engine.PROFILE_DEFAULTS[m.profile].mastery_interval_days;
+  return Math.min(99, 25 + Math.floor(75 * (fsm(id).interval_days || 0) / goal));
+}
+export const topicCompletion = list => (list.length ? Math.floor(list.reduce((s, m) => s + completion(m.id), 0) / list.length) : 0);
 const localDay = d => `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
 export function bumpStreak() {
   const now = new Date(), today = localDay(now);

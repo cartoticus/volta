@@ -32,7 +32,7 @@ No build step. Serve the folder with any static server.
 ```
 npm run test:unit                          # schema, ARC rules, live scoring, content
 npm run test:browser                       # real page: every module, phone widths, offline (needs Playwright)
-node verification/fault-injection.mjs      # breaks 17 things and expects a test to notice each one
+node verification/fault-injection.mjs      # breaks 20 things and expects a test to notice each one
 ```
 
 When you release, change the version in `js/version.mjs`, `sw.js` and `package.json` together. `verification/version.mjs` checks that they match.

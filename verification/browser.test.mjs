@@ -175,6 +175,7 @@ for (const width of [300, 320, 360, 390, 1280]) test(`layout holds at ${width}px
       if (e.tagName === 'BUTTON' && r.height < 43) out.push(`${w}: small button ${e.textContent}`);
     }
     return out; }, where));
+  await page.click('[data-focus=mechanical]'); await check('mechanical'); await page.click('[data-focus=all]');
   for (const v of ['home', 'modules', 'bench', 'glossary', 'progress']) { await page.click(`[data-view=${v}]`); if (v === 'glossary') await page.waitForSelector('.gl'); await check(v); }
   for (const m of mods) { await openMod(page, m.id); await check(m.id + ' gate'); await page.click('#closeSheet'); }
   await page.click('[data-view=modules]'); await page.click('#toRules');
@@ -187,7 +188,7 @@ for (const width of [300, 320, 360, 390, 1280]) test(`layout holds at ${width}px
 test('offline: works after one visit, survives another app clearing the cache, and leaves other caches alone', async () => {
   const page = await openPage({ sw: 'allow', otherCache: 'aegis-v1.8.0' }), ctx = page.context();
   const keys = () => page.evaluate(async () => { const o = {}; for (const k of await caches.keys()) o[k] = (await (await caches.open(k)).keys()).length; return o; });
-  const full = async () => { for (let i = 0; i < 50; i++) { const k = await keys(); const n = k[Object.keys(k).find(x => x.startsWith('volta-'))] || 0; if (n >= 19 + mods.length) return true; await new Promise(r => setTimeout(r, 100)); } return false; };
+  const full = async () => { for (let i = 0; i < 50; i++) { const k = await keys(); const n = k[Object.keys(k).find(x => x.startsWith('volta-'))] || 0; if (n >= 20 + mods.length) return true; await new Promise(r => setTimeout(r, 100)); } return false; };
   await page.evaluate(() => navigator.serviceWorker.ready); assert.ok(await full(), 'first visit fills the cache');
   await page.waitForFunction(() => navigator.serviceWorker.controller?.state === 'activated');
   await page.evaluate(async () => { for (const k of await caches.keys()) if (k.startsWith('volta-')) await caches.delete(k); });   // what an AEGIS update does
@@ -212,6 +213,49 @@ test('every lesson says it was reviewed by AI only and links to its sources, lou
   }
   await openMod(page, mods[0].id); await page.click('#begin'); await page.locator('.choice').first().click();
   assert.equal(await page.locator('.ai-notice').count(), 1, 'also on the lesson inside the module'); await page.context().close();
+});
+test('field switch, automotive: shared basics stay, bench-only topics go, and nothing about credit changes', async () => {
+  const color = 'volta.ee.color-code', page = await openPage({ state: phases({ [color]: 'PHASE_4_SPACED_QUEUE' }, T0 - HOUR) });
+  const before = (await saved(page)).fsm;
+  await page.click('[data-focus=automotive]');
+  assert.equal(await page.locator(`.trace [data-open="${color}"]`).count(), 0);
+  assert.equal(await page.locator('.trace li').count(), mods.length - 1);
+  assert.match(await page.locator('.today').textContent(), /Resistor Color Code/, 'a review that is due still shows');
+  assert.match(await page.locator('.meters').textContent(), /of 7/);
+  await page.click('[data-view=modules]'); assert.equal(await page.locator('[data-read]').count(), mods.length - 1);
+  await page.click('[data-view=bench]'); assert.deepEqual([await page.locator('#tOhm').count(), await page.locator('#tFault').count(), await page.locator('#tBands').count()], [1, 1, 0]);
+  await page.click('[data-view=glossary]'); await page.waitForSelector('.gl');
+  const has = async (q, name) => { await page.fill('#gQ', q); return (await page.locator('.gl h3').allTextContents()).some(x => x.startsWith(name)); };
+  assert.ok(await has('alternator', 'Alternator')); assert.ok(await has("ohm's law", "Ohm's law")); assert.ok(await has('metric prefix', 'Metric prefix'));
+  assert.equal(await has('lathe', 'Lathe'), false);
+  await page.reload(); await page.waitForSelector('.gl'); assert.equal(await page.locator('[data-focus=automotive]').getAttribute('aria-pressed'), 'true', 'the choice is remembered');
+  assert.deepEqual((await saved(page)).fsm, before);
+  await page.click('[data-focus=all]'); assert.ok(await has('lathe', 'Lathe') || (await page.selectOption('#gF', ''), await has('lathe', 'Lathe')));
+  await page.click('[data-view=home]'); assert.equal(await page.locator('.trace li').count(), mods.length);
+  assert.deepEqual(page.errors, []); await page.context().close();
+});
+test('field switch, mechanical and electrical: each keeps its own and what they share', async () => {
+  const page = await openPage(), lessons = async () => { await page.click('[data-view=modules]'); return page.locator('[data-read]').count(); };
+  await page.click('[data-focus=mechanical]');
+  assert.doesNotMatch(await page.locator('.today').textContent(), /finding a fault/, 'does not promise a hidden lesson');
+  assert.match(await page.locator('#focusNote').textContent(), /Mechanical lessons are not built yet/);
+  assert.equal(await lessons(), 3);
+  await page.click('#toRules'); await page.waitForSelector('.rules'); assert.equal(await page.locator('[data-field=mechanical]').getAttribute('aria-pressed'), 'true');
+  await page.click('[data-view=bench]'); assert.equal(await page.locator('.tool').count(), 1);
+  const has = async (q, name) => { await page.click('[data-view=glossary]'); await page.waitForSelector('.gl'); await page.fill('#gQ', q); return (await page.locator('.gl h3').allTextContents()).some(x => x.startsWith(name)); };
+  assert.deepEqual([await has('lathe', 'Lathe'), await has('voltage', 'Voltage'), await has('metric prefix', 'Metric prefix'), await has('alternator', 'Alternator')], [true, true, true, false]);
+  await page.click('[data-focus=electrical]');
+  assert.deepEqual([await has('lathe', 'Lathe'), await has('alternator', 'Alternator'), await has('metric prefix', 'Metric prefix')], [false, true, true]);
+  assert.equal(await lessons(), mods.length); assert.deepEqual(page.errors, []); await page.context().close();
+});
+test('completion percentages: reading and opening earn nothing, proof does, and a slip takes it back', async () => {
+  const st = phases({ 'volta.ee.basics': 'MASTERED', 'volta.ee.ohms-law': 'PHASE_4_SPACED_QUEUE', 'volta.ee.safety': 'NEEDS_RECALIBRATION', 'volta.ee.components': 'PHASE_2_GATE', 'volta.ee.series-parallel': 'PHASE_3_SYNTHESIS' });
+  st.fsm['volta.ee.ohms-law'].interval_days = 15; st.fsm['volta.ee.series-parallel'].interval_days = 0; st.read = Object.fromEntries(mods.map(m => [m.id, true]));
+  const page = await openPage({ state: st }); await page.click('[data-view=modules]');
+  const pct = name => page.locator(`[role=progressbar][aria-label="${name} completion"]`).getAttribute('aria-valuenow');
+  const want = { 'Voltage, Current and Resistance': '100', "Ohm's Law and Power": '62', 'Series and Parallel Circuits': '25', 'Electrical Safety': '0', 'Components and Symbols': '0', 'Using a Multimeter': '0', 'Circuit basics': '62', 'Components': '0' };
+  for (const [name, n] of Object.entries(want)) assert.equal(await pct(name), n, name);
+  await page.context().close();
 });
 test('OSHA and governance: both fields load, warn, and link every rule to a source', async () => {
   const data = JSON.parse(readFileSync(join(ROOT, 'data/governance.json'))), page = await openPage();
