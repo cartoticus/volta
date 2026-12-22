@@ -36,3 +36,6 @@ The reviewers were AI models, not a licensed engineer. Modules are marked `revie
 
 ## Release
 
+- Commit: `33bb6e7b5a2b640d6f215f594a4c37fa3eff2eeb` on `main`
+- Deploy: [pages build and deployment](https://github.com/cartoticus/volta/actions/runs/51062603553), success
+- Live check at 390 px: all 8 modules load, 25 files saved for offline use, and the page reloads with the network off
