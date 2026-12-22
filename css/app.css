@@ -156,6 +156,10 @@ textarea{min-height:170px;resize:vertical}
 .filters{display:grid;gap:10px;margin-bottom:12px} @media(min-width:620px){.filters{grid-template-columns:2fr 1fr 1fr}}
 .log{width:100%;border-collapse:collapse;font-size:15px} .log th,.log td{text-align:left;padding:10px 8px 10px 0;border-bottom:1px solid var(--line-2);vertical-align:top} .log th{color:var(--muted);font-weight:500}
 .section{margin-bottom:36px} .section h2{font-size:20px;margin-bottom:10px} .section p{max-width:65ch}
+/* tools and materials */
+.rules-card+.rules-card{margin-top:-28px}
+.kit{scroll-margin-top:110px;border-bottom:1px solid var(--line-2)} .kit summary{padding:12px 0;min-height:48px;cursor:pointer;font-weight:600;font-size:17px} .kit h4{font-size:15px;margin:0 0 4px} .kit p{max-width:65ch} .kit .row{margin-bottom:14px} .kit .sources{color:var(--muted);overflow-wrap:anywhere}
+.kit-start ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px} .kit-start .btn{gap:8px}
 /* labs */
 .labs{max-width:none} .lab .view-head{margin:18px 0 16px}
 .lab-grid{display:grid;gap:18px;align-items:start} .lab-grid>*{min-width:0} @media(min-width:900px){.lab-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:32px}.lab-step{position:sticky;top:120px}}
