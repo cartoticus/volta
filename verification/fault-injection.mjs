@@ -22,6 +22,7 @@ const CASES = [
   ['a view hides a needed lesson', 'modules/index.json', '"shared"', '"electrical"', U, 'no view ever'],
   ['reading earns a percentage', 'js/arc.mjs', "if (!['PHASE_3_SYNTHESIS', 'CONSOLIDATION_PENDING'", "if (!['PHASE_2_GATE', 'PHASE_3_SYNTHESIS', 'CONSOLIDATION_PENDING'", B, 'percentages'],
   ['field filter ignored', 'js/app.mjs', 'arc.modules.filter(m => inFocus(m))', 'arc.modules', B, 'field switch'],
+  ['voltage warning missing', 'js/app.mjs', "g.theory ? DANGER", "false ? DANGER", B, 'dangerous-voltage'],
   ['review notice missing', 'js/app.mjs', '`${reviewNotice(m)}<div', '`<div', B, 'reviewed by AI only'],
   ['ohms allowed on a live circuit', 'js/circuit.mjs', "if (power) return { kind: 'live' };", '', U, 'healthy loop'],
   ['meter ignores polarity', 'js/circuit.mjs', 'return [0, ...G.map((row, i) => row[n] / row[i])];', 'return [0, ...G.map((row, i) => -row[n] / row[i])];', U, 'healthy loop'],

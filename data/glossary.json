@@ -420,7 +420,8 @@
   "sym": "US: 120 V, 60 Hz",
   "def": "The utility voltage delivered to buildings.",
   "why": "It can kill, so learn on batteries and leave mains work to qualified people.",
-  "ex": ""
+  "ex": "",
+  "theory": true
  },
  "circuit": {
   "t": "Circuit",
@@ -1031,7 +1032,8 @@
   "sym": "cal/cm²",
   "def": "A violent release of heat and light when current arcs through air, reaching up to about 35,000 °F.",
   "why": "It can cause fatal burns without contact. Only clothing marked arc-rated is made for it.",
-  "ex": ""
+  "ex": "",
+  "theory": true
  },
  "lockout-tagout": {
   "t": "Lockout/tagout",
@@ -1045,7 +1047,8 @@
   "sym": "",
   "def": "A procedure that isolates and locks energy sources, and tags them, before work begins.",
   "why": "It stops someone else from switching the power on while you work. Push buttons and selector switches do not count as isolation.",
-  "ex": ""
+  "ex": "",
+  "theory": true
  },
  "live-dead-live-test": {
   "t": "Live-dead-live test",
@@ -1055,8 +1058,9 @@
   "lvl": "b",
   "sym": "",
   "def": "Checking a tester on a known live source, then the target, then the live source again.",
-  "why": "It proves the tester worked when it read zero.",
-  "ex": ""
+  "why": "Qualified workers use it to prove the tester was working when it read zero. It is not a learner exercise.",
+  "ex": "",
+  "theory": true
  },
  "isolation": {
   "t": "Isolation",
@@ -1068,7 +1072,7 @@
   "lvl": "b",
   "sym": "",
   "def": "Separation of a circuit from its energy source or from another circuit.",
-  "why": "Equipment must be isolated and proved dead before hands go in.",
+  "why": "Qualified workers isolate equipment and prove it dead before touching it.",
   "ex": "",
   "link": false
  },
@@ -1176,7 +1180,6 @@
   "t": "Service panel",
   "aka": [
    "breaker panel",
-   "panelboard",
    "load center"
   ],
   "d": "Safety and wiring",
@@ -1186,7 +1189,8 @@
   "def": "The box where utility power enters a building and divides into protected circuits.",
   "why": "Some parts stay live even with the main breaker off.",
   "ex": "",
-  "link": false
+  "link": false,
+  "theory": true
  },
  "single-pole-switch": {
   "t": "Single-pole switch",
@@ -1304,7 +1308,8 @@
   "sym": "kA",
   "def": "The largest fault current a fuse or breaker can stop safely.",
   "why": "One rated too low can explode during a short.",
-  "ex": ""
+  "ex": "",
+  "theory": true
  },
  "surge-protector": {
   "t": "Surge protector",
@@ -2687,8 +2692,7 @@
  "apparent-power": {
   "t": "Apparent power",
   "aka": [
-   "volt-ampere",
-   "kVA"
+   "volt-ampere"
   ],
   "d": "AC, power and machines",
   "f": "electrical",
@@ -2733,7 +2737,8 @@
   "sym": "120/240 V",
   "def": "The US home supply with two hot legs and a neutral.",
   "why": "Small loads use 120 V; ranges and dryers use 240 V.",
-  "ex": ""
+  "ex": "",
+  "theory": true
  },
  "three-phase-power": {
   "t": "Three-phase power",
@@ -2747,7 +2752,8 @@
   "sym": "3φ",
   "def": "AC supplied by three voltages spaced 120 degrees apart.",
   "why": "It delivers steady power and lets large motors start themselves.",
-  "ex": ""
+  "ex": "",
+  "theory": true
  },
  "wye-connection": {
   "t": "Wye connection",
@@ -2761,7 +2767,8 @@
   "sym": "V_L = √3 V_ph",
   "def": "A three-phase connection in which one end of each winding meets at a neutral point.",
   "why": "It offers two voltages, such as 120 and 208 V.",
-  "ex": ""
+  "ex": "",
+  "theory": true
  },
  "delta-connection": {
   "t": "Delta connection",
@@ -2772,7 +2779,8 @@
   "sym": "V_L = V_ph",
   "def": "A three-phase connection in which windings form a closed triangle.",
   "why": "It needs no neutral, and is common for motors.",
-  "ex": ""
+  "ex": "",
+  "theory": true
  },
  "turns-ratio": {
   "t": "Turns ratio",
@@ -3105,20 +3113,20 @@
   "sym": "",
   "def": "A solid metal bar that carries large currents and feeds several circuits.",
   "why": "It is exposed and live inside panels.",
-  "ex": ""
+  "ex": "",
+  "theory": true
  },
  "motor-starter": {
   "t": "Motor starter",
-  "aka": [
-   "overload relay"
-  ],
+  "aka": [],
   "d": "AC, power and machines",
   "f": "electrical",
   "lvl": "i",
   "sym": "",
   "def": "A contactor combined with overload protection for a motor.",
   "why": "It cuts power before the motor overheats.",
-  "ex": ""
+  "ex": "",
+  "theory": true
  },
  "q-factor": {
   "t": "Q factor",
@@ -3168,7 +3176,8 @@
   "sym": "kA",
   "def": "Calculation of the currents that flow during short circuits.",
   "why": "It sets breaker and fuse ratings.",
-  "ex": ""
+  "ex": "",
+  "theory": true
  },
  "synchronous-machine": {
   "t": "Synchronous machine",
@@ -3570,8 +3579,9 @@
   "lvl": "i",
   "sym": "MΩ",
   "def": "An instrument that tests insulation using high voltage.",
-  "why": "It finds insulation that is failing before it shorts.",
-  "ex": ""
+  "why": "It finds failing insulation before it shorts. Its test voltage can shock, so it is a tool for trained workers.",
+  "ex": "",
+  "theory": true
  },
  "accuracy": {
   "t": "Accuracy",
@@ -5886,7 +5896,7 @@
   "lvl": "b",
   "sym": "usually under 50 V",
   "def": "Wiring for data, alarms, doorbells and similar systems.",
-  "why": "Keep it separate from mains wiring.",
+  "why": "It is kept separate from mains wiring so a fault cannot put mains voltage on it.",
   "ex": ""
  },
  "voltage-drop-cable-run": {
@@ -10912,7 +10922,7 @@
   "f": "electrical",
   "lvl": "a",
   "sym": "RTOS",
-  "def": "An operating system that completes tasks within guaranteed time limits.",
+  "def": "An operating system designed to complete tasks within strict time limits.",
   "why": "Airbags and motor drives cannot wait.",
   "ex": ""
  },
@@ -11060,5 +11070,865 @@
   "def": "Linked electric and magnetic fields that travel through space.",
   "why": "Radio, light and X-rays are all examples.",
   "ex": ""
+ },
+ "master-electrician": {
+  "t": "Master electrician",
+  "aka": [],
+  "d": "Master electrician theory",
+  "f": "electrical",
+  "lvl": "i",
+  "sym": "",
+  "def": "An electrician who has passed the highest level of trade licensing in places that offer it.",
+  "why": "The license lets a person plan, supervise and take responsibility for electrical work. Rules vary by state.",
+  "ex": "",
+  "theory": true
+ },
+ "journeyman-electrician": {
+  "t": "Journeyman electrician",
+  "aka": [
+   "journey-level electrician"
+  ],
+  "d": "Master electrician theory",
+  "f": "electrical",
+  "lvl": "i",
+  "sym": "",
+  "def": "An electrician who has finished an apprenticeship and holds a license to work without constant supervision.",
+  "why": "It is usually the step before a master license.",
+  "ex": "",
+  "theory": true
+ },
+ "authority-having-jurisdiction": {
+  "t": "Authority having jurisdiction",
+  "aka": [
+   "AHJ"
+  ],
+  "d": "Master electrician theory",
+  "f": "electrical",
+  "lvl": "i",
+  "sym": "",
+  "def": "The office or official who interprets and enforces the electrical code in a given place.",
+  "why": "Local rules can differ from the model code, and this body has the final say.",
+  "ex": "",
+  "theory": true
+ },
+ "qualified-person": {
+  "t": "Qualified person",
+  "aka": [
+   "qualified worker"
+  ],
+  "d": "Master electrician theory",
+  "f": "electrical",
+  "lvl": "i",
+  "sym": "",
+  "def": "Someone with the training and proven skill to recognize and avoid the electrical hazards of a particular job.",
+  "why": "Being qualified for one kind of equipment does not make a person qualified for all of it.",
+  "ex": "",
+  "theory": true
+ },
+ "listed-equipment": {
+  "t": "Listed equipment",
+  "aka": [
+   "listed product"
+  ],
+  "d": "Master electrician theory",
+  "f": "electrical",
+  "lvl": "i",
+  "sym": "",
+  "def": "Equipment that a recognized testing laboratory has evaluated and included on its published list.",
+  "why": "Using it outside its listing instructions can make it unsafe.",
+  "ex": "",
+  "theory": true
+ },
+ "service-drop": {
+  "t": "Service drop",
+  "aka": [
+   "overhead service"
+  ],
+  "d": "Master electrician theory",
+  "f": "electrical",
+  "lvl": "i",
+  "sym": "",
+  "def": "The utility's overhead conductors that run from the pole to a building.",
+  "why": "They usually have no breaker at the building end, so they stay live when the main is off.",
+  "ex": "",
+  "theory": true
+ },
+ "service-lateral": {
+  "t": "Service lateral",
+  "aka": [
+   "underground service"
+  ],
+  "d": "Master electrician theory",
+  "f": "electrical",
+  "lvl": "i",
+  "sym": "",
+  "def": "The utility's underground conductors that run to a building.",
+  "why": "Digging without having buried lines located first can be fatal.",
+  "ex": "",
+  "theory": true
+ },
+ "service-entrance-conductors": {
+  "t": "Service entrance conductors",
+  "aka": [
+   "service conductors"
+  ],
+  "d": "Master electrician theory",
+  "f": "electrical",
+  "lvl": "i",
+  "sym": "",
+  "def": "The conductors that link the utility's connection point to the service disconnect.",
+  "why": "They have little overcurrent protection ahead of them, so a fault can release enormous energy.",
+  "ex": "",
+  "theory": true
+ },
+ "service-disconnect": {
+  "t": "Service disconnect",
+  "aka": [
+   "main disconnect",
+   "service disconnecting means"
+  ],
+  "d": "Master electrician theory",
+  "f": "electrical",
+  "lvl": "i",
+  "sym": "",
+  "def": "The switch or breaker that separates a building's wiring from the utility supply.",
+  "why": "Parts on its supply side stay live even when it is off.",
+  "ex": "",
+  "theory": true
+ },
+ "meter-base": {
+  "t": "Meter base",
+  "aka": [
+   "meter socket"
+  ],
+  "d": "Master electrician theory",
+  "f": "electrical",
+  "lvl": "i",
+  "sym": "",
+  "def": "The enclosure that holds the utility's energy meter and connects it to the service.",
+  "why": "Its terminals can be live with the main breaker off. Only the utility or authorized workers open it.",
+  "ex": "",
+  "theory": true
+ },
+ "load-calculation": {
+  "t": "Load calculation",
+  "aka": [
+   "service load calculation"
+  ],
+  "d": "Master electrician theory",
+  "f": "electrical",
+  "lvl": "a",
+  "sym": "VA",
+  "def": "The process of adding up expected loads to size a service, feeder or panel.",
+  "why": "It prevents undersized equipment without paying for capacity that will never be used.",
+  "ex": "",
+  "theory": true
+ },
+ "demand-factor": {
+  "t": "Demand factor",
+  "aka": [],
+  "d": "Master electrician theory",
+  "f": "electrical",
+  "lvl": "a",
+  "sym": "maximum demand/connected load",
+  "def": "The largest expected demand divided by the total connected load.",
+  "why": "All loads rarely run together, so a service can be smaller than the simple total.",
+  "ex": "",
+  "theory": true
+ },
+ "continuous-load": {
+  "t": "Continuous load",
+  "aka": [],
+  "d": "Master electrician theory",
+  "f": "electrical",
+  "lvl": "i",
+  "sym": "3 hours or more; often sized at 125%",
+  "def": "A load expected to run at its greatest current for at least three hours.",
+  "why": "Long heating is harder on wires and breakers, so extra capacity is normally allowed.",
+  "ex": "",
+  "theory": true
+ },
+ "available-fault-current": {
+  "t": "Available fault current",
+  "aka": [
+   "available short-circuit current",
+   "prospective short-circuit current"
+  ],
+  "d": "Master electrician theory",
+  "f": "electrical",
+  "lvl": "a",
+  "sym": "kA",
+  "def": "The largest current that could flow at a point in the system during a short circuit.",
+  "why": "Equipment there must be rated to interrupt or withstand it.",
+  "ex": "",
+  "theory": true
+ },
+ "short-circuit-current-rating": {
+  "t": "Short-circuit current rating",
+  "aka": [
+   "SCCR",
+   "withstand rating"
+  ],
+  "d": "Master electrician theory",
+  "f": "electrical",
+  "lvl": "a",
+  "sym": "kA",
+  "def": "The highest fault current that equipment can withstand without creating an unacceptable hazard.",
+  "why": "It covers a whole assembly, while an interrupting rating belongs to one breaker or fuse.",
+  "ex": "",
+  "theory": true
+ },
+ "selective-coordination": {
+  "t": "Selective coordination",
+  "aka": [],
+  "d": "Master electrician theory",
+  "f": "electrical",
+  "lvl": "a",
+  "sym": "",
+  "def": "Choosing protective devices so that only the one nearest the fault opens.",
+  "why": "One faulty circuit should not black out a whole building.",
+  "ex": "",
+  "theory": true
+ },
+ "grounding-electrode": {
+  "t": "Grounding electrode",
+  "aka": [
+   "ground rod",
+   "earth electrode"
+  ],
+  "d": "Master electrician theory",
+  "f": "electrical",
+  "lvl": "i",
+  "sym": "",
+  "def": "A conducting object, such as a driven rod or buried metal, that connects an electrical system to the earth.",
+  "why": "It helps limit voltage from lightning and surges. Earth alone does not reliably trip a breaker.",
+  "ex": "",
+  "theory": true
+ },
+ "grounding-electrode-conductor": {
+  "t": "Grounding electrode conductor",
+  "aka": [
+   "GEC"
+  ],
+  "d": "Master electrician theory",
+  "f": "electrical",
+  "lvl": "a",
+  "sym": "",
+  "def": "The conductor that joins the electrical system to its grounding electrode.",
+  "why": "It is a different conductor from the equipment ground, with a different job.",
+  "ex": "",
+  "theory": true
+ },
+ "main-bonding-jumper": {
+  "t": "Main bonding jumper",
+  "aka": [],
+  "d": "Master electrician theory",
+  "f": "electrical",
+  "lvl": "a",
+  "sym": "",
+  "def": "The connection at the service that joins the grounded conductor to the equipment grounding conductors and enclosure.",
+  "why": "It completes the path that lets fault current return to the source and trip a breaker.",
+  "ex": "",
+  "theory": true
+ },
+ "effective-fault-path": {
+  "t": "Effective fault path",
+  "aka": [
+   "effective ground-fault current path"
+  ],
+  "d": "Master electrician theory",
+  "f": "electrical",
+  "lvl": "a",
+  "sym": "",
+  "def": "A deliberate, low-impedance path that carries ground-fault current back to the source.",
+  "why": "It must carry enough current to open the breaker or fuse quickly.",
+  "ex": "",
+  "theory": true
+ },
+ "separately-derived-system": {
+  "t": "Separately derived system",
+  "aka": [],
+  "d": "Master electrician theory",
+  "f": "electrical",
+  "lvl": "a",
+  "sym": "",
+  "def": "A power source, often a transformer, whose circuit conductors have no direct connection to another system's circuit conductors.",
+  "why": "It needs its own bonding and grounding arrangement. Bonding and grounding connections do not count as direct links.",
+  "ex": "",
+  "theory": true
+ },
+ "feeder": {
+  "t": "Feeder",
+  "aka": [
+   "feeder circuit"
+  ],
+  "d": "Master electrician theory",
+  "f": "electrical",
+  "lvl": "i",
+  "sym": "",
+  "def": "The conductors between the service or other source and the last overcurrent device before the branch circuits.",
+  "why": "It supplies panels instead of individual outlets.",
+  "ex": "",
+  "theory": true
+ },
+ "branch-circuit": {
+  "t": "Branch circuit",
+  "aka": [],
+  "d": "Master electrician theory",
+  "f": "electrical",
+  "lvl": "i",
+  "sym": "",
+  "def": "The wiring between the final breaker or fuse and the outlets or equipment it serves.",
+  "why": "It is the part of a building's wiring closest to the user.",
+  "ex": "",
+  "theory": true
+ },
+ "multiwire-branch-circuit": {
+  "t": "Multiwire branch circuit",
+  "aka": [
+   "multiwire circuit",
+   "MWBC",
+   "shared neutral"
+  ],
+  "d": "Master electrician theory",
+  "f": "electrical",
+  "lvl": "a",
+  "sym": "",
+  "def": "A circuit in which two or more hot conductors with voltage between them share one neutral.",
+  "why": "Losing the shared neutral can put damaging voltage on some loads.",
+  "ex": "",
+  "theory": true
+ },
+ "derating": {
+  "t": "Derating",
+  "aka": [
+   "ampacity adjustment",
+   "ampacity correction"
+  ],
+  "d": "Master electrician theory",
+  "f": "electrical",
+  "lvl": "a",
+  "sym": "",
+  "def": "Lowering a conductor's allowed current for conditions such as heat or crowded conductors.",
+  "why": "Wires that cannot shed heat reach their temperature limit at a lower current.",
+  "ex": "",
+  "theory": true
+ },
+ "terminal-temperature-rating": {
+  "t": "Terminal temperature rating",
+  "aka": [
+   "termination temperature"
+  ],
+  "d": "Master electrician theory",
+  "f": "electrical",
+  "lvl": "a",
+  "sym": "often 60 or 75 °C",
+  "def": "The highest temperature at which a connection point is designed to operate.",
+  "why": "The coolest-rated part of a circuit sets the limit, even when the wire has a higher rating.",
+  "ex": "",
+  "theory": true
+ },
+ "tap-conductor": {
+  "t": "Tap conductor",
+  "aka": [
+   "feeder tap",
+   "tap rule"
+  ],
+  "d": "Master electrician theory",
+  "f": "electrical",
+  "lvl": "a",
+  "sym": "",
+  "def": "A conductor joined to a larger circuit whose upstream protection is rated above the conductor's own ampacity.",
+  "why": "It is allowed only under strict limits on such things as length and size.",
+  "ex": "",
+  "theory": true
+ },
+ "raceway": {
+  "t": "Raceway",
+  "aka": [],
+  "d": "Master electrician theory",
+  "f": "electrical",
+  "lvl": "i",
+  "sym": "",
+  "def": "An enclosed channel designed to hold wires or cables.",
+  "why": "Conduit, tubing and surface channels are all raceways.",
+  "ex": "",
+  "theory": true
+ },
+ "electrical-metallic-tubing": {
+  "t": "Electrical metallic tubing",
+  "aka": [
+   "EMT",
+   "thin-wall conduit"
+  ],
+  "d": "Master electrician theory",
+  "f": "electrical",
+  "lvl": "i",
+  "sym": "",
+  "def": "A thin-walled metal raceway that is not threaded.",
+  "why": "It is lighter and easier to bend than rigid metal conduit.",
+  "ex": "",
+  "theory": true
+ },
+ "pvc-conduit": {
+  "t": "PVC conduit",
+  "aka": [
+   "rigid nonmetallic conduit"
+  ],
+  "d": "Master electrician theory",
+  "f": "electrical",
+  "lvl": "i",
+  "sym": "",
+  "def": "A plastic raceway made from polyvinyl chloride.",
+  "why": "It resists corrosion but does not conduct, so it cannot serve as the grounding path.",
+  "ex": "",
+  "theory": true
+ },
+ "cable-tray": {
+  "t": "Cable tray",
+  "aka": [],
+  "d": "Master electrician theory",
+  "f": "electrical",
+  "lvl": "i",
+  "sym": "",
+  "def": "An open or ventilated support structure that carries cables along a route.",
+  "why": "It is a support system, not a raceway, and is common in industrial buildings.",
+  "ex": "",
+  "theory": true
+ },
+ "conduit-fill": {
+  "t": "Conduit fill",
+  "aka": [
+   "raceway fill"
+  ],
+  "d": "Master electrician theory",
+  "f": "electrical",
+  "lvl": "a",
+  "sym": "commonly 40% for three or more wires",
+  "def": "The share of a raceway's inside area taken up by conductors.",
+  "why": "Overfilling traps heat and can damage insulation when wires are pulled.",
+  "ex": "",
+  "theory": true
+ },
+ "box-fill": {
+  "t": "Box fill",
+  "aka": [],
+  "d": "Master electrician theory",
+  "f": "electrical",
+  "lvl": "i",
+  "sym": "in³",
+  "def": "The total volume counted for the wires, devices and fittings inside an electrical box.",
+  "why": "A crowded box can damage insulation and overheat.",
+  "ex": "",
+  "theory": true
+ },
+ "panelboard": {
+  "t": "Panelboard",
+  "aka": [
+   "subpanel"
+  ],
+  "d": "Master electrician theory",
+  "f": "electrical",
+  "lvl": "i",
+  "sym": "",
+  "def": "A panel with buses and overcurrent devices that distributes power to circuits and is reached from the front.",
+  "why": "It sits in a cabinet on or in a wall. A subpanel is one supplied by another panel.",
+  "ex": "",
+  "theory": true
+ },
+ "switchboard": {
+  "t": "Switchboard",
+  "aka": [],
+  "d": "Master electrician theory",
+  "f": "electrical",
+  "lvl": "a",
+  "sym": "",
+  "def": "A large assembly of panels with buses, switches and protective devices that distributes power in bigger buildings.",
+  "why": "It is usually freestanding and handles more current than a panelboard.",
+  "ex": "",
+  "theory": true
+ },
+ "switchgear": {
+  "t": "Switchgear",
+  "aka": [
+   "metal-enclosed switchgear"
+  ],
+  "d": "Master electrician theory",
+  "f": "electrical",
+  "lvl": "a",
+  "sym": "",
+  "def": "Heavy-duty enclosed equipment that switches, protects and isolates power circuits.",
+  "why": "It is built for higher fault levels, and often higher voltages, than a panelboard.",
+  "ex": "",
+  "theory": true
+ },
+ "working-space": {
+  "t": "Working space",
+  "aka": [
+   "working clearance"
+  ],
+  "d": "Master electrician theory",
+  "f": "electrical",
+  "lvl": "i",
+  "sym": "commonly at least 3 ft deep; more at higher voltages",
+  "def": "The clear area kept in front of electrical equipment.",
+  "why": "It gives qualified workers room to work and to escape. It is never storage space.",
+  "ex": "",
+  "theory": true
+ },
+ "panel-schedule": {
+  "t": "Panel schedule",
+  "aka": [
+   "circuit directory"
+  ],
+  "d": "Master electrician theory",
+  "f": "electrical",
+  "lvl": "i",
+  "sym": "",
+  "def": "A table that lists each circuit in a panel, its rating and what it supplies.",
+  "why": "An inaccurate one can lead someone to believe a live circuit is off.",
+  "ex": "",
+  "theory": true
+ },
+ "high-leg": {
+  "t": "High leg",
+  "aka": [
+   "wild leg",
+   "stinger leg"
+  ],
+  "d": "Master electrician theory",
+  "f": "electrical",
+  "lvl": "a",
+  "sym": "about 208 V to neutral on a 120/240 V system",
+  "def": "The phase in a center-tapped delta system with a higher voltage to neutral than the other two.",
+  "why": "Connecting 120 V equipment to it can destroy the equipment and start a fire.",
+  "ex": "",
+  "theory": true
+ },
+ "line-to-line-voltage": {
+  "t": "Line-to-line voltage",
+  "aka": [
+   "phase-to-phase voltage"
+  ],
+  "d": "Master electrician theory",
+  "f": "electrical",
+  "lvl": "a",
+  "sym": "V_LL = √3 × V_LN (wye)",
+  "def": "The voltage between any two hot conductors of a three-phase system.",
+  "why": "It is the figure quoted for a three-phase supply, such as 208 or 480 V.",
+  "ex": "",
+  "theory": true
+ },
+ "phase-voltage": {
+  "t": "Phase voltage",
+  "aka": [],
+  "d": "Master electrician theory",
+  "f": "electrical",
+  "lvl": "a",
+  "sym": "wye: V_LL/√3; delta: V_LL",
+  "def": "The voltage across one winding or one phase of a three-phase load.",
+  "why": "Confusing it with line-to-line voltage gives power errors of about 1.7 times.",
+  "ex": "",
+  "theory": true
+ },
+ "voltage-to-ground": {
+  "t": "Voltage to ground",
+  "aka": [],
+  "d": "Master electrician theory",
+  "f": "electrical",
+  "lvl": "i",
+  "sym": "V",
+  "def": "The voltage between a conductor and ground.",
+  "why": "It affects shock risk and the clearances that equipment needs.",
+  "ex": "",
+  "theory": true
+ },
+ "kilovolt-ampere": {
+  "t": "Kilovolt-ampere",
+  "aka": [
+   "kVA"
+  ],
+  "d": "Master electrician theory",
+  "f": "electrical",
+  "lvl": "i",
+  "sym": "three-phase: √3 × V_LL × I/1000",
+  "def": "One thousand volt-amperes of apparent power.",
+  "why": "Transformers and generators are rated in kVA because their heating depends on voltage and current.",
+  "ex": "",
+  "theory": true
+ },
+ "full-load-current": {
+  "t": "Full-load current",
+  "aka": [
+   "FLC",
+   "full-load amps",
+   "FLA"
+  ],
+  "d": "Master electrician theory",
+  "f": "electrical",
+  "lvl": "i",
+  "sym": "A",
+  "def": "The current a motor draws at its rated load and voltage.",
+  "why": "It is the starting point for sizing motor circuits.",
+  "ex": "",
+  "theory": true
+ },
+ "locked-rotor-current": {
+  "t": "Locked-rotor current",
+  "aka": [
+   "LRA",
+   "locked-rotor amps"
+  ],
+  "d": "Master electrician theory",
+  "f": "electrical",
+  "lvl": "a",
+  "sym": "often about 6 × full-load current",
+  "def": "The current a motor draws with power applied and its shaft not turning.",
+  "why": "Every direct start begins here, so protection must tolerate it briefly.",
+  "ex": "",
+  "theory": true
+ },
+ "overload-relay": {
+  "t": "Overload relay",
+  "aka": [
+   "thermal overload"
+  ],
+  "d": "Master electrician theory",
+  "f": "electrical",
+  "lvl": "i",
+  "sym": "",
+  "def": "A device that senses sustained excess motor current and opens the control circuit.",
+  "why": "It guards the motor from overheating. Separate fuses or a breaker handle short circuits.",
+  "ex": "",
+  "theory": true
+ },
+ "seal-in-contact": {
+  "t": "Seal-in contact",
+  "aka": [
+   "holding contact",
+   "latching contact"
+  ],
+  "d": "Master electrician theory",
+  "f": "electrical",
+  "lvl": "i",
+  "sym": "",
+  "def": "A contact on a contactor that keeps its own coil energized after the start button is released.",
+  "why": "Stopping or losing power drops it out, so the motor does not restart by itself.",
+  "ex": "",
+  "theory": true
+ },
+ "disconnecting-means": {
+  "t": "Disconnecting means",
+  "aka": [
+   "motor disconnect",
+   "disconnect switch"
+  ],
+  "d": "Master electrician theory",
+  "f": "electrical",
+  "lvl": "i",
+  "sym": "",
+  "def": "A device that separates a circuit's conductors from their source of supply.",
+  "why": "It gives workers a point to isolate and lock out before service.",
+  "ex": "",
+  "theory": true
+ },
+ "transfer-switch": {
+  "t": "Transfer switch",
+  "aka": [
+   "automatic transfer switch",
+   "ATS"
+  ],
+  "d": "Master electrician theory",
+  "f": "electrical",
+  "lvl": "i",
+  "sym": "",
+  "def": "A switch that moves loads between the normal supply and a backup source.",
+  "why": "It keeps the two sources from being connected by accident.",
+  "ex": "",
+  "theory": true
+ },
+ "backfeed": {
+  "t": "Backfeed",
+  "aka": [
+   "backfeeding"
+  ],
+  "d": "Master electrician theory",
+  "f": "electrical",
+  "lvl": "i",
+  "sym": "",
+  "def": "Power flowing in reverse from a building toward the utility or a supply that is thought to be off.",
+  "why": "It can kill utility workers. A transfer switch or approved interlock prevents it.",
+  "ex": "",
+  "theory": true
+ },
+ "emergency-system": {
+  "t": "Emergency system",
+  "aka": [
+   "emergency power system"
+  ],
+  "d": "Master electrician theory",
+  "f": "electrical",
+  "lvl": "a",
+  "sym": "often within 10 seconds",
+  "def": "A legally required backup supply for loads essential to life safety, such as exit lighting.",
+  "why": "It has the strictest rules for speed, wiring and testing.",
+  "ex": "",
+  "theory": true
+ },
+ "legally-required-standby-system": {
+  "t": "Legally required standby system",
+  "aka": [],
+  "d": "Master electrician theory",
+  "f": "electrical",
+  "lvl": "a",
+  "sym": "often within 60 seconds",
+  "def": "A backup supply required by law for loads that help rescue, firefighting or hazard control.",
+  "why": "It ranks below emergency systems, which protect people getting out.",
+  "ex": "",
+  "theory": true
+ },
+ "optional-standby-system": {
+  "t": "Optional standby system",
+  "aka": [],
+  "d": "Master electrician theory",
+  "f": "electrical",
+  "lvl": "i",
+  "sym": "",
+  "def": "A backup supply chosen by the owner to avoid loss or inconvenience instead of to protect life.",
+  "why": "Most home generators are in this group.",
+  "ex": "",
+  "theory": true
+ },
+ "hazardous-location": {
+  "t": "Hazardous location",
+  "aka": [
+   "classified location"
+  ],
+  "d": "Master electrician theory",
+  "f": "electrical",
+  "lvl": "a",
+  "sym": "Class I, II or III",
+  "def": "An area where flammable gas, vapor, combustible dust or easily ignited fibers may be present.",
+  "why": "Class I is gas or vapor, Class II is dust and Class III is fibers. Ordinary equipment there could ignite them.",
+  "ex": "",
+  "theory": true
+ },
+ "hazardous-location-division": {
+  "t": "Hazardous location division",
+  "aka": [
+   "Division 1",
+   "Division 2"
+  ],
+  "d": "Master electrician theory",
+  "f": "electrical",
+  "lvl": "a",
+  "sym": "Division 1 or 2",
+  "def": "A label for how likely the hazardous material is to be present.",
+  "why": "Division 1 expects it in normal operation; Division 2 expects it only when something goes wrong.",
+  "ex": "",
+  "theory": true
+ },
+ "explosionproof": {
+  "t": "Explosionproof",
+  "aka": [
+   "explosionproof enclosure",
+   "explosion-proof"
+  ],
+  "d": "Master electrician theory",
+  "f": "electrical",
+  "lvl": "a",
+  "sym": "",
+  "def": "Built to contain an internal explosion and cool escaping gas so it cannot ignite the air outside.",
+  "why": "The enclosure does not keep gas out, so its joints and seals must be intact.",
+  "ex": "",
+  "theory": true
+ },
+ "equipotential-bonding": {
+  "t": "Equipotential bonding",
+  "aka": [
+   "equipotential plane"
+  ],
+  "d": "Master electrician theory",
+  "f": "electrical",
+  "lvl": "a",
+  "sym": "",
+  "def": "Connecting nearby conductive surfaces so there is very little voltage between them.",
+  "why": "Around pools it protects wet, barefoot people from shock.",
+  "ex": "",
+  "theory": true
+ },
+ "isolated-ground": {
+  "t": "Isolated ground",
+  "aka": [
+   "isolated ground receptacle",
+   "IG receptacle"
+  ],
+  "d": "Master electrician theory",
+  "f": "electrical",
+  "lvl": "a",
+  "sym": "",
+  "def": "An equipment ground kept separate from nearby metal boxes and raceways on its way back to the source.",
+  "why": "It can reduce electrical noise. It is still connected to the grounding system.",
+  "ex": "",
+  "theory": true
+ },
+ "supervised-circuit": {
+  "t": "Supervised circuit",
+  "aka": [
+   "monitored circuit"
+  ],
+  "d": "Master electrician theory",
+  "f": "electrical",
+  "lvl": "i",
+  "sym": "",
+  "def": "An alarm circuit that is watched continuously so a wiring fault is reported.",
+  "why": "A broken wire causes a trouble signal instead of a silent failure.",
+  "ex": "",
+  "theory": true
+ },
+ "end-of-line-resistor": {
+  "t": "End-of-line resistor",
+  "aka": [
+   "EOL resistor",
+   "EOLR"
+  ],
+  "d": "Master electrician theory",
+  "f": "electrical",
+  "lvl": "i",
+  "sym": "Ω, set by the panel maker",
+  "def": "A resistor at the far end of an alarm circuit that lets the panel sense a small steady current.",
+  "why": "Losing that current tells the panel that the wiring is open.",
+  "ex": "",
+  "theory": true
+ },
+ "rapid-shutdown": {
+  "t": "Rapid shutdown",
+  "aka": [
+   "PV rapid shutdown"
+  ],
+  "d": "Master electrician theory",
+  "f": "electrical",
+  "lvl": "a",
+  "sym": "",
+  "def": "A function that quickly lowers the voltage on a building's solar wiring when triggered.",
+  "why": "Sunlit panels keep producing power, which endangers firefighters.",
+  "ex": "",
+  "theory": true
+ },
+ "ev-supply-equipment": {
+  "t": "EV supply equipment",
+  "aka": [
+   "EVSE",
+   "electric vehicle charger",
+   "EV charger"
+  ],
+  "d": "Master electrician theory",
+  "f": "electrical",
+  "lvl": "i",
+  "sym": "Level 1: 120 V; Level 2: 208 to 240 V",
+  "def": "The equipment that safely delivers power from a building to an electric vehicle.",
+  "why": "It checks the connection before energizing the cable. For AC charging, the charger itself is inside the car.",
+  "ex": "",
+  "theory": true
  }
 }

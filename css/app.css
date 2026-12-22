@@ -113,6 +113,7 @@ svg text{fill:var(--text);font-family:var(--body);font-size:13px} svg .small{fon
 .seg.fields{margin:0 0 24px}
 .kind{display:inline-block;font-size:13px;font-weight:500;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:2px 10px;vertical-align:middle}
 .rules .gl p{overflow-wrap:anywhere} .rules table{margin-bottom:12px} .rules-card{margin-bottom:28px}
+.gl .danger{border:2px solid var(--bad);border-radius:8px;padding:10px 14px;margin:8px 0 10px;color:var(--text);font-size:15px} .danger b{color:var(--bad)}
 .note h3{font-size:19px;margin-bottom:6px}
 .item{display:grid;gap:8px;padding:13px 0;border-bottom:1px solid var(--line-2)}
 .item span{overflow-wrap:anywhere}
