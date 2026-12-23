@@ -361,7 +361,7 @@ function nextStep(m) {
   if (p === 'CONSOLIDATION_PENDING' && arc.waitMs(id)) return { h: 'Passed. Your first review opens in', count: duration(arc.waitMs(id)), p: 'The wait is part of the method. Recalling this tomorrow will do far more than repeating it today. Modules that depend on it open then too.', wait: true };
   if (p === 'CONSOLIDATION_PENDING' || arc.reviewReady(id)) return { h: 'Your review is ready', p: 'Answer it from memory.', cta: 'Start the review', go: on };
   const other = arc.due().find(x => x.id !== id);
-  return { h: `${status(id).text}`, p: 'Nothing is due here today.', cta: other ? `Review ${title(other.id)}` : '', go: () => openModule(other.id) };
+  return { h: phaseStatus(id).text, p: 'Nothing is due here today.', cta: other ? `Review ${title(other.id)}` : '', go: () => openModule(other.id) };
 }
 const AT = { PHASE_1_CHUNK: 2, PHASE_2_GATE: 3, NEEDS_RECALIBRATION: 3, PHASE_3_SYNTHESIS: 4, CONSOLIDATION_PENDING: 5, PHASE_4_SPACED_QUEUE: 6, MASTERED: 7 };
 function stepList(m) {
