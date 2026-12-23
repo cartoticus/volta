@@ -35,7 +35,7 @@ const CASES = [
   ['tools ignore the field switch', 'js/app.mjs', 'kit.items.filter(i => inFocus(i))', 'kit.items', B, 'tools and materials'],
   ['a tool over 24 V', 'data/kit.json', '12 V vehicles', '120 V outlets', U, 'tools and materials'],
   ['voltage warning missing', 'js/app.mjs', "g.theory ? DANGER", "false ? DANGER", B, 'dangerous-voltage'],
-  ['review notice missing', 'js/app.mjs', '`${reviewNotice(m)}<div', '`<div', B, 'reviewed by AI only'],
+  ['review notice missing', 'js/app.mjs', '${reviewNotice(m)}<div class="read">', '<div class="read">', B, 'reviewed by AI only'],
   ['ohms allowed on a live circuit', 'js/circuit.mjs', "if (power) return { kind: 'live' };", '', U, 'healthy loop'],
   ['meter ignores polarity', 'js/circuit.mjs', 'return [0, ...G.map((row, i) => row[n] / row[i])];', 'return [0, ...G.map((row, i) => -row[n] / row[i])];', U, 'healthy loop'],
   ['gate circuit fault moved', 'js/circuit.mjs', "part: 'L1'", "part: 'R1'", U, 'fault gate'],
