@@ -228,6 +228,29 @@ test('meter dial: the side pressed decides which way it turns, by tap, by key an
   const red = () => page.locator('.mm-lead.red').evaluate(g => g.style.transform), before = await red(); await jack(page, 'mA'); assert.notEqual(await red(), before); assert.equal(await page.locator('[data-jack=mA]').getAttribute('aria-pressed'), 'true');
   assert.deepEqual(page.errors, []); await page.context().close();
 });
+test('meter dial: each symbol opens what it is, when to use it and why, and does not turn the dial', async () => {
+  const data = JSON.parse(readFileSync(join(ROOT, 'data/meter.json'))), page = await openPage(), pop = page.locator('.mm-pop'), on = () => page.locator('.meter-box').getAttribute('data-on');
+  for (const [lab, all] of [['every-setting', [{ id: 'off', ...data.off }, ...data.settings.filter(s => !s.theory)]], ['ac-settings', [...data.settings.filter(s => s.theory), data.settings.find(s => s.id === 'dcv')]]]) {
+    await openLab(page, lab); const was = await on(); assert.equal(await page.locator('[data-help]').count(), all.length);
+    for (const s of all) {
+      await page.click(`[data-help=${s.id}]`); const text = await pop.textContent(); for (const part of [s.name, s.what, s.why, s.watch, ...s.uses]) assert.ok(text.includes(part), `${s.id}: ${part}`);
+      assert.equal(await pop.locator('.danger').count(), s.theory ? 1 : 0, s.id); assert.equal(/When electricians use it/.test(text), !!s.theory, s.id); assert.equal(await pop.locator('.sources a').count(), s.src?.length || 0);
+      await page.keyboard.press('Escape'); assert.equal(await pop.isVisible(), false); assert.equal(await on(), was); assert.equal(await page.evaluate(() => document.activeElement.dataset.help), s.id);
+    }
+  }
+  await page.click('[data-help=hz]'); await page.click('[data-pop-do]'); assert.equal(await on(), 'hz'); await page.click('[data-help=hz]'); assert.equal(await page.locator('[data-pop-do]').count(), 0);
+  await page.mouse.click(4, 4); assert.equal(await pop.isVisible(), false, 'a press outside closes it');
+  await page.evaluate(() => { location.hash = 'meter'; }); await page.waitForSelector('.setting'); await page.click('[data-help=cont]'); assert.match(await pop.textContent(), /beeps/); await page.click('[data-pop-do]');
+  assert.equal(await page.evaluate(() => document.activeElement.id), 'set-cont'); assert.deepEqual(page.errors, []); await page.context().close();
+});
+test('meter pop-up fits a small phone', async () => {
+  const page = await openPage({ width: 300, height: 560 }); await openLab(page, 'ac-settings');
+  for (const id of ['clamp', 'acv']) {
+    await page.click(`[data-help=${id}]`); const b = await page.locator('.mm-pop').boundingBox(); assert.ok(b.x >= 0 && b.x + b.width <= 300 && b.y >= 0 && b.y + b.height <= 560, JSON.stringify(b));
+    assert.ok(await page.locator('.mm-pop').evaluate(d => d.scrollWidth <= d.clientWidth)); await page.click('[data-pop-close]');
+  }
+  await page.context().close();
+});
 test('lab: every setting on the meter, from the first station to the last', async () => {
   const page = await openPage(); await openLab(page, 'every-setting'); const at = async name => assert.match(await stepNow(page), new RegExp(name));
   const read = async (mode, a, b) => probes(page, mode, a, b), done = [];

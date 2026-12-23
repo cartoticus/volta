@@ -157,7 +157,7 @@ async function labView() {
   if ($('.lab', main)?.dataset.labOpen === labId) return;      // closing a lesson must not clear the board
   if (labById(labId).guide && !await loadMeter()) return;
   const lab = labById(labId), m = lab.module && arc.byId(lab.module), after = labsShown().find(l => LABS.indexOf(l) > LABS.indexOf(lab));
-  mountLab(main, lab, { lessonTitle: m?.content.title, sources: lab.module ? sourceList({ id: lab.module }) : lab.guide ? meterSources(lab.id) : '', next: after, start: part,
+  mountLab(main, lab, { lessonTitle: m?.content.title, sources: lab.module ? sourceList({ id: lab.module }) : lab.guide ? meterSources(lab.id) : '', meter, next: after, start: part,
     onBack: () => show('bench'), onLesson: () => openReader(lab.module), onGuide: at => show(at ? `meter/${at}` : 'meter'), onNext: id => show('labs/' + id) });
 }
 

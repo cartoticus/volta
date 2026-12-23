@@ -17,9 +17,12 @@ export const dialIcon = id => `<svg class="dial-icon" viewBox="0 0 40 24" aria-h
 /* The meter itself, drawn in a 320 by 588 box. The dial turns about (160, 300). */
 const PORTS = { '10A': 64, mA: 128, COM: 192, V: 256 };
 const lead = x => `<circle cx="${x}" cy="478" r="14"/><rect x="${x - 8}" y="474" width="16" height="52" rx="7"/><path class="mm-shine" d="M${x - 3} 482V518"/><path class="mm-cable" d="M${x} 524V588"/>`;
+/** The point r from the middle of the dial, deg clockwise from the top. */
+const polar = (r, deg) => { const a = (deg - 90) * Math.PI / 180; return `${(160 + Math.cos(a) * r).toFixed(1)} ${(300 + Math.sin(a) * r).toFixed(1)}`; };
+const link = s => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.t)}</a>`;
 /** A handheld meter. ring: setting ids clockwise from the top. on: the one selected. jack: where the red lead is. */
 export function meterArt({ ring, on, jack = 'V', display = '', label }) {
-  const step = 360 / ring.length, polar = (r, deg) => { const a = (deg - 90) * Math.PI / 180; return `${(160 + Math.cos(a) * r).toFixed(1)} ${(300 + Math.sin(a) * r).toFixed(1)}`; };
+  const step = 360 / ring.length;
   return `<svg class="mm" viewBox="0 0 320 588" role="img" aria-label="${esc(label)}">
     <defs>
       <linearGradient id="mmBoot" x2="1"><stop stop-color="#8f4a1f"/><stop offset=".09" stop-color="#f0a36c"/><stop offset=".5" stop-color="#dd8246"/><stop offset=".92" stop-color="#b9622c"/><stop offset="1" stop-color="#743a17"/></linearGradient>
@@ -44,15 +47,43 @@ export function meterArt({ ring, on, jack = 'V', display = '', label }) {
     <g class="mm-leads"><g class="mm-lead">${lead(PORTS.COM)}</g><g class="mm-lead red" style="transform:translateX(${PORTS[jack]}px)">${lead(0)}</g></g></svg>`;
 }
 
+/** Puts a button over each symbol on a drawn meter. Pressing one opens a small window that says what
+    the setting is, when to use it and why. data: data/meter.json, or null if it did not load.
+    action: {label, run(id)} adds a button at the end; label(id) returns '' to leave it out. */
+function symbolHelp(box, { ring, data, names, action }) {
+  const step = 360 / ring.length, about = id => (id === 'off' ? data?.off : data?.settings.find(s => s.id === id));
+  box.insertAdjacentHTML('beforeend', `${ring.map((id, n) => {
+    const [x, y] = polar(102, n * step).split(' ');
+    return `<button type="button" class="mm-help" style="left:${(x / 3.2).toFixed(2)}%;top:${(y / 5.88).toFixed(2)}%" data-help="${id}" aria-haspopup="dialog" aria-label="What is ${esc(about(id)?.name || names?.[id] || id)}?"></button>`;
+  }).join('')}<dialog class="mm-pop" aria-labelledby="mmPopTitle"></dialog>`);
+  const pop = $('.mm-pop', box);
+  $$('[data-help]', box).forEach(b => { b.onclick = () => {
+    const id = b.dataset.help, s = about(id), extra = action?.label(id);
+    pop.innerHTML = `<div class="mm-pop-in"><h2 id="mmPopTitle" tabindex="-1">${dialIcon(id)} ${esc(s?.name || names?.[id] || id)}</h2>${s ? `${s.theory ? DANGER : ''}
+      <h3>What it is</h3><p>${esc(s.what)}</p>
+      <h3>${s.theory ? 'When electricians use it' : 'When to use it'}</h3><ul>${s.uses.map(u => `<li>${esc(u)}</li>`).join('')}</ul>
+      <h3>Why this setting</h3><p>${esc(s.why)}</p>
+      ${s.place ? `<h3>${s.theory ? 'How electricians connect it' : 'How to connect it'}</h3><p>${esc(s.place)}. Red lead: ${esc(s.jack)}.</p>` : ''}
+      <h3>Watch out</h3><p>${esc(s.watch)}</p>
+      ${s.src ? `<p class="small sources">${s.src.map(link).join(' and ')}</p>` : ''}` : '<p>This could not be loaded. Reload the page when you are online.</p>'}
+      <div class="row mm-pop-row"><button type="button" class="btn" data-pop-close>Close</button>${extra ? `<button type="button" class="btn quiet" data-pop-do>${esc(extra)}</button>` : ''}</div></div>`;
+    $('[data-pop-close]', pop).onclick = () => pop.close();
+    if (extra) $('[data-pop-do]', pop).onclick = () => { pop.close(); action.run(id); };
+    pop.showModal(); pop.scrollTop = 0; $('#mmPopTitle', pop).focus({ preventScroll: true });
+  }; });
+  pop.onclick = e => { if (e.target === pop) pop.close(); };       // a press outside the window
+}
+
 /** The same meter with a dial that turns and, when jacks is true, a red lead that moves.
     Pressing left of the dial turns it one setting left, and right of it one setting right.
-    names: setting id to name. onTurn(-1 or 1), onJack(jack). Returns {set({on, display, jack, leads})}. */
-export function mountDial(box, { ring, names, jacks, onTurn, onJack }) {
+    names: setting id to name. data: what the symbols' windows say. onTurn(-1 or 1), onSet(id), onJack(jack). Returns {set({on, display, jack, leads})}. */
+export function mountDial(box, { ring, names, data, jacks, onTurn, onSet, onJack }) {
   const step = 360 / ring.length, first = ring[0];
   let angle = 0;
   box.innerHTML = `${meterArt({ ring, on: first, label: 'Multimeter' })}
     <button type="button" class="mm-turn left" data-turn="-1"></button><button type="button" class="mm-turn right" data-turn="1"></button>
     ${jacks ? Object.entries({ '10A': '10 A', mA: 'mA µA', V: 'VΩ' }).map(([id, name]) => `<button type="button" class="mm-jack" style="left:${(PORTS[id] - 31) / 3.2}%" data-jack="${id}" aria-label="Put the red lead in the ${name} jack"></button>`).join('') : ''}`;
+  symbolHelp(box, { ring, data, names, action: { label: id => (box.dataset.on === id ? '' : 'Turn the dial to this'), run: onSet } });
   $$('[data-turn]', box).forEach(b => { b.onclick = () => onTurn(+b.dataset.turn); });
   $$('[data-jack]', box).forEach(b => { b.onclick = () => onJack(b.dataset.jack); });
   box.onkeydown = e => { const by = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (by && e.target.dataset.turn) { e.preventDefault(); onTurn(by); } };
@@ -71,13 +102,13 @@ export function mountDial(box, { ring, names, jacks, onTurn, onJack }) {
 }
 
 /** The picture in the guide. Positions run clockwise from Off. */
-const meterPicture = () => `<figure class="fig meter-pic">${meterArt({ ring: ['off', 'dcv', 'mv', 'acv', 'ohms', 'cont', 'diode', 'cap', 'temp', 'ua', 'ma', 'a10'], on: 'dcv', display: '9.00 V',
-  label: 'A multimeter. A display at the top, a round dial in the middle with twelve positions, and four jacks along the bottom: 10 A, mA µA, COM and V ohms. The black lead is in COM and the red lead is in V ohms.' })}
-    <figcaption>A drawing of a typical meter, set to DC volts. Yours may place things differently or leave some out.</figcaption></figure>`;
+const GUIDE_RING = ['off', 'dcv', 'mv', 'acv', 'ohms', 'cont', 'diode', 'cap', 'temp', 'ua', 'ma', 'a10'];
+const meterPicture = () => `<figure class="fig meter-pic"><div class="meter-box">${meterArt({ ring: GUIDE_RING, on: 'dcv', display: '9.00 V',
+  label: 'A multimeter. A display at the top, a round dial in the middle with twelve positions, and four jacks along the bottom: 10 A, mA µA, COM and V ohms. The black lead is in COM and the red lead is in V ohms.' })}</div>
+    <figcaption>Tap a symbol to see what it is for. This is a drawing of a typical meter, set to DC volts. Yours may place things differently or leave some out.</figcaption></figure>`;
 
 /** opts: {data, at (setting id to scroll to), onLab(route), onBack} */
 export function mountMeter(root, { data, at, onLab, onBack }) {
-  const link = s => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.t)}</a>`;
   const groups = [['Battery-level settings', data.settings.filter(s => !s.theory)], ['AC settings: read about these, do not try them', data.settings.filter(s => s.theory)]];
   const defs = list => list.map(x => `<article class="gl"><h3>${esc(x.t)}</h3><p>${esc(x.p)}</p></article>`).join('');
   root.innerHTML = `<div class="meter-guide"><button class="btn quiet" id="meterBack">Back to the bench</button>
@@ -89,6 +120,7 @@ export function mountMeter(root, { data, at, onLab, onBack }) {
     ${groups.map(([h, list]) => `<section class="section"><h2>${h}</h2>${list[0].theory ? DANGER : ''}${list.map(s => `<article class="setting" id="set-${esc(s.id)}" tabindex="-1"><h3>${dialIcon(s.id)} ${esc(s.name)}</h3><p>${esc(s.what)}</p>
       <p class="how"><b>Connect:</b> ${esc(s.place)}. <b>Red lead:</b> ${esc(s.jack)}.</p>
       <p><b>Commonly used for</b></p><ul>${s.uses.map(u => `<li>${esc(u)}</li>`).join('')}</ul>
+      <p><b>Why this setting:</b> ${esc(s.why)}</p>
       <p><b>Watch out:</b> ${esc(s.watch)}</p>
       <p class="small sources">${s.src.map(link).join(' and ')}</p>
       <button class="btn quiet" data-go="${esc(`${s.lab}/${s.id}`)}">${s.theory ? 'Try it on screen' : 'Practice this setting'}<span class="sr">: ${esc(s.name)}</span></button></article>`).join('')}</section>`).join('')}
@@ -96,6 +128,7 @@ export function mountMeter(root, { data, at, onLab, onBack }) {
     <section class="section"><h2>CAT ratings</h2><p>${esc(data.cat.p)}</p><table class="log"><tbody>${data.cat.rows.map(([a, b]) => `<tr><th scope="row">${esc(a)}</th><td>${esc(b)}</td></tr>`).join('')}</tbody></table><p>${esc(data.cat.after)}</p><p class="small sources">${link(data.cat.src)} and ${link(data.cat.leads)}</p></section>
     <p class="small muted">Sources checked ${esc(data.checked)}.</p></div>`;
   const jump = id => { const el = $(`#set-${id}`, root); if (el) { el.scrollIntoView({ block: 'start' }); el.focus({ preventScroll: true }); } };
+  symbolHelp($('.meter-box', root), { ring: GUIDE_RING, data, action: { label: id => (id === 'off' ? '' : 'Go to this setting in the guide'), run: jump } });
   $('#meterBack', root).onclick = onBack;
   $$('[data-jump]', root).forEach(b => { b.onclick = () => jump(b.dataset.jump); });
   $$('[data-go]', root).forEach(b => { b.onclick = () => onLab(b.dataset.go); });

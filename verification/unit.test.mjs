@@ -148,7 +148,7 @@ test('selecting everything never counts as recalled', () => {
 test('meter guide: every setting has a use, a source, a drawing and a station in a lab', () => {
   const d = json('data/meter.json'), ids = d.settings.map(s => s.id); assert.equal(new Set(ids).size, ids.length);
   for (const s of d.settings) {
-    assert.ok(s.uses.length && s.watch && s.place && s.jack && s.what, s.id); assert.ok(s.src.length && s.src.every(l => /^https:/.test(l.url)), s.id);
+    assert.ok(s.uses.length && s.why && s.watch && s.place && s.jack && s.what, s.id); assert.ok(s.src.length && s.src.every(l => /^https:/.test(l.url)), s.id);
     assert.doesNotMatch(dialIcon(s.id), /undefined/); const lab = labById(s.lab);
     assert.equal(!!lab.theory, !!s.theory, `${s.id}: the warning in the guide and in the lab agree`); assert.equal(lab.steps.filter(x => x.at === s.id && x.board).length, 1, s.id);
   }

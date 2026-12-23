@@ -30,7 +30,7 @@ export function labCards(labs) {
     <button class="btn${done[l.id] ? ' quiet' : ''}" data-lab="${esc(l.id)}">${l.steps.length ? (done[l.id] ? 'Practice again' : 'Start lab') : 'Open board'}<span class="sr">: ${esc(l.title)}</span></button></article>`).join('');
 }
 
-/** opts: {lessonTitle, sources (html), next (lab), start (a station to open at), onBack, onLesson, onGuide, onNext(id)} */
+/** opts: {lessonTitle, sources (html), meter (data/meter.json, for guide labs), next (lab), start (a station to open at), onBack, onLesson, onGuide, onNext(id)} */
 export function mountLab(root, lab, opts) {
   const measured = new Set(), modes = lab.modes || ['volts', 'amps', 'ohms'], full = !!lab.guide, free = !lab.steps.length, done = new Set();
   let board, at, station = 0, tool, from = null, step = 0, misses = 0, undo = null, ctx, spoken = '', speakTimer;
@@ -65,7 +65,7 @@ export function mountLab(root, lab, opts) {
         </div>
         <div class="row" id="labFix"></div>
         ${full ? `<p class="lab-why" id="labWhy"></p><div class="meter-box" id="labLcd" role="group" aria-label="Meter"></div>
-        <p class="small muted lab-turn">Tap the left or right side of the dial to turn it that way.${lab.jacks ? ' Tap a jack to move the red lead.' : ''}</p>` : ''}
+        <p class="small muted lab-turn">Tap the left or right side of the dial to turn it that way. Tap a symbol to see what it is for.${lab.jacks ? ' Tap a jack to move the red lead.' : ''}</p>` : ''}
         <details class="lab-more"><summary>Parts</summary><ul id="labParts"></ul></details>
         <details class="lab-more"${lab.wiring === false ? ' hidden' : ''}><summary>Wires (<span id="labCount"></span>)</summary><ul id="labWires"></ul></details>
       </section>
@@ -190,8 +190,8 @@ export function mountLab(root, lab, opts) {
     say(''); change();
   }
   $$('[data-mode]', root).forEach(b => { b.onclick = () => setMode(b.dataset.mode); });
-  const dial = full && mountDial($('#labLcd', root), { ring: modes.map(m => FULL[m][1]), names: Object.fromEntries(modes.map(m => [FULL[m][1], FULL[m][0]])), jacks: lab.jacks,
-    onTurn: by => setMode(modes[(modes.indexOf(board.meter.mode) + by + modes.length) % modes.length]), onJack: jack => { board.meter.jack = jack; say(''); change(); } });
+  const dial = full && mountDial($('#labLcd', root), { ring: modes.map(m => FULL[m][1]), names: Object.fromEntries(modes.map(m => [FULL[m][1], FULL[m][0]])), data: opts.meter, jacks: lab.jacks,
+    onTurn: by => setMode(modes[(modes.indexOf(board.meter.mode) + by + modes.length) % modes.length]), onSet: id => setMode(modes.find(m => FULL[m][1] === id)), onJack: jack => { board.meter.jack = jack; say(''); change(); } });
   $('#labSwitch', root).onclick = () => { board.closed = !board.closed; say(''); change(); };
   $('#labClear', root).onclick = () => { board.meter.red = board.meter.black = null; tool = 'red'; say('Probes off the board.'); change(); };
   $('#labBack', root).onclick = opts.onBack;

@@ -14,11 +14,18 @@
     "Hold the probes behind the finger guards. Connect black first, then red. Take red off first.",
     "When you finish, put the red lead back in VΩ and turn the dial off."
   ],
+  "off": {
+    "name": "Off", "what": "The meter is switched off, and the display is blank.",
+    "uses": ["Whenever you have finished measuring", "Before you put the meter away"],
+    "why": "It saves the battery. It also makes you choose a setting on purpose next time, instead of trusting the last one.",
+    "watch": "Move the red lead back to the VΩ jack as well. Off does not protect the next person from a lead left in a current jack."
+  },
   "settings": [
     {
       "id": "dcv", "name": "DC volts", "place": "Across the part, power on", "jack": "VΩ", "lab": "every-setting",
       "what": "The steady voltage between two points.",
       "uses": ["Checking batteries and plug-in DC supplies", "Finding where the voltage stops in a circuit that does not work", "Car electrical checks"],
+      "why": "Voltage is what pushes current, so it is the first thing to check when something does not work. You measure it without taking anything apart.",
       "watch": "A minus sign means the probes are swapped. If your meter has ranges, start at the highest one and step down.",
       "src": [{ "t": "Kuphaldt, Voltmeter usage", "url": "https://www.ibiblio.org/kuphaldt/electricCircuits/Exper/EXP_2.html" }]
     },
@@ -26,6 +33,7 @@
       "id": "mv", "name": "DC millivolts", "place": "Across the part, power on", "jack": "VΩ", "lab": "every-setting",
       "what": "Very small voltages, in thousandths of a volt.",
       "uses": ["The tiny drop across a fuse, which shows that current is flowing without pulling the fuse out", "Drops across connections and switch contacts that should have almost none", "Sensors that put out a small signal"],
+      "why": "The volts setting rounds these readings away to almost nothing. This one shows enough digits to see a drop of a few thousandths of a volt.",
       "watch": "If the reading drifts while the probes touch nothing, that is normal. Touch them together and it should settle near zero.",
       "src": [{ "t": "Brake & Front End, Parasitic draw hunting with a voltmeter", "url": "https://www.brakeandfrontend.com/tech-feature-parasitic-draw-hunting-with-a-voltmeter/" }]
     },
@@ -33,6 +41,7 @@
       "id": "ohms", "name": "Resistance (ohms)", "place": "Across the part, power off", "jack": "VΩ", "lab": "every-setting",
       "what": "How strongly a part opposes current. The meter pushes its own small current through it.",
       "uses": ["Checking a resistor against its color bands", "Checking heating elements, coils and sensors against the value they should have"],
+      "why": "It puts a number on a part, so you can compare it with what it should be. Volts can tell you that a circuit is wrong. Ohms can show which part is.",
       "watch": "The circuit must be dead, or the reading is wrong and the meter can be damaged. If another path runs beside the part, lift one leg first. OL means the resistance is too high to read, or the path is open.",
       "src": [{ "t": "Kuphaldt, Ohmmeter usage", "url": "https://www.ibiblio.org/kuphaldt/electricCircuits/Exper/EXP_2.html" }]
     },
@@ -40,6 +49,7 @@
       "id": "cont", "name": "Continuity", "place": "Across the part, power off", "jack": "VΩ", "lab": "every-setting",
       "what": "A yes-or-no resistance test. It beeps when the path is close to zero ohms.",
       "uses": ["Fuses, taken out of the circuit", "Switches, in both positions", "Finding a broken wire in a cable", "Tracing which wire goes where"],
+      "why": "The beep lets you keep your eyes on the probes. When all you need is connected or not connected, it is quicker than reading ohms.",
       "watch": "A beep does not mean a perfect connection. Many meters beep up to a few tens of ohms, so use ohms or millivolts when the exact value matters.",
       "src": [{ "t": "Fluke, Continuity testing", "url": "https://www.fluke.com/en-ca/learn/blog/digital-multimeters/how-to-test-for-continuity" }]
     },
@@ -47,6 +57,7 @@
       "id": "diode", "name": "Diode test", "place": "Across the part, power off", "jack": "VΩ", "lab": "every-setting",
       "what": "The voltage a diode needs before it conducts, which ordinary ohms cannot show well.",
       "uses": ["Telling a good diode from an open or shorted one", "Finding which end of a diode or LED is which", "A quick check of a transistor's junctions"],
+      "why": "A diode lets current through one way only, and only once the voltage is high enough. Ohms may not push hard enough to show that, so this setting does.",
       "watch": "A good silicon diode reads about 0.5 to 0.8 V one way and OL the other way. OL both ways means it is open. A low reading both ways means it is shorted. LEDs need more voltage, and some meters cannot light them.",
       "src": [{ "t": "Fluke, How to test diodes", "url": "https://www.fluke.com/en-us/learn/blog/digital-multimeters/how-to-test-diodes" }]
     },
@@ -54,6 +65,7 @@
       "id": "cap", "name": "Capacitance", "place": "Across the part, removed and drained", "jack": "VΩ", "lab": "every-setting",
       "what": "How much charge a capacitor can store, usually in microfarads (µF).",
       "uses": ["Checking a small capacitor against its printed value", "Spotting one that has dried out and lost capacity"],
+      "why": "A worn capacitor can look fine and still hold too little charge. Volts and ohms do not tell you how much it holds.",
       "watch": "Drain the capacitor through a resistor and check it with the voltmeter first. Never short it with a tool. Capacitors from motors, microwaves, camera flashes and power supplies can kill: leave those to a qualified person.",
       "src": [{ "t": "Fluke, How to measure capacitance", "url": "https://www.fluke.com/en-us/learn/blog/digital-multimeters/how-to-measure-capacitance" }]
     },
@@ -61,6 +73,7 @@
       "id": "temp", "name": "Temperature", "place": "Probe tip on the surface or in the air", "jack": "VΩ, with the thermocouple plug", "lab": "every-setting",
       "what": "Temperature, from the tiny voltage made where two different metals join. That joint is called a thermocouple, and most meters use type K.",
       "uses": ["Heat sinks and parts that run hot", "Air from a heating or cooling vent"],
+      "why": "Heat is often the first sign of a part working too hard. A reading is safer and more exact than a fingertip.",
       "watch": "The plug has a plus and a minus side. The bare tip is metal, so keep it off live parts, and take it out before you measure anything else.",
       "src": [{ "t": "Kuphaldt, Thermocouples", "url": "https://ibiblio.org/kuphaldt/electricCircuits/DC/DC_9.html" }, { "t": "Brymen BM110 manual, type K probe", "url": "https://www.manualslib.com/manual/1488136/Brymen-Bm110m.html?page=9" }]
     },
@@ -68,6 +81,7 @@
       "id": "ua", "name": "Microamps", "place": "In the path, power on", "jack": "mA µA", "lab": "every-setting",
       "what": "Tiny currents, in millionths of an amp.",
       "uses": ["What a battery gadget draws while it is asleep", "Heating technicians use it to check a furnace flame sensor, which passes only a few microamps"],
+      "why": "On mA a current this small shows as zero, or close to it. This setting shows the digits you need.",
       "watch": "Start on the mA setting if you are not sure how much current there is, then step down.",
       "src": [{ "t": "Ferguson, Furnace flame sensor guide", "url": "https://www.ferguson.com/content/ideas-and-learning-center/trade-talk/furnace-flame-sensor-troubleshooting-guide/" }]
     },
@@ -75,6 +89,7 @@
       "id": "ma", "name": "Milliamps", "place": "In the path, power on", "jack": "mA µA", "lab": "every-setting",
       "what": "Small currents, in thousandths of an amp.",
       "uses": ["The current through an LED or a small circuit", "Checking your Ohm's law answer against the real thing", "Industrial sensors that send their reading as 4 to 20 mA"],
+      "why": "Current shows how hard a circuit is really working. Too much can mean a short, and none means the path is open.",
       "watch": "Open the circuit and put the meter in the gap. Never put it across a battery or supply on this setting: the meter is almost a plain wire, and its fuse will blow at best.",
       "src": [{ "t": "Fluke, How to measure a 4-20 mA loop signal", "url": "https://www.fluke.com/en-us/learn/blog/electrical/how-to-measure-a-4-20ma-loop-signal" }, { "t": "Kuphaldt, Ammeter usage", "url": "https://www.ibiblio.org/kuphaldt/electricCircuits/Exper/EXP_2.html" }, { "t": "Kuphaldt, Current signal systems", "url": "https://ibiblio.org/kuphaldt/electricCircuits/DC/DC_9.html" }]
     },
@@ -82,6 +97,7 @@
       "id": "a10", "name": "Amps (10 A jack)", "place": "In the path, power on", "jack": "10 A", "lab": "every-setting",
       "what": "Larger currents, up to the limit printed by the jack.",
       "uses": ["Small motors, fans and pumps on a low-voltage supply", "Any current too large, or too uncertain, for the mA jack"],
+      "why": "The mA jack's fuse blows if too much current flows. The 10 A jack is built to carry more.",
       "watch": "Some meters allow full current for only a short time, so check the label and the manual. Above 10 A, use a clamp.",
       "src": [{ "t": "Fluke, Multimeter jacks and dial", "url": "https://www.fluke.com/en-us/learn/blog/digital-multimeters/multimeter-dial-button-jacks-display" }]
     },
@@ -89,6 +105,7 @@
       "id": "acv", "name": "AC volts", "place": "Across two points, power on", "jack": "VΩ", "lab": "ac-settings", "theory": true,
       "what": "Voltage that keeps reversing direction, such as a wall outlet's.",
       "uses": ["Electricians check outlets, panels and equipment with it", "Proving a circuit is dead before work, with the meter checked before and after"],
+      "why": "The DC setting averages AC out to about zero. The meter has to be told to expect a voltage that reverses.",
       "watch": "On the wrong setting a live outlet can read zero. DC volts shows almost nothing on AC, so always check the dial before you believe a zero.",
       "src": [{ "t": "Fluke, Multimeter safety guide", "url": "https://fluke.com/en-us/learn/blog/safety/multimeter-guide" }]
     },
@@ -96,6 +113,7 @@
       "id": "hz", "name": "Frequency (Hz)", "place": "Across two points, power on", "jack": "VΩ", "lab": "ac-settings", "theory": true,
       "what": "How many times a second the voltage repeats. Wall power in North America is 60 Hz.",
       "uses": ["Troubleshooting equipment that depends on the supply frequency", "Checking motor drives, because motor speed follows frequency"],
+      "why": "The voltage can be right while the frequency is wrong, and some equipment, such as an AC motor, depends on both.",
       "watch": "It is often a second function of AC volts, reached with a button. Electrical noise from motor drives can upset the reading.",
       "src": [{ "t": "Fluke, How to measure frequency", "url": "https://fluke.com/en-us/learn/blog/digital-multimeters/how-to-measure-frequency-with-a-digital-multimeter" }]
     },
@@ -103,6 +121,7 @@
       "id": "ncv", "name": "Non-contact voltage", "place": "Tip near one insulated wire", "jack": "None", "lab": "ac-settings", "theory": true,
       "what": "A signal, without touching metal, when AC voltage is nearby. It gives no number.",
       "uses": ["A first look for live wires before opening something up", "Following which wire is live"],
+      "why": "It gives an early warning before anyone touches metal. It never replaces a proper test with a meter.",
       "watch": "Silence is not proof that a wire is dead. It can miss shielded, heavily insulated or buried wires, and it does not work on DC.",
       "src": [{ "t": "Fluke, Voltage tester pens", "url": "https://www.fluke.com/en-us/learn/blog/electrical/non-contact-voltage-detector-basics" }]
     },
@@ -110,6 +129,7 @@
       "id": "clamp", "name": "Clamp (AC amps)", "place": "Jaws around one wire, power on", "jack": "Built in, or an add-on clamp", "lab": "ac-settings", "theory": true,
       "what": "Current, read from the magnetic field around a wire, without opening the circuit.",
       "uses": ["The current drawn by appliances, motors and panel circuits", "Any current above the meter's 10 A limit"],
+      "why": "Nothing has to be disconnected and the current never passes through the meter. That suits currents that are too big for the leads.",
       "watch": "Close the jaws around one wire only. Around both wires of a cord the two currents cancel and it reads about zero. Clamping DC takes a clamp made for it. An amps setting with leads exists for AC too, but opening a mains circuit to insert a meter is work for a qualified person.",
       "src": [{ "t": "Fluke, Clamp meter readings: problems and solutions", "url": "https://www.fluke.com/en-us/learn/blog/clamps/clamp-meter-readings-problems-and-solutions" }]
     }
