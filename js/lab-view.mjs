@@ -90,7 +90,7 @@ export function mountLab(root, lab, opts) {
     }
     return `M${x1} ${y1}C${x1 + (x2 - x1) * 0.2} ${y1 + sag} ${x1 + (x2 - x1) * 0.8} ${y2 + sag} ${x2} ${y2}`;
   };
-  const value = p => ({ battery: `${p.volts} V`, resistor: p.bands ? 'see bands' : p.hidden ? '? Ω' : formatOhms(p.ohms || 0), lamp: p.watts >= 40 ? `${p.watts} W` : `${p.ohms} Ω`, led: 'LED', fuse: '250 mA fuse', capacitor: `${Math.round(p.farads * 1e6)} µF`, diode: 'diode', motor: 'motor', thermocouple: 'on heat sink', outlet: `${p.volts} V AC`, switch: board.closed ? 'closed' : 'open' }[p.type]);
+  const value = p => ({ battery: board.tripped ? 'shut off' : `${p.volts} V`, resistor: p.bands ? 'see bands' : p.hidden ? '? Ω' : formatOhms(p.ohms || 0), lamp: p.watts >= 40 ? `${p.watts} W` : `${p.ohms} Ω`, led: 'LED', fuse: '250 mA fuse', capacitor: `${Math.round(p.farads * 1e6)} µF`, diode: 'diode', motor: 'motor', thermocouple: 'on heat sink', outlet: `${p.volts} V AC`, switch: board.closed ? 'closed' : 'open' }[p.type]);
   const body = p => {
     if (p.bands) return `<path class="w" d="M-30 0H30"/><rect class="body" x="-27" y="-11" width="54" height="22" rx="7"/>${p.bands.map((c, i) => `<rect x="${[-20, -9, 2, 16][i]}" y="-11" width="6" height="22" fill="${BAND[c]}"/>`).join('')}`;
     return SYMBOL[p.type === 'switch' ? (board.closed ? 'switchClosed' : 'switchOpen') : p.type];
@@ -123,7 +123,7 @@ export function mountLab(root, lab, opts) {
     $('#labSwitch', root).textContent = board.closed ? 'Open switch' : 'Close switch';
 
     const swaps = board.parts.filter(p => p.damaged || (lab.repair && step > 0 && p.type !== 'battery'));
-    $('#labFix', root).innerHTML = `${board.tripped ? '<button class="btn" id="labTrip">Reset the battery pack</button>' : ''}${m.blown ? '<button class="btn" id="labFuse">Replace the meter fuse</button>' : ''}${swaps.filter(p => p.damaged).map(p => `<button class="btn" data-swap="${p.id}">Replace ${p.id}</button>`).join('')}`;
+    $('#labFix', root).innerHTML = `${board.tripped ? '<p class="note bad lab-off"><b>The battery pack has shut itself off.</b> Plus and minus were joined with almost no resistance. Until you reset it there is no voltage, so the meter reads zero.</p><button class="btn" id="labTrip">Reset the battery pack</button>' : ''}${m.blown ? '<button class="btn" id="labFuse">Replace the meter fuse</button>' : ''}${swaps.filter(p => p.damaged).map(p => `<button class="btn" data-swap="${p.id}">Replace ${p.id}</button>`).join('')}`;
     $('#labParts', root).innerHTML = board.parts.map(p => `<li><span><b>${esc(p.id)}</b>, ${NAME[p.type]}${/^(led|diode|motor)$/.test(p.type) ? '' : `, ${p.bands ? `bands ${esc(p.bands.join(', '))}` : esc(value(p))}`}</span>${swaps.includes(p) && !p.damaged ? `<button class="btn quiet" data-swap="${p.id}">Replace<span class="sr"> ${p.id}</span></button>` : ''}</li>`).join('');
     $('#labCount', root).textContent = board.wires.length;
     $('#labWires', root).innerHTML = board.wires.map((w, i) => `<li><span>${esc(terminalName(board, w.a))} to ${esc(terminalName(board, w.b))}</span><button class="btn quiet" data-cut="${i}">Remove<span class="sr"> wire ${esc(terminalName(board, w.a))} to ${esc(terminalName(board, w.b))}</span></button></li>`).join('') || '<li>No wires yet.</li>';
@@ -137,7 +137,8 @@ export function mountLab(root, lab, opts) {
   function readout() {
     const { view } = ctx, m = board.meter, r = view.meter, [, , unit, digits] = FULL[m.mode], point = m.mode === 'ncv' || m.mode === 'clamp', name = full ? FULL[m.mode][0] : DIAL[m.mode];
     const big = { none: '- - -', off: '\u00a0', jack: 'LEAD', live: m.mode === 'cap' ? 'CHARGED' : 'POWER ON', open: 'OL', beside: 'OL', blown: 'FUSE' }[r.kind] ?? (m.mode === 'ncv' ? (r.value ? 'VOLTAGE ~' : 'quiet') : `${r.value.toFixed(digits)} ${unit}${r.beep ? ' BEEP' : ''}`);
-    const why = { none: point ? `Choose ${toolName('red')} and tap a terminal` : 'Place both probes', off: 'The meter is off', jack: 'The red lead is in the wrong jack for this setting', live: m.mode === 'cap' ? 'The capacitor is still charged. Drain it first.' : `There is voltage here. Make it dead before using ${full ? 'this setting' : 'ohms'}.`,
+    const dead = board.tripped && r.kind === 'value' && !r.value && ['volts', 'mv', 'ua', 'amps', 'a10'].includes(m.mode);      // a true zero, but not for the reason the learner expects
+    const why = dead ? 'Zero, because the battery pack has shut itself off. Reset it, then measure again.' : { none: point ? `Choose ${toolName('red')} and tap a terminal` : 'Place both probes', off: 'The meter is off', jack: 'The red lead is in the wrong jack for this setting', live: m.mode === 'cap' ? 'The capacitor is still charged. Drain it first.' : `There is voltage here. Make it dead before using ${full ? 'this setting' : 'ohms'}.`,
       beside: 'Something else is wired across it. Take that away first.', blown: 'The meter fuse has blown' }[r.kind] ?? (point ? `${name}: ${m.mode === 'clamp' ? 'around the wire at' : 'held at'} ${terminalName(board, m.red)}${m.mode === 'clamp' && m.black ? ` and ${terminalName(board, m.black)}` : ''}` : `${name}: red on ${terminalName(board, m.red)}, black on ${terminalName(board, m.black)}`);
     if (dial) {
       const text = why.startsWith(`${name}: `) ? why : `${name}: ${why}`, line = $('#labWhy', root);

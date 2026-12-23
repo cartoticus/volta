@@ -243,6 +243,15 @@ test('meter dial: each symbol opens what it is, when to use it and why, and does
   await page.evaluate(() => { location.hash = 'meter'; }); await page.waitForSelector('.setting'); await page.click('[data-help=cont]'); assert.match(await pop.textContent(), /beeps/); await page.click('[data-pop-do]');
   assert.equal(await page.evaluate(() => document.activeElement.id), 'set-cont'); assert.deepEqual(page.errors, []); await page.context().close();
 });
+test('lab: a pack that shut itself off says so for as long as it is off, and minus shows when the probes are swapped', async () => {
+  const page = await openPage(); await openLab(page, 'every-setting'); const why = () => page.locator('#labWhy').textContent();
+  await jack(page, '10A'); await probes(page, 'volts', 'BAT1.b', 'BAT1.a'); assert.match(await page.locator('#labSay').textContent(), /through the meter/);
+  await jack(page, 'V'); assert.match(await lcdOf(page), /^\s*0\.00 V/); assert.match(await why(), /battery pack has shut itself off/); assert.match(await page.locator('#labFix').textContent(), /shut itself off/); assert.match(await page.locator('#labSvg').textContent(), /shut off/);
+  await page.click('#labTrip'); await page.waitForSelector('.lab-ok'); assert.equal(await page.locator('.lab-off').count(), 0); assert.match(await stepNow(page), /DC millivolts/);
+  await openLab(page, 'light-a-lamp'); await wireUp(page, 'BAT1.a BAT1.b'); assert.equal(await page.locator('.lab-off').count(), 1); await probes(page, 'volts', 'BAT1.a', 'BAT1.b'); assert.match(await lcdOf(page), /shut itself off/);
+  await openLab(page, 'free-build'); await probes(page, 'volts', 'BAT1.b', 'BAT1.a'); assert.match(await lcdOf(page), /-9\.00 V/);
+  assert.deepEqual(page.errors, []); await page.context().close();
+});
 test('meter pop-up fits a small phone', async () => {
   const page = await openPage({ width: 300, height: 560 }); await openLab(page, 'ac-settings');
   for (const id of ['clamp', 'acv']) {

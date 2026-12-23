@@ -183,7 +183,8 @@ export function stress(board) {
     const battery = sourceOf(board);
     if (battery && !board.tripped && Math.abs(s.part[battery.id].amps) > LIMIT.supply) {
       board.tripped = true;
-      said.push('Short circuit. There is a path from plus to minus with almost no resistance, so the battery pack shut itself off. A real battery would get dangerously hot. Fix the wiring, then reset the pack.');
+      if (s.placed && jackOf(m) === '10A' && Math.abs(s.probe / TEN_AMP_METER) > LIMIT.supply) said.push('Short circuit, through the meter. With the red lead in the 10 A jack the meter is almost a plain wire, and the probes joined plus to minus, so the battery pack shut itself off. A real battery would get dangerously hot. Take a probe off, move the lead to VΩ, then reset the pack.');
+      else said.push('Short circuit. There is a path from plus to minus with almost no resistance, so the battery pack shut itself off. A real battery would get dangerously hot. Fix the wiring, then reset the pack.');
       continue;
     }
     break;
