@@ -4,8 +4,8 @@
 const METER_OHMS = 10e6;   // input resistance of a typical digital meter on volts
 const LEAK = 1e-12;        // ties floating nodes to the reference so the matrix is solvable
 
-/** Nodal analysis. parts: {a, b, ohms} | {a, b, amps}; node 0 is the reference. */
-export function solve(nodeCount, parts) {
+/** Nodal analysis. parts: {a, b, ohms} | {a, b, amps}; node 0 is the reference. floor: the least resistance a part can have. */
+export function solve(nodeCount, parts, floor = 1e-3) {
   const n = nodeCount - 1;
   const G = Array.from({ length: n }, () => new Float64Array(n + 1));
   for (let i = 0; i < n; i++) G[i][i] += LEAK;
@@ -13,7 +13,7 @@ export function solve(nodeCount, parts) {
     const a = p.a - 1, b = p.b - 1;
     if (p.ohms !== undefined) {
       if (p.ohms === Infinity) continue;
-      const g = 1 / Math.max(p.ohms, 1e-3);
+      const g = 1 / Math.max(p.ohms, floor);
       if (a >= 0) G[a][a] += g;
       if (b >= 0) G[b][b] += g;
       if (a >= 0 && b >= 0) { G[a][b] -= g; G[b][a] -= g; }
@@ -61,21 +61,26 @@ const loopParts = (circuit, closed) =>
  * What the meter shows. mode: 'volts' | 'ohms'. red/black: test point 1-6.
  * Returns {kind: 'value', value} | {kind: 'open'} (OL) | {kind: 'live'} | {kind: 'none'}.
  */
-export function measure(circuit, { mode, red, black, power, switchClosed = true }) {
+export const measure = (circuit, s) => meterReading(s, {
+  nodes: 6, node, dead: () => loopParts(circuit, s.switchClosed ?? true),
+  live: extra => solve(6, [...loopParts(circuit, s.switchClosed ?? true), { a: 0, b: 1, amps: circuit.volts / 0.01 }, { a: 1, b: 0, ohms: 0.01 }, ...extra]),
+});
+/** The meter itself, for any circuit. dead() lists the parts with the supply disconnected;
+    live(extra) gives the voltages with the supply on and the meter connected. */
+export function meterReading({ mode, red, black, power }, { nodes, node: at, dead, live }) {
   if (!red || !black) return { kind: 'none' };
-  const parts = loopParts(circuit, switchClosed);
   if (mode === 'ohms') {
     if (power) return { kind: 'live' };                       // never ohms on a live circuit
     if (red === black) return { kind: 'value', value: 0 };
     const amps = 1e-6;                                        // supply off = disconnected
-    const v = solve(6, [...parts, { a: node(black), b: node(red), amps }]);
-    const ohms = (v[node(red)] - v[node(black)]) / amps;
+    const v = solve(nodes, [...dead(), { a: at(black), b: at(red), amps }]);
+    const ohms = (v[at(red)] - v[at(black)]) / amps;
     return ohms > 20e6 ? { kind: 'open' } : { kind: 'value', value: Math.round(ohms * 10) / 10 };
   }
   if (red === black) return { kind: 'value', value: 0 };
-  const source = power ? [{ a: 0, b: 1, amps: circuit.volts / 0.01 }, { a: 1, b: 0, ohms: 0.01 }] : [];
-  const v = solve(6, [...parts, ...source, { a: node(red), b: node(black), ohms: METER_OHMS }]);
-  return { kind: 'value', value: Math.round((v[node(red)] - v[node(black)]) * 100) / 100 };
+  const probes = { a: at(red), b: at(black), ohms: METER_OHMS };
+  const v = power ? live([probes]) : solve(nodes, [...dead(), probes]);
+  return { kind: 'value', value: Math.round((v[at(red)] - v[at(black)]) * 100) / 100 + 0 };
 }
 
 /** Lamp brightness 0..1.6 relative to a healthy circuit, from real loop current. */

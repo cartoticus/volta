@@ -9,6 +9,7 @@ const FAMILY = {
   A: /^(?:a|amps?|amperes?)$/i,
   W: /^(?:w|watts?)$/i,
   'Ω': /^(?:Ω|Ω|ohms?|r)$/i,
+  h: /^(?:h|hrs?|hours?)$/i,
   '%': /^(?:%|percent)$/i,
 };
 const WORDS = [[/^milli\s*/i, 'm'], [/^kilo\s*/i, 'k'], [/^mega\s*/i, 'M'], [/^meg\s*(?=o|Ω|Ω|$)/i, 'M'], [/^micro\s*/i, 'u']];
@@ -30,7 +31,7 @@ export function parseUnit(text) {
   const p = t[0], rest = t.slice(1).trim();
   if (p in PREFIX) {
     for (const [family, re] of Object.entries(FAMILY)) {
-      if (family === '%' || !re.test(rest)) continue;
+      if (family === '%' || family === 'h' || !re.test(rest)) continue;
       // Phone keyboards capitalise. "MA" is milliamps in this course; "M" is mega only for ohms.
       const sym = p === 'M' && family !== 'Ω' ? 'm' : p;
       return { scale: PREFIX[sym], family };

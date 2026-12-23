@@ -1,8 +1,8 @@
 {
-  "corpus_version": "1.0.0",
+  "corpus_version": "1.1.0",
   "spec_version": "4.4.0",
   "domain": "ee",
-  "generated_for": "VOLTA 0.6.1",
+  "generated_for": "VOLTA 0.7.0",
   "modules": [
     {
       "file": "e1-00-voltage-current-resistance.arc-module.json",
@@ -122,6 +122,136 @@
       "prerequisites": [
         "volta.ee.multimeter",
         "volta.ee.series-parallel"
+      ],
+      "tracks": [
+        "electrical",
+        "automotive"
+      ]
+    },
+    {
+      "file": "a2-00-car-power.arc-module.json",
+      "id": "volta.auto.car-power",
+      "title": "Car Power and Grounds",
+      "unit": "Car wiring",
+      "summary": "How current leaves a car battery, does its work, and gets home through the metal body.",
+      "profile": "CONCEPT",
+      "dag_branch": "ee.auto.wiring",
+      "prerequisites": [
+        "volta.ee.fault-finding"
+      ],
+      "tracks": [
+        "electrical",
+        "automotive"
+      ]
+    },
+    {
+      "file": "a2-01-relays.arc-module.json",
+      "id": "volta.auto.relays",
+      "title": "Fuses, Relays and Switches",
+      "unit": "Car wiring",
+      "summary": "What each one does, and how to work out what stops when it fails.",
+      "profile": "CONCEPT",
+      "dag_branch": "ee.auto.wiring",
+      "prerequisites": [
+        "volta.auto.car-power"
+      ],
+      "tracks": [
+        "electrical",
+        "automotive"
+      ]
+    },
+    {
+      "file": "a2-02-wiring-diagram.arc-module.json",
+      "id": "volta.auto.wiring-diagram",
+      "title": "Reading a Wiring Diagram",
+      "unit": "Car wiring",
+      "summary": "Trace one circuit from fuse to ground on a crowded page.",
+      "profile": "CONCEPT",
+      "dag_branch": "ee.auto.wiring",
+      "prerequisites": [
+        "volta.auto.relays"
+      ],
+      "tracks": [
+        "electrical",
+        "automotive"
+      ]
+    },
+    {
+      "file": "a2-03-voltage-drop.arc-module.json",
+      "id": "volta.auto.voltage-drop",
+      "title": "Voltage Drop Testing",
+      "unit": "Car wiring",
+      "summary": "Find the bad connection by measuring where the voltage is lost while the circuit is working.",
+      "profile": "SKILL",
+      "dag_branch": "ee.auto.wiring",
+      "prerequisites": [
+        "volta.auto.car-power"
+      ],
+      "tracks": [
+        "electrical",
+        "automotive"
+      ]
+    },
+    {
+      "file": "a2-04-battery-drain.arc-module.json",
+      "id": "volta.auto.battery-drain",
+      "title": "Battery Drain With the Car Off",
+      "unit": "Car wiring",
+      "summary": "Measure what a parked car draws, and find the circuit that is flattening the battery.",
+      "profile": "SKILL",
+      "dag_branch": "ee.auto.wiring",
+      "prerequisites": [
+        "volta.auto.relays"
+      ],
+      "tracks": [
+        "electrical",
+        "automotive"
+      ]
+    },
+    {
+      "file": "a2-05-sensors.arc-module.json",
+      "id": "volta.auto.sensors",
+      "title": "Sensors and Signals",
+      "unit": "Car sensors and faults",
+      "summary": "How a car measures itself, and what a broken sensor circuit looks like on a meter.",
+      "profile": "CONCEPT",
+      "dag_branch": "ee.auto.sensors",
+      "prerequisites": [
+        "volta.auto.car-power"
+      ],
+      "tracks": [
+        "electrical",
+        "automotive"
+      ]
+    },
+    {
+      "file": "a2-06-trouble-codes.arc-module.json",
+      "id": "volta.auto.trouble-codes",
+      "title": "The Car's Computer and Fault Codes",
+      "unit": "Car sensors and faults",
+      "summary": "What a stored code really tells you, and what you still have to test.",
+      "profile": "CONCEPT",
+      "dag_branch": "ee.auto.sensors",
+      "prerequisites": [
+        "volta.auto.sensors"
+      ],
+      "tracks": [
+        "electrical",
+        "automotive"
+      ]
+    },
+    {
+      "file": "a2-07-car-fault.arc-module.json",
+      "id": "volta.auto.car-fault",
+      "title": "Finding a Car Fault",
+      "unit": "Car sensors and faults",
+      "summary": "Put it together: take a simulated car circuit from symptom to proven fault.",
+      "profile": "CONCEPT",
+      "dag_branch": "ee.auto.sensors",
+      "prerequisites": [
+        "volta.auto.wiring-diagram",
+        "volta.auto.voltage-drop",
+        "volta.auto.sensors"
       ],
       "tracks": [
         "electrical",

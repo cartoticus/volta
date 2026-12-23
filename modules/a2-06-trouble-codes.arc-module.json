@@ -1,0 +1,255 @@
+{
+  "id": "volta.auto.trouble-codes",
+  "version": "1.0.0",
+  "domain": "VOLTA Automotive — Car sensors and faults",
+  "dag_branch": "ee.auto.sensors",
+  "profile": "CONCEPT",
+  "prerequisites": [
+    "volta.auto.sensors"
+  ],
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "agent",
+    "generator_id": "claude-volta-automotive/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "cfr-obd",
+      "carb-obd",
+      "toyota-obd",
+      "alldata-codes",
+      "navy-cm4"
+    ]
+  },
+  "content": {
+    "title": "The Car's Computer and Fault Codes",
+    "prequestion": {
+      "prompt": "Before reading: a friend erases the stored codes to see whether the warning light comes back. What is lost?",
+      "options": [
+        "Nothing, the codes will come back",
+        "The record of conditions saved with the code",
+        "The car's mileage reading",
+        "Not sure"
+      ],
+      "answer": 1,
+      "why": "With the code, the computer saves a snapshot of the moment: speed, temperature, load and more. It is often the best clue to an occasional fault, and erasing codes wipes it.",
+      "why_not": [
+        "The code may return, perhaps days later. The snapshot of what the car was doing the first time is gone.",
+        null,
+        "Erasing fault codes does not touch the mileage. What goes is the snapshot saved with the code.",
+        null
+      ]
+    },
+    "reading_markdown": "## A computer that checks its own inputs\n\nAn engine computer reads its sensors, decides how much fuel and spark to use, and drives parts such as injectors and relays. While it works, it also tests itself. In the United States, rules on exhaust emissions require this self-checking, called **on-board diagnostics**, or **OBD**.\n\nFor a sensor circuit, it asks two kinds of question:\n\n- **Is the voltage possible?** A signal pinned at the top or bottom of its range suggests an open or a short.\n- **Does it make sense?** A coolant reading that never warms up while the engine runs is possible but unlikely.\n\nWhen a check fails, the computer stores a **fault code** (also called a trouble code or DTC).\n\n## From one failure to a warning light\n\nOne odd reading does not always turn on the light. A common pattern is:\n\n1. **Pending.** The check failed once. The code is stored, but the light stays off.\n2. **Confirmed.** The check failed again on the next drive in which it ran. The code is confirmed, and the light comes on.\n\nSome faults, such as a plainly open or shorted circuit, may be confirmed the first time. If the problem does not come back, a pending code clears itself. After several good drives the light can go out by itself, but the confirmed code stays in memory for a while.\n\nSo a code can describe something that is **no longer happening**. And no light does not mean no fault: these checks are mostly about emissions. A dead tail lamp or a rusty ground may never set a code.\n\n## The freeze frame\n\nWith a code, the computer saves a **freeze frame**: a snapshot of readings such as engine speed, road speed and coolant temperature from the moment the fault was detected. It tells you the conditions to recreate.\n\n**Write down the codes and the freeze frame before you clear anything.** Clearing wipes the snapshot.\n\n## What a code proves\n\nA code reports what the **computer saw**. It does not name the broken part.\n\nTake a code that says \"intake air temperature circuit, voltage high\". It proves that the computer saw a voltage above the limit on that circuit. From the last lesson you know that several faults look exactly like that from the computer's pin:\n\n- the sensor is open\n- the signal wire is broken\n- the ground wire is broken\n- the connector is loose or corroded\n\nReplacing the sensor fixes one of the four. The other three still set the code, now with a new sensor fitted.\n\nAsk of any statement: **could the computer have measured this?** It can measure a voltage, count drives and note the engine speed. It cannot see corrosion, a chafed wire, or which side of a plug is at fault. Those need you and a meter.\n\n## From code to cause\n\n1. Write down all codes and the freeze frame.\n2. Look the code up in the maker's information. Read what the computer checks and what sets the code.\n3. Find the circuit on the wiring diagram.\n4. List **every** fault that would give that reading.\n5. Test until one is left. Start with what is easy to reach: connectors and grounds.\n6. Repair, clear the code, then drive in the conditions from the freeze frame and check that it stays away.\n\nIf a code points to an **airbag**, seat belt tensioner or **high-voltage** battery system, stop. That work belongs to trained technicians, and so does the testing.\n\n## Worked example\n\nSam reads one confirmed code: \"throttle position circuit, voltage low\". The freeze frame shows road speed 0 and engine speed 750.\n\nWhat is proven: the computer saw too low a voltage on that signal while the car was idling. What is not proven: that the sensor is bad.\n\nSam lists what would pull the signal low: a missing 5 V supply, a signal wire touching ground, a sensor broken inside. At the sensor plug, with the key on, the 5 V wire reads **0 V**. The sensor never had a supply. The wire has broken where it bends at the firewall. The sensor on the shelf at the store would have been money wasted."
+  },
+  "gate": {
+    "type": "CLASSIFY",
+    "scoring_class": "B",
+    "expected_duration_s": 420,
+    "pass_threshold": {
+      "min_correct": 11,
+      "item_count": 12
+    },
+    "prompt": "A scan tool shows one confirmed code: \"coolant temperature circuit, voltage high\". Its freeze frame shows coolant −40°, engine speed 800 and road speed 0. Nobody has touched a meter yet. Sort each statement: is it already shown by the code and its freeze frame, or does it still need testing?",
+    "validation_payload": {
+      "accuracy_metric": "bucket_assignment",
+      "buckets": {
+        "Already shown": [
+          "The computer saw a voltage above its limit on this circuit",
+          "The computer's check of this circuit failed",
+          "The car was standing still when the snapshot was saved",
+          "The engine was turning when the snapshot was saved",
+          "The computer was reading the coolant as −40° at that moment",
+          "The fault got past the pending stage"
+        ],
+        "Still needs testing": [
+          "The temperature sensor has failed",
+          "The signal wire is broken",
+          "The sensor's ground wire is broken",
+          "The connector at the sensor is corroded",
+          "A new sensor will cure the problem",
+          "The fault is present right now"
+        ]
+      },
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "A keyboard-operated list that pairs each item with one category; scored the same way.",
+    "revisit": "What a computer can measure from its own pins, and what only a meter at the circuit can settle",
+    "hints": [
+      "For each line, ask whether the computer could have measured it from its own pin.",
+      "Watch for lines about now. A stored code is about the past."
+    ]
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "REDUCTIVE",
+    "prompt": "Make up a fault code for one sensor circuit, such as \"outside temperature circuit, voltage low\". Draw two columns. In the first, write everything the code proves. In the second, write every fault that could cause it. Then number the second column in the order you would test it, and write why.",
+    "calibration_question": "Which line in your second column were you tempted to put in the first, and what measurement would earn it a place there?",
+    "accessible_equivalent": "Say or type the two lists, then give your test order with a reason for each step."
+  },
+  "drills": [
+    {
+      "id": "volta.auto.trouble-codes.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 75,
+      "pass_threshold": {
+        "min_correct": 4,
+        "item_count": 4
+      },
+      "prompt": "Complete each statement.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "pending"
+          ],
+          [
+            "freeze frame"
+          ],
+          [
+            "what the computer saw"
+          ],
+          [
+            "after writing them down"
+          ]
+        ],
+        "slot_labels": [
+          "A code stored after one failed check, before it is confirmed, is",
+          "The snapshot of conditions saved with a code is the",
+          "A code names",
+          "Clear the codes"
+        ],
+        "slot_units": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "slot_options": [
+          [
+            "pending",
+            "confirmed",
+            "permanent"
+          ],
+          [
+            "freeze frame",
+            "fuse map",
+            "signal wire"
+          ],
+          [
+            "the part to replace",
+            "what the computer saw"
+          ],
+          [
+            "before writing them down",
+            "after writing them down"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+      "explanation": "A first failure is pending, and a repeat confirms it. The freeze frame records the conditions. A code reports a reading, not a broken part, and clearing it wipes the snapshot."
+    },
+    {
+      "id": "volta.auto.trouble-codes.d7.set",
+      "type": "CONSTRUCT_SET",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 120,
+      "pass_threshold": {
+        "ratio": 1
+      },
+      "prompt": "A code says \"intake air temperature circuit, voltage low\" on a two-wire sensor. Its 5 V supply is good. Select the two faults that would give that reading.",
+      "validation_payload": {
+        "accuracy_metric": "set_f1",
+        "correct_set": [
+          "The sensor is shorted inside",
+          "The signal wire is touching the body"
+        ],
+        "distractors": [
+          "The sensor is unplugged",
+          "The signal wire is broken",
+          "The sensor's ground wire is broken",
+          "The air is very cold",
+          "The sensor is open inside"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A labelled checkbox list; scored the same way.",
+      "explanation": "Low voltage means that the pin is being pulled to ground: a shorted sensor or a grounded signal wire. Every kind of open gives a high voltage, and cold air also raises it."
+    },
+    {
+      "id": "volta.auto.trouble-codes.d30.recall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 7
+      },
+      "prompt": "Without notes: explain how a fault code goes from a first failure to a warning light, what a code proves, and what you do before replacing a part.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "pending",
+          "confirmed",
+          "light",
+          "freeze frame",
+          "voltage",
+          "test",
+          "wire"
+        ],
+        "keyword_synonyms": {
+          "pending": [
+            "first time",
+            "once"
+          ],
+          "confirmed": [
+            "confirms",
+            "confirm",
+            "again",
+            "twice"
+          ],
+          "light": [
+            "warning light",
+            "lamp"
+          ],
+          "freeze frame": [
+            "snapshot"
+          ],
+          "voltage": [
+            "reading",
+            "saw",
+            "signal"
+          ],
+          "test": [
+            "tests",
+            "testing",
+            "measure",
+            "meter",
+            "check"
+          ],
+          "wire": [
+            "wires",
+            "wiring",
+            "connector",
+            "ground"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A spoken answer turned into text by the device; scored the same way.",
+      "explanation": "A first failure stores a pending code. If the check fails again, the code is confirmed and the light comes on. The code proves only what voltage or reading the computer saw. Write down the freeze frame, list every sensor, wire and connector fault that fits, and test before replacing anything."
+    }
+  ]
+}

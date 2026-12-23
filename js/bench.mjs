@@ -1,37 +1,85 @@
-/* The simulated bench: one series loop, a supply switch and a meter with two probes. */
+/* The simulated bench: a circuit with test points, a supply switch and a meter with two probes.
+   The loop bench and the car bench are the same bench with a different drawing. */
 import { $, $$, esc, announce } from './ui.mjs';
 import { SYMBOL } from './figures.mjs';
 import { measure, lampLevel } from './circuit.mjs';
+import { carMeasure, loadLevel, relayOn, unplug } from './car-circuits.mjs';
 
 const TP = { 1: [70, 46], 2: [190, 46], 3: [330, 46], 4: [330, 196], 5: [190, 196], 6: [70, 196] };
 const at = (name, x, y, deg = 0) => `<g transform="translate(${x} ${y}) rotate(${deg})">${SYMBOL[name]}</g>`;
 
-/** Draws the bench in root for one circuit. Probing is free; nothing here is scored. */
-export function mountBench(root, circuit) {
-  const s = { power: false, mode: 'volts', red: null, black: null, next: 'red' };
-  root.innerHTML = `<div class="bench">
-    <div class="lcd" aria-live="polite"></div>
-    <svg class="bench-svg" viewBox="0 0 400 250" role="group" aria-label="Series circuit with six test points">
-      <path class="w" d="M70 46H100M160 46H230M290 46H330V91M330 151V196H290M230 196H70M70 196V151M70 91V46"/>
+const loopRig = circuit => ({
+  label: 'Series circuit with six test points', box: '0 0 400 250', points: TP, above: n => n < 4,
+  art: `<path class="w" d="M70 46H100M160 46H230M290 46H330V91M330 151V196H290M230 196H70M70 196V151M70 91V46"/>
       <circle class="lamp-glow" cx="260" cy="196" r="24" opacity="0"/>
       ${at('battery', 70, 121, 90)}${at('fuse', 130, 46)}${at('switchClosed', 260, 46)}${at('resistor', 330, 121, 90)}${at('lamp', 260, 196)}
       <text x="50" y="112" text-anchor="end">+</text><text x="40" y="136" text-anchor="middle">${circuit.volts} V</text>
       <text x="130" y="76" text-anchor="middle">F1</text><text x="260" y="76" text-anchor="middle">S1 closed</text>
       <text x="312" y="118" text-anchor="end">R1</text><text x="312" y="135" text-anchor="end">${circuit.r1} Ω</text>
-      <text x="260" y="168" text-anchor="middle">L1</text><text x="130" y="188" text-anchor="middle">W1</text>
-      ${Object.entries(TP).map(([n, [x, y]]) => `<g class="tp" data-tp="${n}" role="button" tabindex="0"><circle class="hit" cx="${x}" cy="${y}" r="27"/><circle class="ring" cx="${x}" cy="${y}" r="9"/><text class="tag" x="${x}" y="${n < 4 ? y - 18 : y + 30}" text-anchor="middle">TP${n}</text></g>`).join('')}
+      <text x="260" y="168" text-anchor="middle">L1</text><text x="130" y="188" text-anchor="middle">W1</text>`,
+  read: s => measure(circuit, s), glow: power => lampLevel(circuit, power),
+  say: g => (g < 0.02 ? 'The lamp is dark.' : g < 0.6 ? 'The lamp is dim.' : g > 1.3 ? 'The lamp is too bright.' : 'The lamp is lit.'),
+});
+
+/* The car circuits: feed along the top, the part on the right, ground along the bottom. */
+const label = (x, y, t, anchor = 'middle') => `<text x="${x}" y="${y}" text-anchor="${anchor}">${esc(t)}</text>`;
+const joint = (x, y) => `<circle class="joint" cx="${x}" cy="${y}" r="5"/>`;
+const body = (x, y) => `<path class="w" d="M${x} ${y}V${y + 10}M${x - 11} ${y + 10}H${x + 11}M${x - 7} ${y + 15}H${x + 7}M${x - 3} ${y + 20}H${x + 3}"/>`;
+const CAR_ART = {
+  lamp: c => ({
+    box: '0 0 400 270', label: 'Tail lamp circuit with seven test points', above: n => n < 5,
+    points: { 1: [55, 46], 2: [150, 46], 3: [245, 46], 4: [345, 46], 5: [345, 200], 6: [225, 200, 'above'], 7: [55, 200] },
+    art: `<path class="w" d="M55 46H72.5M132.5 46H167.5M227.5 46H345V93M345 153V200H55V153M55 93V46"/>${joint(295, 46)}${joint(285, 200)}${body(225, 200)}
+      <circle class="lamp-glow" cx="345" cy="123" r="24" opacity="0"/>${at('battery', 55, 123, 90)}${at('fuse', 102.5, 46)}${at('switchClosed', 197.5, 46)}${at('lamp', 345, 123, 90)}
+      ${label(82, 120, `${c.volts} V`, 'start')}${label(102, 76, 'F1')}${label(198, 76, 'S1 on')}${label(295, 76, 'C1')}${label(322, 128, 'L1', 'end')}${label(285, 188, 'G1')}${label(140, 188, 'W1')}${label(246, 224, 'body', 'start')}`,
+    say: g => (g < 0.02 ? 'The lamp is dark.' : g < 0.9 ? 'The lamp is dim.' : 'The lamp is lit.'),
+  }),
+  fan: c => ({
+    box: '0 0 400 400', label: 'Radiator fan circuit with a relay and ten test points', above: n => n < 5,
+    points: { 1: [50, 46], 2: [148, 46], 3: [246, 46], 4: [345, 46], 5: [345, 200, 'right'], 6: [148, 130], 7: [246, 130, 'right'], 8: [246, 225, 'right'], 9: [246, 320], 10: [50, 320] },
+    art: `<path class="w" d="M50 46H69M129 46H167M227 46H345V93M345 153V200V320H50V255M50 195V46M50 130H69M129 130H167M227 130H246V147.5M246 207.5V320"/>
+      <path class="w faint" stroke-dasharray="4 4" d="M197 94V116"/><rect class="w faint" x="163" y="26" width="68" height="128" rx="6" stroke-dasharray="4 4"/>
+      ${joint(296, 46)}${joint(345, 262)}${joint(246, 272)}${body(290, 320)}
+      <circle class="lamp-glow" cx="345" cy="123" r="24" opacity="0"/>${at('battery', 50, 225, 90)}${at('fuse', 99, 46)}<g class="contacts"></g><path class="w" d="M345 93V109M345 137V153"/><circle class="w" cx="345" cy="123" r="14"/>${label(345, 128, 'M')}
+      ${at('fuse', 99, 130)}<path class="w" d="M167 130H180M214 130H227"/><rect class="w" x="180" y="121" width="34" height="18"/>${at('switchClosed', 246, 177.5, 90)}
+      ${label(76, 230, `${c.volts} V`, 'start')}${label(99, 76, 'F1')}${label(197, 18, 'K1')}${label(197, 88, '30 to 87')}${label(296, 76, 'C1')}${label(322, 100, 'M1', 'end')}${label(99, 160, 'F2')}${label(197, 172, 'coil 90 Ω')}${label(264, 182, 'S1 on', 'start')}${label(228, 276, 'G2', 'end')}${label(330, 266, 'G1', 'end')}${label(135, 308, 'W1')}${label(290, 360, 'body')}`,
+    say: (g, on) => `The relay ${on ? 'clicks. ' : 'does not click. '}${g < 0.02 ? 'The fan does not turn.' : g < 0.9 ? 'The fan turns slowly.' : 'The fan runs at full speed.'}`,
+  }),
+  sensor: () => ({
+    box: '0 0 400 250', label: 'Temperature sensor circuit with four test points', above: n => n < 3,
+    points: { 1: [150, 50], 2: [330, 50], 3: [330, 190], 4: [150, 190] },
+    art: `<rect class="w faint" x="12" y="14" width="110" height="222" rx="8"/><path class="w" d="M66 60V50H122M122 50H330V90M330 150V190H122M122 190H66V200"/>
+      <path class="w" d="M36 50H30M96 50H122"/>${at('resistor', 66, 50)}${label(67, 120, 'COMPUTER')}${label(40, 82, '5 V')}${label(84, 82, '2.5 kΩ')}${body(66, 196)}
+      ${at('resistor', 330, 120, 90)}<path class="w" d="M312 140L348 100"/>${label(300, 125, 'RT1', 'end')}${label(240, 38, 'W1 signal')}${label(240, 212, 'W2 ground')}`,
+    say: () => '',
+  }),
+};
+const carRig = c => ({ ...CAR_ART[c.id](c), read: s => carMeasure(s.unplugged ? unplug(c) : c, s), plug: c.id === 'sensor', glow: power => (c.id === 'sensor' ? 0 : loadLevel(c, power)), relay: c.id === 'fan' ? power => relayOn(c, power) : null });
+
+export const mountBench = (root, circuit) => mount(root, loopRig(circuit));
+export const mountCarBench = (root, circuit) => mount(root, carRig(circuit));
+
+/** Draws the bench in root for one circuit. Probing is free; nothing here is scored. */
+function mount(root, rig) {
+  const s = { power: false, mode: 'volts', red: null, black: null, next: 'red', unplugged: false };
+  root.innerHTML = `<div class="bench">
+    <div class="lcd" aria-live="polite"></div>
+    <svg class="bench-svg" viewBox="${rig.box}" role="group" aria-label="${rig.label}">
+      ${rig.art}
+      ${Object.entries(rig.points).map(([n, [x, y, side = rig.above(+n) ? 'above' : 'below']]) => `<g class="tp" data-tp="${n}" role="button" tabindex="0"><circle class="hit" cx="${x}" cy="${y}" r="27"/><circle class="ring" cx="${x}" cy="${y}" r="9"/><text class="tag" x="${side === 'right' ? x + 16 : x}" y="${{ above: y - 18, below: y + 30, right: y + 5 }[side]}" text-anchor="${side === 'right' ? 'start' : 'middle'}">TP${n}</text></g>`).join('')}
     </svg>
     <div class="bench-ctl">
       <div class="seg" role="group" aria-label="Supply"><button type="button" data-power="1">Power on</button><button type="button" data-power="0">Power off</button></div>
       <div class="seg" role="group" aria-label="Meter dial"><button type="button" data-mode="volts">Volts DC</button><button type="button" data-mode="ohms">Ohms</button></div>
+      ${rig.plug ? '<div class="seg" role="group" aria-label="Sensor"><button type="button" data-plug="1">Sensor plugged in</button><button type="button" data-plug="0">Unplugged</button></div>' : ''}
       <label>Red probe<select data-probe="red">${options()}</select></label>
       <label>Black probe<select data-probe="black">${options()}</select></label>
     </div>
     <p class="small muted" style="margin:12px 0 0">Tap test points to place the red probe, then the black. Power off also disconnects the supply.</p>
   </div>`;
-  function options() { return '<option value="">not placed</option>' + [1, 2, 3, 4, 5, 6].map(n => `<option value="${n}">TP${n}</option>`).join(''); }
+  function options() { return '<option value="">not placed</option>' + Object.keys(rig.points).map(n => `<option value="${n}">TP${n}</option>`).join(''); }
 
-  const read = () => measure(circuit, s);
+  const read = () => rig.read(s);
   function display() {
     const r = read(), unit = s.mode === 'volts' ? 'V' : 'Ω';
     const big = { none: '- - -', live: 'POWER ON', open: 'OL' }[r.kind] ?? `${(r.value || 0).toFixed(s.mode === 'volts' ? 2 : 1)} ${unit}`;
@@ -44,10 +92,11 @@ export function mountBench(root, circuit) {
       g.setAttribute('aria-label', `Test point ${n}${s.red === n ? ', red probe here' : ''}${s.black === n ? ', black probe here' : ''}`);
     });
     $$('[data-power]', root).forEach(b => b.setAttribute('aria-pressed', String(!!+b.dataset.power === s.power)));
+    $$('[data-plug]', root).forEach(b => b.setAttribute('aria-pressed', String(!+b.dataset.plug === s.unplugged)));
     $$('[data-mode]', root).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === s.mode)));
     $$('[data-probe]', root).forEach(x => { x.value = s[x.dataset.probe] || ''; });
-    const glow = lampLevel(circuit, s.power);
-    $('.lamp-glow', root).setAttribute('opacity', String(Math.min(0.85, glow * 0.6)));
+    $('.lamp-glow', root)?.setAttribute('opacity', String(Math.min(0.85, rig.glow(s.power) * 0.6)));
+    if (rig.relay) $('.contacts', root).innerHTML = at(rig.relay(s.power) ? 'switchClosed' : 'switchOpen', 197, 46);
   }
   const place = n => { s[s.next] = n; s.next = s.next === 'red' ? 'black' : 'red'; display(); };
   $$('.tp', root).forEach(g => {
@@ -56,9 +105,9 @@ export function mountBench(root, circuit) {
   });
   $$('[data-power]', root).forEach(b => { b.onclick = () => {
     s.power = !!+b.dataset.power; display();
-    const g = lampLevel(circuit, s.power);
-    announce(!s.power ? 'Power off' : g < 0.02 ? 'Power on. The lamp is dark.' : g < 0.6 ? 'Power on. The lamp is dim.' : g > 1.3 ? 'Power on. The lamp is too bright.' : 'Power on. The lamp is lit.');
+    announce(s.power ? `Power on. ${rig.say(rig.glow(true), rig.relay?.(true))}`.trim() : 'Power off');
   }; });
+  $$('[data-plug]', root).forEach(b => { b.onclick = () => { s.unplugged = !+b.dataset.plug; display(); }; });
   $$('[data-mode]', root).forEach(b => { b.onclick = () => { s.mode = b.dataset.mode; display(); }; });
   $$('[data-probe]', root).forEach(x => { x.onchange = () => { s[x.dataset.probe] = +x.value || null; display(); }; });
   display();

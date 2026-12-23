@@ -1,6 +1,6 @@
 {
-  "registry_version": "1.1.0",
-  "last_reviewed": "2026-12-22",
+  "registry_version": "1.2.0",
+  "last_reviewed": "2026-12-23",
   "note": "Every id in a module's provenance.sources must appear here. Lessons are original writing; these were used for facts and cross-checking. 'reading' is what each lesson shows the learner: where to check it, and what the links do not cover.",
   "sources": [
     {
@@ -50,6 +50,222 @@
       "url": "https://ibiblio.org/kuphaldt/electricCircuits/Exper/index.html",
       "tier": "B",
       "license": "CC BY 4.0"
+    },
+    {
+      "id": "navy-cm4",
+      "title": "Construction Mechanic Basic, Chapter 4 (NAVEDTRA 14264A)",
+      "publisher": "US Navy",
+      "url": "https://media.defense.gov/2014/Jun/20/2002655896/-1/-1/1/140620-N-ZZ182-6545.pdf",
+      "tier": "A",
+      "license": "Public domain (US government work)"
+    },
+    {
+      "id": "navy-cm7",
+      "title": "Construction Mechanic Basic, Chapter 7 (NAVEDTRA 14264A)",
+      "publisher": "US Navy",
+      "url": "https://media.defense.gov/2014/Jun/20/2002655899/-1/-1/1/140620-N-ZZ182-6547.pdf",
+      "tier": "A",
+      "license": "Public domain (US government work)"
+    },
+    {
+      "id": "navy-cm8",
+      "title": "Construction Mechanic Basic, Chapter 8 (NAVEDTRA 14264A)",
+      "publisher": "US Navy",
+      "url": "https://media.defense.gov/2014/Jun/20/2002655900/-1/-1/1/140620-N-ZZ182-6548.pdf",
+      "tier": "A",
+      "license": "Public domain (US government work)"
+    },
+    {
+      "id": "army-od1002",
+      "title": "Wheeled Vehicle Electrical Systems, Part I (OD1002)",
+      "publisher": "US Army",
+      "url": "https://ia601500.us.archive.org/28/items/MManuals/UsArmyMechanicWheeledVehicleElectricalSystemsI.pdf",
+      "tier": "A",
+      "license": "Public domain (US government work)"
+    },
+    {
+      "id": "neets-03",
+      "title": "NEETS Module 3: Circuit Protection, Control, and Measurement (NAVEDTRA 14175)",
+      "publisher": "US Navy",
+      "url": "https://www.rfcafe.com/references/electrical/neets-modules/NEETS-Module-03-Index.htm",
+      "tier": "A",
+      "license": "Public domain (US government work)"
+    },
+    {
+      "id": "neets-04",
+      "title": "NEETS Module 4: Electrical Conductors, Wiring Techniques, and Schematic Reading",
+      "publisher": "US Navy",
+      "url": "https://www.rfcafe.com/references/electrical/neets-modules/NEETS-Module-04-3-21-3-24.htm",
+      "tier": "A",
+      "license": "Public domain (US government work)"
+    },
+    {
+      "id": "cfr-obd",
+      "title": "40 CFR 86.1806-17, Onboard diagnostics",
+      "publisher": "US Environmental Protection Agency",
+      "url": "https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-86/subpart-S/section-86.1806-17",
+      "tier": "A",
+      "license": "Public domain (US government work)"
+    },
+    {
+      "id": "nhtsa-airbag",
+      "title": "Recommended technician guidance: managing DTN-equipped air bags",
+      "publisher": "US National Highway Traffic Safety Administration",
+      "url": "https://www.nhtsa.gov/sites/nhtsa.gov/files/2026-04/recommended-technician-guidance-managing-dtn-equipped-air-bags.pdf",
+      "tier": "A",
+      "license": "Public domain (US government work)"
+    },
+    {
+      "id": "nhtsa-hv",
+      "title": "Final rule on electric vehicle electrical safety, September 27, 2017",
+      "publisher": "US National Highway Traffic Safety Administration",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2017-09-27/pdf/2017-20350.pdf",
+      "tier": "A",
+      "license": "Public domain (US government work)"
+    },
+    {
+      "id": "carb-obd",
+      "title": "13 CCR 1968.2, On-board diagnostic requirements",
+      "publisher": "State of California",
+      "url": "https://www.law.cornell.edu/regulations/california/13-CCR-1968.2",
+      "tier": "A",
+      "license": "State work. Linked only; nothing copied"
+    },
+    {
+      "id": "mass-hv",
+      "title": "High Voltage Safety with Hybrids and Electric Vehicles",
+      "publisher": "Commonwealth of Massachusetts",
+      "url": "https://www.mass.gov/info-details/high-voltage-safety-with-hybrids-and-electric-vehicles",
+      "tier": "A",
+      "license": "State work. Linked only; nothing copied"
+    },
+    {
+      "id": "tdi-battery",
+      "title": "Vehicle battery safety fact sheet",
+      "publisher": "Texas Department of Insurance",
+      "url": "https://agate.tdi.texas.gov/pubs/videoresource/fsvehiclebat.pdf",
+      "tier": "A",
+      "license": "State work. Linked only; nothing copied"
+    },
+    {
+      "id": "fluke-auto",
+      "title": "Diagnosing Voltage Drops: Electrical Automotive Troubleshooting",
+      "publisher": "Fluke",
+      "url": "https://www.fluke.com/en-us/learn/blog/automotive/electrical-automotive-troubleshooting",
+      "tier": "B",
+      "license": "All rights reserved. Linked only; nothing copied"
+    },
+    {
+      "id": "fluke-battery",
+      "title": "How to Measure Battery Voltage with a Multimeter",
+      "publisher": "Fluke",
+      "url": "https://www.fluke.com/en-us/learn/blog/digital-multimeters/how-to-test-a-battery-with-a-multimeter",
+      "tier": "B",
+      "license": "All rights reserved. Linked only; nothing copied"
+    },
+    {
+      "id": "fluke-drain",
+      "title": "How to Find Parasitic Battery Drain with a Multimeter",
+      "publisher": "Fluke",
+      "url": "https://www.fluke.com/en-us/learn/blog/digital-multimeters/how-to-find-parasitic-battery-drain-with-a-multimeter",
+      "tier": "B",
+      "license": "All rights reserved. Linked only; nothing copied"
+    },
+    {
+      "id": "alldata-drain",
+      "title": "Parasitic Draw Test",
+      "publisher": "ALLDATA",
+      "url": "https://alldata.com/diy-us/en/diy-tips/parasitic-draw-test",
+      "tier": "C",
+      "license": "All rights reserved. Linked only; nothing copied"
+    },
+    {
+      "id": "alldata-codes",
+      "title": "The OBD-II Scanner Found a Code. Now What?",
+      "publisher": "ALLDATA",
+      "url": "https://www.alldata.com/diy-us/en/diy-tips/common-obdii-codes",
+      "tier": "C",
+      "license": "All rights reserved. Linked only; nothing copied"
+    },
+    {
+      "id": "navistar-drain",
+      "title": "Measuring Parasitic Battery Load (service document, 2018)",
+      "publisher": "Navistar, published by NHTSA",
+      "url": "https://static.nhtsa.gov/odi/tsbs/2018/MC-10130766-9999.pdf",
+      "tier": "B",
+      "license": "All rights reserved. Linked only; nothing copied"
+    },
+    {
+      "id": "toyota-obd",
+      "title": "Engine Control Systems II technician handbook, pages 41 to 44",
+      "publisher": "Toyota, published by NHTSA",
+      "url": "https://static.nhtsa.gov/odi/inv/2021/INRD-PE21005-17312.pdf",
+      "tier": "B",
+      "license": "All rights reserved. Linked only; nothing copied"
+    },
+    {
+      "id": "hagerty-relay",
+      "title": "Understanding Relays, part 2: DIN numbers and different types of relay",
+      "publisher": "Hagerty",
+      "url": "https://hagerty.com/media/?p=7906",
+      "tier": "C",
+      "license": "All rights reserved. Linked only; nothing copied"
+    },
+    {
+      "id": "oreilly-relay",
+      "title": "How to Test a Relay",
+      "publisher": "O'Reilly Auto Parts",
+      "url": "https://www.oreillyauto.com/how-to-hub/electrical/test-relay",
+      "tier": "C",
+      "license": "All rights reserved. Linked only; nothing copied"
+    },
+    {
+      "id": "fenderbender-diagrams",
+      "title": "How to Read Automotive Wiring Diagrams",
+      "publisher": "FenderBender",
+      "url": "https://www.fenderbender.com/abrn-on-the-shop-floor/diagnostics-calibration-programming/article/33028090/how-to-read-automotive-wiring-diagrams",
+      "tier": "C",
+      "license": "All rights reserved. Linked only; nothing copied"
+    },
+    {
+      "id": "vsp-schematic",
+      "title": "Reading a Schematic",
+      "publisher": "Vehicle Service Pros",
+      "url": "https://www.vehicleservicepros.com/service-repair/the-garage/article/21182658/reading-a-schematic",
+      "tier": "C",
+      "license": "All rights reserved. Linked only; nothing copied"
+    },
+    {
+      "id": "samarins-ect",
+      "title": "Engine coolant temperature sensor: how it works, testing",
+      "publisher": "Samarins.com",
+      "url": "https://www.samarins.com/glossary/coolant-temperature-sensor.html",
+      "tier": "C",
+      "license": "All rights reserved. Linked only; nothing copied"
+    },
+    {
+      "id": "aa1car-ect",
+      "title": "Coolant Sensors",
+      "publisher": "AA1Car",
+      "url": "https://www.aa1car.com/library/coolant_sensors.htm",
+      "tier": "C",
+      "license": "All rights reserved. Linked only; nothing copied"
+    },
+    {
+      "id": "aa1car-safety",
+      "title": "Auto Repair Safety Tips",
+      "publisher": "AA1Car",
+      "url": "https://www.aa1car.com/library/repair_safety_tips.htm",
+      "tier": "C",
+      "license": "All rights reserved. Linked only; nothing copied"
+    },
+    {
+      "id": "babcox-tps",
+      "title": "Diagnostic Solutions: Throttle Position Sensors",
+      "publisher": "Brake & Front End",
+      "url": "https://www.brakeandfrontend.com/diagnostic-solutions-throttle-position-sensors/",
+      "tier": "C",
+      "license": "All rights reserved. Linked only; nothing copied"
     }
   ],
   "reading": {
@@ -199,6 +415,298 @@
           "covers": "troubleshooting method"
         }
       ]
+    },
+    "volta.auto.car-power": {
+      "links": [
+        {
+          "source": "navy-cm7",
+          "title": "Construction Mechanic Basic, Chapter 7, US Navy",
+          "url": "https://media.defense.gov/2014/Jun/20/2002655899/-1/-1/1/140620-N-ZZ182-6547.pdf",
+          "covers": "the body as the return path, opens, shorts and grounds (pages 7-15 to 7-17)"
+        },
+        {
+          "source": "navy-cm8",
+          "title": "Construction Mechanic Basic, Chapter 8, US Navy",
+          "url": "https://media.defense.gov/2014/Jun/20/2002655900/-1/-1/1/140620-N-ZZ182-6548.pdf",
+          "covers": "the lighting circuit as a single-wire system (page 8-44)"
+        },
+        {
+          "source": "army-od1002",
+          "title": "Wheeled Vehicle Electrical Systems, Part I, US Army",
+          "url": "https://ia601500.us.archive.org/28/items/MManuals/UsArmyMechanicWheeledVehicleElectricalSystemsI.pdf",
+          "covers": "frame return, disconnecting the ground cable first, hydrogen"
+        },
+        {
+          "source": "fluke-battery",
+          "title": "How to Measure Battery Voltage with a Multimeter, Fluke",
+          "url": "https://www.fluke.com/en-us/learn/blog/digital-multimeters/how-to-test-a-battery-with-a-multimeter",
+          "covers": "battery voltage at rest and while charging"
+        },
+        {
+          "source": "tdi-battery",
+          "title": "Vehicle battery safety fact sheet, Texas Department of Insurance",
+          "url": "https://agate.tdi.texas.gov/pubs/videoresource/fsvehiclebat.pdf",
+          "covers": "rings, eye protection and cable order"
+        },
+        {
+          "source": "nhtsa-airbag",
+          "title": "Recommended technician guidance: managing DTN-equipped air bags, US National Highway Traffic Safety Administration",
+          "url": "https://www.nhtsa.gov/sites/nhtsa.gov/files/2026-04/recommended-technician-guidance-managing-dtn-equipped-air-bags.pdf",
+          "covers": "not probing airbag terminals"
+        },
+        {
+          "source": "nhtsa-hv",
+          "title": "Final rule on electric vehicle electrical safety, September 27, 2017, US National Highway Traffic Safety Administration",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2017-09-27/pdf/2017-20350.pdf",
+          "covers": "what counts as high voltage, and orange cables"
+        },
+        {
+          "source": "mass-hv",
+          "title": "High Voltage Safety with Hybrids and Electric Vehicles, Commonwealth of Massachusetts",
+          "url": "https://www.mass.gov/info-details/high-voltage-safety-with-hybrids-and-electric-vehicles",
+          "covers": "training, and cables that are blue instead"
+        },
+        {
+          "source": "aa1car-safety",
+          "title": "Auto Repair Safety Tips, AA1Car",
+          "url": "https://www.aa1car.com/library/repair_safety_tips.htm",
+          "covers": "ignition voltage and yellow airbag wiring"
+        }
+      ],
+      "not_covered": "The 12 V limit and the rule to treat unknown wires as dangerous are this course's own. The notes on heavy trucks and on fans that start by themselves are not taken from these links."
+    },
+    "volta.auto.relays": {
+      "links": [
+        {
+          "source": "neets-03",
+          "title": "US Navy NEETS Module 3, fuse maintenance",
+          "url": "https://www.rfcafe.com/references/electrical/neets-modules/NEETS-Module-03-2-31-2-40.htm",
+          "covers": "fuse ratings and why fuses blow"
+        },
+        {
+          "source": "neets-03",
+          "title": "US Navy NEETS Module 3, relays",
+          "url": "https://rfcafe.com/references/electrical/neets-modules/NEETS-Module-03-3-31-3-39.htm",
+          "covers": "how a relay works and how it fails"
+        },
+        {
+          "source": "hagerty-relay",
+          "title": "Understanding Relays, part 2: DIN numbers and different types of relay, Hagerty",
+          "url": "https://hagerty.com/media/?p=7906",
+          "covers": "terminal numbers, the control circuit and the power circuit"
+        },
+        {
+          "source": "oreilly-relay",
+          "title": "How to Test a Relay, O'Reilly Auto Parts",
+          "url": "https://www.oreillyauto.com/how-to-hub/electrical/test-relay",
+          "covers": "coil resistance and testing"
+        },
+        {
+          "source": "navy-cm7",
+          "title": "Construction Mechanic Basic, Chapter 7, US Navy",
+          "url": "https://media.defense.gov/2014/Jun/20/2002655899/-1/-1/1/140620-N-ZZ182-6547.pdf",
+          "covers": "a wire touching the frame"
+        }
+      ],
+      "not_covered": "The predictions in the examples and in the gate are worked out from the diagrams, not taken from these links."
+    },
+    "volta.auto.wiring-diagram": {
+      "links": [
+        {
+          "source": "neets-04",
+          "title": "NEETS Module 4: Electrical Conductors, Wiring Techniques, and Schematic Reading, US Navy",
+          "url": "https://www.rfcafe.com/references/electrical/neets-modules/NEETS-Module-04-3-21-3-24.htm",
+          "covers": "schematics, wiring diagrams and wire identification"
+        },
+        {
+          "source": "vsp-schematic",
+          "title": "Reading a Schematic, Vehicle Service Pros",
+          "url": "https://www.vehicleservicepros.com/service-repair/the-garage/article/21182658/reading-a-schematic",
+          "covers": "power at the top, ground at the bottom, and hot-at-all-times labels"
+        },
+        {
+          "source": "fenderbender-diagrams",
+          "title": "How to Read Automotive Wiring Diagrams, FenderBender",
+          "url": "https://www.fenderbender.com/abrn-on-the-shop-floor/diagnostics-calibration-programming/article/33028090/how-to-read-automotive-wiring-diagrams",
+          "covers": "ground symbols, and switches drawn at rest"
+        },
+        {
+          "source": "navy-cm8",
+          "title": "Construction Mechanic Basic, Chapter 8, US Navy",
+          "url": "https://media.defense.gov/2014/Jun/20/2002655900/-1/-1/1/140620-N-ZZ182-6548.pdf",
+          "covers": "tracing a lamp circuit from the battery (page 8-44)"
+        }
+      ],
+      "not_covered": "The label letters, the rule that the second color is the stripe, and the dot for a joint are common practice, but are not covered by these links. Check the legend of the diagram in front of you."
+    },
+    "volta.auto.voltage-drop": {
+      "links": [
+        {
+          "source": "fluke-auto",
+          "title": "Diagnosing Voltage Drops: Electrical Automotive Troubleshooting, Fluke",
+          "url": "https://www.fluke.com/en-us/learn/blog/automotive/electrical-automotive-troubleshooting",
+          "covers": "the limits, and testing with the circuit on"
+        },
+        {
+          "source": "army-od1002",
+          "title": "Wheeled Vehicle Electrical Systems, Part I, US Army",
+          "url": "https://ia601500.us.archive.org/28/items/MManuals/UsArmyMechanicWheeledVehicleElectricalSystemsI.pdf",
+          "covers": "high-resistance connections (page 28)"
+        },
+        {
+          "source": "kuphaldt-dc",
+          "title": "Kuphaldt, Ohm's Law",
+          "url": "https://ibiblio.org/kuphaldt/electricCircuits/DC/DC_2.html",
+          "covers": "voltage, current and resistance"
+        }
+      ],
+      "not_covered": "The circuits and readings in the examples are made up for practice."
+    },
+    "volta.auto.battery-drain": {
+      "links": [
+        {
+          "source": "fluke-drain",
+          "title": "How to Find Parasitic Battery Drain with a Multimeter, Fluke",
+          "url": "https://www.fluke.com/en-us/learn/blog/digital-multimeters/how-to-find-parasitic-battery-drain-with-a-multimeter",
+          "covers": "the test, 50 mA and 100 mA, and the 10 A jack"
+        },
+        {
+          "source": "alldata-drain",
+          "title": "Parasitic Draw Test, ALLDATA",
+          "url": "https://alldata.com/diy-us/en/diy-tips/parasitic-draw-test",
+          "covers": "sleep times and measuring across fuses"
+        },
+        {
+          "source": "navistar-drain",
+          "title": "Measuring Parasitic Battery Load, Navistar, published by NHTSA",
+          "url": "https://static.nhtsa.gov/odi/tsbs/2018/MC-10130766-9999.pdf",
+          "covers": "waking modules, and pulling fuses"
+        },
+        {
+          "source": "army-od1002",
+          "title": "Wheeled Vehicle Electrical Systems, Part I, US Army",
+          "url": "https://ia601500.us.archive.org/28/items/MManuals/UsArmyMechanicWheeledVehicleElectricalSystemsI.pdf",
+          "covers": "battery cables and hydrogen"
+        },
+        {
+          "source": "tdi-battery",
+          "title": "Vehicle battery safety fact sheet, Texas Department of Insurance",
+          "url": "https://agate.tdi.texas.gov/pubs/videoresource/fsvehiclebat.pdf",
+          "covers": "battery safety"
+        }
+      ],
+      "not_covered": "Counting only half of a battery's capacity is this course's own rule of thumb. Lost radio codes and settings are not covered by these links."
+    },
+    "volta.auto.sensors": {
+      "links": [
+        {
+          "source": "navy-cm4",
+          "title": "Construction Mechanic Basic, Chapter 4, US Navy",
+          "url": "https://media.defense.gov/2014/Jun/20/2002655896/-1/-1/1/140620-N-ZZ182-6545.pdf",
+          "covers": "what sensors do, analog and digital signals (pages 4-14 and 4-15)"
+        },
+        {
+          "source": "aa1car-ect",
+          "title": "Coolant Sensors, AA1Car",
+          "url": "https://www.aa1car.com/library/coolant_sensors.htm",
+          "covers": "the 5 V reference, open and shorted readings"
+        },
+        {
+          "source": "samarins-ect",
+          "title": "Engine coolant temperature sensor: how it works, testing, Samarins.com",
+          "url": "https://www.samarins.com/glossary/coolant-temperature-sensor.html",
+          "covers": "sensor values, and the −40° reading"
+        },
+        {
+          "source": "babcox-tps",
+          "title": "Diagnostic Solutions: Throttle Position Sensors, Brake & Front End",
+          "url": "https://www.brakeandfrontend.com/diagnostic-solutions-throttle-position-sensors/",
+          "covers": "throttle position voltages"
+        },
+        {
+          "source": "fluke-auto",
+          "title": "Diagnosing Voltage Drops: Electrical Automotive Troubleshooting, Fluke",
+          "url": "https://www.fluke.com/en-us/learn/blog/automotive/electrical-automotive-troubleshooting",
+          "covers": "why a test light can damage computer circuits"
+        }
+      ],
+      "not_covered": "How oxygen sensors work is left out, because no source we may build a lesson from was found."
+    },
+    "volta.auto.trouble-codes": {
+      "links": [
+        {
+          "source": "cfr-obd",
+          "title": "40 CFR 86.1806-17, Onboard diagnostics, US Environmental Protection Agency",
+          "url": "https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-86/subpart-S/section-86.1806-17",
+          "covers": "federal rules for on-board diagnostics"
+        },
+        {
+          "source": "carb-obd",
+          "title": "13 CCR 1968.2, On-board diagnostic requirements, State of California",
+          "url": "https://www.law.cornell.edu/regulations/california/13-CCR-1968.2",
+          "covers": "pending and confirmed codes, and when the light goes on and off"
+        },
+        {
+          "source": "toyota-obd",
+          "title": "Engine Control Systems II technician handbook, pages 41 to 44, Toyota, published by NHTSA",
+          "url": "https://static.nhtsa.gov/odi/inv/2021/INRD-PE21005-17312.pdf",
+          "covers": "checks for opens and shorts, one-trip codes"
+        },
+        {
+          "source": "alldata-codes",
+          "title": "The OBD-II Scanner Found a Code. Now What?, ALLDATA",
+          "url": "https://www.alldata.com/diy-us/en/diy-tips/common-obdii-codes",
+          "covers": "codes point to a system, not a part"
+        },
+        {
+          "source": "navy-cm4",
+          "title": "Construction Mechanic Basic, Chapter 4, US Navy",
+          "url": "https://media.defense.gov/2014/Jun/20/2002655896/-1/-1/1/140620-N-ZZ182-6545.pdf",
+          "covers": "the engine computer and its sensors"
+        }
+      ],
+      "not_covered": "The official code list is SAE J2012, which is sold, so no code numbers are taught here. The order of tests is this course's own."
+    },
+    "volta.auto.car-fault": {
+      "links": [
+        {
+          "source": "fluke-auto",
+          "title": "Diagnosing Voltage Drops: Electrical Automotive Troubleshooting, Fluke",
+          "url": "https://www.fluke.com/en-us/learn/blog/automotive/electrical-automotive-troubleshooting",
+          "covers": "measuring the feed side and the ground side"
+        },
+        {
+          "source": "hagerty-relay",
+          "title": "Understanding Relays, part 2: DIN numbers and different types of relay, Hagerty",
+          "url": "https://hagerty.com/media/?p=7906",
+          "covers": "the control circuit and the power circuit of a relay"
+        },
+        {
+          "source": "oreilly-relay",
+          "title": "How to Test a Relay, O'Reilly Auto Parts",
+          "url": "https://www.oreillyauto.com/how-to-hub/electrical/test-relay",
+          "covers": "coil resistance"
+        },
+        {
+          "source": "neets-03",
+          "title": "US Navy NEETS Module 3, fuse maintenance",
+          "url": "https://www.rfcafe.com/references/electrical/neets-modules/NEETS-Module-03-2-31-2-40.htm",
+          "covers": "why fuses blow"
+        },
+        {
+          "source": "kuphaldt-ref",
+          "title": "Kuphaldt, Troubleshooting: Theory and Practice",
+          "url": "https://ibiblio.org/kuphaldt/electricCircuits/Ref/REF_8.html",
+          "covers": "troubleshooting method"
+        },
+        {
+          "source": "navy-cm7",
+          "title": "Construction Mechanic Basic, Chapter 7, US Navy",
+          "url": "https://media.defense.gov/2014/Jun/20/2002655899/-1/-1/1/140620-N-ZZ182-6547.pdf",
+          "covers": "opens, shorts and grounds (page 7-17)"
+        }
+      ],
+      "not_covered": "The routine puts these together in an order of this course's own. The simulated circuits use simple round values."
     }
   }
 }

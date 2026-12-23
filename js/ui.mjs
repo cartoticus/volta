@@ -9,6 +9,9 @@ export const plural = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many
 /* On everything that involves dangerous voltage. Theory only: never suggest trying it. */
 export const DANGER = '<p class="danger"><b>Dangerous voltage. Study only.</b> Contact can kill. This is work for licensed electricians and other qualified workers, not a project to try. Hands-on practice in VOLTA stays at 24 V DC or below.</p>';
 
+/* On every automotive lesson and on the car bench. Cars hold a few things that are only ever recognized here. */
+export const CAR_DANGER = '<p class="danger car-danger"><b>Dangerous parts in every car. Recognize them and leave them alone.</b> Never touch, unplug or put a meter on hybrid or electric high-voltage parts (usually orange cables), airbag or seat belt tensioner wiring (often yellow), or ignition coils and spark plug wires. High voltage can kill, and a meter can fire an airbag. That is work for trained technicians. Hands-on practice here is for ordinary 12 V circuits, with the engine off.</p>';
+
 let toastTimer;
 export function toast(text) {
   const t = $('#toast');

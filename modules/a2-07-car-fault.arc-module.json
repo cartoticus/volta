@@ -1,0 +1,289 @@
+{
+  "id": "volta.auto.car-fault",
+  "version": "1.0.0",
+  "domain": "VOLTA Automotive — Car sensors and faults",
+  "dag_branch": "ee.auto.sensors",
+  "profile": "CONCEPT",
+  "prerequisites": [
+    "volta.auto.wiring-diagram",
+    "volta.auto.voltage-drop",
+    "volta.auto.sensors"
+  ],
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "agent",
+    "generator_id": "claude-volta-automotive/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "fluke-auto",
+      "hagerty-relay",
+      "oreilly-relay",
+      "neets-03",
+      "kuphaldt-ref",
+      "navy-cm7"
+    ]
+  },
+  "content": {
+    "title": "Finding a Car Fault",
+    "prequestion": {
+      "prompt": "Before reading: a fuse has blown. You fit a new one of the same rating, and it blows at once. What should you do next?",
+      "options": [
+        "Fit the next size up",
+        "Look for a feed wire touching the body",
+        "Charge the battery",
+        "Not sure"
+      ],
+      "answer": 1,
+      "why": "A new fuse that blows at once means that far too much current is flowing. The usual cause is a feed wire touching the body, so current skips the part and nothing limits it.",
+      "why_not": [
+        "A bigger fuse lets the same current flow for longer, and then the wire itself becomes the part that burns.",
+        null,
+        "A weak battery pushes less current, not more. It does not blow fuses.",
+        null
+      ]
+    },
+    "reading_markdown": "## One routine for every circuit\n\nYou now have all the pieces: the loop through the body, fuses and relays, diagrams, voltage drop and sensor signals. This lesson puts them in order. The aim is to **prove** a fault before you buy a part.\n\n## Start with the symptom\n\nSay exactly what is wrong, because it points to different faults:\n\n- **Dead:** the loop is open somewhere, or a relay is not closing.\n- **Weak, slow or dim:** the loop is complete, but some of the voltage is being lost on the way.\n- **Never stops:** a switch or relay is stuck closed, or a ground-side wire is touching the body.\n- **Blows its fuse:** a feed wire is touching the body, or the part has shorted.\n\nThen see what else is affected, and use the wiring diagram to find what those parts share.\n\n## Measure at the part first\n\nSwitch the circuit on and measure at the part that is misbehaving. Three readings divide the whole circuit in one stop:\n\n1. **Across the part.** Close to full battery voltage means that the wiring is doing its job, so the part is the suspect.\n2. **Battery positive to the part's feed terminal.** A large reading means that the loss is on the **feed side**.\n3. **The part's ground terminal to battery negative.** A large reading means that the loss is on the **ground side**.\n\nThe three always add up to the battery voltage. If they do not, check your probes.\n\nThis works for a dead circuit too. An open takes the **whole** battery voltage, wherever it is. If battery positive to the feed terminal reads 12.6 V, the open is on the feed side.\n\nNow work along the bad half, one section at a time, until a single part holds the missing voltage.\n\n## When there is a relay\n\nA relay gives you two loops, so decide which one has the fault.\n\n- With the switch on, is there battery voltage **across the coil** (85 to 86)? If not, the fault is in the control circuit.\n- If the coil has its voltage, measure **across the contacts** (30 to 87). Close to zero means that they are closed and passing current. Close to battery voltage means that they are not closed, and the relay is the fault.\n\nWith the power off, a relay's contacts rest **open**. That is not a fault. Out of its socket, 30 to 87 reads OL. In the circuit, the meter may find another way around, through the coil and the motor, and show some resistance. A good coil often measures between 50 and 120 Ω.\n\n## Prove it\n\nA reading points to a fault. A second, different one proves it.\n\n- Switch off and measure the suspect in **ohms**. An open reads OL. A bad joint reads more than it should.\n- Compare it with what a good one reads.\n- After the repair, switch on and repeat the reading that found the fault.\n\nWrite your finding as **which part**, and **how it failed**: open, shorted or high resistance. \"The headlamp circuit is bad\" is not a finding.\n\n## Keep it safe\n\nEngine off, and clear of the cooling fan, which can start by itself. Rings and metal watchbands off. Never bypass a fuse to see what happens. If the trail leads to an airbag, a seat belt tensioner, or an orange cable, stop there and hand it over.\n\n## Worked example\n\nNia's tail lamp is dim. The battery reads 12.6 V. With the lamp on, there is only 8.4 V across it, so the lamp is not the first suspect.\n\nBattery positive to the lamp's feed terminal: **4.2 V**. Lamp ground terminal to battery negative: **0 V**. The three add up: 4.2 + 8.4 + 0 = 12.6. The loss is all on the feed side.\n\nNia works along it. Fuse: 0 V. Switch: 0 V. Connector C1: **4.2 V**.\n\nNow the proof. Power off, and across C1 the meter reads 3 Ω. A good connector reads close to zero. Inside, one pin is green with corrosion. The finding: **connector C1, high resistance**. Nia cleans it, switches the lamp on and measures again. C1 drops nothing, and the lamp has its full 12.6 V."
+  },
+  "gate": {
+    "type": "CLOZE",
+    "scoring_class": "B",
+    "expected_duration_s": 720,
+    "pass_threshold": {
+      "min_correct": 6,
+      "item_count": 6
+    },
+    "workspace": "car-bench",
+    "prompt": "A radiator fan runs, but slowly. Relay K1 feeds the motor M1. With 12.6 V at the battery, a healthy motor here gets all of it and measures 3 Ω. A healthy relay coil measures 90 Ω. Use the meter to find out why the fan is slow, then report what you found. Only your findings are scored, not your probing.",
+    "validation_payload": {
+      "accuracy_metric": "correct_slot_ratio",
+      "accept": [
+        [
+          "8.4"
+        ],
+        [
+          "0"
+        ],
+        [
+          "4.2"
+        ],
+        [
+          "G1 (motor ground)"
+        ],
+        [
+          "high resistance"
+        ],
+        [
+          "1.5"
+        ]
+      ],
+      "slot_labels": [
+        "Power on: voltage across the motor M1, in V",
+        "Power on: total drop on the feed side, from battery positive to the motor, in V",
+        "Power on: total drop on the ground side, from the motor to battery negative, in V",
+        "Which part has failed?",
+        "How has it failed?",
+        "Power off: resistance of the failed part, in Ω"
+      ],
+      "slot_units": [
+        "V",
+        "V",
+        "V",
+        null,
+        null,
+        "Ω"
+      ],
+      "slot_options": [
+        null,
+        null,
+        null,
+        [
+          "F1 (motor fuse)",
+          "K1 (relay)",
+          "C1 (connector)",
+          "M1 (motor)",
+          "G1 (motor ground)",
+          "G2 (coil ground)",
+          "W1 (battery ground cable)"
+        ],
+        [
+          "open",
+          "shorted",
+          "high resistance"
+        ],
+        null
+      ],
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "Every test point can also be chosen from two labelled lists, and the readings are announced; scored the same way.",
+    "revisit": "Measuring at the part first, then finding which side loses the voltage and which section holds the loss",
+    "hints": [
+      "Measure across the motor first. Then find out how much is lost before it and how much after it.",
+      "Once you know which side loses the voltage, step along it one part at a time, and confirm the suspect with the power off."
+    ]
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "SEQUENTIAL",
+    "prompt": "Draw a flow chart for a car circuit that is dead or weak. Start with the measurement across the part. Give every box one measurement and two or three ways out. End each branch with a named fault and the reading that would prove it.",
+    "calibration_question": "Which branch of your chart would lead someone to replace a good part, and what check would stop that?",
+    "accessible_equivalent": "Write the chart as numbered steps, each saying what to measure and which step to go to for each result."
+  },
+  "drills": [
+    {
+      "id": "volta.auto.car-fault.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 75,
+      "pass_threshold": {
+        "min_correct": 3,
+        "item_count": 3
+      },
+      "prompt": "A 12.6 V car circuit is switched on. Complete each statement.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "the part"
+          ],
+          [
+            "the ground side"
+          ],
+          [
+            "3.6"
+          ]
+        ],
+        "slot_labels": [
+          "The part is dead but has 12.6 V across it. Suspect",
+          "Part ground terminal to battery negative reads 12.6 V. Suspect",
+          "The part gets 9 V and its ground side loses 0 V. The feed side loses, in V"
+        ],
+        "slot_units": [
+          null,
+          null,
+          "V"
+        ],
+        "slot_options": [
+          [
+            "the part",
+            "the feed side",
+            "the ground side"
+          ],
+          [
+            "the part",
+            "the feed side",
+            "the ground side"
+          ],
+          null
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+      "explanation": "Full voltage across a dead part means that the wiring is fine. The whole battery voltage across the ground side means an open there. The three readings add up to 12.6 V, so the feed side loses 3.6 V."
+    },
+    {
+      "id": "volta.auto.car-fault.d7.classify",
+      "type": "CLASSIFY",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 120,
+      "pass_threshold": {
+        "min_correct": 7,
+        "item_count": 7
+      },
+      "prompt": "A motor is run by a relay, with the switch on and 12.6 V at the battery. Sort each finding by where the fault is.",
+      "validation_payload": {
+        "accuracy_metric": "bucket_assignment",
+        "buckets": {
+          "Control circuit": [
+            "0 V across the relay coil",
+            "Power off: OL from 85 to 86",
+            "The wire from the coil to its ground is broken"
+          ],
+          "Relay contacts": [
+            "12.6 V across the coil and 12.6 V from 30 to 87",
+            "The relay clicks, there is 12.6 V at 30 and 0 V at 87"
+          ],
+          "Motor or its wiring": [
+            "0 V from 30 to 87, and 12.6 V across a motor that does not turn",
+            "0 V from 30 to 87, and 9 V across a slow motor"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A keyboard-operated list that pairs each item with one category; scored the same way.",
+      "explanation": "No voltage on the coil, or an open coil or coil wire, is a control circuit fault. A powered coil whose contacts still hold back the battery voltage is a contact fault. When the contacts drop nothing, look at the motor and its wiring."
+    },
+    {
+      "id": "volta.auto.car-fault.d30.recall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 7
+      },
+      "prompt": "Without notes: describe your routine for a car circuit that is dead or weak, from the first measurement to the proof.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "across",
+          "feed",
+          "ground",
+          "voltage",
+          "relay",
+          "resistance",
+          "prove"
+        ],
+        "keyword_synonyms": {
+          "across": [
+            "at the part",
+            "at the lamp",
+            "at the motor"
+          ],
+          "feed": [
+            "positive side",
+            "power side",
+            "supply side"
+          ],
+          "ground": [
+            "body",
+            "negative side"
+          ],
+          "voltage": [
+            "volts",
+            "drop"
+          ],
+          "relay": [
+            "coil",
+            "contacts"
+          ],
+          "resistance": [
+            "ohms",
+            "ohm"
+          ],
+          "prove": [
+            "confirm",
+            "proof",
+            "verify",
+            "check again",
+            "measure again",
+            "repeat"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A spoken answer turned into text by the device; scored the same way.",
+      "explanation": "Switch on and measure the voltage across the part, then the drop on the feed side and on the ground side. Work along the side that loses voltage. With a relay, check the coil first and then the contacts. Prove it with the power off by measuring resistance, repair it, and measure again."
+    }
+  ]
+}

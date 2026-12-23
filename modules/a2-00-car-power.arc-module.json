@@ -1,0 +1,252 @@
+{
+  "id": "volta.auto.car-power",
+  "version": "1.0.0",
+  "domain": "VOLTA Automotive — Car wiring",
+  "dag_branch": "ee.auto.wiring",
+  "profile": "CONCEPT",
+  "prerequisites": [
+    "volta.ee.fault-finding"
+  ],
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "agent",
+    "generator_id": "claude-volta-automotive/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "navy-cm7",
+      "navy-cm8",
+      "army-od1002",
+      "fluke-battery",
+      "tdi-battery",
+      "nhtsa-airbag",
+      "nhtsa-hv",
+      "mass-hv",
+      "aa1car-safety"
+    ]
+  },
+  "content": {
+    "title": "Car Power and Grounds",
+    "prequestion": {
+      "prompt": "Before reading: you are about to disconnect a car battery. Which cable should come off first?",
+      "options": [
+        "Positive, because the power comes out there",
+        "Negative, because the car body is joined to it",
+        "Either one, because 12 V will not shock you",
+        "Not sure"
+      ],
+      "answer": 1,
+      "why": "The body is joined to the negative post. While that cable is on, a wrench on the positive post that touches any bare metal makes a short circuit. With the negative cable off, the same slip does nothing.",
+      "why_not": [
+        "While you loosen the positive post, a wrench that touches the body makes a short circuit, because the body is still joined to the negative post.",
+        null,
+        "A shock is unlikely, but it is not the danger here. A battery can push hundreds of amps through a slipped wrench, enough to burn you and throw sparks.",
+        null
+      ]
+    },
+    "reading_markdown": "## One battery, and a body made of metal\n\nA car's lamps, motors and computers run from a **12 V battery**. A fully charged one reads about 12.6 V with the engine off. With the engine running, the alternator recharges it, and you will usually see between 13.7 and 14.7 V.\n\nEvery circuit still has to be a loop. To save wire, a car uses its **metal body as the return path**. A heavy cable joins the battery's negative post to the body, and almost every part is connected to nearby metal. This is why a tail lamp can have one feed wire and seem to have no way back.\n\n![fig:car-loop]\n\n## Follow the loop\n\nTake a tail lamp. Current leaves the battery's **positive** post and passes a fuse and a switch. It reaches the lamp and does its work there. Then a short wire carries it to a bolt on the body, called a **ground point**. The body carries it forward, and the negative cable takes it home to the **negative** post.\n\nIt helps to name the two halves:\n\n- **Feed side:** everything from battery positive to the part.\n- **Ground side:** everything from the part back to battery negative.\n\nBeginners check the feed side and forget the other half. But the same current flows in both, so a rusty ground bolt dims a lamp just as surely as a bad feed wire.\n\n## \"Ground\" is a place, not a drain\n\nCurrent does not disappear into the body. The ground symbol on a diagram means \"joined to the body here\", and the body is one large wire back to the battery.\n\nWhen two parts share a ground point and it goes bad, both misbehave together. Odd behavior in several parts at once is a good reason to look at the ground they share.\n\nIf a **feed** wire rubs through and touches the body, current takes the short way home and skips the part. Almost nothing limits it. That is a **short to ground**, and the fuse should blow.\n\n## Before you touch a car\n\nVOLTA covers cars with a **12 V** system. Heavy trucks often use 24 V, and charging takes them above this course's 24 V limit.\n\n- Park, apply the brake, and work with the **engine off** and the key out. An electric cooling fan can start by itself, so keep clear of it.\n- Take off rings and metal watchbands, and wear eye protection near the battery. It can give off **hydrogen**, which explodes if a spark reaches it.\n- To disconnect the battery, take the **negative cable off first** and put it back **last**. While the negative cable is on, a wrench that touches both the positive post and the body makes a short circuit.\n\n## Recognize these, and leave them alone\n\nSome parts of a car are never yours to test in this course, with the battery connected or not:\n\n- **Airbags and seat belt tensioners.** Their wiring often has yellow sleeves or connectors. A meter can set one off. NHTSA tells even technicians not to probe airbag terminals.\n- **Hybrid and electric high voltage.** The cables are usually orange, but some cars use blue. They carry enough to kill, and only trained workers should go near them.\n- **Ignition coils and spark plug wires.** They reach tens of thousands of volts while the engine runs.\n\nIf you are not sure what a wire belongs to, treat it as one of these until a wiring diagram says otherwise.\n\n## Worked example\n\nLena's left tail lamp is dim, and so is the left brake lamp. The right side is fine. Lena could change both bulbs, but asks first what the two have in common. They use separate feed wires but share one ground bolt in the trunk.\n\nThe bolt is rusty. Current from both lamps has to squeeze through the rust, so both are dim. Lena cleans the bolt and the metal under it and tightens it. Both lamps come back."
+  },
+  "gate": {
+    "type": "ORDER_SEQUENCE",
+    "scoring_class": "B",
+    "expected_duration_s": 300,
+    "pass_threshold": {
+      "min_correct": 28,
+      "item_count": 28
+    },
+    "prompt": "A windshield washer pump is running. In this car a main cable feeds the fuse box, the washer switch comes after the fuse, and the pump is bolted to ground at the fender. Put the path of the current in order, starting at the battery's positive post.",
+    "validation_payload": {
+      "accuracy_metric": "kendall_tau",
+      "correct": [
+        "Positive battery post",
+        "Main cable to the fuse box",
+        "Washer fuse",
+        "Washer switch",
+        "Washer pump motor",
+        "Ground wire and its bolt at the fender",
+        "Metal body of the car",
+        "Negative battery cable"
+      ]
+    },
+    "accessible_equivalent": "Move buttons beside each step, labelled for a screen reader; scored the same way.",
+    "revisit": "The full loop in a car, on both the feed side and the ground side",
+    "hints": [
+      "Split the path in two first: everything before the part that does the work, then everything after it.",
+      "The bolt at the fender is not the end of the loop. Ask what carries the current from there to where it started."
+    ]
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "SPATIAL",
+    "prompt": "On paper, draw a car seen from the side. Add a battery at the front and one lamp at the back. Draw the whole loop, using the body as the return. Mark the feed side in one color and the ground side in another. Then add a second lamp that shares the same ground bolt.",
+    "calibration_question": "If the shared bolt rusts, what happens to each lamp, and which single measurement would show it?",
+    "accessible_equivalent": "Describe the loop aloud or in writing, naming each point the current passes, first for one lamp and then for two that share a ground bolt."
+  },
+  "drills": [
+    {
+      "id": "volta.auto.car-power.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 75,
+      "pass_threshold": {
+        "min_correct": 4,
+        "item_count": 4
+      },
+      "prompt": "Complete each statement about a 12 V car.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "car body"
+          ],
+          [
+            "negative"
+          ],
+          [
+            "ground side"
+          ],
+          [
+            "12.6 V"
+          ]
+        ],
+        "slot_labels": [
+          "The return path for most parts is the",
+          "Disconnect this battery cable first",
+          "Everything from the part back to battery negative is the",
+          "About what does a fully charged battery read, engine off?"
+        ],
+        "slot_units": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "slot_options": [
+          [
+            "car body",
+            "fuse box",
+            "positive cable"
+          ],
+          [
+            "positive",
+            "negative"
+          ],
+          [
+            "feed side",
+            "ground side"
+          ],
+          [
+            "10.5 V",
+            "12.6 V",
+            "14.4 V"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+      "explanation": "The body carries the current home. The negative cable comes off first so that a slipped wrench cannot make a short circuit. About 14 V means the engine is running and charging the battery."
+    },
+    {
+      "id": "volta.auto.car-power.d7.classify",
+      "type": "CLASSIFY",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 120,
+      "pass_threshold": {
+        "min_correct": 8,
+        "item_count": 8
+      },
+      "prompt": "A 12 V car is parked with the engine off. Sort each one: may you check it with a meter in this course, or must you leave it alone?",
+      "validation_payload": {
+        "accuracy_metric": "bucket_assignment",
+        "buckets": {
+          "Fine to check": [
+            "The two battery posts",
+            "The feed terminal of a tail lamp socket",
+            "The horn fuse",
+            "The ground bolt of a headlamp"
+          ],
+          "Leave alone": [
+            "An orange cable in a hybrid car",
+            "A yellow connector under the steering wheel",
+            "The wiring of a seat belt tensioner",
+            "Any wire you cannot identify"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A keyboard-operated list that pairs each item with one category; scored the same way.",
+      "explanation": "Ordinary 12 V lamp, horn and battery points are fine with a meter. Airbag and seat belt tensioner parts can fire, hybrid high voltage can kill, and an unknown wire could be either."
+    },
+    {
+      "id": "volta.auto.car-power.d30.recall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 6,
+        "item_count": 8
+      },
+      "prompt": "Without notes: describe the full path of current through a car lamp, why the body matters, and which parts of a car you must leave alone.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "positive",
+          "fuse",
+          "body",
+          "ground",
+          "negative",
+          "airbag",
+          "orange",
+          "loop"
+        ],
+        "keyword_synonyms": {
+          "positive": [
+            "plus"
+          ],
+          "fuse": [
+            "fuses"
+          ],
+          "body": [
+            "chassis",
+            "frame"
+          ],
+          "ground": [
+            "grounds",
+            "grounded",
+            "earth"
+          ],
+          "negative": [
+            "minus"
+          ],
+          "airbag": [
+            "airbags",
+            "air bag",
+            "air bags",
+            "srs"
+          ],
+          "orange": [
+            "high voltage",
+            "hybrid",
+            "electric car"
+          ],
+          "loop": [
+            "path",
+            "circuit",
+            "return"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A spoken answer turned into text by the device; scored the same way.",
+      "explanation": "The loop runs from battery positive through a fuse and switch to the lamp, then through a ground point and the metal body to battery negative. Leave airbag and seat belt tensioner parts, orange high voltage cables and ignition parts alone."
+    }
+  ]
+}

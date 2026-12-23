@@ -1,0 +1,274 @@
+{
+  "id": "volta.auto.voltage-drop",
+  "version": "1.0.0",
+  "domain": "VOLTA Automotive — Car wiring",
+  "dag_branch": "ee.auto.wiring",
+  "profile": "SKILL",
+  "prerequisites": [
+    "volta.auto.car-power"
+  ],
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "agent",
+    "generator_id": "claude-volta-automotive/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "fluke-auto",
+      "army-od1002",
+      "kuphaldt-dc"
+    ]
+  },
+  "content": {
+    "title": "Voltage Drop Testing",
+    "prequestion": {
+      "prompt": "Before reading: a lamp is dim. You unplug it, and a meter on the empty socket shows the full 12.6 V. Does that prove the wiring is good?",
+      "options": [
+        "Yes, the full voltage is getting through",
+        "No, because almost no current is flowing",
+        "No, because a socket cannot be measured",
+        "Not sure"
+      ],
+      "answer": 1,
+      "why": "A bad joint loses voltage only while current flows through it (V = I × R). A meter draws almost no current, so the joint hides. Test with the lamp connected and switched on.",
+      "why_not": [
+        "The meter needs almost no current, so even a badly corroded joint can show the full voltage. It fails when the lamp asks for amps.",
+        null,
+        "A socket can be measured. The trouble is that with the lamp unplugged, almost no current flows.",
+        null
+      ]
+    },
+    "reading_markdown": "## Voltage that never reaches the part\n\nA perfect wire uses no voltage. A real one has a little resistance, and a corroded joint has more. When current flows through it, some of the battery's voltage is lost there as heat. That loss is a **voltage drop**, and the part at the end has to manage on what is left.\n\nBy Ohm's law, **drop = current × resistance**. Only half an ohm in a circuit that draws 6 A takes 3 V.\n\n## Why the circuit must be running\n\nWith no current there is no drop. Unplug the part, and a joint hanging on by one strand can still show full battery voltage. An ohmmeter misses it for a similar reason: its test current is tiny, and a fraction of an ohm is easy to overlook.\n\nSo a voltage drop test is always done with the part **connected and switched on**. You are testing the wiring at the job it has to do.\n\n## Two ways to read it\n\n**Directly.** Put one probe at each end of a section, such as each side of a switch. The meter shows the voltage lost in that section.\n\n**From one end.** Keep the black probe on the battery's negative post and move the red one along the circuit. Each reading is the voltage at that point. The **difference** between two neighbors is the drop between them.\n\n![fig:drop]\n\nThen check both halves:\n\n- **Feed side drop:** battery positive to the part's feed terminal.\n- **Ground side drop:** the part's ground terminal to battery negative. This should be close to zero, and it is the half most often forgotten.\n- **What the part gets:** battery voltage minus both drops.\n\n## How much is too much?\n\nFluke gives these limits for cars, for use when the maker's manual has no figure:\n\n- a length of wire or cable: **0.20 V**\n- a switch: **0.30 V**\n- a ground: **0.10 V**\n- a single connection: **as near zero as you can read**\n\nA healthy circuit has several small drops. A bad one usually has one large drop, and that is your fault.\n\n## A routine\n\n1. Engine off and clear of moving parts. Switch the circuit on.\n2. Measure the battery itself. A tired battery makes everything look low.\n3. Measure across the part. If it gets nearly all of the battery voltage, the wiring is fine and the part is the suspect.\n4. If not, measure the total drop on the feed side and on the ground side. The larger one tells you which half to search.\n5. Work along that half until you find the section with the large drop.\n6. Repair it, then **measure again** with the circuit on.\n\nKnowing the current gives you the resistance too: **resistance = drop ÷ current**. That helps to show how small a resistance can do real harm.\n\n## Worked example\n\nMia's rear window heater is slow to clear. It is on, drawing 10 A. With the black probe on battery negative, Mia reads:\n\n- battery positive: 12.5 V\n- after the fuse: 12.4 V\n- after the switch: 12.2 V\n- at the heater's feed terminal: 12.1 V\n- at the heater's ground terminal: 1.6 V\n\nThe feed side loses 12.5 − 12.1 = 0.4 V in three small steps, each within its limit. The ground side loses 1.6 V, and it should lose no more than 0.10 V. The heater gets only 12.1 − 1.6 = **10.5 V**.\n\nThe bad section is the ground. Its resistance is 1.6 ÷ 10 = **0.16 Ω**, too small to notice on most ohmmeters. Mia cleans the ground bolt, switches the heater on and measures again: 0.05 V."
+  },
+  "gate": {
+    "type": "CLOZE",
+    "scoring_class": "B",
+    "expected_duration_s": 420,
+    "pass_threshold": {
+      "min_correct": 5,
+      "item_count": 5
+    },
+    "prompt": "A fog lamp is dim. It is switched on and draws 5 A. The engine is off. With the black probe on battery negative, the red probe reads: battery positive 12.4 V; after the fuse 12.3 V; after the switch 12.2 V; after connector C4 10.2 V; at the lamp's feed terminal 10.1 V; at the lamp's ground terminal 0.1 V.",
+    "validation_payload": {
+      "accuracy_metric": "correct_slot_ratio",
+      "accept": [
+        [
+          "2.3"
+        ],
+        [
+          "0.1"
+        ],
+        [
+          "10"
+        ],
+        [
+          "connector C4"
+        ],
+        [
+          "0.4"
+        ]
+      ],
+      "slot_labels": [
+        "Total drop on the feed side, in V",
+        "Drop on the ground side, in V",
+        "Voltage the lamp actually gets, in V",
+        "Which section is bad?",
+        "Resistance of the bad section, in Ω"
+      ],
+      "slot_units": [
+        "V",
+        "V",
+        "V",
+        null,
+        "Ω"
+      ],
+      "slot_options": [
+        null,
+        null,
+        null,
+        [
+          "the fuse",
+          "the switch",
+          "connector C4",
+          "the wire from C4 to the lamp",
+          "the ground side"
+        ],
+        null
+      ],
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+    "revisit": "Finding each drop from neighboring readings, on both sides of the part, and turning a drop into a resistance",
+    "hints": [
+      "Write the readings in a column and put the difference between each pair of neighbors beside them.",
+      "What the lamp gets is measured between its own two terminals, not from its feed terminal to the battery."
+    ]
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "GENERATIVE",
+    "prompt": "Make up a car circuit with a battery, fuse, switch, connector, lamp and ground bolt. Choose a current, then give one section too much resistance. Work out the voltage at every point and write the readings in a column. Swap with someone, or come back to it later, and find the bad section from the readings alone.",
+    "calibration_question": "How would your column of readings change if the lamp were unplugged, and what would you wrongly conclude?",
+    "accessible_equivalent": "Do the same as a spoken or typed list of points and voltages, then read the list back and find the bad section."
+  },
+  "drills": [
+    {
+      "id": "volta.auto.voltage-drop.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 75,
+      "pass_threshold": {
+        "min_correct": 3,
+        "item_count": 3
+      },
+      "prompt": "Complete each statement.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "switched on"
+          ],
+          [
+            "0.10 V"
+          ],
+          [
+            "2"
+          ]
+        ],
+        "slot_labels": [
+          "Test for voltage drop with the circuit",
+          "The most a ground should drop, by Fluke's limits",
+          "0.5 Ω in a joint that carries 4 A drops, in V"
+        ],
+        "slot_units": [
+          null,
+          null,
+          "V"
+        ],
+        "slot_options": [
+          [
+            "switched on",
+            "switched off"
+          ],
+          [
+            "0.10 V",
+            "0.30 V",
+            "1.0 V"
+          ],
+          null
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+      "explanation": "With no current there is no drop. A ground should lose no more than 0.10 V. Drop = current × resistance = 4 × 0.5 = 2 V."
+    },
+    {
+      "id": "volta.auto.voltage-drop.d7.set",
+      "type": "CONSTRUCT_SET",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 120,
+      "pass_threshold": {
+        "ratio": 1
+      },
+      "prompt": "A horn is weak. While it sounds, the battery reads 12.4 V, the horn's feed terminal 12.2 V, and the horn's ground terminal 1.9 V, all measured to battery negative. Select the three true statements.",
+      "validation_payload": {
+        "accuracy_metric": "set_f1",
+        "correct_set": [
+          "The horn gets 10.3 V",
+          "The ground side is the side to search",
+          "The feed side loses 0.2 V"
+        ],
+        "distractors": [
+          "The horn gets 12.2 V",
+          "The feed side is the side to search",
+          "The ground side is fine because it should read above 1 V",
+          "Unplugging the horn would make the bad section easier to find",
+          "The battery is the fault"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A labelled checkbox list; scored the same way.",
+      "explanation": "The horn gets 12.2 − 1.9 = 10.3 V. The feed side loses 12.4 − 12.2 = 0.2 V in all, while the ground side loses 1.9 V, far over its 0.10 V limit."
+    },
+    {
+      "id": "volta.auto.voltage-drop.d30.recall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 7
+      },
+      "prompt": "Without notes: explain what a voltage drop is, why the circuit must be running, and how you would find a bad section.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "current",
+          "resistance",
+          "ground",
+          "feed",
+          "switched on",
+          "across",
+          "limit"
+        ],
+        "keyword_synonyms": {
+          "current": [
+            "amps",
+            "load"
+          ],
+          "resistance": [
+            "corroded",
+            "corrosion",
+            "ohm",
+            "ohms"
+          ],
+          "ground": [
+            "ground side",
+            "body"
+          ],
+          "feed": [
+            "positive side",
+            "power side",
+            "supply side"
+          ],
+          "switched on": [
+            "running",
+            "turned on",
+            "working",
+            "is on",
+            "with the load on"
+          ],
+          "across": [
+            "each side",
+            "each end",
+            "both ends",
+            "between",
+            "difference"
+          ],
+          "limit": [
+            "0.1",
+            "0.10",
+            "0.2",
+            "0.20",
+            "too much",
+            "large",
+            "largest"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A spoken answer turned into text by the device; scored the same way.",
+      "explanation": "A voltage drop is voltage lost across resistance when current flows, so test with the circuit switched on. Measure across the feed side and the ground side, then across each section. The one with the large drop, over its limit, is bad."
+    }
+  ]
+}

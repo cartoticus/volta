@@ -1,0 +1,273 @@
+{
+  "id": "volta.auto.battery-drain",
+  "version": "1.0.0",
+  "domain": "VOLTA Automotive — Car wiring",
+  "dag_branch": "ee.auto.wiring",
+  "profile": "SKILL",
+  "prerequisites": [
+    "volta.auto.relays"
+  ],
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "agent",
+    "generator_id": "claude-volta-automotive/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "fluke-drain",
+      "alldata-drain",
+      "navistar-drain",
+      "army-od1002",
+      "tdi-battery"
+    ]
+  },
+  "content": {
+    "title": "Battery Drain With the Car Off",
+    "prequestion": {
+      "prompt": "Before reading: a parked car, locked with everything off, still draws 30 mA from its battery. Is something wrong?",
+      "options": [
+        "Yes, a parked car should draw nothing",
+        "No, a small draw like this is normal",
+        "Yes, the battery itself must be failing",
+        "Not sure"
+      ],
+      "answer": 1,
+      "why": "The alarm, the lock receiver and the memory in the car's computers stay powered. After the car has gone to sleep, less than about 50 mA is usually normal.",
+      "why_not": [
+        "Some parts must stay awake to hear the key and keep their settings, so the draw is small but not zero.",
+        null,
+        "The draw comes from the parts the battery feeds. It says nothing about the health of the battery.",
+        null
+      ]
+    },
+    "reading_markdown": "## A small leak, given enough time\n\nA parked car always draws a little current. The alarm listens, the locks wait for the key, and computers keep their memory. This is the **parasitic draw**. After the car has settled, **under about 50 mA** is usually normal. Over 100 mA is suspect. The maker's figure comes first if you have it.\n\nTrouble starts when something stays on that should not: a trunk lamp, a relay with welded contacts, a computer that never sleeps.\n\n## How long will the battery last?\n\nBattery capacity is given in **amp-hours (Ah)**. One amp for one hour uses 1 Ah.\n\n**Hours = amp-hours used ÷ amps drawn**\n\nA car may not start once about half of its battery is gone, so this course counts only **half** the capacity. A 50 Ah battery gives 25 Ah. At 50 mA (0.05 A), that lasts 500 hours, or about three weeks. At 0.5 A it lasts 50 hours: park on Friday, dead by Sunday.\n\n## Wait for the car to sleep\n\nWhen you lock a car, its computers stay awake for a while. The draw may be several **amps** at first, then falls in steps. Depending on the car, sleep can take from about **10 minutes to 2 hours**.\n\nA reading taken before then means nothing. Close the doors, or latch them with the door open, keep the key well away, and wait until the reading is low and **steady**. Opening a door can wake everything again.\n\n## Measure the draw\n\n![fig:drain]\n\nThe meter goes **in series**, in the gap between the battery's negative post and its cable, so that all of the car's current passes through it.\n\n1. Engine off, key out, everything off, doors closed.\n2. Red lead in the **10 A** jack, dial on DC amps.\n3. Disconnect the **negative** cable. Connect the meter between the cable and the negative post.\n4. Wait for sleep, then read. Move to the mA jack only when the reading is below that jack's limit.\n5. When you finish, move the red lead **back to the volts jack**.\n\n**Never start the engine, or switch on anything large, while the meter is in the path.** A starter draws far more than a meter can carry. If you cannot be sure nobody will turn the key, do not connect the meter. Disconnecting the battery can also lose radio codes and settings, so check the owner's manual first.\n\nThis test is for the ordinary 12 V battery only. Never try it on the high-voltage battery of a hybrid or electric car.\n\n## Find the circuit\n\n**Pull fuses.** With the meter still in place, pull one fuse at a time and put it back before the next. When you pull the one that feeds the problem, the reading **falls sharply**. The size of the fall is what that circuit was drawing.\n\n**Or measure across the fuses.** On newer cars, pulling a fuse and putting it back can wake a computer. Instead, set the meter to millivolts and touch the two test points on top of each fuse. A fuse has a tiny resistance, so any voltage across it means that current is flowing. A chart for that type of fuse turns millivolts into amps.\n\nEither way, you have found the **circuit**, not the part. Look up what that fuse feeds, and unplug those parts one by one until the draw falls.\n\n## Worked example\n\nTheo's 50 Ah battery goes flat over a weekend. With the meter in series, it reads 2.9 A just after locking. After 40 minutes it is steady at **0.55 A**. That second figure is the true drain.\n\nTheo pulls fuses. F1: still 0.55 A. F4: falls to **0.05 A**. F6: 0.54 A.\n\nSo F4's circuit draws 0.55 − 0.05 = **0.50 A**, or 500 mA. The 50 mA that remains is normal. F6 feeds something small, probably the clock.\n\nWould it flatten the battery in a weekend? Half of 50 Ah is 25 Ah. 25 ÷ 0.55 is about **45 hours**. Yes. F4 feeds the trunk lamp and the power outlet. The trunk lamp's switch is stuck, so it has been burning in the dark."
+  },
+  "gate": {
+    "type": "CLOZE",
+    "scoring_class": "B",
+    "expected_duration_s": 420,
+    "pass_threshold": {
+      "min_correct": 5,
+      "item_count": 5
+    },
+    "prompt": "A car with a 60 Ah battery will not start after a few days parked. A meter in series with the negative cable reads 3.8 A just after locking, and a steady 0.40 A after 45 minutes. Then one fuse is pulled at a time and put back. This car stays asleep throughout. With F2 out the meter reads 0.40 A, with F5 out 0.04 A, and with F8 out 0.38 A.",
+    "validation_payload": {
+      "accuracy_metric": "correct_slot_ratio",
+      "accept": [
+        [
+          "400"
+        ],
+        [
+          "F5"
+        ],
+        [
+          "360"
+        ],
+        [
+          "normal"
+        ],
+        [
+          "75"
+        ]
+      ],
+      "slot_labels": [
+        "The car's true drain, in mA",
+        "Which fuse feeds the problem circuit?",
+        "Current drawn by that circuit alone, in mA",
+        "With that fuse out, what is left is",
+        "Hours for the true drain to use 30 Ah"
+      ],
+      "slot_units": [
+        "mA",
+        null,
+        "mA",
+        null,
+        "h"
+      ],
+      "slot_options": [
+        null,
+        [
+          "F2",
+          "F5",
+          "F8"
+        ],
+        null,
+        [
+          "normal",
+          "still too high"
+        ],
+        null
+      ],
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+    "revisit": "Which reading counts, how pulling a fuse shows what its circuit draws, and how amp-hours turn into hours",
+    "hints": [
+      "Decide first which of the two readings describes a parked car. Use only that one.",
+      "What a circuit draws is how far the reading falls when its fuse is out, not what is left."
+    ]
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "SEQUENTIAL",
+    "prompt": "Write a one-page checklist for a parasitic draw test, as if for a friend who has never done one. Include what to do before connecting the meter, how long to wait, how to find the circuit, and how to put the car and the meter back. Then work out how many hours your own choice of battery and drain would last.",
+    "calibration_question": "Which step on your list would do the most damage if it were skipped?",
+    "accessible_equivalent": "Record the checklist as spoken steps in order, then say your calculation aloud."
+  },
+  "drills": [
+    {
+      "id": "volta.auto.battery-drain.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 75,
+      "pass_threshold": {
+        "min_correct": 3,
+        "item_count": 3
+      },
+      "prompt": "Complete each statement.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "50 mA"
+          ],
+          [
+            "in series"
+          ],
+          [
+            "40"
+          ]
+        ],
+        "slot_labels": [
+          "After the car sleeps, a normal draw is usually under about",
+          "To measure the draw, the meter goes",
+          "A 0.5 A drain uses 20 Ah in how many hours?"
+        ],
+        "slot_units": [
+          null,
+          null,
+          "h"
+        ],
+        "slot_options": [
+          [
+            "50 mA",
+            "500 mA",
+            "5 A"
+          ],
+          [
+            "in series",
+            "across the battery"
+          ],
+          null
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+      "explanation": "About 50 mA keeps the car's memory alive. An ammeter goes in the path, never across the battery. 20 Ah ÷ 0.5 A = 40 hours."
+    },
+    {
+      "id": "volta.auto.battery-drain.d7.classify",
+      "type": "CLASSIFY",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 120,
+      "pass_threshold": {
+        "min_correct": 8,
+        "item_count": 8
+      },
+      "prompt": "You are about to do a parasitic draw test. Sort each action.",
+      "validation_payload": {
+        "accuracy_metric": "bucket_assignment",
+        "buckets": {
+          "Do this": [
+            "Put the red lead in the 10 A jack first",
+            "Wait until the reading is low and steady",
+            "Disconnect the negative cable, not the positive",
+            "Move the red lead back to the volts jack afterward"
+          ],
+          "Never do this": [
+            "Start the engine with the meter in the path",
+            "Connect the meter, set to amps, across the battery posts",
+            "Trust the reading you get as you lock the car",
+            "Test the orange-cabled battery of a hybrid this way"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A keyboard-operated list that pairs each item with one category; scored the same way.",
+      "explanation": "Start on the 10 A jack, on the negative side, and wait for sleep. A starter or a direct connection across the posts sends far too much current through the meter, and high-voltage batteries are never yours to test."
+    },
+    {
+      "id": "volta.auto.battery-drain.d30.recall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 7
+      },
+      "prompt": "Without notes: describe how to measure a parked car's drain safely, and how to find the circuit that causes it.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "series",
+          "negative",
+          "sleep",
+          "fuse",
+          "50 ma",
+          "falls",
+          "start"
+        ],
+        "keyword_synonyms": {
+          "series": [
+            "in the path",
+            "in the gap",
+            "in line"
+          ],
+          "negative": [
+            "ground cable"
+          ],
+          "sleep": [
+            "asleep",
+            "sleeps",
+            "settle",
+            "wait"
+          ],
+          "fuse": [
+            "fuses"
+          ],
+          "50 ma": [
+            "50 milliamps",
+            "0.05 a",
+            "50ma",
+            "50 mA"
+          ],
+          "falls": [
+            "drops",
+            "drop",
+            "fall",
+            "goes down"
+          ],
+          "start": [
+            "starter",
+            "starting",
+            "crank",
+            "engine"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A spoken answer turned into text by the device; scored the same way.",
+      "explanation": "Put the meter in series at the negative cable, on the 10 A jack, and never start the engine with it there. Wait for the car to sleep. Under about 50 mA is normal. Then pull one fuse at a time. When the reading falls, that fuse feeds the problem."
+    }
+  ]
+}
