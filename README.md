@@ -37,10 +37,24 @@ No build step. Serve the folder with any static server.
 npm run test:arc                           # the arc/ files match the ARC release
 npm run test:unit                          # that check, schema, ARC rules, live scoring, content
 npm run test:browser                       # real page: every module, phone widths, offline (needs Playwright)
-node verification/fault-injection.mjs      # breaks 73 things and expects a test to notice each one
+node verification/fault-injection.mjs      # breaks 87 things and expects a test to notice each one
 ```
 
 To move to a new ARC version, copy the same files from its tag into `arc/`, then run the tests.
+
+### Changing a lesson that is live
+
+Raise the module's `version` and set `invalidation_policy` to match, so learners who passed it are brought back when they should be:
+
+| Change | Version | Policy |
+|---|---|---|
+| Typo | 1.0.0 to 1.0.1 | `PRESERVE`: nothing happens |
+| Revised lesson, gate or review | 1.0.0 to 1.1.0 | `REVIEW`: it returns for review the next day |
+| A right answer changed | 1.0.0 to 2.0.0 | `INVALIDATE`: the module starts again |
+
+Never lower a version. Then run `node verification/updates.test.mjs --record`, which saves a fingerprint of each lesson. The unit tests fail if a lesson changes without a new version.
+
+### Releasing
 
 When you release, change the version in `js/version.mjs`, `sw.js` and `package.json` together. `verification/version.mjs` checks that they match.
 

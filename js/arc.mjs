@@ -38,6 +38,7 @@ export async function loadModules(getJSON) {
   }
   modules = ok;
   const missing = index.modules.length - ok.length;
+  applyUpdates();
   loadProblem = missing ? `${missing} of ${index.modules.length} modules could not be loaded. Your progress is safe; reload the page when you are online.` : '';
   return modules;
 }
@@ -58,6 +59,38 @@ const record = entry => {
   state.log.push({ ts: new Date().toISOString(), module_version: m.version, dag_branch: m.dag_branch, ...entry });
   save();
 };
+
+/* ---- lesson updates (ARC 3.5 row 18, 8.2) ----
+   A module's version says what kind of change it was, and matches its invalidation_policy:
+   1.0.1 a typo (PRESERVE), 1.1.0 a revision (REVIEW), 2.0.0 a corrected answer (INVALIDATE). */
+const POLICIES = ['PRESERVE', 'REVIEW', 'INVALIDATE'];
+/** What to do for a learner who last worked on version `from`, or null if there is nothing newer.
+    The policy field covers only the latest change; the numbers cover any the learner skipped. */
+function updatePolicy(m, from) {
+  const was = from.split('.').map(Number), is = m.version.split('.').map(Number), at = is.findIndex((n, i) => n !== was[i]);
+  return at >= 0 && is[at] > was[at] ? POLICIES[Math.max(2 - at, POLICIES.indexOf(m.invalidation_policy))] : null;
+}
+/** Tells the engine about every started module that has changed since the learner last worked on it. */
+function applyUpdates() {
+  for (const m of modules) {
+    const id = m.id, was = state.fsm[id], from = state.ver[id] || '1.0.0', policy = was && updatePolicy(m, from);
+    if (!policy) continue;
+    step(id, { type: 'CONTENT_VERSION_CHANGE', invalidation_policy: policy });
+    if (policy === 'PRESERVE' || was.state === 'LOCKED') continue;
+    delete state.attempt[id];                                    // its hints and clock belonged to the old gate
+    if (policy === 'INVALIDATE') { delete state.cards[id]; delete state.read[id]; }
+    else if (phase(id) === 'PHASE_4_SPACED_QUEUE') state.cards[id] = { ...(state.cards[id] || fsrsNew()), due: new Date(Date.now() + DAY).toISOString() };
+    record({ module_id: id, site: 'update', policy, from_version: from, state_after: phase(id) });
+  }
+}
+const sinceUpdate = (id, policies) => { const all = state.log.filter(e => e.module_id === id); return all.slice(all.findLastIndex(e => e.site === 'update' && policies.includes(e.policy)) + 1); };
+/** The update this learner still has to be told about, or null. A gate or review attempt settles it. */
+export function pendingUpdate(id) {
+  const u = state.log.findLast(e => e.module_id === id && e.site === 'update');
+  if (!u || sinceUpdate(id, POLICIES).some(e => e.computed_q !== undefined)) return null;
+  if (u.policy === 'INVALIDATE') return phase(id) === 'LOCKED' ? u : null;
+  return ['PHASE_0_PREQUESTION', 'PHASE_1_CHUNK'].includes(u.state_after) ? null : u;      // they had not read it yet
+}
 
 /* ---- availability ---- */
 const REVIEWABLE = ['PHASE_4_SPACED_QUEUE', 'MASTERED', 'NEEDS_RECALIBRATION'];
@@ -224,7 +257,11 @@ export function submitGate(id, draft, confidence) {
 
 /** Missed questions and right answers show only while the gate stands passed. A slip in review reopens it, so it hides them again. */
 export const answersOpen = id => PASSED.includes(phase(id)) && phase(id) !== 'NEEDS_RECALIBRATION';
-export const gateLog = id => state.log.filter(e => e.module_id === id && e.site === 'gate');
+/** Gate attempts that still count: none from before a corrected answer. */
+export const gateLog = id => sinceUpdate(id, ['INVALIDATE']).filter(e => e.site === 'gate');
+/** Attempts at the gate as it is now. Older ones cannot be matched to its questions. */
+const currentGateLog = id => sinceUpdate(id, POLICIES).filter(e => e.site === 'gate');
+export const hasOutdatedAttempts = id => state.log.filter(e => e.module_id === id && e.site === 'gate').length > currentGateLog(id).length;
 /** Misses made readable: {q, chose, right}, or {order: [{text, at}]} for a sequence. Anything the gate no longer contains is dropped. */
 export function explainMisses(id, missed) {
   const vp = byId(id).gate.validation_payload;
@@ -239,15 +276,14 @@ export function explainMisses(id, missed) {
 /** Every question missed on the way to a pass, each with the latest wrong answer to it. */
 export function missesSoFar(id) {
   const seen = new Map();
-  for (const e of gateLog(id)) for (const x of e.missed || []) seen.set(x.order ? 'order' : x.item ?? x.slot, x);
+  for (const e of currentGateLog(id)) for (const x of e.missed || []) seen.set(x.order ? 'order' : x.item ?? x.slot, x);
   return [...seen.values()];
 }
 
 /* ---- reviews ---- */
 export function drillFor(id) {
-  const c = state.cards[id], m = byId(id);
-  const days = c?.last_review ? Math.round((Date.parse(c.due) - Date.parse(c.last_review)) / DAY) : 0;
-  return m.drills.find(d => d.interval_tier === engine.tierForInterval(days)) || m.drills[0];
+  const { drills } = byId(id), tier = engine.tierForInterval(fsm(id).interval_days);
+  return drills.find(d => d.interval_tier === tier) || drills[0];
 }
 export const reviewReady = id => ['PHASE_4_SPACED_QUEUE', 'MASTERED'].includes(phase(id))
   && (!state.cards[id] || Date.parse(state.cards[id].due) <= Date.now());
