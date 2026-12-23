@@ -1,0 +1,265 @@
+{
+  "id": "volta.theory.kirchhoff",
+  "version": "1.0.0",
+  "domain": "VOLTA College Theory",
+  "dag_branch": "ee.theory.circuits",
+  "profile": "SKILL",
+  "prerequisites": [
+    "volta.ee.series-parallel"
+  ],
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "agent",
+    "generator_id": "claude-volta-theory/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "kuphaldt-dc",
+      "doe-es1"
+    ]
+  },
+  "content": {
+    "title": "Kirchhoff's Laws",
+    "prequestion": {
+      "prompt": "Before reading: three wires meet at a joint. One brings in 5 A and another takes away 2 A. What does the third wire do?",
+      "options": [
+        "Brings in 3 A more",
+        "Takes away 3 A",
+        "Takes away 7 A",
+        "Not sure"
+      ],
+      "answer": 1,
+      "why": "A joint cannot store charge, so what flows in must flow out. 5 A comes in and 2 A leaves on one wire, so the other 3 A leaves on the third.",
+      "why_not": [
+        "Then 8 A would come in and only 2 A would leave. The joint has nowhere to keep the rest.",
+        null,
+        "Then 9 A would leave a joint that only 5 A enters. Current cannot appear from nowhere.",
+        null
+      ]
+    },
+    "reading_markdown": "## When series and parallel run out\n\nSome circuits cannot be squeezed down to one resistor. Put a source in each of two loops that share a part, and the resistors can no longer be combined into one. Two laws still hold, in every circuit.\n\n**The current law.** The current flowing into a joint equals the current flowing out. A joint, also called a **node**, cannot store charge.\n\n**The voltage law.** Go once around any closed loop and add every rise and drop, with its sign. You always get zero, because you end at the voltage you started from.\n\n## Signs are the whole skill\n\n1. Give every branch a current and **draw an arrow** for it. Guess the direction. A wrong guess does no harm.\n2. Walk around each loop. Going through a source from − to + is a **rise**: +V.\n3. Going through a resistor **along** its arrow is a **drop**: −I × R. Going **against** the arrow is a rise: +I × R.\n\nIf a current comes out **negative**, its size is right and it flows against your arrow. Keep the minus sign and carry on. Do not go back and redraw.\n\n## How many equations?\n\nAs many as there are unknown currents. For two loops with three branch currents, that is one equation from the joint and two from the loops.\n\n![fig:two-loop]\n\n## Worked example\n\nIn the drawing, Ana calls the currents I1 and I2, both toward the top joint, and I3, down the middle.\n\n- Joint: I1 + I2 = I3\n- Left loop: 10 − 2 × I1 − 2 × I3 = 0\n- Right loop: 9 − 3 × I2 − 2 × I3 = 0\n\nPut I1 + I2 in place of I3:\n\n- 4 × I1 + 2 × I2 = 10\n- 2 × I1 + 5 × I2 = 9\n\nDouble the second line and take the first from it: 8 × I2 = 8, so **I2 = 1 A**. Then 4 × I1 = 8, so **I1 = 2 A**, and **I3 = 3 A**.\n\n## Always check\n\nUse a loop you have not used. The outer loop goes up through the 10 V source, along I1 and then against I2, and down through the 9 V source: 10 − 2 × 2 + 3 × 1 − 9 = 0. It balances.\n\nOne more thing to read from the signs. A source normally **delivers** power: current leaves its + end. If your answer says that current flows **into** its + end, the source is **absorbing** power. That is what a battery does while it is being charged."
+  },
+  "gate": {
+    "type": "CLOZE",
+    "scoring_class": "B",
+    "expected_duration_s": 900,
+    "pass_threshold": {
+      "min_correct": 5,
+      "item_count": 5
+    },
+    "workspace": "diagram",
+    "diagram": "gate-kirchhoff",
+    "prompt": "Find the three currents. I1 flows from the 22 V source toward joint A. I2 flows from the 8 V source toward joint A. I3 flows down through R3. Keep any minus sign.",
+    "validation_payload": {
+      "accuracy_metric": "correct_slot_ratio",
+      "accept": [
+        [
+          "3"
+        ],
+        [
+          "-1"
+        ],
+        [
+          "2"
+        ],
+        [
+          "10"
+        ],
+        [
+          "absorbing power"
+        ]
+      ],
+      "slot_labels": [
+        "I1, in A",
+        "I2, in A",
+        "I3, in A",
+        "Voltage across R3, in V",
+        "What is the 8 V source doing?"
+      ],
+      "slot_units": [
+        "A",
+        "A",
+        "A",
+        "V",
+        null
+      ],
+      "slot_options": [
+        null,
+        null,
+        null,
+        null,
+        [
+          "delivering power",
+          "absorbing power",
+          "neither: it carries no current"
+        ]
+      ],
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+    "revisit": "Writing one equation for the joint and one for each loop, with a sign for every term, and what a negative answer tells you",
+    "hints": [
+      "Write the joint equation first, and use it to replace I3 in both loop equations. That leaves two equations with two unknowns.",
+      "Test your three currents in the outer loop, which contains both sources but not R3."
+    ]
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "GENERATIVE",
+    "prompt": "Draw a circuit with two loops that share a resistor, with a source in each loop. Choose the three currents first, so that they agree at the joint, then choose resistors and work out what the two sources must be. Now cover the currents and solve it from the start.",
+    "calibration_question": "Which sign did you get wrong first, and which check caught it, or would have?",
+    "accessible_equivalent": "Do the same as a spoken or typed list of branches, currents and equations, saying each sign aloud."
+  },
+  "drills": [
+    {
+      "id": "volta.theory.kirchhoff.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 90,
+      "pass_threshold": {
+        "min_correct": 3,
+        "item_count": 3
+      },
+      "prompt": "Complete each statement.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "3"
+          ],
+          [
+            "3"
+          ],
+          [
+            "flows against the arrow you drew"
+          ]
+        ],
+        "slot_labels": [
+          "4 A and 1 A flow into a joint, and 2 A flows out on one wire. The last wire takes out, in A",
+          "A 12 V source feeds three parts in one loop. Two drop 5 V and 4 V. The third drops, in V",
+          "An answer of −2 A means the current"
+        ],
+        "slot_units": [
+          "A",
+          "V",
+          null
+        ],
+        "slot_options": [
+          null,
+          null,
+          [
+            "is a mistake in the algebra",
+            "flows against the arrow you drew",
+            "is smaller than zero, so none flows"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+      "explanation": "In = out, so 5 − 2 = 3 A. The drops add up to the source: 12 − 5 − 4 = 3 V. A minus sign only reports the direction."
+    },
+    {
+      "id": "volta.theory.kirchhoff.d7.set",
+      "type": "CONSTRUCT_SET",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "ratio": 1
+      },
+      "prompt": "A 12 V source feeds joint A through 3 Ω (I1). A 9 V source feeds joint A through 3 Ω (I2). A 2 Ω resistor takes I3 from A to the return wire. Someone answers I1 = 2 A, I2 = 1 A, I3 = 3 A. Select the three true statements.",
+      "validation_payload": {
+        "accuracy_metric": "set_f1",
+        "correct_set": [
+          "The answer agrees with the current law at A",
+          "The loop with the 12 V source balances",
+          "Both sources deliver power"
+        ],
+        "distractors": [
+          "The loop with the 9 V source does not balance",
+          "I3 should be 1 A, because the sources oppose each other",
+          "The 9 V source is being charged",
+          "The 2 Ω resistor drops 4 V",
+          "The laws do not apply, because the two sources are different"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A labelled checkbox list; scored the same way.",
+      "explanation": "2 + 1 = 3 at A. Both loops balance: 12 = 2 × 3 + 3 × 2 and 9 = 1 × 3 + 3 × 2. Both currents leave a + end, so both sources deliver."
+    },
+    {
+      "id": "volta.theory.kirchhoff.d30.recall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 7
+      },
+      "prompt": "Without notes: state both of Kirchhoff's laws, explain how you choose signs, and say what a negative current means.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "joint",
+          "in",
+          "out",
+          "loop",
+          "zero",
+          "arrow",
+          "opposite"
+        ],
+        "keyword_synonyms": {
+          "joint": [
+            "node",
+            "junction",
+            "point"
+          ],
+          "in": [
+            "into",
+            "enters",
+            "entering"
+          ],
+          "out": [
+            "leaves",
+            "leaving",
+            "exits"
+          ],
+          "loop": [
+            "closed path",
+            "around"
+          ],
+          "zero": [
+            "0",
+            "cancel",
+            "balance",
+            "balances"
+          ],
+          "arrow": [
+            "direction",
+            "assumed",
+            "guess"
+          ],
+          "opposite": [
+            "against",
+            "other way",
+            "reverse",
+            "reversed",
+            "backward"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A spoken answer turned into text by the device; scored the same way.",
+      "explanation": "The current into a joint equals the current out of it. The voltages around any closed loop add up to zero. Draw an arrow for each current: along it is a drop, and against it is a rise. A negative answer means the current flows opposite to the arrow."
+    }
+  ]
+}

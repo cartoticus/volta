@@ -11,6 +11,12 @@ export const focus = () => (state.focus in FOCUS ? state.focus : 'all');
 export function setFocus(name) { if (name in FOCUS) { state.focus = name; save(); } }
 export const inFocus = (item, to = focus()) => to === 'all' || !item.tracks?.length || item.tracks.includes('shared') || item.tracks.includes(to);
 
+/* The college theory track is optional. It is listed only after the learner adds it, and only that:
+   its gates, credit and due reviews work the same whether it is listed or not. */
+export const isTheory = m => m.dag_branch.startsWith('ee.theory');
+export const theoryOn = () => state.theory === true;
+export function setTheory(on) { state.theory = on; save(); }
+
 /* The glossary file is written elsewhere and replaced whole, so automotive terms are picked here,
    by topic, with a few terms picked out of topics that are mostly about something else. */
 const TOPICS = new Set(['Automotive electrical', 'Electricity basics', 'Circuits and analysis', 'Components',

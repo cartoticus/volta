@@ -1,5 +1,5 @@
 {
-  "registry_version": "1.2.0",
+  "registry_version": "1.3.0",
   "last_reviewed": "2026-12-23",
   "note": "Every id in a module's provenance.sources must appear here. Lessons are original writing; these were used for facts and cross-checking. 'reading' is what each lesson shows the learner: where to check it, and what the links do not cover.",
   "sources": [
@@ -282,6 +282,62 @@
       "url": "https://ww2.arb.ca.gov/resources/fact-sheets/board-diagnostic-ii-obd-ii-systems-fact-sheet",
       "tier": "B",
       "license": "All rights reserved. Linked only; nothing copied"
+    },
+    {
+      "id": "kuphaldt-ac",
+      "title": "Lessons in Electric Circuits, Volume II: AC",
+      "publisher": "Tony R. Kuphaldt",
+      "url": "https://www.ibiblio.org/kuphaldt/electricCircuits/AC/AC_2.html",
+      "tier": "B",
+      "license": "CC BY 4.0"
+    },
+    {
+      "id": "doe-es1",
+      "title": "DOE Fundamentals Handbook: Electrical Science, Volume 1 (DOE-HDBK-1011/1-92)",
+      "publisher": "US Department of Energy",
+      "url": "https://www.energy.gov/sites/default/files/2026-04/DOE-HDBK-1011-92_VOL1.pdf",
+      "tier": "A",
+      "license": "US Department of Energy handbook (1992, archived). Approved for public release. Facts only; nothing copied"
+    },
+    {
+      "id": "doe-es2",
+      "title": "DOE Fundamentals Handbook: Electrical Science, Volume 2 (DOE-HDBK-1011/2-92)",
+      "publisher": "US Department of Energy",
+      "url": "https://www.energy.gov/sites/default/files/2026-04/DOE-HDBK-1011-92_VOL2.pdf",
+      "tier": "A",
+      "license": "US Department of Energy handbook (1992, archived). Approved for public release. Facts only; nothing copied"
+    },
+    {
+      "id": "doe-es3",
+      "title": "DOE Fundamentals Handbook: Electrical Science, Volume 3 (DOE-HDBK-1011/3-92)",
+      "publisher": "US Department of Energy",
+      "url": "https://everyspec.com/DOE/DOE-HDBK/DOE_HDBK_1011v3_3495/",
+      "tier": "A",
+      "license": "US Department of Energy handbook (1992, archived). Approved for public release. Facts only; nothing copied"
+    },
+    {
+      "id": "mit-6002-l3",
+      "title": "6.002 Circuits and Electronics, Lecture 3",
+      "publisher": "MIT OpenCourseWare",
+      "url": "https://www.ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/5ec9a8524891d6940e4572e1c97b0cf1_6002_l3.pdf",
+      "tier": "B",
+      "license": "CC BY-NC-SA 4.0. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "mit-6071-nm",
+      "title": "6.071J Nodal and mesh methods",
+      "publisher": "MIT OpenCourseWare",
+      "url": "https://ocw.mit.edu/courses/6-071j-introduction-to-electronics-signals-and-measurement-spring-2006/9d19116cbabeada1c98004a4367a0ee0_nodal_mesh_methd.pdf",
+      "tier": "B",
+      "license": "CC BY-NC-SA 4.0. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "ti-slaa068",
+      "title": "Understanding Basic Analog: Ideal Op Amps (SLAA068)",
+      "publisher": "Texas Instruments",
+      "url": "https://ti.com/lit/pdf/SLAA068",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
     }
   ],
   "reading": {
@@ -735,6 +791,212 @@
         }
       ],
       "not_covered": "The routine puts these together in an order of this course's own. The simulated circuits use simple round values. The note on fans that start by themselves is not taken from these links. The warnings about airbags and high voltage are sourced in Car Power and Grounds."
+    },
+    "volta.theory.kirchhoff": {
+      "links": [
+        {
+          "source": "kuphaldt-dc",
+          "title": "Kuphaldt, Divider Circuits and Kirchhoff's Laws",
+          "url": "https://ibiblio.org/kuphaldt/electricCircuits/DC/DC_6.html",
+          "covers": "both laws"
+        },
+        {
+          "source": "kuphaldt-dc",
+          "title": "Kuphaldt, DC Network Analysis",
+          "url": "https://ibiblio.org/kuphaldt/electricCircuits/DC/DC_10.html",
+          "covers": "solving circuits with several loops"
+        },
+        {
+          "source": "doe-es1",
+          "title": "Electrical Science, Volume 1, US Department of Energy",
+          "url": "https://www.energy.gov/sites/default/files/2026-04/DOE-HDBK-1011-92_VOL1.pdf",
+          "covers": "Kirchhoff's laws and loop equations (Module 2, pages 42 to 54)"
+        }
+      ],
+      "not_covered": "Kuphaldt's book draws electron flow, which runs opposite to the arrows here. The answers are the same. The circuits in the examples are made up for practice."
+    },
+    "volta.theory.node-voltage": {
+      "links": [
+        {
+          "source": "mit-6071-nm",
+          "title": "Nodal and mesh methods, MIT OpenCourseWare",
+          "url": "https://ocw.mit.edu/courses/6-071j-introduction-to-electronics-signals-and-measurement-spring-2006/9d19116cbabeada1c98004a4367a0ee0_nodal_mesh_methd.pdf",
+          "covers": "the node method, step by step"
+        },
+        {
+          "source": "kuphaldt-dc",
+          "title": "Kuphaldt, DC Network Analysis",
+          "url": "https://ibiblio.org/kuphaldt/electricCircuits/DC/DC_10.html",
+          "covers": "the node voltage method, using conductances"
+        },
+        {
+          "source": "doe-es1",
+          "title": "Electrical Science, Volume 1, US Department of Energy",
+          "url": "https://www.energy.gov/sites/default/files/2026-04/DOE-HDBK-1011-92_VOL1.pdf",
+          "covers": "node equations (Module 2, from page 54)"
+        }
+      ],
+      "not_covered": "Kuphaldt's book draws electron flow, which runs opposite to the arrows here. The answers are the same. The circuits in the examples are made up for practice."
+    },
+    "volta.theory.mesh-current": {
+      "links": [
+        {
+          "source": "mit-6071-nm",
+          "title": "Nodal and mesh methods, MIT OpenCourseWare",
+          "url": "https://ocw.mit.edu/courses/6-071j-introduction-to-electronics-signals-and-measurement-spring-2006/9d19116cbabeada1c98004a4367a0ee0_nodal_mesh_methd.pdf",
+          "covers": "the mesh method, all loops clockwise"
+        },
+        {
+          "source": "kuphaldt-dc",
+          "title": "Kuphaldt, DC Network Analysis",
+          "url": "https://ibiblio.org/kuphaldt/electricCircuits/DC/DC_10.html",
+          "covers": "the mesh current method"
+        },
+        {
+          "source": "doe-es1",
+          "title": "Electrical Science, Volume 1, US Department of Energy",
+          "url": "https://www.energy.gov/sites/default/files/2026-04/DOE-HDBK-1011-92_VOL1.pdf",
+          "covers": "loop equations (Module 2, from page 49)"
+        }
+      ],
+      "not_covered": "Kuphaldt's book draws electron flow, which runs opposite to the arrows here. The answers are the same. The advice on when to choose nodes or meshes is general practice, not taken from these links. The circuits in the examples are made up for practice."
+    },
+    "volta.theory.thevenin-norton": {
+      "links": [
+        {
+          "source": "kuphaldt-dc",
+          "title": "Kuphaldt, DC Network Analysis",
+          "url": "https://ibiblio.org/kuphaldt/electricCircuits/DC/DC_10.html",
+          "covers": "both theorems, and turning sources off"
+        },
+        {
+          "source": "mit-6002-l3",
+          "title": "Circuits and Electronics, Lecture 3, MIT OpenCourseWare",
+          "url": "https://www.ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/5ec9a8524891d6940e4572e1c97b0cf1_6002_l3.pdf",
+          "covers": "both equivalents, and the linear circuits they apply to"
+        }
+      ],
+      "not_covered": "Kuphaldt's book draws electron flow, which runs opposite to the arrows here. The answers are the same. The circuits in the examples are made up for practice."
+    },
+    "volta.theory.superposition": {
+      "links": [
+        {
+          "source": "kuphaldt-dc",
+          "title": "Kuphaldt, DC Network Analysis",
+          "url": "https://ibiblio.org/kuphaldt/electricCircuits/DC/DC_10.html",
+          "covers": "the method, and why it does not work for power"
+        },
+        {
+          "source": "mit-6002-l3",
+          "title": "Circuits and Electronics, Lecture 3, MIT OpenCourseWare",
+          "url": "https://www.ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/5ec9a8524891d6940e4572e1c97b0cf1_6002_l3.pdf",
+          "covers": "one source at a time in a linear circuit"
+        }
+      ],
+      "not_covered": "Kuphaldt's book draws electron flow, which runs opposite to the arrows here. The answers are the same. The circuits in the examples are made up for practice."
+    },
+    "volta.theory.op-amps": {
+      "links": [
+        {
+          "source": "kuphaldt-semi",
+          "title": "Kuphaldt, Operational Amplifiers",
+          "url": "https://ibiblio.org/kuphaldt/electricCircuits/Semi/SEMI_8.html",
+          "covers": "feedback, both amplifiers and saturation"
+        },
+        {
+          "source": "ti-slaa068",
+          "title": "Understanding Basic Analog: Ideal Op Amps, Texas Instruments",
+          "url": "https://ti.com/lit/pdf/SLAA068",
+          "covers": "the ideal assumptions and both gain formulas"
+        }
+      ],
+      "not_covered": "The circuits in the examples are made up for practice."
+    },
+    "volta.theory.cap-inductor": {
+      "links": [
+        {
+          "source": "kuphaldt-dc",
+          "title": "Kuphaldt, Capacitors",
+          "url": "https://ibiblio.org/kuphaldt/electricCircuits/DC/DC_13.html",
+          "covers": "current and the rate of change of voltage"
+        },
+        {
+          "source": "kuphaldt-dc",
+          "title": "Kuphaldt, Inductors",
+          "url": "https://ibiblio.org/kuphaldt/electricCircuits/DC/DC_15.html",
+          "covers": "voltage and the rate of change of current, and the spike when a switch opens"
+        },
+        {
+          "source": "kuphaldt-dc",
+          "title": "Kuphaldt, RC and L/R Time Constants",
+          "url": "https://ibiblio.org/kuphaldt/electricCircuits/DC/DC_16.html",
+          "covers": "behavior at the first instant and long after"
+        },
+        {
+          "source": "doe-es2",
+          "title": "Electrical Science, Volume 2, US Department of Energy",
+          "url": "https://www.energy.gov/sites/default/files/2026-04/DOE-HDBK-1011-92_VOL2.pdf",
+          "covers": "inductors and capacitors (Module 3)"
+        }
+      ],
+      "not_covered": "The danger of stored charge and the use of a diode across a coil are common knowledge in the trade, but are not covered by these links. The circuits in the examples are made up for practice."
+    },
+    "volta.theory.transients": {
+      "links": [
+        {
+          "source": "kuphaldt-dc",
+          "title": "Kuphaldt, RC and L/R Time Constants",
+          "url": "https://ibiblio.org/kuphaldt/electricCircuits/DC/DC_16.html",
+          "covers": "time constants, the general formula, and using Thévenin's theorem"
+        },
+        {
+          "source": "doe-es2",
+          "title": "Electrical Science, Volume 2, US Department of Energy",
+          "url": "https://www.energy.gov/sites/default/files/2026-04/DOE-HDBK-1011-92_VOL2.pdf",
+          "covers": "63.2% after one time constant, and five to finish (Module 3, pages 5 to 17)"
+        }
+      ],
+      "not_covered": "The circuits in the examples are made up for practice."
+    },
+    "volta.theory.phasors": {
+      "links": [
+        {
+          "source": "kuphaldt-ac",
+          "title": "Kuphaldt, Complex Numbers",
+          "url": "https://www.ibiblio.org/kuphaldt/electricCircuits/AC/AC_2.html",
+          "covers": "both forms, and how to add and multiply them"
+        },
+        {
+          "source": "kuphaldt-ac",
+          "title": "Kuphaldt, Reactance and Impedance: R, L and C",
+          "url": "https://ibiblio.org/kuphaldt/electricCircuits/AC/AC_5.html",
+          "covers": "impedance of each part, in series and in parallel"
+        },
+        {
+          "source": "doe-es3",
+          "title": "Electrical Science, Volume 3, US Department of Energy",
+          "url": "https://everyspec.com/DOE/DOE-HDBK/DOE_HDBK_1011v3_3495/",
+          "covers": "reactance, impedance, and which leads (Module 8)"
+        }
+      ],
+      "not_covered": "The circuits in the examples are made up for practice."
+    },
+    "volta.theory.ac-power": {
+      "links": [
+        {
+          "source": "kuphaldt-ac",
+          "title": "Kuphaldt, Power Factor",
+          "url": "https://ibiblio.org/kuphaldt/electricCircuits/AC/AC_11.html",
+          "covers": "the three powers, the triangle, and correction with a capacitor"
+        },
+        {
+          "source": "doe-es3",
+          "title": "Electrical Science, Volume 3, US Department of Energy",
+          "url": "https://everyspec.com/DOE/DOE-HDBK/DOE_HDBK_1011v3_3495/",
+          "covers": "true, reactive and apparent power, leading and lagging (Module 9)"
+        }
+      ],
+      "not_covered": "What power companies charge for is general knowledge, not taken from these links. The circuits in the examples are made up for practice."
     }
   }
 }

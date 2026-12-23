@@ -202,3 +202,11 @@ textarea{min-height:170px;resize:vertical}
 footer{border-top:1px solid var(--line-2);padding:22px 0 40px;font-size:14px;color:var(--muted)}
 #toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--text);color:var(--board);padding:12px 18px;border-radius:9px;font-weight:500;z-index:60;max-width:calc(100vw - 32px);width:max-content}
 @media(prefers-reduced-motion:no-preference){.short-note.fresh{animation:short .5s ease-out 3}@keyframes short{50%{opacity:.25}}.bar i{transition:width .4s ease}.mm-dial{transition:transform .22s ease-out}.mm-lead.red{transition:transform .25s ease}.lamp-glow{transition:opacity .15s}}
+
+/* choose your path */
+.today-go{display:flex;flex-wrap:wrap;gap:10px} .offer{margin:18px 0 0;color:var(--muted)} .offer .btn{margin-top:10px;display:flex}
+.paths{display:grid;gap:16px;margin-bottom:34px} @media(min-width:720px){.paths{grid-template-columns:1fr 1fr}}
+.path{border:1px solid var(--line);border-radius:12px;padding:20px;background:var(--board-2)} .path.on{border-color:var(--copper);background:var(--panel)}
+.path h2{font-size:22px;margin:4px 0 10px} .path p{margin:0 0 12px} .path .btn+p{margin:14px 0 0}
+.math details{margin-bottom:10px} .math summary{cursor:pointer;color:var(--copper-2);padding:10px 0} .mod h4{font-size:18px;margin-bottom:4px}
+.section h3.block-h{font-size:19px;margin:26px 0 0;color:var(--copper-2)}

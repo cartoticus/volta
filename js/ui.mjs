@@ -12,6 +12,10 @@ export const DANGER = '<p class="danger"><b>Dangerous voltage. Study only.</b> C
 /* On every automotive lesson and on the car bench. Cars hold a few things that are only ever recognized here. */
 export const CAR_DANGER = '<p class="danger car-danger"><b>Dangerous parts you may find in a car. Recognize them and leave them alone.</b> Never touch, unplug or put a meter on hybrid or electric high-voltage parts (usually orange cables), airbag or seat belt tensioner wiring (often yellow), ignition coils and spark plug wires, or xenon headlamps. High voltage can kill, and a meter can fire an airbag. That is work for trained technicians. Hands-on practice here is for ordinary 12 V circuits, with the engine off.</p>';
 
+/* On every college theory lesson. The AC lessons add the second one: their math also describes mains power. */
+export const PAPER_ONLY = '<div class="note theory-note"><b>Pencil and paper only.</b> The circuits in this track are for working out, not for building. The supplies in the examples stay at 24 V or below.</div>';
+export const GRID_DANGER = '<p class="danger theory-danger"><b>Dangerous voltage. Study only.</b> The same math describes household and power-line electricity, which can kill. Never try it on real AC wiring. That is work for licensed electricians and other qualified workers.</p>';
+
 let toastTimer;
 export function toast(text) {
   const t = $('#toast');

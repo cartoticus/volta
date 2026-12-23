@@ -1,0 +1,251 @@
+{
+  "id": "volta.theory.op-amps",
+  "version": "1.0.0",
+  "domain": "VOLTA College Theory",
+  "dag_branch": "ee.theory.circuits",
+  "profile": "SKILL",
+  "prerequisites": [
+    "volta.theory.node-voltage"
+  ],
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "agent",
+    "generator_id": "claude-volta-theory/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "kuphaldt-semi",
+      "ti-slaa068"
+    ]
+  },
+  "content": {
+    "title": "Ideal Op-Amp Circuits",
+    "prequestion": {
+      "prompt": "Before reading: an op-amp is wired so that its output feeds back to its − input. The output has room to move. Someone holds the + input at 2 V. Where does the − input end up?",
+      "options": [
+        "At 0 V",
+        "At 2 V",
+        "At the supply voltage",
+        "Not sure"
+      ],
+      "answer": 1,
+      "why": "The output moves until the two inputs match. With feedback to the − input, it settles only when the − input is also at 2 V.",
+      "why_not": [
+        "It would be 0 V if the + input were at 0 V. The − input follows the + input, wherever that is held.",
+        null,
+        "The output may go near the supply if it has to. The − input is brought level with the + input.",
+        null
+      ]
+    },
+    "reading_markdown": "## A very eager amplifier\n\nAn **operational amplifier**, or op-amp, has two inputs, marked + and −, and one output. It takes the + input minus the − input and multiplies that tiny difference by a huge number, often 100,000 or more. On its own that is of little use: the smallest difference throws the output as far as the supply allows.\n\nThe trick is **negative feedback**: send part of the output back to the **−** input. If the output is too high, it raises the − input, which pushes the output down again. It settles at the one value that makes the inputs match.\n\n## Two rules\n\nFor an **ideal** op-amp:\n\n1. **No current flows into either input.**\n2. **With negative feedback, the output does whatever it takes to make the two inputs equal.**\n\nThese two rules and the current law are all you need. Real op-amps come close enough that engineers start here.\n\n![fig:opamps]\n\n## The inverting amplifier\n\nThe + input is at ground, so by rule 2 the − input also sits at 0 V, although nothing connects it to ground. Engineers call this a **virtual ground**.\n\nThe input resistor Rin therefore has the whole input voltage across it, and carries Vin ÷ Rin. By rule 1, none of that enters the op-amp, so all of it goes on through the feedback resistor Rf. Starting from 0 V, it drops Rf times that current on the way to the output:\n\n**Vout = −(Rf ÷ Rin) × Vin**\n\nThe minus sign means that the output goes down when the input goes up.\n\n## The noninverting amplifier\n\nThe signal goes to the + input, so by rule 2 the − input sits at Vin too. The − input is also the middle of a divider made of Rf and Rg, fed by the output. For its middle to sit at Vin, the output must be:\n\n**Vout = (1 + Rf ÷ Rg) × Vin**\n\nThis gain is never less than 1, and the output has the same sign as the input.\n\n## The supply is the limit\n\nAn op-amp cannot make voltage. If the formula asks for more than the supply can give, the output stops there. It is **saturated**, rule 2 no longer holds, and the formula no longer applies. Many real op-amps stop a volt or two short of the supply. Problems here say how far the output can go.\n\n## Worked example\n\nSam has an op-amp on +9 V and −9 V, and its output can reach both.\n\n**Inverting**, Rin = 2 kΩ, Rf = 10 kΩ, Vin = 0.6 V. The gain is −10 ÷ 2 = **−5**. The output is −5 × 0.6 = **−3 V**. That is inside the supply, so it stands. Rin carries 0.6 ÷ 2 = 0.3 mA.\n\n**Noninverting**, Rg = 2 kΩ, Rf = 10 kΩ, Vin = 0.5 V. The gain is 1 + 10 ÷ 2 = **6**. The output is 6 × 0.5 = **3 V**.\n\nNow Sam raises that input to 2 V. The formula says 12 V, but the output stops at **9 V**."
+  },
+  "gate": {
+    "type": "CLOZE",
+    "scoring_class": "B",
+    "expected_duration_s": 600,
+    "pass_threshold": {
+      "min_correct": 5,
+      "item_count": 5
+    },
+    "workspace": "diagram",
+    "diagram": "gate-opamp",
+    "prompt": "Two separate circuits. Each op-amp is ideal and runs from +12 V and −12 V. Its output can reach both supply voltages and go no further. Vin is 1.5 V in circuit 1 and 2 V in circuit 2.",
+    "validation_payload": {
+      "accuracy_metric": "correct_slot_ratio",
+      "accept": [
+        [
+          "-4"
+        ],
+        [
+          "-6"
+        ],
+        [
+          "0.5"
+        ],
+        [
+          "8"
+        ],
+        [
+          "12"
+        ]
+      ],
+      "slot_labels": [
+        "Circuit 1: gain set by the resistors, with its sign",
+        "Circuit 1: output voltage, in V",
+        "Circuit 1: current in Rin, in mA",
+        "Circuit 2: gain set by the resistors",
+        "Circuit 2: output voltage, in V"
+      ],
+      "slot_units": [
+        "1",
+        "V",
+        "mA",
+        "1",
+        "V"
+      ],
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+    "revisit": "Telling the two amplifiers apart by where the signal goes in, and comparing every answer with the supply",
+    "hints": [
+      "For each circuit, first look at which input Vin reaches. That tells you which amplifier it is, and so which gain formula to use.",
+      "Before you write down an output voltage, compare it with what the op-amp has to work with."
+    ]
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "GENERATIVE",
+    "prompt": "From the two rules alone, without looking back, work out the gain of the inverting amplifier and then of the noninverting one. Then design one of each with a gain of size 10 and draw them with values.",
+    "calibration_question": "At which line of each derivation did you use the rule about the inputs being equal?",
+    "accessible_equivalent": "Explain both derivations aloud, naming each point, its voltage and the current through each resistor."
+  },
+  "drills": [
+    {
+      "id": "volta.theory.op-amps.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 90,
+      "pass_threshold": {
+        "min_correct": 3,
+        "item_count": 3
+      },
+      "prompt": "The op-amps are ideal and are not saturated.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "-3"
+          ],
+          [
+            "10"
+          ],
+          [
+            "zero"
+          ]
+        ],
+        "slot_labels": [
+          "Inverting, Rin = 1 kΩ, Rf = 3 kΩ. Gain, with its sign",
+          "Noninverting, Rg = 1 kΩ, Rf = 9 kΩ. Gain",
+          "The current into an ideal op-amp's input is"
+        ],
+        "slot_units": [
+          "1",
+          "1",
+          null
+        ],
+        "slot_options": [
+          null,
+          null,
+          [
+            "set by Rf",
+            "zero",
+            "the same as the output current"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+      "explanation": "Inverting: −3 ÷ 1 = −3. Noninverting: 1 + 9 ÷ 1 = 10. An ideal op-amp's inputs take no current."
+    },
+    {
+      "id": "volta.theory.op-amps.d7.set",
+      "type": "CONSTRUCT_SET",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "ratio": 1
+      },
+      "prompt": "An ideal inverting amplifier has Rin = 10 kΩ, Rf = 20 kΩ and its + input at ground. It runs from +9 V and −9 V, and its output can reach both. The input is 3 V. Select the three true statements.",
+      "validation_payload": {
+        "accuracy_metric": "set_f1",
+        "correct_set": [
+          "The output is −6 V",
+          "The − input sits at 0 V",
+          "Rf carries 0.3 mA"
+        ],
+        "distractors": [
+          "The output is −9 V",
+          "The − input sits at 3 V",
+          "The op-amp's − input takes in 0.3 mA",
+          "The gain is −0.5",
+          "With 10 V at the input, the output would be −20 V"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A labelled checkbox list; scored the same way.",
+      "explanation": "The gain is −20 ÷ 10 = −2, so 3 V gives −6 V. The − input is a virtual ground. Rin carries 3 V ÷ 10 kΩ = 0.3 mA, and all of it goes on through Rf. A 10 V input would saturate the output at −9 V."
+    },
+    {
+      "id": "volta.theory.op-amps.d30.recall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 7
+      },
+      "prompt": "Without notes: state the two ideal op-amp rules, say when they hold, and compare the inverting and noninverting amplifiers.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "current",
+          "inputs",
+          "equal",
+          "feedback",
+          "inverting",
+          "gain",
+          "supply"
+        ],
+        "keyword_synonyms": {
+          "current": [
+            "currents",
+            "amps"
+          ],
+          "inputs": [
+            "input",
+            "both inputs"
+          ],
+          "equal": [
+            "same",
+            "match",
+            "matches"
+          ],
+          "feedback": [
+            "fed back",
+            "feeds back"
+          ],
+          "inverting": [
+            "negative gain",
+            "minus",
+            "flips",
+            "opposite sign"
+          ],
+          "gain": [
+            "rf",
+            "ratio"
+          ],
+          "supply": [
+            "saturated",
+            "saturates",
+            "saturation",
+            "rail",
+            "rails"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A spoken answer turned into text by the device; scored the same way.",
+      "explanation": "No current enters the inputs. With negative feedback, the output makes the two inputs equal. The inverting amplifier has a gain of −Rf ÷ Rin. The noninverting one has 1 + Rf ÷ Rg. That holds only while the output stays inside the supply."
+    }
+  ]
+}

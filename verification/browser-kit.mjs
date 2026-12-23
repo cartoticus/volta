@@ -25,12 +25,13 @@ before(async () => {
 });
 after(async () => { await browser.close(); server.close(); });
 
-export async function openPage({ width = 390, height = 844, sw = 'block', state, otherCache, now = T0 } = {}) {
+export async function openPage({ width = 390, height = 844, sw = 'block', state, otherCache, now = T0, theory = true } = {}) {
   const ctx = await browser.newContext({ viewport: { width, height }, serviceWorkers: sw, hasTouch: width < 700 });
   await ctx.route(/fonts\.(googleapis|gstatic)/, r => r.abort());
   const page = await ctx.newPage(); page.setDefaultTimeout(5000);
   page.errors = []; page.on('pageerror', e => page.errors.push(e.stack));
   if (sw === 'block') await page.clock.install({ time: now });
+  if (theory) state = { ...state, theory };      // every lesson on the path, unless a test says otherwise
   if (state) await page.addInitScript(s => { if (!localStorage.getItem('volta.state.v1')) localStorage.setItem('volta.state.v1', JSON.stringify(s)); }, state);
   if (otherCache) { await page.goto(base + 'README.md'); await page.evaluate(n => caches.open(n), otherCache); }   // another app got here first
   await page.goto(base); await page.waitForSelector('.today');
@@ -54,7 +55,7 @@ export async function answer(page, spec, right) {
     for (const [i, keys] of vp.accept.entries()) {
       const el = root.locator(`[data-i="${i}"]`), opts = vp.slot_options?.[i];
       if (opts) await el.selectOption(right ? keys[0] : opts.find(o => o !== keys[0]));
-      else await el.fill(right ? keys[0] + (vp.slot_units?.[i] ? ' ' + vp.slot_units[i] : '') : '987654');
+      else await el.fill(right ? keys[0] + (vp.slot_units?.[i] && vp.slot_units[i] !== '1' ? ' ' + vp.slot_units[i] : '') : '987654');
     }
   } else if (vp.correct_set) {
     for (const it of right ? vp.correct_set : vp.distractors) await root.locator('label.check', { has: page.getByText(it, { exact: true }) }).locator('input').check();

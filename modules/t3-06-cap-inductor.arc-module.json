@@ -1,0 +1,264 @@
+{
+  "id": "volta.theory.cap-inductor",
+  "version": "1.0.0",
+  "domain": "VOLTA College Theory",
+  "dag_branch": "ee.theory.dynamics",
+  "profile": "CONCEPT",
+  "prerequisites": [
+    "volta.theory.kirchhoff"
+  ],
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "agent",
+    "generator_id": "claude-volta-theory/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "kuphaldt-dc",
+      "doe-es2"
+    ]
+  },
+  "content": {
+    "title": "Capacitors and Inductors",
+    "prequestion": {
+      "prompt": "Before reading: a battery, a resistor and an empty capacitor are joined in a loop. At the very first instant, what does the capacitor act like?",
+      "options": [
+        "A gap in the circuit",
+        "A plain piece of wire",
+        "A second battery",
+        "Not sure"
+      ],
+      "answer": 1,
+      "why": "An empty capacitor has 0 V across it, and its voltage cannot jump. A part with 0 V across it that carries current looks just like a wire.",
+      "why_not": [
+        "That is how it ends up, once it is full. At the first instant it is empty and takes all the current the resistor allows.",
+        null,
+        "This capacitor is empty, so it has 0 V across it and no voltage to offer.",
+        null
+      ]
+    },
+    "reading_markdown": "## Parts that remember\n\nA resistor answers at once: change the voltage, and the current follows in the same instant. **Capacitors** and **inductors** store energy, so what they do now depends on what happened before. That is why circuits with them take time.\n\n## The capacitor\n\nA capacitor stores charge on two plates. Its current depends on how fast its voltage is **changing**, and not on how big that voltage is:\n\n**i = C × dv/dt**\n\nHere dv/dt is the slope of the voltage, in volts per second, and C is in farads. A steady voltage has zero slope, so no current flows.\n\nFor the voltage to **jump**, the slope would have to be endless, and so would the current. In a circuit with resistance that cannot happen. So **a capacitor's voltage cannot jump**. Its current can.\n\n## The inductor\n\nAn inductor is a coil that stores energy in a magnetic field. It is the mirror image:\n\n**v = L × di/dt**\n\nHere di/dt is the slope of the current, and L is in **henrys (H)**. A steady current needs no voltage. By the same argument, **an inductor's current cannot jump**. Its voltage can.\n\n![fig:sudden]\n\n## Predicting a sudden change\n\n**Just before** the change, write down the capacitor's voltage or the inductor's current.\n\n**Just after**, that value is still the same. Everything else may have jumped, so work it out with Ohm's law and the voltage law. An empty capacitor looks like a wire, and an inductor with no current looks like a gap.\n\n**Long after**, with a steady supply, nothing is changing any more. The capacitor carries no current, so it looks like a gap. The inductor has no voltage across it, so an ideal one looks like a wire.\n\n## Worked example\n\nA 10 V supply, a switch, a 5 Ω resistor and a capacitor are in a loop. The capacitor already holds 4 V, with its + side toward the supply's +. Nadia closes the switch.\n\n- Just after: the capacitor is still at 4 V. The resistor has 10 − 4 = 6 V, so the current is 6 ÷ 5 = **1.2 A**.\n- Long after: the current is 0, the resistor drops nothing, and the capacitor holds **10 V**.\n\nNow an inductor in place of the capacitor, with no current at first.\n\n- Just after: the current is still 0, the resistor drops nothing, and the inductor has all **10 V** across it.\n- Long after: the inductor has 0 V, and the current is 10 ÷ 5 = **2 A**.\n\n## When the switch opens\n\nTry to stop an inductor's current in an instant, and di/dt is huge. If 0.2 A in a 0.5 H coil dies in 0.1 ms, the slope is 2000 A/s, and the coil makes 0.5 × 2000 = **1000 V**, even in a 12 V circuit. It points whichever way keeps the current going. A spike like that can give a shock and destroy electronics. It is why a switch sparks when it turns off a coil, and why a diode is often placed across one, to give the current a safe way around.\n\nCapacitors hold a surprise too. They can stay charged long after the power is off. Large or high-voltage ones, as in power supplies and microwave ovens, can injure or kill. Leave those to trained people."
+  },
+  "gate": {
+    "type": "CLOZE",
+    "scoring_class": "B",
+    "expected_duration_s": 600,
+    "pass_threshold": {
+      "min_correct": 8,
+      "item_count": 8
+    },
+    "workspace": "diagram",
+    "diagram": "gate-sudden",
+    "prompt": "Two separate circuits. In circuit 1 the capacitor already holds 3 V, with the polarity shown. In circuit 2 the ideal inductor carries no current. Each switch closes.",
+    "validation_payload": {
+      "accuracy_metric": "correct_slot_ratio",
+      "accept": [
+        [
+          "3"
+        ],
+        [
+          "1.5"
+        ],
+        [
+          "12"
+        ],
+        [
+          "0"
+        ],
+        [
+          "0"
+        ],
+        [
+          "12"
+        ],
+        [
+          "3"
+        ],
+        [
+          "0"
+        ]
+      ],
+      "slot_labels": [
+        "Circuit 1, just after: capacitor voltage, in V",
+        "Circuit 1, just after: current, in A",
+        "Circuit 1, long after: capacitor voltage, in V",
+        "Circuit 1, long after: current, in A",
+        "Circuit 2, just after: current, in A",
+        "Circuit 2, just after: inductor voltage, in V",
+        "Circuit 2, long after: current, in A",
+        "Circuit 2, long after: inductor voltage, in V"
+      ],
+      "slot_units": [
+        "V",
+        "A",
+        "V",
+        "A",
+        "A",
+        "V",
+        "A",
+        "V"
+      ],
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+    "revisit": "Which quantity each part keeps from just before the change, and what each part looks like once nothing is changing",
+    "hints": [
+      "Start each \"just after\" with the one quantity that cannot jump. Then go around the loop.",
+      "For \"long after\", set every slope to zero in the two formulas."
+    ]
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "GENERATIVE",
+    "prompt": "Draw a battery, a switch, a resistor and a capacitor in a loop, and beside it the same circuit with an inductor. For each, sketch the current and the voltage of the storing part against time, from just before the switch closes to long after. Mark which lines jump and which cannot.",
+    "calibration_question": "Which of your four lines jumped, and what do those have in common?",
+    "accessible_equivalent": "Describe the four quantities in words, saying for each its value before, just after and long after, and whether it jumps."
+  },
+  "drills": [
+    {
+      "id": "volta.theory.cap-inductor.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 90,
+      "pass_threshold": {
+        "min_correct": 3,
+        "item_count": 3
+      },
+      "prompt": "Complete each statement.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "voltage"
+          ],
+          [
+            "current"
+          ],
+          [
+            "6"
+          ]
+        ],
+        "slot_labels": [
+          "A capacitor's ... cannot jump",
+          "An inductor's ... cannot jump",
+          "Current in a 0.2 H inductor rises by 30 A each second. Its voltage, in V"
+        ],
+        "slot_units": [
+          null,
+          null,
+          "V"
+        ],
+        "slot_options": [
+          [
+            "current",
+            "voltage"
+          ],
+          [
+            "current",
+            "voltage"
+          ],
+          null
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+      "explanation": "A jump in a capacitor's voltage or an inductor's current would need an endless slope. v = L × di/dt = 0.2 × 30 = 6 V."
+    },
+    {
+      "id": "volta.theory.cap-inductor.d7.set",
+      "type": "CONSTRUCT_SET",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "ratio": 1
+      },
+      "prompt": "An ideal coil and a 3 Ω resistor have been in series on a 6 V supply for a long time. Then the switch opens. Select the three true statements.",
+      "validation_payload": {
+        "accuracy_metric": "set_f1",
+        "correct_set": [
+          "Just before it opened, the current was 2 A",
+          "Just before it opened, the coil had 0 V across it",
+          "As it opens, the coil's voltage can go far above 6 V"
+        ],
+        "distractors": [
+          "Just before it opened, no current flowed",
+          "Just before it opened, the coil had 6 V across it",
+          "The coil's voltage can never go above 6 V",
+          "The coil holds its voltage steady and lets its current jump",
+          "A diode across the coil would make the voltage spike worse"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A labelled checkbox list; scored the same way.",
+      "explanation": "Long after switching on, an ideal coil looks like a wire, so 6 ÷ 3 = 2 A flows and the coil has 0 V. Its current cannot jump to zero, so it makes whatever voltage it takes. A diode gives that current a way around."
+    },
+    {
+      "id": "volta.theory.cap-inductor.d30.recall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 7
+      },
+      "prompt": "Without notes: compare how a capacitor and an inductor respond to a sudden change, just after it and long after it.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "capacitor",
+          "inductor",
+          "voltage",
+          "current",
+          "jump",
+          "wire",
+          "gap"
+        ],
+        "keyword_synonyms": {
+          "capacitor": [
+            "capacitors",
+            "cap"
+          ],
+          "inductor": [
+            "inductors",
+            "coil",
+            "coils"
+          ],
+          "voltage": [
+            "volts"
+          ],
+          "current": [
+            "amps"
+          ],
+          "jump": [
+            "jumps",
+            "instantly",
+            "suddenly",
+            "at once",
+            "instant"
+          ],
+          "wire": [
+            "short"
+          ],
+          "gap": [
+            "open",
+            "open circuit",
+            "no current"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A spoken answer turned into text by the device; scored the same way.",
+      "explanation": "A capacitor's voltage cannot jump, and an inductor's current cannot jump. Just after a change, an empty capacitor acts like a wire and an inductor with no current like a gap. Long after, on a steady supply, they swap: the capacitor is a gap and the inductor is a wire."
+    }
+  ]
+}

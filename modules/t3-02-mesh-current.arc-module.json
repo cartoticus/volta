@@ -1,0 +1,251 @@
+{
+  "id": "volta.theory.mesh-current",
+  "version": "1.0.0",
+  "domain": "VOLTA College Theory",
+  "dag_branch": "ee.theory.circuits",
+  "profile": "SKILL",
+  "prerequisites": [
+    "volta.theory.kirchhoff"
+  ],
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "agent",
+    "generator_id": "claude-volta-theory/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "kuphaldt-dc",
+      "mit-6071-nm",
+      "doe-es1"
+    ]
+  },
+  "content": {
+    "title": "Mesh Current Analysis",
+    "prequestion": {
+      "prompt": "Before reading: two loops share one resistor. A current of 5 A circulates clockwise in the left loop and 2 A clockwise in the right loop. What does the shared resistor really carry?",
+      "options": [
+        "7 A",
+        "5 A",
+        "3 A",
+        "Not sure"
+      ],
+      "answer": 2,
+      "why": "Side by side, two clockwise loops run through the shared resistor in opposite directions. One goes down while the other goes up, so they subtract: 5 − 2 = 3 A.",
+      "why_not": [
+        "They would add if both went the same way through it. Two clockwise loops pass through the shared part in opposite directions.",
+        "That is the left loop alone. The right loop also passes through this resistor and takes some of it away.",
+        null,
+        null
+      ]
+    },
+    "reading_markdown": "## A current for each window\n\nLook at a flat circuit drawing as a window frame. Each pane is a **mesh**: a loop with no other loop inside it. The **mesh current method** imagines one current circulating in each pane. There are fewer panes than branches, so there are fewer unknowns.\n\nThe current law then looks after itself. A circulating current that enters a joint also leaves it.\n\n![fig:two-mesh]\n\n## The method\n\n1. Give every mesh a current, **all clockwise**.\n2. Go around each mesh clockwise and use the voltage law.\n3. Solve the equations together.\n4. Turn mesh currents into real ones. An outside part carries its own mesh current. A **shared** part carries the **difference** of the two.\n\n## The pattern\n\nWith every mesh current clockwise, each equation comes out the same way:\n\n**(all the resistance in this mesh) × (its own current) − (the shared resistance) × (the neighbor's current) = sources**\n\nA source counts **+** on the right if going clockwise takes you through it from − to +, and **−** if it takes you from + to −.\n\nThe minus on the shared term is there because the neighbor goes through that resistor the other way.\n\n## Worked example\n\nIn the drawing, a 14 V source feeds R1 = 2 Ω. R2 = 4 Ω is shared, and R3 = 8 Ω closes the right side. Priya calls the mesh currents Ia and Ib.\n\n- Left mesh: (2 + 4) × Ia − 4 × Ib = 14\n- Right mesh: (4 + 8) × Ib − 4 × Ia = 0\n\nThe second line gives Ia = 3 × Ib. In the first, 18 × Ib − 4 × Ib = 14, so **Ib = 1 A** and **Ia = 3 A**.\n\nR2 carries Ia − Ib = **2 A** downward, the way Ia goes through it. It drops 2 × 4 = 8 V.\n\n**Check:** R3 is across the same two nodes as R2, and it drops 1 × 8 = 8 V. They agree.\n\n## Node or mesh?\n\nThey give the same answers. Count the unknowns and take the smaller set. Many parallel branches suit the node method. A few loops, each with several parts in series, suit the mesh method. Mesh analysis needs a drawing with no wires crossing over each other, and the node method does not.\n\nIf a mesh current comes out negative, it circulates counterclockwise. Keep the sign when you take a difference: 2 − (−1) is 3.\n\nA source in the right mesh follows the same sign rule. If a 4 V source were added in series with R3, with its + end met first going clockwise, the second line would read 12 × Ib − 4 × Ia = −4."
+  },
+  "gate": {
+    "type": "CLOZE",
+    "scoring_class": "B",
+    "expected_duration_s": 900,
+    "pass_threshold": {
+      "min_correct": 5,
+      "item_count": 5
+    },
+    "workspace": "diagram",
+    "diagram": "gate-mesh",
+    "prompt": "Ia circulates clockwise in the left mesh and Ib clockwise in the right mesh. Note which way round the 6 V source is connected. Find the currents, then the voltage and power.",
+    "validation_payload": {
+      "accuracy_metric": "correct_slot_ratio",
+      "accept": [
+        [
+          "3"
+        ],
+        [
+          "2"
+        ],
+        [
+          "1"
+        ],
+        [
+          "6"
+        ],
+        [
+          "54"
+        ]
+      ],
+      "slot_labels": [
+        "Ia, in A",
+        "Ib, in A",
+        "Current down through R2, in A",
+        "Voltage across R2, in V",
+        "Power that the 18 V source delivers, in W"
+      ],
+      "slot_units": [
+        "A",
+        "A",
+        "A",
+        "V",
+        "W"
+      ],
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+    "revisit": "Building each mesh equation from its own total resistance and the shared resistance, and giving every source the right sign",
+    "hints": [
+      "Follow the clockwise arrow through each source and ask which end you meet first.",
+      "The right mesh has three resistors in it, one of them shared."
+    ]
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "GENERATIVE",
+    "prompt": "Take the circuit in the lesson's drawing, add a source of your choice in series with R3, and solve it by mesh currents. Then solve the same circuit by node voltages and compare.",
+    "calibration_question": "Which method needed fewer equations for this circuit, and did the two answers agree the first time?",
+    "accessible_equivalent": "Describe each mesh as a list of its parts in clockwise order, then dictate both solutions."
+  },
+  "drills": [
+    {
+      "id": "volta.theory.mesh-current.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 90,
+      "pass_threshold": {
+        "min_correct": 3,
+        "item_count": 3
+      },
+      "prompt": "All mesh currents are clockwise.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "3"
+          ],
+          [
+            "10"
+          ],
+          [
+            "counterclockwise"
+          ]
+        ],
+        "slot_labels": [
+          "Neighboring meshes carry 4 A and 1 A. The part they share carries, in A",
+          "A mesh contains 2 Ω, 3 Ω and a shared 5 Ω. Its own current is multiplied by, in Ω",
+          "A mesh current of −2 A circulates"
+        ],
+        "slot_units": [
+          "A",
+          "Ω",
+          null
+        ],
+        "slot_options": [
+          null,
+          null,
+          [
+            "clockwise",
+            "counterclockwise",
+            "nowhere: it must be a mistake"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+      "explanation": "Shared parts carry the difference: 4 − 1 = 3 A. A mesh's own current meets all of its resistance, shared parts included: 2 + 3 + 5 = 10 Ω. A minus sign means it goes the other way."
+    },
+    {
+      "id": "volta.theory.mesh-current.d7.set",
+      "type": "CONSTRUCT_SET",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "ratio": 1
+      },
+      "prompt": "The left mesh holds a 13 V source that drives current clockwise, a 1 Ω resistor, and a 2 Ω resistor shared with the right mesh. The right mesh also holds 3 Ω and 5 Ω, with no source. Ia and Ib are clockwise. Select the three true statements.",
+      "validation_payload": {
+        "accuracy_metric": "set_f1",
+        "correct_set": [
+          "3 × Ia − 2 × Ib = 13",
+          "10 × Ib − 2 × Ia = 0",
+          "The shared resistor carries 4 A"
+        ],
+        "distractors": [
+          "3 × Ia + 2 × Ib = 13",
+          "8 × Ib − 2 × Ia = 0",
+          "The shared resistor carries 6 A",
+          "The 13 V source delivers 1 A",
+          "1 × Ia − 2 × Ib = 13"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A labelled checkbox list; scored the same way.",
+      "explanation": "Each mesh counts all of its own resistance, so 1 + 2 = 3 and 2 + 3 + 5 = 10. Solving gives Ia = 5 A and Ib = 1 A, and the shared resistor carries 5 − 1 = 4 A."
+    },
+    {
+      "id": "volta.theory.mesh-current.d30.recall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 7
+      },
+      "prompt": "Without notes: explain what a mesh current is, how you write a mesh equation, and how you find the real current in a shared part.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "loop",
+          "clockwise",
+          "voltage",
+          "shared",
+          "difference",
+          "source",
+          "resistance"
+        ],
+        "keyword_synonyms": {
+          "loop": [
+            "mesh",
+            "pane",
+            "window"
+          ],
+          "clockwise": [
+            "same direction",
+            "circulates",
+            "circulating"
+          ],
+          "voltage": [
+            "voltages",
+            "volts",
+            "kirchhoff"
+          ],
+          "shared": [
+            "share",
+            "common",
+            "both loops"
+          ],
+          "difference": [
+            "subtract",
+            "minus"
+          ],
+          "source": [
+            "sources",
+            "battery"
+          ],
+          "resistance": [
+            "resistances",
+            "resistors",
+            "ohms"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A spoken answer turned into text by the device; scored the same way.",
+      "explanation": "A mesh current circulates in one loop of the drawing. Draw them all clockwise and use the voltage law around each: all the resistance in the loop times its own current, minus the shared resistance times the neighbor's, equals the sources. A shared part carries the difference of the two currents."
+    }
+  ]
+}

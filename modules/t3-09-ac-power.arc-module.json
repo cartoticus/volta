@@ -1,0 +1,253 @@
+{
+  "id": "volta.theory.ac-power",
+  "version": "1.0.0",
+  "domain": "VOLTA College Theory",
+  "dag_branch": "ee.theory.ac",
+  "profile": "SKILL",
+  "prerequisites": [
+    "volta.theory.phasors"
+  ],
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "agent",
+    "generator_id": "claude-volta-theory/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "kuphaldt-ac",
+      "doe-es3"
+    ]
+  },
+  "content": {
+    "title": "AC Power and Power Factor",
+    "prequestion": {
+      "prompt": "Before reading: a small motor on 12 V AC draws 2 A. Is it using 24 W?",
+      "options": [
+        "Yes, power is volts times amps",
+        "Probably less than 24 W",
+        "Probably more than 24 W",
+        "Not sure"
+      ],
+      "answer": 1,
+      "why": "Volts times amps gives the watts only when voltage and current rise and fall together. In a motor the current lags, so part of the energy flows back to the supply in each cycle.",
+      "why_not": [
+        "That is right for DC. In a motor on AC the current is out of step with the voltage, which lowers the real power.",
+        null,
+        "Volts times amps is the most it could be. Being out of step can only lower the real power.",
+        null
+      ]
+    },
+    "reading_markdown": "## Energy that comes back\n\nOn DC, volts times amps is power, and that is the end of it. On AC, a coil takes energy from the supply to build its magnetic field, then hands it back, twice in every cycle. That current is real and it warms the wires, but it does no work in the load. So AC power needs three numbers.\n\n- **Apparent power, S = V × I**, in **volt-amps (VA)**. What the supply and the wires must be able to carry.\n- **Real power, P = V × I × cos θ**, in **watts (W)**. What becomes heat, light or motion.\n- **Reactive power, Q = V × I × sin θ**, in **volt-amps reactive (VAR)**. What sloshes back and forth.\n\nV and I are RMS values. **θ is the angle by which the current lags the voltage**, which is also the angle of the load's impedance.\n\n## The power triangle\n\nP and Q are at right angles, just like R and X, and S is the long side: **S² = P² + Q²**. For a series load it is the impedance triangle, with every side multiplied by I².\n\n![fig:power]\n\nBy convention, Q is **positive for an inductive load** and negative for a capacitive one.\n\n## Power factor\n\n**Power factor = P ÷ S = cos θ.** The cos θ part is for sine waves, like everything in this lesson. Power factor has no unit and runs from 0 to 1. At 1, all the current does work. At 0.5, the supply carries twice the current the work needs. For a series load, you can read it straight from the impedance: R ÷ (size of Z).\n\nSay which way it goes, too. **Lagging** means the current lags, as in motors. **Leading** means that it leads, as with capacitors.\n\n## Correcting it\n\nA capacitor's Q is opposite in sign to a coil's. Put one **in parallel** with a motor, and the two trade energy with each other instead of with the supply. The motor still runs on the same voltage and does the same work, so **P does not change**. S falls, and so does the supply current. When the capacitor's Q matches the coil's, the power factor is 1, and the supply current is simply P ÷ V.\n\n## Worked example\n\nA coil-type load on 15 V RMS draws 2 A, and the current lags by 37°. For this angle, cos θ = 0.8 and sin θ = 0.6.\n\n- S = 15 × 2 = **30 VA**\n- P = 30 × 0.8 = **24 W**\n- Q = 30 × 0.6 = **18 VAR**\n\nCheck: √(24² + 18²) = 30.\n\nMei adds a capacitor that supplies 18 VAR. The supply now only has to deliver 24 W, so its current falls from 2 A to 24 ÷ 15 = **1.6 A**. The load itself still draws 2 A.\n\n## Why anyone cares\n\nWires, transformers and generators heat up with **current**, whether or not it does work. Power companies often charge large customers extra for a low power factor. At those voltages this is work for qualified people only. What you take away here is the arithmetic."
+  },
+  "gate": {
+    "type": "CLOZE",
+    "scoring_class": "B",
+    "expected_duration_s": 720,
+    "pass_threshold": {
+      "min_correct": 6,
+      "item_count": 6
+    },
+    "prompt": "A load on a 20 V RMS supply has an impedance of 1.4 + j4.8 Ω.",
+    "validation_payload": {
+      "accuracy_metric": "correct_slot_ratio",
+      "accept": [
+        [
+          "4"
+        ],
+        [
+          "80"
+        ],
+        [
+          "0.28"
+        ],
+        [
+          "22.4"
+        ],
+        [
+          "76.8"
+        ],
+        [
+          "1.12"
+        ]
+      ],
+      "slot_labels": [
+        "Load current, in A",
+        "Apparent power, in VA",
+        "Power factor, as a decimal",
+        "Real power, in W",
+        "Reactive power, in VAR",
+        "Supply current after a parallel capacitor brings the power factor to 1, in A"
+      ],
+      "slot_units": [
+        "A",
+        "VA",
+        "1",
+        "W",
+        "VAR",
+        "A"
+      ],
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+    "revisit": "Going from the impedance to the current, then to the three powers, and what a capacitor in parallel does and does not change",
+    "hints": [
+      "The size of the impedance gives you the current. Its real part tells you how much of the load does work.",
+      "Adding the capacitor leaves one of the three powers as it was. Work from that one."
+    ]
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "GENERATIVE",
+    "prompt": "Choose a voltage of 24 V RMS or less, and an impedance with a real part and a j part. Work out S, P, Q and the power factor, and draw the power triangle to scale. Then draw what the triangle looks like when a parallel capacitor cancels half of Q.",
+    "calibration_question": "When you cancelled half of Q, did the supply current fall by half? Why, or why not?",
+    "accessible_equivalent": "Work with the numbers alone and describe how each side of the triangle changes."
+  },
+  "drills": [
+    {
+      "id": "volta.theory.ac-power.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 90,
+      "pass_threshold": {
+        "min_correct": 3,
+        "item_count": 3
+      },
+      "prompt": "Complete each statement.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "45"
+          ],
+          [
+            "5"
+          ],
+          [
+            "VAR"
+          ]
+        ],
+        "slot_labels": [
+          "50 VA at a power factor of 0.9. Real power, in W",
+          "P = 3 W and Q = 4 VAR. Apparent power, in VA",
+          "Reactive power is measured in"
+        ],
+        "slot_units": [
+          "W",
+          "VA",
+          null
+        ],
+        "slot_options": [
+          null,
+          null,
+          [
+            "W",
+            "VA",
+            "VAR"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+      "explanation": "P = S × power factor = 45 W. S = √(3² + 4²) = 5 VA. Real power is in watts, apparent power in VA and reactive power in VAR."
+    },
+    {
+      "id": "volta.theory.ac-power.d7.set",
+      "type": "CONSTRUCT_SET",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "ratio": 1
+      },
+      "prompt": "A motor takes 100 VA and uses 80 W of real power. Its current lags. Select the three true statements.",
+      "validation_payload": {
+        "accuracy_metric": "set_f1",
+        "correct_set": [
+          "Its power factor is 0.8",
+          "Its reactive power is 60 VAR",
+          "A suitable capacitor in parallel would lower the supply current"
+        ],
+        "distractors": [
+          "Its reactive power is 20 VAR",
+          "A capacitor in parallel would lower its real power",
+          "Its power factor is 1.25",
+          "It behaves like a capacitor",
+          "Its apparent power is 180 VA"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A labelled checkbox list; scored the same way.",
+      "explanation": "80 ÷ 100 = 0.8. Q = √(100² − 80²) = 60 VAR, not 100 − 80. A parallel capacitor supplies the reactive part, so the supply carries less current for the same real power."
+    },
+    {
+      "id": "volta.theory.ac-power.d30.recall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 7
+      },
+      "prompt": "Without notes: explain real, reactive and apparent power, what power factor means, and how a capacitor can improve it.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "real",
+          "reactive",
+          "apparent",
+          "cos",
+          "lags",
+          "parallel",
+          "current"
+        ],
+        "keyword_synonyms": {
+          "real": [
+            "true",
+            "watts",
+            "work"
+          ],
+          "reactive": [
+            "var",
+            "back and forth"
+          ],
+          "apparent": [
+            "va",
+            "volt-amps",
+            "volts times amps"
+          ],
+          "cos": [
+            "ratio",
+            "divided",
+            "angle",
+            "cosine"
+          ],
+          "lags": [
+            "lag",
+            "lagging",
+            "out of step",
+            "inductive",
+            "coil"
+          ],
+          "parallel": [
+            "across"
+          ],
+          "current": [
+            "amps"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A spoken answer turned into text by the device; scored the same way.",
+      "explanation": "Apparent power is volts times amps. Real power does the work, in watts. Reactive power goes back and forth, in VAR. Power factor is real divided by apparent, the cosine of the angle. In a motor the current lags. A capacitor in parallel supplies the reactive part, so the supply current falls and the real power stays the same."
+    }
+  ]
+}

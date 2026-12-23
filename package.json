@@ -1,6 +1,6 @@
 {
   "name": "volta",
-  "version": "0.7.2",
+  "version": "0.8.0",
   "private": true,
   "type": "module",
   "description": "VOLTA: electrical engineering learning platform on the ARC engine. Static PWA, no build step.",
@@ -8,8 +8,8 @@
     "serve": "python3 -m http.server 8080",
     "test": "npm run test:unit && npm run test:browser",
     "test:arc": "node arc/tools/release.mjs --check engine/arc-core.mjs engine/arc-fsrs6.mjs schema/arc-module.schema.json tools/release.mjs",
-    "test:unit": "npm run -s test:arc && node verification/version.mjs && node verification/fsrs-oracle.mjs && node verification/arc-module-probe.mjs --expect-root volta.ee.basics --policy REVIEW && node --test verification/arc.test.mjs verification/updates.test.mjs verification/unit.test.mjs verification/labs.test.mjs verification/car.test.mjs",
-    "test:browser": "node --test verification/browser.test.mjs verification/guess-status.test.mjs verification/updates-browser.test.mjs verification/car-browser.test.mjs"
+    "test:unit": "npm run -s test:arc && node verification/version.mjs && node verification/fsrs-oracle.mjs && node verification/arc-module-probe.mjs --expect-root volta.ee.basics --policy REVIEW && node --test verification/arc.test.mjs verification/updates.test.mjs verification/unit.test.mjs verification/labs.test.mjs verification/car.test.mjs verification/theory.test.mjs",
+    "test:browser": "node --test verification/browser.test.mjs verification/guess-status.test.mjs verification/updates-browser.test.mjs verification/car-browser.test.mjs verification/theory-browser.test.mjs"
   },
   "devDependencies": { "playwright": "^1.47.0" }
 }
