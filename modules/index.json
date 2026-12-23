@@ -2,7 +2,7 @@
   "corpus_version": "1.1.0",
   "spec_version": "4.4.0",
   "domain": "ee",
-  "generated_for": "VOLTA 0.7.0",
+  "generated_for": "VOLTA 0.7.1",
   "modules": [
     {
       "file": "e1-00-voltage-current-resistance.arc-module.json",

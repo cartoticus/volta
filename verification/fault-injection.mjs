@@ -29,6 +29,7 @@ const CASES = [
   ['reading a lesson wipes the lab', 'js/app.mjs', "if ($('.lab', main)?.dataset.labOpen === labId) return;", '', B, 'light a lamp'],
   ['a lab over 24 V', 'js/labs.mjs', 'const V = 9;', 'const V = 48;', 'labs', 'no lab goes over'],
   ['voltage warning missing from the AC lab', 'js/lab-view.mjs', "lab.theory ? DANGER : ''", "''", B, 'meter guide'],
+  ['the dial turns the wrong way', 'js/meter-view.mjs', 'onTurn(+b.dataset.turn)', 'onTurn(-b.dataset.turn)', B, 'meter dial'],
   ['jack ignored', 'js/board.mjs', "const jackOf = m => m.jack || jackFor(m.mode);", "const jackOf = m => jackFor(m.mode);", 'labs', 'the jack decides'],
   ['a zero-volt AC trap gone', 'js/board.mjs', "show(isAC ? 0 : s.probe, 2)", "show(s.probe, 2)", 'labs', 'each setting reads'],
   ['a guide setting with no station', 'js/labs.mjs', "at: 'temp',", '', U, 'meter guide'],

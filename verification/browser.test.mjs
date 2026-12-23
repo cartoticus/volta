@@ -129,7 +129,14 @@ test('Ohm\'s law drill and decoder respond', async () => {
 const openLab = async (page, id) => { await page.click('[data-view=bench]'); await page.click(`.labs [data-lab="${id}"]`); await page.waitForSelector('.lab'); };
 const tapT = (page, t) => page.click(`[data-t="${t}"] .hit`);
 const wireUp = async (page, ...list) => { await page.click('[data-tool=wire]'); for (const w of list) for (const t of w.split(' ')) await tapT(page, t); };
-const probes = async (page, mode, red, black) => { await page.click(`.bench [data-mode=${mode}]`); await page.click('[data-tool=red]'); await tapT(page, red); await page.click('[data-tool=black]'); await tapT(page, black); };
+/* Turns the drawn dial from its right side until it reaches the setting; the short dials have a button for each. */
+const DIAL_ID = { volts: 'dcv', amps: 'ma' };
+const setDial = async (page, mode) => {
+  if (!await page.locator('[data-turn]').count()) { await page.click(`.bench [data-mode=${mode}]`); return; }
+  for (let i = 0; i < 12 && await page.locator('.meter-box').getAttribute('data-on') !== (DIAL_ID[mode] || mode); i++) await page.click('[data-turn="1"]');
+  assert.equal(await page.locator('.meter-box').getAttribute('data-on'), DIAL_ID[mode] || mode);
+};
+const probes = async (page, mode, red, black) => { await setDial(page, mode); await page.click('[data-tool=red]'); await tapT(page, red); await page.click('[data-tool=black]'); await tapT(page, black); };
 const unwire = async (page, name) => { const d = page.locator('.lab-more').nth(1); if (!await d.evaluate(e => e.open)) await d.locator('summary').click(); await d.locator('li', { hasText: name }).getByRole('button').click(); };
 const lcdOf = page => page.locator('#labLcd').textContent();
 const stepNow = page => page.locator('#labStep .phase').textContent();
@@ -209,12 +216,24 @@ test('meter guide: every setting links to its source and to its own station, and
   }
   await page.reload(); await page.waitForSelector('.setting'); assert.deepEqual(page.errors, []); await page.context().close();
 });
+test('meter dial: the side pressed decides which way it turns, by tap, by key and at both ends', async () => {
+  const page = await openPage(); await openLab(page, 'every-setting'); const box = page.locator('.meter-box'), on = () => box.getAttribute('data-on');
+  const angle = () => page.locator('.mm-dial').evaluate(g => parseFloat(g.style.transform.slice(7))), b = await box.boundingBox();
+  const press = side => page.locator('.meter-box').click({ position: { x: b.width * (side === 'left' ? 0.3 : 0.7), y: b.height * 0.51 } }), start = await angle();
+  assert.equal(await on(), 'off'); await press('right'); assert.equal(await on(), 'dcv'); assert.ok(await angle() > start, 'right is clockwise');
+  await press('left'); assert.equal(await on(), 'off'); assert.equal(await angle(), start);
+  await press('left'); assert.equal(await on(), 'a10'); assert.ok(await angle() < start, 'left of the first setting keeps turning left');
+  await page.keyboard.press('ArrowRight'); assert.equal(await on(), 'off'); await page.keyboard.press('ArrowRight'); assert.equal(await on(), 'dcv');
+  assert.match(await page.locator('[data-turn="1"]').getAttribute('aria-label'), /right, to DC mV/); assert.match(await page.locator('.mm').getAttribute('aria-label'), /dial is on DC volts/);
+  const red = () => page.locator('.mm-lead.red').evaluate(g => g.style.transform), before = await red(); await jack(page, 'mA'); assert.notEqual(await red(), before); assert.equal(await page.locator('[data-jack=mA]').getAttribute('aria-pressed'), 'true');
+  assert.deepEqual(page.errors, []); await page.context().close();
+});
 test('lab: every setting on the meter, from the first station to the last', async () => {
   const page = await openPage(); await openLab(page, 'every-setting'); const at = async name => assert.match(await stepNow(page), new RegExp(name));
   const read = async (mode, a, b) => probes(page, mode, a, b), done = [];
   await read('volts', 'BAT1.a', 'BAT1.b'); await at('DC millivolts'); assert.match(await page.locator('.lab-ok').textContent(), /Commonly used for batteries/);
   await read('mv', 'F1.a', 'F1.b'); await at('Resistance'); await read('ohms', 'R1.a', 'R1.b'); await at('Continuity');
-  for (const f of ['F1', 'F2']) { await page.click('[data-mode=cont]'); await page.click('[data-tool=red]'); await tapT(page, `${f}.a`); await tapT(page, `${f}.b`); done.push(/BEEP/.test(await lcdOf(page))); }
+  for (const f of ['F1', 'F2']) { await setDial(page, 'cont'); await page.click('[data-tool=red]'); await tapT(page, `${f}.a`); await tapT(page, `${f}.b`); done.push(/BEEP/.test(await lcdOf(page))); }
   assert.equal(done.filter(Boolean).length, 1); await page.click(`[data-o=F${done[0] ? 2 : 1}]`); await at('Diode');
   await read('diode', 'D1.a', 'D1.b'); await read('diode', 'D1.b', 'D1.a'); await at('Capacitance');
   await read('cap', 'C1.a', 'C1.b'); assert.match(await lcdOf(page), /CHARGED/); await wireUp(page, 'C1.a R1.a', 'C1.b R1.b'); await page.clock.runFor(2000); assert.match(await lcdOf(page), /OL/);
@@ -223,16 +242,16 @@ test('lab: every setting on the meter, from the first station to the last', asyn
   await read('amps', 'R1.b', 'BAT1.b'); await page.click('#labSwitch'); await at('10 A');
   await read('amps', 'M1.b', 'BAT1.b'); await page.click('#labSwitch'); assert.match(await page.locator('#labSay').textContent(), /under 400 mA/, 'the wrong jack blows the fuse');
   await page.click('#labClear'); await page.click('#labFuse'); await jack(page, '10A'); await read('a10', 'M1.b', 'BAT1.b'); await at('Put it away');
-  await page.click('#labClear'); await jack(page, 'V'); await page.click('[data-mode=off]');
+  await page.click('#labClear'); await jack(page, 'V'); await setDial(page, 'off');
   for (const o of ['DC millivolts', 'Continuity', 'Resistance', 'DC volts', 'Microamps']) await page.click(`[data-o="${o}"]`);
   assert.match(await page.locator('#labStep').textContent(), /Lab complete/); assert.deepEqual(page.errors, []); await page.context().close();
 });
 test('lab: jumping to one setting works, and skipped ones come round before the lab counts as done', async () => {
   const page = await openPage(); await openLab(page, 'ac-settings'); assert.equal(await page.locator('[data-tool=wire]').count(), 0);
-  await page.selectOption('#labJump', { label: 'Clamp' }); await page.click('[data-mode=clamp]'); await page.click('#labSwitch'); await tapT(page, 'L1.a'); assert.match(await lcdOf(page), /0\.50 A/);
+  await page.selectOption('#labJump', { label: 'Clamp' }); await setDial(page, 'clamp'); await page.click('#labSwitch'); await tapT(page, 'L1.a'); assert.match(await lcdOf(page), /0\.50 A/);
   await page.getByRole('button', { name: 'Second wire' }).click(); await tapT(page, 'L1.b'); assert.match(await lcdOf(page), /0\.00 A/); await page.click('[data-o=Clamp]');
-  assert.match(await stepNow(page), /1 of 9: Non-contact/); await page.click('[data-mode=ncv]'); await tapT(page, 'S1.a'); await tapT(page, 'S1.b'); await page.click('[data-o^=No]');
-  await probes(page, 'acv', 'OUT1.a', 'OUT1.b'); await page.click('[data-mode=volts]'); assert.match(await page.locator('.lab-ok').textContent(), /can kill/);
+  assert.match(await stepNow(page), /1 of 9: Non-contact/); await setDial(page, 'ncv'); await tapT(page, 'S1.a'); await tapT(page, 'S1.b'); await page.click('[data-o^=No]');
+  await probes(page, 'acv', 'OUT1.a', 'OUT1.b'); await setDial(page, 'volts'); assert.match(await page.locator('.lab-ok').textContent(), /can kill/);
   await probes(page, 'hz', 'OUT1.a', 'OUT1.b'); assert.match(await page.locator('#labStep').textContent(), /Lab complete/);
   assert.match(await page.locator('.lab').textContent(), /no real-parts version/); assert.deepEqual(page.errors, []); await page.context().close();
 });

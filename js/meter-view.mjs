@@ -3,31 +3,77 @@
 import { $, $$, esc, DANGER } from './ui.mjs';
 
 /* Each symbol as printed on a dial, drawn in a 40 by 24 box. */
-const t = (x, s, size = 15) => `<text x="${x}" y="17" text-anchor="middle" font-size="${size}">${s}</text>`;
+const t = (x, s, size = 15) => `<text x="${x}" y="17" text-anchor="middle" style="font-size:${size}px">${s}</text>`;
 const dc = '<path d="M23 9H37M23 14H26.5M28.3 14H31.7M33.5 14H37"/>', ac = '<path d="M23 12C25.5 6 28 6 30 12S34.5 18 37 12"/>';
 const ICON = {
-  off: t(20, 'OFF', 12), dcv: t(13, 'V') + dc, mv: t(11, 'mV') + dc, acv: t(13, 'V') + ac, ohms: t(20, 'Ω', 18),
+  off: t(20, 'OFF', 12), dcv: t(13, 'V') + dc, mv: t(10, 'mV', 13) + dc, acv: t(13, 'V') + ac, ohms: t(20, 'Ω', 18),
   cont: '<circle cx="11" cy="12" r="2" class="f"/><path d="M16 7.5Q19 12 16 16.5M21 5Q25.5 12 21 19M26 2.5Q32 12 26 21.5"/>',
   diode: '<path d="M4 12H14M26 12H36M26 5V19"/><path class="f" d="M14 5L26 12L14 19Z"/>',
-  cap: '<path d="M6 12H17M23 12H34M17 4V20M23 4V20"/>', temp: t(20, '°C'), ua: t(11, 'µA') + dc, ma: t(11, 'mA') + dc, a10: t(11, '10A', 12) + dc,
+  cap: '<path d="M6 12H17M23 12H34M17 4V20M23 4V20"/>', temp: t(20, '°C'), ua: t(10, 'µA', 13) + dc, ma: t(10, 'mA', 13) + dc, a10: t(10, '10A', 11) + dc,
   hz: t(20, 'Hz'), ncv: t(20, 'NCV', 13), clamp: t(13, 'A') + ac,
 };
 export const dialIcon = id => `<svg class="dial-icon" viewBox="0 0 40 24" aria-hidden="true">${ICON[id]}</svg>`;
 
-/** The meter itself. Positions run clockwise from Off. */
-function meterPicture() {
-  const ring = ['off', 'dcv', 'mv', 'acv', 'ohms', 'cont', 'diode', 'cap', 'temp', 'ua', 'ma', 'a10'];
-  const spots = ring.map((id, i) => {
-    const a = (i / ring.length) * 2 * Math.PI - Math.PI / 2, x = 150 + Math.cos(a) * 84, y = 212 + Math.sin(a) * 84;
-    return `<g transform="translate(${(x - 18).toFixed(1)} ${(y - 11).toFixed(1)}) scale(.9)">${ICON[id]}</g>`;
-  }).join('');
-  const jack = (x, name, cls = '') => `<circle class="jack ${cls}" cx="${x}" cy="352" r="11"/><text x="${x}" y="384" text-anchor="middle" font-size="12">${name}</text>`;
-  return `<figure class="fig meter-pic"><svg viewBox="0 0 300 410" role="img" aria-label="A multimeter. A display at the top, a round dial in the middle with twelve positions, and four jacks along the bottom: 10 A, mA µA, COM and V ohms. The black lead is in COM and the red lead is in V ohms.">
-    <rect class="case" x="20" y="8" width="260" height="394" rx="26"/><rect class="screen" x="46" y="28" width="208" height="62" rx="8"/><text class="digits" x="240" y="72" text-anchor="end">9.00 V</text>
-    ${spots}<circle class="knob" cx="150" cy="212" r="48"/><path class="pointer" d="M150 212L171 176"/>
-    ${jack(62, '10 A')}${jack(120, 'mA µA')}${jack(180, 'COM', 'black')}${jack(240, 'VΩ', 'red')}</svg>
-    <figcaption>A typical layout, set to DC volts. Yours may place things differently or leave some out.</figcaption></figure>`;
+/* The meter itself, drawn in a 320 by 588 box. The dial turns about (160, 300). */
+const PORTS = { '10A': 64, mA: 128, COM: 192, V: 256 };
+const lead = x => `<circle cx="${x}" cy="478" r="14"/><rect x="${x - 8}" y="474" width="16" height="52" rx="7"/><path class="mm-shine" d="M${x - 3} 482V518"/><path class="mm-cable" d="M${x} 524V588"/>`;
+/** A handheld meter. ring: setting ids clockwise from the top. on: the one selected. jack: where the red lead is. */
+export function meterArt({ ring, on, jack = 'V', display = '', label }) {
+  const step = 360 / ring.length, polar = (r, deg) => { const a = (deg - 90) * Math.PI / 180; return `${(160 + Math.cos(a) * r).toFixed(1)} ${(300 + Math.sin(a) * r).toFixed(1)}`; };
+  return `<svg class="mm" viewBox="0 0 320 588" role="img" aria-label="${esc(label)}">
+    <defs>
+      <linearGradient id="mmBoot" x2="1"><stop stop-color="#8f4a1f"/><stop offset=".09" stop-color="#f0a36c"/><stop offset=".5" stop-color="#dd8246"/><stop offset=".92" stop-color="#b9622c"/><stop offset="1" stop-color="#743a17"/></linearGradient>
+      <linearGradient id="mmFace" x2=".25" y2="1"><stop stop-color="#434b4f"/><stop offset=".45" stop-color="#2a3033"/><stop offset="1" stop-color="#1a1f21"/></linearGradient>
+      <linearGradient id="mmGlass" x2="0" y2="1"><stop stop-color="#b3c29f"/><stop offset=".2" stop-color="#cbd9b9"/><stop offset="1" stop-color="#bccba8"/></linearGradient>
+      <radialGradient id="mmKnob" cx=".36" cy=".28" r=".85"><stop stop-color="#6a7377"/><stop offset=".45" stop-color="#363d40"/><stop offset="1" stop-color="#101314"/></radialGradient>
+      <linearGradient id="mmGrip" x2="1"><stop stop-color="#1b2022"/><stop offset=".25" stop-color="#7b868b"/><stop offset=".6" stop-color="#4a5357"/><stop offset="1" stop-color="#14181a"/></linearGradient>
+      <radialGradient id="mmDrop"><stop offset=".72" stop-color="#000" stop-opacity=".6"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+    </defs>
+    <rect x="6" y="4" width="308" height="546" rx="40" fill="url(#mmBoot)"/><rect x="8" y="6" width="304" height="542" rx="38" class="mm-edge"/>
+    <path class="mm-ribs" d="${[0, 1, 2, 3, 4, 5, 6].map(n => `M11 ${246 + n * 18}h8M301 ${246 + n * 18}h8`).join('')}"/>
+    <rect x="24" y="20" width="272" height="514" rx="27" fill="#0b0d0e"/><rect x="26" y="22" width="268" height="510" rx="25" fill="url(#mmFace)"/><path class="mm-rim" d="M28 60V47A23 23 0 0 1 51 24H269A23 23 0 0 1 292 47V60"/>
+    <rect x="40" y="36" width="240" height="98" rx="13" fill="#0a0c0d"/><rect x="52" y="48" width="216" height="74" rx="5" fill="url(#mmGlass)"/>
+    <path class="mm-gloss" d="M52 53Q52 48 57 48H178L128 122H57Q52 122 52 117Z"/><text class="mm-digits" x="257" y="99" text-anchor="end">${esc(display)}</text>
+    <text class="mm-brand" x="160" y="158" text-anchor="middle">VOLTA</text>
+    <path class="mm-cue" d="M${polar(143, -39)}A143 143 0 0 0 ${polar(143, -57)}M${polar(152, -50)}L${polar(143, -58)}L${polar(132, -53)}M${polar(143, 39)}A143 143 0 0 1 ${polar(143, 57)}M${polar(152, 50)}L${polar(143, 58)}L${polar(132, 53)}"/>
+    <path class="mm-ticks" d="${ring.map((_, n) => `M${polar(69, n * step)}L${polar(76, n * step)}`).join('')}"/>
+    ${ring.map((id, n) => { const [x, y] = polar(102, n * step).split(' '); return `<g class="mm-mark" data-mark="${id}"${id === on ? ' data-on' : ''} transform="translate(${x - 19} ${y - 11.4}) scale(.95)">${ICON[id]}</g>`; }).join('')}
+    <circle cx="162" cy="308" r="76" fill="url(#mmDrop)"/><circle cx="160" cy="300" r="63" fill="url(#mmKnob)"/>
+    <g class="mm-dial" style="transform:rotate(${ring.indexOf(on) * step}deg)"><circle class="mm-knurl" cx="160" cy="300" r="60"/><rect x="145" y="243" width="30" height="114" rx="13" fill="url(#mmGrip)"/><path class="mm-pointer" d="M160 249V276"/></g>
+    ${Object.entries({ '10A': '10 A', mA: 'mA µA', COM: 'COM', V: 'VΩ' }).map(([id, name]) => `<text class="mm-port-name" x="${PORTS[id]}" y="450" text-anchor="middle">${name}</text><circle class="mm-port${id === 'COM' ? '' : ' red'}" cx="${PORTS[id]}" cy="478" r="13"/><circle cx="${PORTS[id]}" cy="478" r="6"/>`).join('')}
+    <g class="mm-leads"><g class="mm-lead">${lead(PORTS.COM)}</g><g class="mm-lead red" style="transform:translateX(${PORTS[jack]}px)">${lead(0)}</g></g></svg>`;
 }
+
+/** The same meter with a dial that turns and, when jacks is true, a red lead that moves.
+    Pressing left of the dial turns it one setting left, and right of it one setting right.
+    names: setting id to name. onTurn(-1 or 1), onJack(jack). Returns {set({on, display, jack, leads})}. */
+export function mountDial(box, { ring, names, jacks, onTurn, onJack }) {
+  const step = 360 / ring.length, first = ring[0];
+  let angle = 0;
+  box.innerHTML = `${meterArt({ ring, on: first, label: 'Multimeter' })}
+    <button type="button" class="mm-turn left" data-turn="-1"></button><button type="button" class="mm-turn right" data-turn="1"></button>
+    ${jacks ? Object.entries({ '10A': '10 A', mA: 'mA µA', V: 'VΩ' }).map(([id, name]) => `<button type="button" class="mm-jack" style="left:${(PORTS[id] - 31) / 3.2}%" data-jack="${id}" aria-label="Put the red lead in the ${name} jack"></button>`).join('') : ''}`;
+  $$('[data-turn]', box).forEach(b => { b.onclick = () => onTurn(+b.dataset.turn); });
+  $$('[data-jack]', box).forEach(b => { b.onclick = () => onJack(b.dataset.jack); });
+  box.onkeydown = e => { const by = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (by && e.target.dataset.turn) { e.preventDefault(); onTurn(by); } };
+  return { set({ on, display, jack, leads }) {
+    const at = ring.indexOf(on), turn = ((at * step - angle) % 360 + 540) % 360 - 180;       // the short way round
+    angle += turn; box.dataset.on = on;
+    $('.mm-dial', box).style.transform = `rotate(${angle}deg)`;
+    $$('[data-mark]', box).forEach(g => g.toggleAttribute('data-on', g.dataset.mark === on));
+    const digits = $('.mm-digits', box);
+    if (digits.textContent !== display) { digits.textContent = display; digits.style.fontSize = `${Math.min(44, 204 / (display.length * 0.61)).toFixed(1)}px`; }
+    $('.mm-leads', box).toggleAttribute('hidden', !leads); $('.mm-lead.red', box).style.transform = `translateX(${PORTS[jack]}px)`;
+    $$('[data-jack]', box).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.jack === jack)));
+    $$('[data-turn]', box).forEach(b => b.setAttribute('aria-label', `Turn the dial ${b.dataset.turn < 0 ? 'left' : 'right'}, to ${names[ring[(at + +b.dataset.turn + ring.length) % ring.length]]}`));
+    $('.mm', box).setAttribute('aria-label', `Multimeter. The dial is on ${names[on]}.${display.trim() ? ` The display shows ${display}.` : ' The display is blank.'}`);
+  } };
+}
+
+/** The picture in the guide. Positions run clockwise from Off. */
+const meterPicture = () => `<figure class="fig meter-pic">${meterArt({ ring: ['off', 'dcv', 'mv', 'acv', 'ohms', 'cont', 'diode', 'cap', 'temp', 'ua', 'ma', 'a10'], on: 'dcv', display: '9.00 V',
+  label: 'A multimeter. A display at the top, a round dial in the middle with twelve positions, and four jacks along the bottom: 10 A, mA µA, COM and V ohms. The black lead is in COM and the red lead is in V ohms.' })}
+    <figcaption>A drawing of a typical meter, set to DC volts. Yours may place things differently or leave some out.</figcaption></figure>`;
 
 /** opts: {data, at (setting id to scroll to), onLab(route), onBack} */
 export function mountMeter(root, { data, at, onLab, onBack }) {
