@@ -1,7 +1,7 @@
 /* VOLTA: screens. The learning rules live in arc.mjs and the ARC engine in arc/; this file asks them
    which phase a module is in, draws that phase, and reports what the learner did. */
 import * as arc from './arc.mjs';
-import { $, $$, esc, markdown, toast, announce, plural, duration, DANGER, CAR_DANGER } from './ui.mjs';
+import { $, $$, esc, markdown, toast, announce, plural, duration, DANGER, CAR_DANGER, PAPER_ONLY, GRID_DANGER } from './ui.mjs';
 import { mountTools } from './tools.mjs';
 import { mountBench, mountCarBench } from './bench.mjs';
 import { GATE_CIRCUIT } from './circuit.mjs';
@@ -11,11 +11,14 @@ import { mountLab, labCards, resetLabs } from './lab-view.mjs';
 import { mountMeter } from './meter-view.mjs';
 import { mountKit } from './kit-view.mjs';
 import { bandSVG, figure } from './figures.mjs';
-import { FOCUS, focus, setFocus, inFocus, termInFocus } from './focus.mjs';
+import { FOCUS, focus, setFocus, inFocus, termInFocus, isTheory, theoryOn } from './focus.mjs';
+import { mountTracks } from './tracks.mjs';
 import { VERSION, CHANGES } from './version.mjs';
 
 const main = $('#main'), overlay = $('#overlay');
-const shown = () => arc.modules.filter(m => inFocus(m));
+/** The learner's path: everything but the optional track, unless they added it. */
+const onPath = () => arc.modules.filter(m => !isTheory(m) || theoryOn());
+const shown = () => onPath().filter(m => inFocus(m));
 const title = id => arc.byId(id).content.title;
 const getJSON = async url => { const r = await fetch(url); if (!r.ok) throw new Error(`${r.status} ${url}`); return r.json(); };
 
@@ -44,7 +47,7 @@ function phaseStatus(id) {
 
 /* ================= views ================= */
 let view = 'home', labId = '', part = '', meter = null, kit = null, glossary = null, reading = {}, rules = null, rulesField = null;
-const VIEWS = { home, modules: modulesView, bench: benchView, labs: labView, meter: meterView, glossary: glossaryView, rules: rulesView, kit: kitView, progress: progressView };
+const VIEWS = { home, modules: modulesView, tracks: tracksView, bench: benchView, labs: labView, meter: meterView, glossary: glossaryView, rules: rulesView, kit: kitView, progress: progressView };
 /** Where the address bar should point. A lab has its own address, such as #labs/light-a-lamp. */
 const route = () => [view, view === 'labs' && labId, part].filter(Boolean).join('/');
 function show(name, focus = true) {
@@ -52,7 +55,7 @@ function show(name, focus = true) {
   view = VIEWS[first] ? first : 'home';
   labId = view === 'labs' ? second : ''; part = view === 'labs' ? third : view === 'meter' ? second : '';      // part: one setting, in the meter guide or its labs
   if (view === 'labs' && !labById(labId)) { view = 'bench'; part = ''; }
-  const tab = { rules: 'modules', kit: 'modules', labs: 'bench', meter: 'bench' }[view] || view;
+  const tab = { rules: 'modules', kit: 'modules', tracks: 'modules', labs: 'bench', meter: 'bench' }[view] || view;
   $$('.tab').forEach(t => { if (t.dataset.view === tab) t.setAttribute('aria-current', 'page'); else t.removeAttribute('aria-current'); });
   if (location.hash.slice(1) !== route()) history.replaceState(null, '', '#' + route());
   refresh();
@@ -75,7 +78,7 @@ const OWN = {                              // does this field have lessons of it
   mechanical: m => m.dag_branch.startsWith('me.'),
 };
 function drawFocus() {
-  const bar = $('#focusBar'), on = focus() !== 'all', hidden = arc.modules.length - shown().length;
+  const bar = $('#focusBar'), on = focus() !== 'all', hidden = onPath().length - shown().length;
   bar.hidden = !['home', 'modules', 'bench', 'glossary', 'kit'].includes(view);
   const ready = arc.modules.some(m => OWN[focus()]?.(m));
   $('#focusNote').textContent = !on ? '' : view === 'kit' ? `Tools and materials for ${FOCUS[focus()].toLowerCase()} work, and the ones every field shares.` : `${NOTE[focus()]}${ready ? '' : ` ${FOCUS[focus()]} lessons are not built yet, so for now you will see the shared lessons and ${FOCUS[focus()].toLowerCase()} glossary terms.`}${hidden ? ` ${plural(hidden, 'lesson')} hidden.` : ''}`;
@@ -91,9 +94,10 @@ function today() {
   if (mid) return { h: 'Pick up where you left off', p: `${title(mid.id)} is part-way through.`, id: mid.id, cta: 'Resume' };
   const next = shown().find(m => arc.phase(m.id) === 'LOCKED' && !arc.missingPrereqs(m.id).length);
   if (next) {
-    const first = !arc.meters().passed;
-    return { h: first ? 'Start with one loop and one battery' : `Next: ${title(next.id)}`,
-      p: first ? `${shown().length} modules take you from "what is voltage?" to ${shown().some(isCar) ? 'finding a fault in a car' : 'Ohm\'s law and safe habits'}. Each one ends in a gate: a task you have to get right. No kit is needed.` : next.summary, id: next.id, cta: first ? 'Start the first module' : 'Start' };
+    const first = !arc.meters().passed, core = shown().filter(m => !isTheory(m));
+    const other = !isTheory(next) && shown().find(m => isTheory(m) && arc.phase(m.id) === 'LOCKED' && !arc.missingPrereqs(m.id).length);
+    return { other, h: first ? 'Start with one loop and one battery' : `Next: ${title(next.id)}`,
+      p: first ? `${core.length} modules take you from "what is voltage?" to ${core.some(isCar) ? 'finding a fault in a car' : 'Ohm\'s law and safe habits'}. Each one ends in a gate: a task you have to get right. No kit is needed.` : next.summary, id: next.id, cta: first ? 'Start the first module' : 'Start' };
   }
   const wait = arc.modules.filter(m => arc.phase(m.id) === 'CONSOLIDATION_PENDING').map(m => arc.waitMs(m.id));
   if (wait.length) return { h: 'Good work. Now let it settle', p: `Your next review opens in ${duration(Math.min(...wait))}. Until then, every lesson is open to read and the bench has fresh faults.`, view: 'bench', cta: 'Go to the bench' };
@@ -105,10 +109,12 @@ function home() {
   const bar = (name, x, note, cls = '') => `<div><div class="meter-top"><span>${name}</span><span>${x} of ${m.n}</span></div><div class="bar ${cls}"><i style="width:${pct(x)}%"></i></div><p>${note}</p></div>`;
   main.innerHTML = `<h1 class="sr">Home</h1>
     ${arc.loadProblem ? `<div class="note bad">${esc(arc.loadProblem)}</div>` : ''}
-    <section class="today"><div><h2>${esc(t.h)}</h2><p>${esc(t.p)}</p></div><button class="btn" id="todayGo">${esc(t.cta)}</button></section>
-    <div class="home-grid"><section><h2>Your path</h2><ol class="trace">${shown().map(x => { const s = status(x.id); return `<li class="${s.cls}"><i class="pad" aria-hidden="true"></i><button data-status="${esc(x.id)}"><b>${esc(x.content.title)}</b><span class="st">${esc(s.text)}</span></button></li>`; }).join('')}</ol></section>
+    <section class="today"><div><h2>${esc(t.h)}</h2><p>${esc(t.p)}</p></div><div class="today-go"><button class="btn" id="todayGo">${esc(t.cta)}</button>${t.other ? `<button class="btn quiet" id="todayOther">Or ${esc(title(t.other.id))}</button>` : ''}</div></section>
+    <div class="home-grid"><section><h2>Your path</h2><ol class="trace">${shown().map(x => { const s = status(x.id); return `<li class="${s.cls}"><i class="pad" aria-hidden="true"></i><button data-status="${esc(x.id)}"><b>${esc(x.content.title)}</b><span class="st">${esc(s.text)}</span></button></li>`; }).join('')}</ol>${theoryOn() || !inFocus(TRACK) ? '' : '<p class="offer">Want the math behind it? College theory is an optional track. <button class="btn quiet" data-tracks>Choose your path</button></p>'}</section>
     <section><h2>Progress</h2><div class="meters">${bar('Read', m.read, 'Lessons you have finished reading.')}${bar('Gates passed', m.passed, 'You proved you understood it that day.')}${bar('Mastered', m.mastered, 'You kept recalling it over weeks: 60 days between reviews, or 30 for skill modules.', 'm')}</div></section></div>`;
   $('#todayGo').onclick = () => (t.id ? openModule(t.id) : show(t.view));
+  if (t.other) $('#todayOther').onclick = () => openModule(t.other.id);
+  openTracks();
   $$('[data-status]').forEach(b => { b.onclick = () => openStatus(b.dataset.status); });
 }
 
@@ -119,6 +125,7 @@ function modulesView() {
     <article class="mod rules-card"><div><h3>OSHA and governance</h3><p>Who sets the safety rules for electrical and mechanical work, and what the main ones say.</p></div><button class="btn quiet" id="toRules">Read the rules</button></article>
     ${inFocus(GUIDE) ? `<article class="mod rules-card"><div><h3>How to use a multimeter</h3><p>Every setting on the dial: what it measures, what it is commonly used for, and how to connect it.</p></div><button class="btn quiet" data-meter>Open the guide</button></article>` : ''}
     <article class="mod rules-card"><div><h3>Tools and materials</h3><p>What common tools and materials are for, how to choose them, and how to use them safely.</p></div><button class="btn quiet" id="toKit">See tools and materials</button></article>
+    ${inFocus(TRACK) ? `<article class="mod rules-card"><div><h3>College theory</h3><p>${theoryOn() ? 'This optional track is on your path. Its lessons are at the end of this page.' : 'An optional track of ten pencil-and-paper lessons, from Kirchhoff\'s laws to AC power.'}</p></div><button class="btn quiet" data-tracks>Choose your path</button></article>` : ''}
     ${units.map(u => `<section class="unit"><div class="unit-head"><h2>${esc(u)}</h2>${pct(arc.topicCompletion(shown().filter(m => m.unit === u)), u)}</div>${shown().filter(m => m.unit === u).map(m => {
       const s = status(m.id);
       return `<article class="mod"><div><h3>${esc(m.content.title)}</h3><p>${esc(m.summary)}</p><p class="st${s.wait ? ' wait' : ''}">${esc(s.text)}</p>${pct(arc.completion(m.id), m.content.title)}</div>
@@ -126,9 +133,18 @@ function modulesView() {
     }).join('')}</section>`).join('')}`;
   $$('[data-status]').forEach(b => { b.onclick = () => openStatus(b.dataset.status); });
   $$('[data-read]').forEach(b => { b.onclick = () => openReader(b.dataset.read); });
-  openLabs(); openMeter();
+  openLabs(); openMeter(); openTracks();
   $('#toRules').onclick = () => show('rules');
   $('#toKit').onclick = () => show('kit');
+}
+
+/* The optional track goes with the electrical field. */
+const TRACK = { tracks: ['electrical'] };
+const openTracks = () => $$('[data-tracks]').forEach(b => { b.onclick = () => show('tracks'); });
+function tracksView() {
+  const theory = arc.modules.filter(isTheory), first = theory[0];
+  mountTracks(main, { main: arc.modules.filter(m => !isTheory(m)), theory, opensAfter: first ? first.prerequisites.map(title).join(' and ') : 'the basics',
+    onRead: openReader, onChange: on => { tracksView(); toast(on ? 'College theory is on your path' : 'College theory is off your path'); } });
 }
 
 /* A lab is listed wherever its lesson is. */
@@ -249,7 +265,7 @@ function reviewNotice(m) {
   if (m.dag_branch === SAFETY) return `<div class="note bad ai-notice"><h3>Warning: reviewed by AI only</h3><p>No electrician, engineer or other qualified person has checked this safety lesson. It may contain mistakes, and a mistake about electricity can injure or kill.</p><p>Do not rely on it alone. Check it against the sources below, and ask a qualified person before doing electrical work.</p>${sourceList(m)}<p>For the workplace rules, see <b>OSHA and governance</b> on the Modules page.</p></div>`;
   return '<div class="note ai-notice"><b>Reviewed by AI only.</b> No qualified person has checked this lesson yet, so it may contain mistakes. The sources are listed at the end.</div>';
 }
-const lesson = m => `${isCar(m) ? CAR_DANGER : ''}${reviewNotice(m)}<div class="read">${markdown(m.content.reading_markdown)}</div>${m.dag_branch === SAFETY && !m.provenance.reviewed_by ? '' : `<div class="read sources"><h3>Sources</h3>${sourceList(m)}</div>`}`;
+const lesson = m => `${isCar(m) ? CAR_DANGER : ''}${m.dag_branch === 'ee.theory.ac' ? GRID_DANGER : ''}${isTheory(m) ? PAPER_ONLY : ''}${reviewNotice(m)}<div class="read">${markdown(m.content.reading_markdown)}</div>${m.dag_branch === SAFETY && !m.provenance.reviewed_by ? '' : `<div class="read sources"><h3>Sources</h3>${sourceList(m)}</div>`}`;
 
 /* ================= overlay ================= */
 let open = null, back = null;           // open: {id, reader, draft, confidence, result, started, order}

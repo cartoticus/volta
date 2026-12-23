@@ -70,7 +70,7 @@ test('a slipped review returns to the gate, then to the queue a day later', asyn
   const due = Date.parse((await saved(page)).cards[m.id].due) - await page.evaluate(() => Date.now()); assert.ok(due > 0.9 * DAY && due < 1.1 * DAY); await page.context().close();
 });
 test('set questions: right and wrong picks are both shown, in the review result and in the attempts table', async () => {
-  const drills = mods.flatMap(m => m.drills.filter(d => d.validation_payload.correct_set).map(d => [m, d])); assert.equal(drills.length, 10);
+  const drills = mods.flatMap(m => m.drills.filter(d => d.validation_payload.correct_set).map(d => [m, d])); assert.equal(drills.length, 20);
   for (const [m, d] of drills) {
     const { correct_set: good, distractors: bad } = d.validation_payload, n = good.length;
     for (const [picks, want] of [[[...good.slice(1), bad[0]], `${n - 1} of ${n} right, and 1 wrong pick.`], [[...good, ...bad], `${n} of ${n} right, and ${bad.length} wrong picks.`], [good, `${n} of ${n} right.`]]) {
@@ -87,7 +87,7 @@ test('set questions: right and wrong picks are both shown, in the review result 
 test('progress saved by 0.5.0 loads unchanged, old attempts read as before, and the open gate carries on', async () => {
   const old = JSON.parse(readFileSync(join(ROOT, 'verification/state-0.5.0.json'))), now = Date.parse(old.saved_at);
   assert.equal(new Set(Object.values(old.state.fsm).map(f => f.state)).size, 5, 'the save covers five different phases');
-  const page = await openPage({ state: old.state, now });
+  const page = await openPage({ state: old.state, now, theory: false });
   assert.deepEqual(await saved(page), old.state);
   await page.click('[data-view=progress]'); const set = old.state.log.findIndex(e => /\.set$/.test(e.site) && e.raw_accuracy < 1), shown = old.state.log.filter(e => e.computed_q !== undefined).slice(-15).reverse();
   assert.equal(await page.locator('.log tbody tr').nth(shown.indexOf(old.state.log[set])).locator('td').nth(1).textContent(), '2 of 3');
@@ -322,6 +322,7 @@ for (const width of [300, 320, 360, 390, 1280]) test(`layout holds at ${width}px
   const labs = await page.click('[data-view=bench]').then(() => page.locator('.labs [data-lab]').evaluateAll(b => b.map(x => x.dataset.lab)));
   for (const id of labs) { await openLab(page, id); await page.evaluate(() => document.querySelectorAll('details').forEach(d => { d.open = true; })); if (id !== 'free-build') await page.click('#labHint'); await check('lab ' + id); }
   await page.click('[data-view=bench]'); await page.click('[data-meter]'); await page.waitForSelector('.setting'); await check('meter guide');
+  await page.click('[data-view=modules]'); await page.click('[data-tracks]'); await page.evaluate(() => document.querySelectorAll('details').forEach(d => { d.open = true; })); await check('choose your path');
   await page.click('[data-view=modules]'); await page.click('#toRules');
   for (const f of ['electrical', 'mechanical']) { await page.click(`[data-field=${f}]`); await check('rules ' + f); }
   await page.click('[data-view=modules]'); await page.click('#toKit'); await page.waitForSelector('.kit');
@@ -362,13 +363,13 @@ test('every lesson says it was reviewed by AI only and links to its sources, lou
 });
 test('field switch, automotive: shared basics stay, bench-only topics go, and nothing about credit changes', async () => {
   const color = 'volta.ee.color-code', page = await openPage({ state: phases({ [color]: 'PHASE_4_SPACED_QUEUE' }, T0 - HOUR) });
-  const before = (await saved(page)).fsm;
+  const before = (await saved(page)).fsm, automotive = mods.length - 1 - mods.filter(m => m.id.startsWith('volta.theory.')).length;      // no color code, and no theory
   await page.click('[data-focus=automotive]');
   assert.equal(await page.locator(`.trace [data-status="${color}"]`).count(), 0);
-  assert.equal(await page.locator('.trace li').count(), mods.length - 1);
+  assert.equal(await page.locator('.trace li').count(), automotive);
   assert.match(await page.locator('.today').textContent(), /Resistor Color Code/, 'a review that is due still shows');
   assert.match(await page.locator('.meters').textContent(), /of 15/);
-  await page.click('[data-view=modules]'); assert.equal(await page.locator('[data-read]').count(), mods.length - 1);
+  await page.click('[data-view=modules]'); assert.equal(await page.locator('[data-read]').count(), automotive);
   await page.click('[data-view=bench]'); assert.deepEqual([await page.locator('#tOhm').count(), await page.locator('#tFault').count(), await page.locator('#tBands').count()], [1, 1, 0]);
   await page.click('[data-view=glossary]'); await page.waitForSelector('.gl');
   const has = async (q, name) => { await page.fill('#gQ', q); return (await page.locator('.gl h3').allTextContents()).some(x => x.startsWith(name)); };

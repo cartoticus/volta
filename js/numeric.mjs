@@ -10,6 +10,11 @@ const FAMILY = {
   W: /^(?:w|watts?)$/i,
   'Ω': /^(?:Ω|Ω|ohms?|r)$/i,
   h: /^(?:h|hrs?|hours?)$/i,
+  s: /^(?:s|secs?|seconds?)$/i,
+  VA: /^(?:va|volt[- ]?amps?)$/i,
+  VAR: /^(?:vars?|volt[- ]?amps?[- ]reactive)$/i,
+  '°': /^(?:°|deg|degrees?)$/i,
+  1: /^(?:1|x|×|times|v\/v)$/i,              // a plain number: a gain or a power factor
   '%': /^(?:%|percent)$/i,
 };
 const WORDS = [[/^milli\s*/i, 'm'], [/^kilo\s*/i, 'k'], [/^mega\s*/i, 'M'], [/^meg\s*(?=o|Ω|Ω|$)/i, 'M'], [/^micro\s*/i, 'u']];
@@ -31,7 +36,7 @@ export function parseUnit(text) {
   const p = t[0], rest = t.slice(1).trim();
   if (p in PREFIX) {
     for (const [family, re] of Object.entries(FAMILY)) {
-      if (family === '%' || family === 'h' || !re.test(rest)) continue;
+      if (['%', 'h', '°', '1'].includes(family) || !re.test(rest)) continue;
       // Phone keyboards capitalise. "MA" is milliamps in this course; "M" is mega only for ohms.
       const sym = p === 'M' && family !== 'Ω' ? 'm' : p;
       return { scale: PREFIX[sym], family };
@@ -48,7 +53,7 @@ export function parseUnit(text) {
  * unit (volts for amps) is a real wrong answer and is passed through as typed.
  */
 export function tidyNumber(input, unit) {
-  const raw = String(input ?? '').trim();
+  const raw = String(input ?? '').trim().replace(/^[-−–]\s*/, '-');      // a typographic minus is a minus
   const m = raw.replace(/^[±+]\s*/, '').match(/^(-?(?:\d{1,3}(?:,\d{3})+|\d+)?(?:\.\d+)?)\s*(.*)$/);
   if (!m || !/\d/.test(m[1])) return { ok: false, text: raw };
   const value = Number(m[1].replace(/,/g, ''));
@@ -56,6 +61,7 @@ export function tidyNumber(input, unit) {
   if (!tail) return { ok: true, text: canonical(value) };
   const got = parseUnit(tail), want = parseUnit(unit);
   if (!got) return { ok: false, text: raw };
+  if (unit === '1' && got.family === '%') return { ok: true, text: canonical(value / 100) };      // 60% is 0.6
   if (!want || got.family !== want.family) return { ok: true, text: raw };
   return { ok: true, text: canonical(value * got.scale / want.scale) };
 }

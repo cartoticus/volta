@@ -183,7 +183,7 @@ export function prepare(spec, draft) {
         const raw = String(draft?.[i] ?? '').trim(), unit = vp.slot_units?.[i];
         if (!raw) return { error: 'Fill in every blank.' };
         const t = unit ? tidyNumber(raw, unit) : { ok: true, text: raw };
-        if (!t.ok) return { error: `"${raw}" does not read as a number. Try a plain number in ${unit}.` };
+        if (!t.ok) return { error: `"${raw}" does not read as a number. Try a plain number${unit === '1' ? '' : ` in ${unit}`}.` };
         response.push(t.text);
       }
       return { submission: { response, accept: vp.accept, normalisation: norm } };
@@ -267,7 +267,7 @@ export function explainMisses(id, missed) {
   const vp = byId(id).gate.validation_payload;
   return missed.flatMap(x => {
     if (x.order) return vp.correct ? [{ order: vp.correct.map(text => ({ text, at: x.order.indexOf(text) + 1 })) }] : [];
-    if (x.slot !== undefined) { const u = vp.slot_units?.[x.slot]; return vp.accept?.[x.slot] ? [{ q: vp.slot_labels[x.slot], chose: x.chose, right: vp.accept[x.slot][0] + (u ? ` ${u}` : '') }] : []; }
+    if (x.slot !== undefined) { const u = vp.slot_units?.[x.slot]; return vp.accept?.[x.slot] ? [{ q: vp.slot_labels[x.slot], chose: x.chose, right: vp.accept[x.slot][0] + (u && u !== '1' ? ` ${u}` : '') }] : []; }
     if (x.extra !== undefined) return [{ q: x.item, chose: x.extra ? 'Selected' : 'Left out', right: x.extra ? 'Leave it out' : 'Select it' }];
     const b = Object.keys(vp.buckets || {}).find(k => vp.buckets[k].includes(x.item));
     return b ? [{ q: x.item, chose: x.chose, right: b }] : [];

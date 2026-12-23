@@ -1,0 +1,257 @@
+{
+  "id": "volta.theory.transients",
+  "version": "1.0.0",
+  "domain": "VOLTA College Theory",
+  "dag_branch": "ee.theory.dynamics",
+  "profile": "SKILL",
+  "prerequisites": [
+    "volta.theory.cap-inductor",
+    "volta.theory.thevenin-norton"
+  ],
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "agent",
+    "generator_id": "claude-volta-theory/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "kuphaldt-dc",
+      "doe-es2"
+    ]
+  },
+  "content": {
+    "title": "RC and RL Transients",
+    "prequestion": {
+      "prompt": "Before reading: a capacitor charges through a resistor. When one \"time constant\" has passed, how far along is it?",
+      "options": [
+        "About halfway",
+        "About two thirds of the way",
+        "All the way",
+        "Not sure"
+      ],
+      "answer": 1,
+      "why": "After one time constant it has covered about 63% of the gap between where it started and where it will end. Each further time constant covers 63% of the gap that is left.",
+      "why_not": [
+        "Close, but it is further along than that. Only about 37% of the gap is left after one time constant.",
+        null,
+        "It slows down as it fills, so it is still climbing. It takes about five time constants to be practically finished.",
+        null
+      ]
+    },
+    "reading_markdown": "## The shape of settling\n\nYou can already say what a capacitor or inductor does just after a change and long after it. This lesson fills in the middle.\n\nA capacitor charging through a resistor slows itself down. As it fills, less voltage is left across the resistor, so less current flows and it fills more slowly. When the **rate of change is proportional to the gap that is left**, calculus gives a single shape: the gap shrinks as **e^(−t/τ)**, where e is about 2.718.\n\n## The time constant\n\nτ (tau) sets the pace, in seconds:\n\n- with a capacitor, **τ = R × C**\n- with an inductor, **τ = L ÷ R**\n\nMore resistance slows a capacitor and speeds up an inductor. Handy units: kΩ × µF gives **ms**.\n\nAfter one τ, e^(−1) = **0.368** of the gap is left, so about 63% has been covered. Every further τ covers 63% of what is still left. After two, **0.135**. After three, **0.050**. After five, less than 1% is left, and engineers call it finished.\n\n![fig:settle]\n\n## One formula for all of them\n\n**value = final + (start − final) × e^(−t/τ)**\n\nIt works for any voltage or current in a circuit with one capacitor or one inductor, after a sudden change to a steady supply. You need three numbers: the **start**, just after the change; the **final** value, long after; and **τ**.\n\n## When there is more than one resistor\n\nWhich R goes in τ? The one that the capacitor or inductor **sees**: the Thévenin resistance. Take the capacitor out, find **Vth** and **Rth** at its terminals, and put it back. Vth is the final voltage, and Rth is the R in τ.\n\n## Worked example\n\nA 12 V supply feeds R1 = 3 kΩ in series with R2 = 6 kΩ. An empty 100 µF capacitor sits across R2. The supply is switched on at t = 0. What is the capacitor's voltage at 0.4 s?\n\nTomás takes the capacitor out.\n\n- Vth = 12 × 6 ÷ (3 + 6) = **8 V**\n- Rth = 3 × 6 ÷ (3 + 6) = **2 kΩ**\n- τ = 2 kΩ × 100 µF = 200 ms = **0.2 s**\n\n0.4 s is two time constants. The start is 0 V and the final value is 8 V:\n\n8 + (0 − 8) × 0.135 = **6.92 V**\n\n**Is it sensible?** It lies between the start and the final value, and is most of the way there. Good.\n\n**The inductor version:** 10 V feeds 5 Ω in series with a 0.1 H coil. The final current is 10 ÷ 5 = 2 A, and τ = 0.1 ÷ 5 = 0.02 s. At 0.02 s the current is 2 + (0 − 2) × 0.368 = **1.264 A**.\n\n## The slips to avoid\n\n- Using R1 alone in τ, because it is \"the resistor in the way\". The capacitor sees both.\n- Forgetting a start that is not zero. The formula covers the **gap**, not the whole supply voltage."
+  },
+  "gate": {
+    "type": "CLOZE",
+    "scoring_class": "B",
+    "expected_duration_s": 900,
+    "pass_threshold": {
+      "min_correct": 5,
+      "item_count": 5
+    },
+    "workspace": "diagram",
+    "diagram": "gate-transient",
+    "prompt": "Two separate circuits. Each switch closes at t = 0. In circuit 1 the capacitor holds 5 V at the moment the switch closes, with the polarity shown. In circuit 2 the inductor carries no current at that moment. Use e^(−1) = 0.368, e^(−2) = 0.135 and e^(−3) = 0.050 where you need them.",
+    "validation_payload": {
+      "accuracy_metric": "correct_slot_ratio",
+      "accept": [
+        [
+          "15"
+        ],
+        [
+          "60"
+        ],
+        [
+          "13.65",
+          "13.6",
+          "13.7",
+          "13.647",
+          "13.646",
+          "13.6466",
+          "13.6467"
+        ],
+        [
+          "50"
+        ],
+        [
+          "1.896",
+          "1.9",
+          "1.89",
+          "1.8964",
+          "1.8963",
+          "1.89636"
+        ]
+      ],
+      "slot_labels": [
+        "Circuit 1: final capacitor voltage, in V",
+        "Circuit 1: time constant, in ms",
+        "Circuit 1: capacitor voltage at 120 ms, in V",
+        "Circuit 2: time constant, in ms",
+        "Circuit 2: current at 50 ms, in A"
+      ],
+      "slot_units": [
+        "V",
+        "ms",
+        "V",
+        "ms",
+        "A"
+      ],
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+    "revisit": "Finding the start, the final value and the time constant that the storing part sees, before using the formula",
+    "hints": [
+      "In circuit 1, take the capacitor out and find the Thévenin equivalent at its terminals first.",
+      "Write the start and the final value side by side. The formula works on the gap between them."
+    ]
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "GENERATIVE",
+    "prompt": "Choose a supply of 24 V or less, one resistor and one capacitor. Work out the time constant, then calculate the voltage at 1, 2, 3 and 5 time constants and draw the curve by hand. On the same axes, draw what happens with twice the resistance.",
+    "calibration_question": "Where does your second curve cross 63%, and why there?",
+    "accessible_equivalent": "Make a table of the values at each time constant for both resistors, and describe the difference in words."
+  },
+  "drills": [
+    {
+      "id": "volta.theory.transients.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 90,
+      "pass_threshold": {
+        "min_correct": 3,
+        "item_count": 3
+      },
+      "prompt": "Work these out.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "10"
+          ],
+          [
+            "5"
+          ],
+          [
+            "63"
+          ]
+        ],
+        "slot_labels": [
+          "1 kΩ with 10 µF. Time constant, in ms",
+          "0.5 H with 100 Ω. Time constant, in ms",
+          "Part of the gap covered after one time constant, in whole percent"
+        ],
+        "slot_units": [
+          "ms",
+          "ms",
+          "%"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+      "explanation": "R × C = 1 kΩ × 10 µF = 10 ms. L ÷ R = 0.5 ÷ 100 = 0.005 s = 5 ms. After one time constant 0.368 of the gap is left, so 63% is covered."
+    },
+    {
+      "id": "volta.theory.transients.d7.set",
+      "type": "CONSTRUCT_SET",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "ratio": 1
+      },
+      "prompt": "A 2 µF capacitor charged to 10 V is discharged through 5 kΩ, starting at t = 0. Select the three true statements.",
+      "validation_payload": {
+        "accuracy_metric": "set_f1",
+        "correct_set": [
+          "The time constant is 10 ms",
+          "At 10 ms about 3.7 V is left",
+          "At 50 ms it is practically empty"
+        ],
+        "distractors": [
+          "At 10 ms about 6.3 V is left",
+          "At 20 ms it is completely empty",
+          "The time constant is 2.5 ms",
+          "Doubling the resistance would halve the time constant",
+          "The current starts at zero and grows"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A labelled checkbox list; scored the same way.",
+      "explanation": "τ = 5 kΩ × 2 µF = 10 ms. The final value is 0, so after one τ 10 × 0.368 = 3.7 V is left, and after five τ less than 1%. The current is largest at the start."
+    },
+    {
+      "id": "volta.theory.transients.d30.recall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 7
+      },
+      "prompt": "Without notes: explain what a time constant is, how to find it with a capacitor and with an inductor, and how to find a value at any moment.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "63",
+          "capacitor",
+          "inductor",
+          "final",
+          "start",
+          "resistance",
+          "five"
+        ],
+        "keyword_synonyms": {
+          "63": [
+            "0.368",
+            "37",
+            "two thirds",
+            "63%"
+          ],
+          "capacitor": [
+            "r × c",
+            "rc",
+            "r times c"
+          ],
+          "inductor": [
+            "l ÷ r",
+            "l/r",
+            "coil",
+            "l over r"
+          ],
+          "final": [
+            "end",
+            "ends",
+            "long after"
+          ],
+          "start": [
+            "starts",
+            "starting",
+            "initial"
+          ],
+          "resistance": [
+            "thévenin",
+            "thevenin",
+            "rth",
+            "resistor"
+          ],
+          "five": [
+            "5",
+            "1%"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A spoken answer turned into text by the device; scored the same way.",
+      "explanation": "In one time constant, 63 percent of the gap between start and final value is covered. It is R times C with a capacitor and L divided by R with an inductor, using the Thévenin resistance. The value is final plus (start minus final) times e^(−t/τ). After five it is practically finished."
+    }
+  ]
+}

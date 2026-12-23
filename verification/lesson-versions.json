@@ -62,5 +62,45 @@
   "volta.auto.car-fault": {
     "version": "1.0.0",
     "print": "3eb41b2cc01f2dc6"
+  },
+  "volta.theory.kirchhoff": {
+    "version": "1.0.0",
+    "print": "c4444e05c7c4267b"
+  },
+  "volta.theory.node-voltage": {
+    "version": "1.0.0",
+    "print": "043c0e9371a440e6"
+  },
+  "volta.theory.mesh-current": {
+    "version": "1.0.0",
+    "print": "f9e6998863fe1577"
+  },
+  "volta.theory.thevenin-norton": {
+    "version": "1.0.0",
+    "print": "e2c022a8a5e470a9"
+  },
+  "volta.theory.superposition": {
+    "version": "1.0.0",
+    "print": "a85dc131842d7911"
+  },
+  "volta.theory.op-amps": {
+    "version": "1.0.0",
+    "print": "ac316e217d646238"
+  },
+  "volta.theory.cap-inductor": {
+    "version": "1.0.0",
+    "print": "46b24f9578438269"
+  },
+  "volta.theory.transients": {
+    "version": "1.0.0",
+    "print": "cf48f22ddf58a7ee"
+  },
+  "volta.theory.phasors": {
+    "version": "1.0.0",
+    "print": "4f445caf0b387438"
+  },
+  "volta.theory.ac-power": {
+    "version": "1.0.0",
+    "print": "9a8723fb4a4d48dd"
   }
 }
