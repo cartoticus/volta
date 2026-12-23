@@ -6,8 +6,8 @@ import { formatOhms } from './circuit.mjs';
 import { tidyNumber } from './numeric.mjs';
 import { bumpStreak } from './arc.mjs';
 import { REAL_CARE, context, stationOf } from './labs.mjs';
-import { dialIcon } from './meter-view.mjs';
-import { NAME, advance, findWire, glow, hot, partOf, replacePart, stress, terminalName, terminals } from './board.mjs';
+import { mountDial } from './meter-view.mjs';
+import { NAME, advance, findWire, glow, hot, jackFor, partOf, replacePart, stress, terminalName, terminals } from './board.mjs';
 
 /* ---- which labs have been done; practice only, never credit ---- */
 const KEY = 'volta.labs.v1';
@@ -22,7 +22,6 @@ const DIAL = { volts: 'Volts', amps: 'mA', ohms: 'Ohms' };              // the s
 const FULL = { off: ['Off', 'off'], volts: ['DC volts', 'dcv', 'V', 2], mv: ['DC mV', 'mv', 'mV', 1], ohms: ['Ohms', 'ohms', 'Ω', 1], cont: ['Continuity', 'cont', 'Ω', 1], diode: ['Diode', 'diode', 'V', 2],
   cap: ['Capacitance', 'cap', 'µF', 1], temp: ['Temperature', 'temp', '°C', 0], ua: ['Microamps', 'ua', 'µA', 1], amps: ['Milliamps', 'ma', 'mA', 2], a10: ['Amps', 'a10', 'A', 2],
   acv: ['AC volts', 'acv', 'V AC', 1], hz: ['Frequency', 'hz', 'Hz', 1], ncv: ['Non-contact', 'ncv'], clamp: ['Clamp', 'clamp', 'A AC', 2] };
-const JACKS = [['V', 'VΩ'], ['mA', 'mA µA'], ['10A', '10 A']];
 const TOOLS = { ncv: ['Tester tip', ''], clamp: ['Clamp', 'Second wire'] };      // what the probe buttons are called on these settings
 
 export function labCards(labs) {
@@ -31,7 +30,7 @@ export function labCards(labs) {
     <button class="btn${done[l.id] ? ' quiet' : ''}" data-lab="${esc(l.id)}">${l.steps.length ? (done[l.id] ? 'Practice again' : 'Start lab') : 'Open board'}<span class="sr">: ${esc(l.title)}</span></button></article>`).join('');
 }
 
-/** opts: {lessonTitle, sources (html), next (lab), start (a station to open at), onBack, onLesson, onGuide, onNext(id)} */
+/** opts: {lessonTitle, sources (html), meter (data/meter.json, for guide labs), next (lab), start (a station to open at), onBack, onLesson, onGuide, onNext(id)} */
 export function mountLab(root, lab, opts) {
   const measured = new Set(), modes = lab.modes || ['volts', 'amps', 'ohms'], full = !!lab.guide, free = !lab.steps.length, done = new Set();
   let board, at, station = 0, tool, from = null, step = 0, misses = 0, undo = null, ctx, spoken = '', speakTimer;
@@ -55,18 +54,18 @@ export function mountLab(root, lab, opts) {
     <div class="lab-grid">
       <section id="labStep" class="lab-step" aria-label="Current step"${free ? ' hidden' : ''}></section>
       <section class="bench" aria-label="Lab board">
-        <div class="lcd" id="labLcd"></div>
+        ${full ? '' : '<div class="lcd" id="labLcd"></div>'}
         <svg class="bench-svg" id="labSvg" role="group" aria-label="Parts and terminals"></svg>
         <p class="small lab-say" id="labSay" role="status"></p>
         <div class="seg lab-tools" role="group" aria-label="What a tap does">${lab.wiring === false ? '' : '<button type="button" data-tool="wire">Wire</button>'}<button type="button" data-tool="red">Red probe</button><button type="button" data-tool="black">Black probe</button></div>
-        ${full ? `<p class="small lab-dial-h">Dial</p><div class="dial" role="group" aria-label="Meter dial">${modes.map(m => `<button type="button" data-mode="${m}">${dialIcon(FULL[m][1])}<span>${FULL[m][0]}</span></button>`).join('')}</div>` : ''}
-        ${lab.jacks ? `<p class="small lab-dial-h">Red lead is in</p><div class="seg" role="group" aria-label="Red lead jack">${JACKS.map(([j, name]) => `<button type="button" data-jack="${j}">${name}</button>`).join('')}</div>` : ''}
-        <div class="bench-ctl">
+        <div class="bench-ctl${full ? ' pair' : ''}">
           ${full ? '' : `<div class="seg" role="group" aria-label="Meter dial">${modes.map(m => `<button type="button" data-mode="${m}">${DIAL[m]}</button>`).join('')}</div>`}
           <button type="button" class="btn quiet" id="labSwitch"></button>
           <button type="button" class="btn quiet" id="labClear">Clear probes</button>
         </div>
         <div class="row" id="labFix"></div>
+        ${full ? `<p class="lab-why" id="labWhy"></p><div class="meter-box" id="labLcd" role="group" aria-label="Meter"></div>
+        <p class="small muted lab-turn">Tap the left or right side of the dial to turn it that way. Tap a symbol to see what it is for.${lab.jacks ? ' Tap a jack to move the red lead.' : ''}</p>` : ''}
         <details class="lab-more"><summary>Parts</summary><ul id="labParts"></ul></details>
         <details class="lab-more"${lab.wiring === false ? ' hidden' : ''}><summary>Wires (<span id="labCount"></span>)</summary><ul id="labWires"></ul></details>
       </section>
@@ -120,7 +119,6 @@ export function mountLab(root, lab, opts) {
     $$('[data-w]', root).forEach(g => { g.onclick = () => { if (tool === 'wire') cut(+g.dataset.w); }; });
     if (focus) $(`[data-t="${focus}"]`, root)?.focus({ preventScroll: true });
     $$('[data-tool]', root).forEach(b => { b.setAttribute('aria-pressed', String(b.dataset.tool === tool)); b.textContent = toolName(b.dataset.tool); b.hidden = !b.textContent; });
-    $$('[data-jack]', root).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.jack === m.jack)));
     $$('[data-mode]', root).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === m.mode)));
     $('#labSwitch', root).textContent = board.closed ? 'Open switch' : 'Close switch';
 
@@ -141,11 +139,17 @@ export function mountLab(root, lab, opts) {
     const big = { none: '- - -', off: '\u00a0', jack: 'LEAD', live: m.mode === 'cap' ? 'CHARGED' : 'POWER ON', open: 'OL', beside: 'OL', blown: 'FUSE' }[r.kind] ?? (m.mode === 'ncv' ? (r.value ? 'VOLTAGE ~' : 'quiet') : `${r.value.toFixed(digits)} ${unit}${r.beep ? ' BEEP' : ''}`);
     const why = { none: point ? `Choose ${toolName('red')} and tap a terminal` : 'Place both probes', off: 'The meter is off', jack: 'The red lead is in the wrong jack for this setting', live: m.mode === 'cap' ? 'The capacitor is still charged. Drain it first.' : `There is voltage here. Make it dead before using ${full ? 'this setting' : 'ohms'}.`,
       beside: 'Something else is wired across it. Take that away first.', blown: 'The meter fuse has blown' }[r.kind] ?? (point ? `${name}: ${m.mode === 'clamp' ? 'around the wire at' : 'held at'} ${terminalName(board, m.red)}${m.mode === 'clamp' && m.black ? ` and ${terminalName(board, m.black)}` : ''}` : `${name}: red on ${terminalName(board, m.red)}, black on ${terminalName(board, m.black)}`);
-    const html = `<small>${esc(why)}</small>${esc(big)}`, lcd = $('#labLcd', root);
-    if (lcd.innerHTML !== html) lcd.innerHTML = html;
+    if (dial) {
+      const text = why.startsWith(`${name}: `) ? why : `${name}: ${why}`, line = $('#labWhy', root);
+      if (line.textContent !== text) line.textContent = text;
+      dial.set({ on: FULL[m.mode][1], display: big, jack: m.jack || jackFor(m.mode), leads: !TOOLS[m.mode] });
+    } else {
+      const html = `<small>${esc(why)}</small>${esc(big)}`, lcd = $('#labLcd', root);
+      if (lcd.innerHTML !== html) lcd.innerHTML = html;
+    }
     $$('[data-glow]', root).forEach(g => g.setAttribute('opacity', String(Math.min(0.85, glow(board, view, g.dataset.glow) * 0.6))));
     const lit = board.parts.filter(p => /lamp|led/.test(p.type)).map(p => { const g = glow(board, view, p.id); return `${p.id} is ${g < 0.02 ? 'dark' : g < 0.6 ? 'dim' : 'lit'}.`; }).join(' ');
-    const text = `${r.kind === 'none' ? '' : `Meter: ${big}.`} ${lit}`.trim();
+    const text = `${full ? `Dial on ${name}.` : ''} ${/none|off/.test(r.kind) ? '' : `Meter: ${big}.`} ${lit}`.trim();
     if (text !== spoken) { spoken = text; clearTimeout(speakTimer); speakTimer = setTimeout(() => announce(spoken), 700); }   // once it settles
   }
 
@@ -180,12 +184,14 @@ export function mountLab(root, lab, opts) {
     replacePart(board, id); say(`New ${NAME[partOf(board, id).type]} fitted at ${id}.`); change();
   }
   $$('[data-tool]', root).forEach(b => { b.onclick = () => { tool = b.dataset.tool; from = null; say(tool === 'wire' ? 'Tap two terminals to join them. Tap a wire to remove it.' : TOOLS[board.meter.mode] ? `Tap a terminal for the ${toolName(tool).toLowerCase()}.` : `Tap a terminal to place the ${tool} probe.`); paint(); }; });
-  $$('[data-mode]', root).forEach(b => { b.onclick = () => {
-    const was = TOOLS[board.meter.mode]; board.meter.mode = b.dataset.mode;
-    if (was || TOOLS[b.dataset.mode]) { if (tool !== 'wire') tool = 'red'; if (was !== TOOLS[b.dataset.mode]) board.meter.red = board.meter.black = null; }      // a different tool in the hand
+  function setMode(mode) {
+    const was = TOOLS[board.meter.mode]; board.meter.mode = mode;
+    if (was || TOOLS[mode]) { if (tool !== 'wire') tool = 'red'; if (was !== TOOLS[mode]) board.meter.red = board.meter.black = null; }      // a different tool in the hand
     say(''); change();
-  }; });
-  $$('[data-jack]', root).forEach(b => { b.onclick = () => { board.meter.jack = b.dataset.jack; say(''); change(); }; });
+  }
+  $$('[data-mode]', root).forEach(b => { b.onclick = () => setMode(b.dataset.mode); });
+  const dial = full && mountDial($('#labLcd', root), { ring: modes.map(m => FULL[m][1]), names: Object.fromEntries(modes.map(m => [FULL[m][1], FULL[m][0]])), data: opts.meter, jacks: lab.jacks,
+    onTurn: by => setMode(modes[(modes.indexOf(board.meter.mode) + by + modes.length) % modes.length]), onSet: id => setMode(modes.find(m => FULL[m][1] === id)), onJack: jack => { board.meter.jack = jack; say(''); change(); } });
   $('#labSwitch', root).onclick = () => { board.closed = !board.closed; say(''); change(); };
   $('#labClear', root).onclick = () => { board.meter.red = board.meter.black = null; tool = 'red'; say('Probes off the board.'); change(); };
   $('#labBack', root).onclick = opts.onBack;
