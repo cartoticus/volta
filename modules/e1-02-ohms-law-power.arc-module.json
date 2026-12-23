@@ -27,6 +27,14 @@
         "It doubles",
         "It becomes four times as large",
         "Not sure"
+      ],
+      "answer": 2,
+      "why": "Doubling the voltage also doubles the current. Power is voltage times current, so it doubles twice, which makes four times.",
+      "why_not": [
+        "Power is voltage times current. Raising the voltage raises the current too, so the power cannot stay the same.",
+        "That would be right if only the voltage went up. The current doubles as well.",
+        null,
+        null
       ]
     },
     "reading_markdown": "## One relationship, three forms\n\nPush harder and more flows; resist more and less flows. **Ohm's law** puts numbers on that:\n\n- **V = I × R** to find voltage\n- **I = V ÷ R** to find current\n- **R = V ÷ I** to find resistance\n\nV is in volts, I is current in **amps**, R is in ohms. You only need to remember one form, because the other two are the same statement rearranged.\n\n## The unit trap\n\nThe formula works in amps, not milliamps. Convert before you calculate:\n\n- mA to A: divide by 1000. So 25 mA is 0.025 A.\n- A to mA: multiply by 1000. So 0.15 A is 150 mA.\n- kΩ to Ω: multiply by 1000. So 2.2 kΩ is 2200 Ω.\n\nAn answer that is exactly 1000 times too big or too small is nearly always a missed conversion.\n\n## Power is the rate of heating\n\n**P = V × I**, in **watts (W)**. For a resistor, that power becomes heat, and every resistor has a limit. Common small ones are rated 1/4 W. Exceed the rating and it scorches.\n\nDoubling the voltage across a resistor also doubles the current, so the power goes up **four times**. That is why connecting a part to twice its intended voltage can destroy it, even if it looked comfortably rated.\n\n## A routine that works every time\n\n1. Write down what you know, **with units**.\n2. Convert to volts, amps and ohms.\n3. Choose the form with the unknown on its own.\n4. Calculate, then convert to the unit you were asked for.\n5. Ask whether the size is sensible.\n\n## Worked example\n\nA 9 V battery feeds an 180 Ω resistor. What current flows, and is a 1/4 W resistor enough?\n\nI = V ÷ R = 9 ÷ 180 = 0.05 A, which is **50 mA**.\n\nP = V × I = 9 × 0.05 = **0.45 W**. That is well over 1/4 W, so this resistor would overheat. Choose a 1 W part, or a larger resistance so that less current flows."
@@ -76,7 +84,8 @@
         "strip_diacritics": false
       }
     },
-    "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way."
+    "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+    "revisit": "Choosing the right formula, and converting units before and after you calculate"
   },
   "analog_synthesis": {
     "taxonomy_type": "GENERATIVE",

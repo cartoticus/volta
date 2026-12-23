@@ -9,6 +9,7 @@ import { LABS } from '../js/labs.mjs';
 import { FIGURE_IDS } from '../js/figures.mjs';
 import { dialIcon } from '../js/meter-view.mjs';
 import { labById } from '../js/labs.mjs';
+import { missedIn } from '../js/arc.mjs';
 import { scoreAccuracy, computeQ } from '../arc/engine/arc-core.mjs';
 
 const root = new URL('..', import.meta.url);
@@ -168,4 +169,28 @@ test('each recall explanation would itself score as recalled', () => {
     const s = scoreAccuracy('keyword_density', { response: withSynonyms(o.explanation, vp.keyword_synonyms), required_keywords: vp.required_keywords });
     assert.ok(s.raw_accuracy >= 0.6, `${site}: ${s.correct_count}/${s.item_count}`);
   }
+});
+test('every guess is complete, short, ends in "Not sure", and quotes nothing from its gate', () => {
+  const plain = t => t.toLowerCase().replace(/^before reading: /, '').replace(/[^a-z0-9 ]/g, '').trim(), words = t => t.trim().split(/\s+/).length;
+  for (const { m } of mods) {
+    const { prompt, options, answer, why, why_not } = m.content.prequestion, vp = m.gate.validation_payload;
+    assert.equal(options.at(-1), 'Not sure', m.id); assert.equal(why_not.length, options.length, m.id); assert.ok(answer >= 0 && answer < options.length - 1, m.id);
+    options.forEach((o, i) => assert.equal(why_not[i] === null, i === answer || i === options.length - 1, `${m.id}: ${o}`));
+    for (const t of [why, ...why_not.filter(Boolean)]) assert.ok(words(t) <= 60, `${m.id}: ${t}`);
+    const said = plain([prompt, ...options, why, ...why_not.filter(Boolean)].join(' ')), items = [...Object.values(vp.buckets || {}).flat(), ...(vp.correct || []), ...(vp.slot_labels || [])];
+    assert.equal(typeof m.gate.revisit, 'string', `${m.id}: one line, the same whatever was missed`);
+    for (const it of items) { assert.ok(!said.includes(plain(it)), `${m.id}: ${it}`); assert.ok(!plain(m.gate.revisit).includes(plain(it)), `${m.id}: ${it}`); }
+  }
+});
+test('what is recorded as missed agrees with the engine\'s own count', () => {
+  for (const { m, vp } of specs.filter(s => s.site === 'gate')) for (let n = 0; n <= 4; n++) {
+    let draft, sub, k = 0;
+    if (vp.buckets) { const names = Object.keys(vp.buckets); draft = Object.fromEntries(names.flatMap(b => vp.buckets[b].map(it => [it, k++ < n ? names.find(x => x !== b) : b]))); sub = { assignment: draft, buckets: vp.buckets }; }
+    else if (vp.accept) { draft = vp.accept.map((a, i) => (i < n ? 'nope' : ` ${a[0].toUpperCase()} `)); sub = { response: draft, accept: vp.accept }; }
+    else { draft = n ? vp.correct.slice().reverse() : vp.correct; sub = { response: draft, correct: vp.correct }; }
+    const s = scoreAccuracy(vp.accuracy_metric, sub), missed = missedIn(m.gate, draft, sub);
+    if (vp.correct) assert.equal(missed.length === 0, s.raw_accuracy === 1, m.id); else assert.equal(missed.length, s.item_count - s.correct_count, `${m.id}: ${n} wrong`);
+  }
+  const set = { validation_payload: { accuracy_metric: 'set_f1', correct_set: ['a', 'b'], distractors: ['c'] } };
+  assert.deepEqual(missedIn(set, ['a', 'c'], { selected: ['a', 'c'] }), [{ item: 'c', extra: true }, { item: 'b', extra: false }]);
 });

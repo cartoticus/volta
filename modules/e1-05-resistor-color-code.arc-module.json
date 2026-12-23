@@ -27,6 +27,14 @@
         "10 Ω",
         "100 Ω",
         "Not sure"
+      ],
+      "answer": 1,
+      "why": "Brown is 1 and black is 0. The third band says how many zeros to add, and black means none. The value is 10 Ω.",
+      "why_not": [
+        "Black is the digit 0, but as the third band it only means that no zeros are added. It does not make the value zero.",
+        null,
+        "That adds a zero for the third band. A black third band adds none.",
+        null
       ]
     },
     "reading_markdown": "## Why colors\n\nA small resistor is too tiny for readable print, so its value is painted on as colored bands. The gold or silver band, or the band set slightly apart, goes on the **right**. Then read from the left.\n\n![fig:bands]\n\n## The ten digits\n\n- black **0**, brown **1**, red **2**, orange **3**, yellow **4**\n- green **5**, blue **6**, violet **7**, gray **8**, white **9**\n\nThe middle of the list follows the rainbow, from red to violet. Darkest is at the bottom and lightest is at the top.\n\n## Reading four bands\n\n1. First band: first digit.\n2. Second band: second digit.\n3. Third band: the **multiplier**, which is how many zeros to add.\n4. Fourth band: the **tolerance**, which is how far the real value may be from the marked one. Gold is ±5%, silver is ±10%.\n\n## The black band trap\n\nAs a multiplier, black means **no zeros**. It does not mean \"add a zero\", and it does not make the value zero. So brown, black, black is 1, 0, and no zeros: 10 Ω.\n\nFor values from 1 Ω up to 10 Ω the third band is gold, meaning divide by 10. Red, violet, gold is 2.7 Ω. Below 1 Ω it is silver, meaning divide by 100.\n\n## Five bands\n\nPrecision resistors have five bands: **three** digits, then the multiplier, then the tolerance, often brown for ±1%. Brown, black, black, red, brown is 1, 0, 0, two zeros: 10,000 Ω at ±1%.\n\n## Check against the meter\n\nTolerance tells you what reading to accept. A 1000 Ω resistor at ±5% may measure anywhere from 950 to 1050 Ω and still be good. Bands can also fade or burn, and brown, red and orange are easy to confuse. If a value matters, measure it.\n\n## Worked example\n\nBands: orange, white, brown, gold. Orange is 3, white is 9, brown adds one zero: 390 Ω. Gold is ±5%, and 5% of 390 is 19.5, so a good one measures between about 370 and 410 Ω."
@@ -106,7 +114,8 @@
         "strip_diacritics": false
       }
     },
-    "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way."
+    "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+    "revisit": "Reading the bands in order: digits, then multiplier, then tolerance"
   },
   "analog_synthesis": {
     "taxonomy_type": "REDUCTIVE",

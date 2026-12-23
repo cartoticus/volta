@@ -7,7 +7,7 @@ import { join } from 'node:path';
 import { spawn } from 'node:child_process';
 
 const ROOT = new URL('..', import.meta.url).pathname;
-const U = 'unit', B = 'browser';
+const U = 'unit', B = 'browser', G = 'guess-status';
 const CASES = [
   ['hints forgotten on reopen', 'js/arc.mjs', 'if (a && Date.now() - a.started < ATTEMPT_LIFE) return a;', '', B, 'skill gate'],
   ['confidence not required', 'js/arc.mjs', "return { error: 'Record your confidence first.' }", '{}', B, 'unfinished or unreadable'],
@@ -53,6 +53,34 @@ const CASES = [
   ['net count shown in the attempts table', 'js/app.mjs', '<td>${tally(e)}</td>', '<td>${e.correct_count} of ${e.item_count}</td>', B, 'set questions'],
   ['old attempts shown without their count', 'js/app.mjs', 'r.right_picks ?? r.correct_count', 'r.right_picks', B, 'saved by 0.5.0'],
   ['engine missing offline', 'sw.js', "'./arc/engine/arc-core.mjs', ", '', 'arc', 'offline copy holds'],
+  ['Read skips the guess', 'js/app.mjs', 'if (arc.guessPending(id)) return drawGuess', 'if (false) return drawGuess', G, 'every other route'],
+  ['guess not asked while locked', 'js/arc.mjs', "!['LOCKED', 'PHASE_0_PREQUESTION'].includes(phase(id))", "!['PHASE_0_PREQUESTION'].includes(phase(id))", G, 'one guess per module'],
+  ['people past the guess are asked', 'js/arc.mjs', "|| !['LOCKED', 'PHASE_0_PREQUESTION'].includes(phase(id))) return false;", ') return false;', G, 'past the guess'],
+  ['the latest guess counts, not the first', 'js/arc.mjs', "{ if (!guessOf(id)) record({ module_id: id, site: 'prequestion', answer,", "{ record({ module_id: id, site: 'prequestion', answer: answer + 1,", G, 'one guess per module'],
+  ['explanation skipped after closing', 'js/arc.mjs', 'return !g || (!g.seen && guessExplained(id));', 'return !g;', G, 'one guess per module'],
+  ['guessing starts the module', 'js/arc.mjs', "record({ module_id: id, site: 'prequestion', answer, prompt: question(id).prompt }); }", "record({ module_id: id, site: 'prequestion', answer, prompt: question(id).prompt }); step(id, { type: 'PREREQ_RESOLVED' }); }", G, 'inside the module: basics'],
+  ['guessing feeds the streak', 'js/arc.mjs', 'prompt: question(id).prompt }); }', 'prompt: question(id).prompt }); bumpStreak(); }', G, 'inside the module: basics'],
+  ['wrong guess not explained', 'js/app.mjs', 'whyNot = q.why_not?.[mine]', "whyNot = ''", G, 'inside the module: basics'],
+  ['a module without the new fields shows undefined', 'js/app.mjs', '(g && !arc.guessExplained(id))', 'false', G, 'without the new fields'],
+  ['old answer replayed to a reworded question', 'js/arc.mjs', ': !q.reworded)', ': true)', G, 'saved by 0.5.1'],
+  ['misses shown before a pass', 'js/app.mjs', 'if (!arc.answersOpen(id)) return', 'if (false) return', G, 'leaks nothing.*safety'],
+  ['misses shown on a failed result', 'js/app.mjs', '${r.cleared && r.missed.length ?', '${r.missed.length ?', G, 'leaks nothing.*color-code'],
+  ['misses still shown after a lapse', 'js/arc.mjs', "PASSED.includes(phase(id)) && phase(id) !== 'NEEDS_RECALIBRATION'", 'PASSED.includes(phase(id))', G, 'leaks nothing.*basics'],
+  ['misses never shown', 'js/app.mjs', "const list = missList(id, arc.missesSoFar(id));", "const list = '';", G, 'leaks nothing.*multimeter'],
+  ['a passing miss not shown', 'js/app.mjs', '${r.cleared && r.missed.length ?', '${false ?', G, 'a pass with one miss'],
+  ['ideas depend on what was missed', 'js/app.mjs', "${r.cleared || !r.missed.length ? '' : ideas(m)}", "${r.cleared || !r.missed.length ? '' : ideas(m) + (r.missed[0].item || '')}", G, 'leaks nothing.*components'],
+  ['misses not recorded', 'js/arc.mjs', 'state_after: after.state, missed });', 'state_after: after.state });', G, 'leaks nothing.*basics'],
+  ['no ideas after a failed gate', 'js/app.mjs', "${r.cleared || !r.missed.length ? '' : ideas(m)}", '', G, 'leaks nothing.*basics'],
+  ['a gate line quoted in a guess', 'modules/e1-00-voltage-current-resistance.arc-module.json', '"why": "', '"why": "A fuse melts because too much of this went through it. ', U, 'every guess is complete'],
+  ['misses miscounted', 'js/arc.mjs', 'items.filter(it => draft[it] !== b)', 'items.filter(it => draft[it] === b)', U, 'recorded as missed'],
+  ['status page moves the clock on', 'js/app.mjs', 'function openStatus(id) { open = { id };', 'function openStatus(id) { open = { id }; arc.tick();', G, 'changes nothing'],
+  ['status page starts the gate clock', 'js/app.mjs', 'live = arc.openAttempt(id);', 'live = arc.attempt(id);', G, 'changes nothing'],
+  ['rereading restarts the gate clock', 'js/app.mjs', 'open = { id, reader: true };', 'open = { id, reader: true }; delete arc.state.attempt[id]; arc.save();', G, 'changes nothing'],
+  ['a fixed number of days for mastery', 'js/app.mjs', 'goal = arc.timing(id).mastery_interval_days', 'goal = 60', G, 'own mastery interval'],
+  ['review mistakes saved', 'js/arc.mjs', "latency_ms, interval_days: days,", "missed: [], latency_ms, interval_days: days,", G, 'score-only'],
+  ['no note about older attempts', 'js/app.mjs', "log.some(e => !e.missed)", 'false', G, 'saved by 0.5.1'],
+  ['no way out of a locked module', 'js/app.mjs', 'go: () => openStatus(first) }', 'go: () => {} }', G, 'how to unlock'],
+  ['status page wider than a phone', 'css/app.css', '.steps{list-style:none;', '.steps{min-width:420px;list-style:none;', G, 'hold at 300px'],
   ['prefixes ignored', 'js/numeric.mjs', 'm: 1e-3', 'm: 1', U, 'numbers are tidied'],
 ];
 const run = (dir, suite, name) => new Promise(done => {

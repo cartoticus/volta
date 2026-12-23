@@ -1,80 +1,14 @@
 /* Drives the real page. Time is moved with Playwright's clock, so the 24-hour wait is tested, not skipped. */
-import test, { before, after } from 'node:test';
+import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createServer } from 'node:http';
-import { readFile } from 'node:fs/promises';
 import { readFileSync } from 'node:fs';
-import { extname, join, normalize } from 'node:path';
-import { createRequire } from 'node:module';
-const { chromium } = createRequire(import.meta.url)('playwright');
-
-const ROOT = new URL('..', import.meta.url).pathname;
-const TYPE = { '.html': 'text/html', '.mjs': 'text/javascript', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.webmanifest': 'application/manifest+json' };
-const index = JSON.parse(readFileSync(join(ROOT, 'modules/index.json')));
-const mods = index.modules.map(e => JSON.parse(readFileSync(join(ROOT, 'modules', e.file))));
-const HOUR = 36e5, DAY = 24 * HOUR, T0 = Date.parse('2027-01-04T15:00:00Z');
-let server, browser, base;
-before(async () => {
-  server = createServer(async (q, r) => {                 // served under /volta/, as on GitHub Pages
-    let p = new URL(q.url, 'http://x').pathname.replace(/^\/volta/, '');
-    if (p.endsWith('/')) p += 'index.html';
-    try { const b = await readFile(join(ROOT, normalize(p))); r.writeHead(200, { 'Content-Type': TYPE[extname(p)] || 'text/plain' }); r.end(b); }
-    catch { r.writeHead(404); r.end(); }
-  }).listen(0);
-  base = `http://localhost:${server.address().port}/volta/`;
-  browser = await chromium.launch();
-});
-after(async () => { await browser.close(); server.close(); });
-
-async function openPage({ width = 390, height = 844, sw = 'block', state, otherCache, now = T0 } = {}) {
-  const ctx = await browser.newContext({ viewport: { width, height }, serviceWorkers: sw, hasTouch: width < 700 });
-  await ctx.route(/fonts\.(googleapis|gstatic)/, r => r.abort());
-  const page = await ctx.newPage(); page.setDefaultTimeout(5000);
-  page.errors = []; page.on('pageerror', e => page.errors.push(e.stack));
-  if (sw === 'block') await page.clock.install({ time: now });
-  if (state) await page.addInitScript(s => { if (!localStorage.getItem('volta.state.v1')) localStorage.setItem('volta.state.v1', JSON.stringify(s)); }, state);
-  if (otherCache) { await page.goto(base + 'README.md'); await page.evaluate(n => caches.open(n), otherCache); }   // another app got here first
-  await page.goto(base); await page.waitForSelector('.today');
-  return page;
-}
-const saved = page => page.evaluate(() => JSON.parse(localStorage.getItem('volta.state.v1')));
-const phaseOf = async (page, id) => (await saved(page)).fsm[id]?.state || 'LOCKED';
-const phases = (over, dueAt = T0 + 400 * DAY) => ({
-  fsm: Object.fromEntries(Object.entries(over).map(([id, state]) => [id, { state, gate_attempts: 0, cumulative_attempts: 0, consecutive_failures: 0, repetitions: 1, lapses: 0, has_lapsed: false, previously_mastered: false, consolidation_until: null, interval_days: 5 }])),
-  cards: Object.fromEntries(Object.keys(over).filter(id => /PHASE_4|MASTERED/.test(over[id])).map(id => [id, { stability: 5, difficulty: 5, due: new Date(dueAt).toISOString(), state: 'review', reps: 1, lapses: 0, last_review: new Date(dueAt - 5 * DAY).toISOString() }])),
-});
-
-/** Answers whatever question is on screen, through its real controls. */
-async function answer(page, spec, right) {
-  const vp = spec.validation_payload, root = page.locator('#answer');
-  if (vp.buckets) {
-    const names = Object.keys(vp.buckets);
-    for (const [b, items] of Object.entries(vp.buckets)) for (const it of items)
-      await root.locator('label.item', { has: page.getByText(it, { exact: true }) }).locator('select').selectOption(right ? b : names.find(n => n !== b));
-  } else if (vp.accept) {
-    for (const [i, keys] of vp.accept.entries()) {
-      const el = root.locator(`[data-i="${i}"]`), opts = vp.slot_options?.[i];
-      if (opts) await el.selectOption(right ? keys[0] : opts.find(o => o !== keys[0]));
-      else await el.fill(right ? keys[0] + (vp.slot_units?.[i] ? ' ' + vp.slot_units[i] : '') : '987654');
-    }
-  } else if (vp.correct_set) {
-    for (const it of right ? vp.correct_set : vp.distractors) await root.locator('label.check', { has: page.getByText(it, { exact: true }) }).locator('input').check();
-  } else if (vp.correct) {
-    const want = right ? vp.correct : vp.correct.slice().reverse();
-    for (let i = 0; i < want.length; i++) for (;;) {
-      const now = await root.locator('.order li > span:first-child').allTextContents(), j = now.indexOf(want[i]);
-      if (j <= i) break;
-      await root.locator(`[data-m="${j},-1"]`).click();
-    }
-  } else await root.locator('textarea').fill(right ? vp.required_keywords.join(' and ') + ' all matter here' : 'I cannot remember any of this at all');
-}
-const gate = async (page, m, right, conf = 4) => { await answer(page, m.gate, right); await page.click(`[data-c="${conf}"]`); await page.click('#submit'); await page.waitForSelector('#next'); };
-const openMod = async (page, id) => { await page.click('[data-view=home]'); await page.click(`.trace [data-open="${id}"]`); };
+import { join } from 'node:path';
+import { ROOT, mods, HOUR, DAY, T0, openPage, saved, phaseOf, phases, answer, gate, openStat, openMod, toLesson } from './browser-kit.mjs';
 
 for (const m of mods) test(`full loop: ${m.content.title}`, async () => {
   const page = await openPage({ state: phases(Object.fromEntries(m.prerequisites.map(p => [p, 'PHASE_4_SPACED_QUEUE']))) });
-  await openMod(page, m.id); await page.click('#begin');
-  await page.locator('.choice').first().click();
+  await openMod(page, m.id);
+  await page.locator('.choice').first().click(); await page.click('#toLesson');
   await page.click('#toGate');
   await gate(page, m, false);
   assert.equal(await phaseOf(page, m.id), 'PHASE_2_GATE', 'a wrong answer stays at the gate');
@@ -163,13 +97,13 @@ test('progress saved by 0.5.0 loads unchanged, old attempts read as before, and 
 });
 test('late reviews pause new modules but never reading', async () => {
   const page = await openPage({ state: phases({ [mods[0].id]: 'PHASE_4_SPACED_QUEUE' }, T0 - 3 * DAY) });
-  await openMod(page, mods[1].id); assert.equal(await page.locator('#begin').count(), 0); assert.equal(await page.locator('#reviewFirst').count(), 1);
-  await page.click('#readOnly'); assert.ok(await page.locator('.read h3').count() > 3); await page.context().close();
+  await openStat(page, mods[1].id); assert.match(await page.locator('.next-step').textContent(), /paused/); assert.match(await page.locator('#stGo').textContent(), /^Review /);
+  await toLesson(page, page.locator('#reread')); assert.ok(await page.locator('.read h3').count() > 3); await page.context().close();
 });
 test('locked modules cannot be started but every lesson can be read', async () => {
   const page = await openPage(); await page.click('[data-view=modules]');
-  assert.equal(await page.locator('[data-open]').count(), 1); assert.equal(await page.locator('[data-read]').count(), mods.length);
-  for (let i = 0; i < mods.length; i++) { await page.locator('[data-read]').nth(i).click(); assert.ok(await page.locator('.read p').count() >= 5); await page.keyboard.press('Escape'); }
+  assert.equal(await page.locator('[data-status]').count(), mods.length); assert.equal(await page.locator('[data-read]').count(), mods.length);
+  for (let i = 0; i < mods.length; i++) { await toLesson(page, page.locator('[data-read]').nth(i)); assert.ok(await page.locator('.read p').count() >= 5); await page.keyboard.press('Escape'); }
   assert.deepEqual((await saved(page)).fsm, {}); assert.deepEqual(page.errors, []); await page.context().close();
 });
 test('bench: the fault can be found with taps, and with the keyboard', async () => {
@@ -325,7 +259,7 @@ for (const width of [300, 320, 360, 390, 1280]) test(`layout holds at ${width}px
   await page.click('[data-view=modules]'); await page.click('#toKit'); await page.waitForSelector('.kit');
   for (const k of ['tools', 'materials']) { await page.click(`[data-kind=${k}]`); await page.evaluate(() => document.querySelectorAll('.kit').forEach(d => { d.open = true; })); await check('kit ' + k); }
   await page.click('[data-view=modules]');
-  for (let i = 0; i < mods.length; i++) { await page.locator('[data-read]').nth(i).click(); await check(`lesson ${i}`); await page.click('#closeSheet'); }
+  for (let i = 0; i < mods.length; i++) { await toLesson(page, page.locator('[data-read]').nth(i)); await check(`lesson ${i}`); await page.click('#closeSheet'); }
   assert.deepEqual([...new Set(bad)], []); await page.context().close();
 });
 
@@ -347,7 +281,7 @@ test('every lesson says it was reviewed by AI only and links to its sources, lou
   assert.match(await page.locator('footer').textContent(), /reviewed by AI only/);
   await page.click('[data-view=modules]');
   for (const m of mods) {
-    await page.click(`[data-read="${m.id}"]`);
+    await toLesson(page, page.locator(`[data-read="${m.id}"]`));
     const notice = page.locator('.ai-notice'), safety = m.dag_branch === 'ee.safety';
     assert.match(await notice.textContent(), /AI only/, m.id);
     assert.equal(await notice.evaluate(e => !!(e.compareDocumentPosition(document.querySelector('#sheetBody .read')) & 4)), true, 'before the lesson');
@@ -355,14 +289,14 @@ test('every lesson says it was reviewed by AI only and links to its sources, lou
     assert.deepEqual(await page.locator(`${safety ? '.ai-notice' : '.sources'} a`).evaluateAll(a => a.map(x => x.getAttribute('href'))), reading[m.id].links.map(l => l.url), m.id);
     await page.keyboard.press('Escape');
   }
-  await openMod(page, mods[0].id); await page.click('#begin'); await page.locator('.choice').first().click();
+  await openMod(page, mods[0].id); await page.click('#toLesson');
   assert.equal(await page.locator('.ai-notice').count(), 1, 'also on the lesson inside the module'); await page.context().close();
 });
 test('field switch, automotive: shared basics stay, bench-only topics go, and nothing about credit changes', async () => {
   const color = 'volta.ee.color-code', page = await openPage({ state: phases({ [color]: 'PHASE_4_SPACED_QUEUE' }, T0 - HOUR) });
   const before = (await saved(page)).fsm;
   await page.click('[data-focus=automotive]');
-  assert.equal(await page.locator(`.trace [data-open="${color}"]`).count(), 0);
+  assert.equal(await page.locator(`.trace [data-status="${color}"]`).count(), 0);
   assert.equal(await page.locator('.trace li').count(), mods.length - 1);
   assert.match(await page.locator('.today').textContent(), /Resistor Color Code/, 'a review that is due still shows');
   assert.match(await page.locator('.meters').textContent(), /of 7/);

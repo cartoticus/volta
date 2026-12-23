@@ -27,6 +27,14 @@
         "The wiring and equipment",
         "The power company's meter",
         "Not sure"
+      ],
+      "answer": 1,
+      "why": "Too much current overheats wiring and equipment, and a breaker is there to stop that. It is not there to save you from a shock.",
+      "why_not": [
+        "A home breaker reacts to 15 amps or more. That is about a hundred times the current that can kill, so it cannot be relied on to save a person.",
+        null,
+        "A breaker is there to stop overheating in the wiring and equipment. Guarding the meter is not its job.",
+        null
       ]
     },
     "reading_markdown": "## It is the current that hurts you\n\nA shock happens when your body becomes part of the loop. What does the damage is the current that flows through you, how long it flows, and the path it takes. OSHA's figures for a one-second shock from hand to foot, on household AC, are sobering because they are so small:\n\n- About **1 mA**: a faint tingle.\n- About **5 mA**: a slight shock, unpleasant, and most people can let go.\n- Roughly **6 to 30 mA**: painful, and you may lose control of your muscles and be unable to let go.\n- **50 to 150 mA**: extreme pain, breathing can stop, and death is possible.\n\nA small indicator lamp runs on about 20 mA. An amount of current that barely lights a lamp can stop you letting go of a wire.\n\nVoltage matters because it is what pushes that current through you. Dry skin resists fairly well; **wet or broken skin resists far less**, so the same voltage becomes much more dangerous.\n\n## What the protective devices really do\n\n**Fuses and circuit breakers** protect wiring and equipment from overheating. In a home they react to 15 amps or more, about a hundred times the current that can kill. They are not there to save you from a shock.\n\nA **GFCI** outlet, the kind with test and reset buttons, does protect people. It compares the current going out with the current coming back. If more than about 5 mA has gone missing, perhaps through a person, it cuts the power in as little as 1/40 of a second. It cannot help if you touch both wires at once, because then nothing goes missing.\n\n## The rule for this course\n\nAll hands-on work here uses **batteries and plug-in supplies of 24 V DC or less**. Household wiring is taught as theory only. **Never open the case of anything that plugs into the wall**, including a low-voltage supply: parts inside can hold hundreds of volts after it is unplugged. Sort every job into one of three groups:\n\n- **Go ahead.** A battery or a low-voltage supply, dry hands, sound equipment, and nothing about the job calls for the power to be off.\n- **Make it safe first.** It is still low voltage, but as things stand something could hurt you or the circuit. Fix that first: switch off, disconnect, let stored charge drain, then check.\n- **Leave it to an electrician.** Any work on a building's wiring: outlets, breakers, panels, wires in walls. That stays true with the breaker off, because a mistake there can start a fire or kill the next person.\n\n## Making a circuit safe\n\n1. Take off rings and metal watchbands **before you reach in**. A battery cannot be switched off, and even 12 V can heat a ring red-hot if the ring bridges the terminals.\n2. Switch the supply off **and disconnect it**. A switch can fail or be bumped.\n3. Wait for stored charge to drain. **Capacitors** hold charge after the power is gone.\n4. **Check with a meter** that no voltage is left where you are about to work. If the reading is not falling, leave the circuit alone and ask someone experienced. Never short a capacitor with a tool.\n\nLow voltage does not mean no hazard. A 12 V car battery will not normally shock you, but it can deliver hundreds of amps into a dropped wrench.\n\n## Worked example\n\nRosa is building a 12 V fan controller and wants to move one wire. The supply is on. Twelve volts is unlikely to shock Rosa, but a slipped wire could short the supply and burn a part. This is a \"make it safe first\" job: disconnect, check for zero volts, then move the wire. If Rosa's plan were to replace the wall outlet the supply plugs into, the answer would be an electrician, whatever Rosa's skill with 12 V."
@@ -70,7 +78,8 @@
         "strip_diacritics": false
       }
     },
-    "accessible_equivalent": "A keyboard-operated list that pairs each item with one category; scored the same way."
+    "accessible_equivalent": "A keyboard-operated list that pairs each item with one category; scored the same way.",
+    "revisit": "How to decide which of the three groups a job belongs to"
   },
   "analog_synthesis": {
     "taxonomy_type": "REDUCTIVE",

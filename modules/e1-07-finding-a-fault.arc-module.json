@@ -29,6 +29,14 @@
         "9 V, the whole supply",
         "Half of the supply",
         "Not sure"
+      ],
+      "answer": 1,
+      "why": "With the path broken, no current flows, so the healthy parts have no voltage across them. The whole supply appears across the gap.",
+      "why_not": [
+        "It is true that no current flows. That is why the healthy parts read 0 V, but the whole supply shows up across the break.",
+        null,
+        "Parts share the supply only while current flows. Here no current flows, so nothing is shared.",
+        null
       ]
     },
     "reading_markdown": "## Predict, then measure\n\nSwapping parts until something works is slow, and it can destroy the new part too. Fault-finding means knowing what a healthy circuit *should* read, measuring what it *does* read, and following the difference.\n\nWork out the expected voltages first. Without a prediction, a reading is only a number.\n\n## Three ways a part fails\n\n- **Open**: the path is broken. No current can pass. Ohms reads OL.\n- **Shorted**: the part has become like a plain wire. Ohms reads close to zero.\n- **Wrong value**: it still conducts, but its resistance has drifted or the wrong part was fitted.\n\n## What each one does to a series circuit\n\n![fig:fault]\n\n**An open part takes the whole supply voltage.** That surprises people. No current flows, so the healthy parts have no voltage across them (V = I × R, and I is zero). The entire supply appears across the gap.\n\n**A shorted part has no voltage across it.** Current still flows, more than before, and the remaining parts share the supply between them.\n\n**A part of the wrong value** takes the wrong share: too much if its resistance is too high, too little if it is too low.\n\n## One reading can fit two stories\n\nSuppose a circuit has only two parts, and you find the full supply across the first and nothing across the second. Two different faults fit:\n\n- the first part is open, so no current flows and the second has nothing across it\n- the second part is shorted, so the first is left with everything\n\nVoltage alone cannot separate these. Do not guess. Switch off, make the circuit dead, and measure the **resistance** of each suspect. One of them will be plainly wrong.\n\n## Split the circuit in half\n\nIn a long chain with an **open** somewhere, no current flows, so every point before the break sits at the full supply voltage and every point after it at zero. Put the black probe on the supply's negative terminal and the red one on the **middle** of the chain:\n\n- Full supply voltage: the break is further on, toward the negative end.\n- 0 V: the break is earlier, toward the positive end.\n\nEach test removes half of what is left. This works only for an open. If current is still flowing, measure across each part and compare with your prediction.\n\n## A routine to follow\n\n1. Note the symptom: dead, dim, or too bright.\n2. Predict the healthy readings.\n3. Check the supply first. Many faults are a flat battery.\n4. Power on: measure voltages. For a dead chain, split it in half.\n5. List **every** fault that fits what you have seen.\n6. Power off. Use ohms to separate the ones that remain.\n7. Replace the part, then ask why it failed.\n\n## Worked example\n\nA 9 V battery feeds a switch, a 300 Ω resistor and a relay, all in series. A relay is a switch worked by a coil of wire, and this coil should measure 600 Ω. With power on, the relay does not click. Healthy readings would be 3 V across the resistor and 6 V across the coil.\n\nThe supply reads 9 V. Across the coil: 9 V. Across the resistor: 0 V. Across the closed switch: 0 V.\n\nWhat fits? The coil could be open. Or the resistor could be shorted, but then current would flow and the relay would click. It does not, so an open coil fits best. Power off, and one lead of the coil lifted: it reads OL. The resistor reads 300 Ω. Confirmed: the coil is open.\n\nOne caution. Know what a good part reads before you condemn it. An ordinary filament lamp, for example, measures far lower cold than its resistance when lit."
@@ -107,7 +115,8 @@
         "strip_diacritics": false
       }
     },
-    "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way."
+    "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+    "revisit": "Predicting healthy readings, then using voltage and resistance to find the fault"
   },
   "analog_synthesis": {
     "taxonomy_type": "SEQUENTIAL",

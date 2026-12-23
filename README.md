@@ -4,7 +4,7 @@ A free course in electrical basics that asks you to prove each step. Live at **h
 
 Eight beginner modules go from "what is voltage?" to finding a fault with a meter. It runs in the browser, works offline after one visit, needs no account and no kit, and keeps your progress on your own device.
 
-- **Learn:** short lessons, each ending in a gate you have to get right.
+- **Learn:** short lessons. Each starts with one guess, explains it, and ends in a gate you have to get right. A status page shows where you stand in each module.
 - **Labs:** one for each lesson. Wire a circuit on screen, measure it, and get told when it is right. Each has optional steps for a 9 V battery and real parts. There is also a free-build board.
 - **How to use a multimeter:** 14 settings, what each is commonly used for, and a lab station for each. The AC settings are on screen only.
 - **Bench:** a simulated multimeter on a faulty circuit, an Ohm's law drill, and a resistor color decoder.
@@ -37,7 +37,7 @@ No build step. Serve the folder with any static server.
 npm run test:arc                           # the arc/ files match the ARC release
 npm run test:unit                          # that check, schema, ARC rules, live scoring, content
 npm run test:browser                       # real page: every module, phone widths, offline (needs Playwright)
-node verification/fault-injection.mjs      # breaks 45 things and expects a test to notice each one
+node verification/fault-injection.mjs      # breaks 73 things and expects a test to notice each one
 ```
 
 To move to a new ARC version, copy the same files from its tag into `arc/`, then run the tests.

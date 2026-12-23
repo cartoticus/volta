@@ -82,10 +82,29 @@ export function begin(id) {
   if (missingPrereqs(id).length || newMaterialPaused()) return fsm(id);
   return step(id, { type: 'PREREQ_RESOLVED' });
 }
-export function answerPrequestion(id, answer) {
-  record({ module_id: id, site: 'prequestion', answer });
-  return step(id, { type: 'PREQUESTION_DONE' });
+
+/* ---- the guess before the reading ----
+   One per module, whichever route asks first, and the first answer stands. It is saved in the
+   log and nowhere else, so it cannot reach a score, the streak or the review schedule. */
+const question = id => byId(id).content.prequestion;
+/** The saved guess, or null. Guesses made before 0.6.0 carry no prompt; they count unless the question has been reworded since. */
+export function guessOf(id) {
+  const q = question(id);
+  return (q && state.log.find(e => e.module_id === id && e.site === 'prequestion' && (e.prompt !== undefined ? e.prompt === q.prompt : !q.reworded))) || null;
 }
+/** A guess is on record, but for an earlier wording of the question. */
+export const guessOutdated = id => !guessOf(id) && state.log.some(e => e.module_id === id && e.site === 'prequestion');
+export const guessExplained = id => { const q = question(id); return !!(q?.why && q.options?.[q.answer] !== undefined); };
+/** Is there a guess to make, or an explanation not yet read, before this lesson may be shown? */
+export function guessPending(id) {
+  if (!question(id)?.options?.length || !['LOCKED', 'PHASE_0_PREQUESTION'].includes(phase(id))) return false;
+  const g = guessOf(id);
+  return !g || (!g.seen && guessExplained(id));
+}
+export function saveGuess(id, answer) { if (!guessOf(id)) record({ module_id: id, site: 'prequestion', answer, prompt: question(id).prompt }); }
+export function guessSeen(id) { const g = guessOf(id); if (g) { g.seen = true; save(); } }
+export const finishGuess = id => step(id, { type: 'PREQUESTION_DONE' });
+
 export function finishReading(id, ms) {
   const words = byId(id).content.reading_markdown.trim().split(/\s+/).length;
   state.read[id] = true;
@@ -116,6 +135,9 @@ export function useHint(id) {
   if (a.hints < hints.length) { a.hints++; save(); }
   return hints.slice(0, a.hints);
 }
+
+/** The attempt that is open now, if any. Unlike attempt(), looking does not start one. */
+export const openAttempt = id => { const a = state.attempt[id]; return a && Date.now() - a.started < ATTEMPT_LIFE ? a : null; };
 
 /* ---- answers ---- */
 /** Checks a draft and shapes it for the engine: {error} or {submission}. */
@@ -160,10 +182,21 @@ function picks({ selected, correct_set }) {
   const right_picks = selected.filter(x => correct_set.includes(x)).length;
   return { right_picks, wrong_picks: selected.length - right_picks };
 }
+/** What an attempt got wrong and what the learner chose. For display only: it is worked out from the answer, after scoring. */
+export function missedIn(spec, draft, { response, selected }) {
+  const vp = spec.validation_payload, norm = x => engine.normalise(x, vp.normalisation);
+  switch (vp.accuracy_metric) {
+    case 'bucket_assignment': return Object.entries(vp.buckets).flatMap(([b, items]) => items.filter(it => draft[it] !== b).map(item => ({ item, chose: draft[item] })));
+    case 'correct_slot_ratio': return vp.accept.flatMap((keys, slot) => (keys.some(k => norm(k) === norm(response[slot])) ? [] : [{ slot, chose: String(draft[slot]) }]));
+    case 'set_f1': return [...selected.filter(x => !vp.correct_set.includes(x)).map(item => ({ item, extra: true })), ...vp.correct_set.filter(x => !selected.includes(x)).map(item => ({ item, extra: false }))];
+    case 'kendall_tau': return vp.correct.every((x, i) => response[i] === x) ? [] : [{ order: [...response] }];
+    default: return [];
+  }
+}
 function score(spec, draft) {
   const p = prepare(spec, draft);
   if (p.error) return p;
-  try { return { scored: { ...engine.scoreAccuracy(spec.validation_payload.accuracy_metric, p.submission), ...picks(p.submission) } }; }
+  try { return { submission: p.submission, scored: { ...engine.scoreAccuracy(spec.validation_payload.accuracy_metric, p.submission), ...picks(p.submission) } }; }
   catch { return { error: 'That answer could not be scored, so nothing was recorded. Please try again.' }; }
 }
 
@@ -177,15 +210,37 @@ export function submitGate(id, draft, confidence) {
     cumulative_attempts: before.cumulative_attempts + 1, hints_used, latency_ms, expected_duration_s: gate.expected_duration_s });
   const after = step(id, { type: 'GATE_SUBMIT', submission: { ...r.scored, hints_used, latency_ms }, gate });
   delete state.attempt[id];
+  const missed = missedIn(gate, draft, r.submission);
   if (before.state === 'NEEDS_RECALIBRATION' && after.state === 'PHASE_4_SPACED_QUEUE')
     state.cards[id].due = new Date(Date.now() + DAY).toISOString();      // back in the queue at day 1
   const passed = engine.isPassed(r.scored, gate.pass_threshold);
   const alert = engine.calibration(confidence, q).alert;
   record({ module_id: id, site: 'gate', ...r.scored, passed, computed_q: q, hints_used, latency_ms,
-    cumulative_attempts: after.cumulative_attempts, predicted_confidence: confidence, calibration_alert: alert, state_after: after.state });
+    cumulative_attempts: after.cumulative_attempts, predicted_confidence: confidence, calibration_alert: alert, state_after: after.state, missed });
   bumpStreak();
-  return { scored: r.scored, passed, q, alert, hints_used, latency_ms, before: before.state, state: after.state,
+  return { scored: r.scored, missed, passed, q, alert, hints_used, latency_ms, before: before.state, state: after.state,
     cleared: ['PHASE_3_SYNTHESIS', 'PHASE_4_SPACED_QUEUE'].includes(after.state) };
+}
+
+/** Missed questions and right answers show only while the gate stands passed. A slip in review reopens it, so it hides them again. */
+export const answersOpen = id => PASSED.includes(phase(id)) && phase(id) !== 'NEEDS_RECALIBRATION';
+export const gateLog = id => state.log.filter(e => e.module_id === id && e.site === 'gate');
+/** Misses made readable: {q, chose, right}, or {order: [{text, at}]} for a sequence. Anything the gate no longer contains is dropped. */
+export function explainMisses(id, missed) {
+  const vp = byId(id).gate.validation_payload;
+  return missed.flatMap(x => {
+    if (x.order) return vp.correct ? [{ order: vp.correct.map(text => ({ text, at: x.order.indexOf(text) + 1 })) }] : [];
+    if (x.slot !== undefined) { const u = vp.slot_units?.[x.slot]; return vp.accept?.[x.slot] ? [{ q: vp.slot_labels[x.slot], chose: x.chose, right: vp.accept[x.slot][0] + (u ? ` ${u}` : '') }] : []; }
+    if (x.extra !== undefined) return [{ q: x.item, chose: x.extra ? 'Selected' : 'Left out', right: x.extra ? 'Leave it out' : 'Select it' }];
+    const b = Object.keys(vp.buckets || {}).find(k => vp.buckets[k].includes(x.item));
+    return b ? [{ q: x.item, chose: x.chose, right: b }] : [];
+  });
+}
+/** Every question missed on the way to a pass, each with the latest wrong answer to it. */
+export function missesSoFar(id) {
+  const seen = new Map();
+  for (const e of gateLog(id)) for (const x of e.missed || []) seen.set(x.order ? 'order' : x.item ?? x.slot, x);
+  return [...seen.values()];
 }
 
 /* ---- reviews ---- */
@@ -222,12 +277,15 @@ export function meters(list = modules) {
     and the rest as successful reviews stretch the interval toward the mastery interval.
     A module that slips in review has no current proof, so it reads 0 until the gate is passed again. */
 export function completion(id) {
-  const m = byId(id), p = phase(id);
+  const p = phase(id);
   if (p === 'MASTERED') return 100;
   if (!['PHASE_3_SYNTHESIS', 'CONSOLIDATION_PENDING', 'PHASE_4_SPACED_QUEUE'].includes(p)) return 0;
-  const goal = m.mastery_interval_days ?? engine.PROFILE_DEFAULTS[m.profile].mastery_interval_days;
+  const goal = timing(id).mastery_interval_days;
   return Math.min(99, 25 + Math.floor(75 * (fsm(id).interval_days || 0) / goal));
 }
+/** A module's own timing: hours to wait, days between reviews that count as mastered, misses in a row before rereading. */
+export const timing = id => ({ ...engine.PROFILE_DEFAULTS[byId(id).profile], ...params(byId(id)) });
+export const reviewLog = id => { const sites = byId(id).drills.map(d => d.id); return state.log.filter(e => e.module_id === id && sites.includes(e.site)); };
 export const topicCompletion = list => (list.length ? Math.floor(list.reduce((s, m) => s + completion(m.id), 0) / list.length) : 0);
 const localDay = d => `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
 export function bumpStreak() {

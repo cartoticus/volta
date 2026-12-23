@@ -27,6 +27,14 @@
         "It goes down",
         "It stays the same",
         "Not sure"
+      ],
+      "answer": 1,
+      "why": "The second resistor gives the current another path. Another path always makes it easier for current to flow, so the total goes down.",
+      "why_not": [
+        "Resistances add up when the parts are in one line, with only one path. Side by side, the current has a choice of paths.",
+        null,
+        "The first resistor has not changed, but the battery now feeds two paths instead of one. More current can flow, so the total resistance is lower.",
+        null
       ]
     },
     "reading_markdown": "## Two ways to connect parts\n\n![fig:series-parallel]\n\nIn **series**, parts are in one line, so there is only one path. In **parallel**, parts sit side by side between the same two points, so the current has a choice of paths.\n\n## Series: same current, shared voltage\n\n- The **current is the same** through every part.\n- Resistances **add**: R total = R1 + R2 + …\n- The supply voltage is **divided** between the parts. The bigger resistance takes the bigger share, and the shares add up to the supply.\n\n## Parallel: same voltage, shared current\n\n- The **voltage is the same** across every branch.\n- Each branch draws its own current, as if the others were not there. The branch currents **add** up to the total.\n- The total resistance is **smaller than the smallest branch**. Adding another path always makes it easier for current to flow, never harder.\n\nFor two resistors in parallel: **R total = (R1 × R2) ÷ (R1 + R2)**.\n\n## Which rule applies?\n\nTrace with a finger from one supply terminal to the other. If you must pass through both parts, they are in series. If both ends of one part connect directly to both ends of the other, they are in parallel.\n\n## Quick checks\n\n- Series total: bigger than the biggest resistor.\n- Parallel total: smaller than the smallest resistor.\n- Series voltages add up to the supply. If yours do not, recheck.\n\n## Worked example\n\n**Series.** A 9 V battery feeds 100 Ω and 350 Ω in one line. Total = 450 Ω. Current = 9 ÷ 450 = 0.02 A, or 20 mA, everywhere. Across the 100 Ω: 0.02 × 100 = 2 V. Across the 350 Ω: 7 V. Check: 2 + 7 = 9.\n\n**Parallel.** The same 9 V feeds 90 Ω and 180 Ω side by side. Total = (90 × 180) ÷ (90 + 180) = 16200 ÷ 270 = 60 Ω, smaller than 90 as it should be. Each has the full 9 V. The 90 Ω branch takes 100 mA and the 180 Ω branch takes 50 mA, so the battery supplies 150 mA."
@@ -76,7 +84,8 @@
         "strip_diacritics": false
       }
     },
-    "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way."
+    "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+    "revisit": "How series and parallel differ: what is the same, what is shared, and how to find the total"
   },
   "analog_synthesis": {
     "taxonomy_type": "SPATIAL",

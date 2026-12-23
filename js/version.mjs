@@ -1,6 +1,7 @@
 /* Keep in step with sw.js and package.json; verification/version.mjs checks all of them. */
-export const VERSION = '0.5.1';
+export const VERSION = '0.6.0';
 export const CHANGES = [
+  { v: '0.6.0', date: 'December 2026', items: ['Every lesson now starts with one quick guess, and you find out why it was right or wrong before you read. It is never scored, and "Not sure" always lets you through.', 'New Status button on each module: your next step, where you are, your reviews, what you got wrong, and your first guess. Any lesson can be reread from there.', 'After a gate you did not pass, VOLTA names the ideas to go back over. The questions you missed and their answers appear once you pass.', 'Missed questions are recorded from this version on. Your progress carries over.'] },
   { v: '0.5.1', date: 'December 2026', items: ['Runs on ARC 4.4.0, the current version of the learning engine. Your progress carries over.', 'Results for "select all that apply" questions now show wrong picks as well as right ones.'] },
   { v: '0.5.0', date: 'December 2026', items: ['New guide, How to use a multimeter: 14 settings, what each is commonly used for, and how to connect it.', 'A lab that uses every battery-level setting, with the right jack for each.', 'An on-screen-only lab for the AC settings, with a voltage warning.'] },
   { v: '0.4.0', date: 'December 2026', items: ['New section, Tools and materials: what 49 common items are for, how to choose them and how to use them safely. It follows the field switch.', 'Each tool or part links to the labs that use it.'] },

@@ -29,6 +29,14 @@
         "It reads zero, because nothing else is connected",
         "A very large current flows through the meter",
         "Not sure"
+      ],
+      "answer": 2,
+      "why": "Set to amps, a meter has almost no resistance. Across a battery it makes a short circuit: a huge current flows, and at best a fuse inside the meter blows. Never connect it that way.",
+      "why_not": [
+        "That needs the volts setting, where the meter has a very high resistance. Set to amps, it has almost none.",
+        "Nothing else needs to be connected. The meter itself joins the two ends of the battery and completes the loop.",
+        null,
+        null
       ]
     },
     "reading_markdown": "## Three quantities, three ways to connect\n\nA multimeter is three instruments in one case. The dial and the red lead decide which one you are holding, and each has to meet the circuit differently.\n\n![fig:meter]\n\n## Voltage: across, power on\n\nVoltage is a difference between two points, so touch one probe to each side of the part. The circuit stays complete and running. Choose **DC volts** (V with a straight line) for batteries and everything in this course. The AC setting (V with a wave) gives a wrong reading on steady DC. On volts, the meter has a very high resistance, millions of ohms, so it barely disturbs the circuit.\n\n## Current: in the path, power on\n\nCurrent is a flow, so it has to pass *through* the meter. Switch off, open the circuit, connect the meter into the gap, then switch on. On amps, the meter has almost **no** resistance.\n\nThat is the danger. Put a meter set to amps **across** a battery and you have built a short circuit. A huge current flows, and at best a fuse inside the meter blows. Always move the red lead back to the volts jack when you finish a current measurement.\n\n## Resistance: across, power off\n\nOn ohms, the meter pushes its own small current through the part and works out the resistance. Any other voltage in the circuit ruins the reading and can damage the meter. So the circuit must be **dead**, and you must have **checked** that it is.\n\nNeighboring parts can also mislead you. If another path runs beside the one you are testing, the meter measures both together and reads low. Lift one leg of the part so that only one path is left. Do that only once the circuit is proven dead.\n\n**Continuity** is a quick resistance test that beeps when the path is nearly zero ohms. Use it for wires, switches and fuses, also with the power off.\n\n## Trust the meter only after testing it\n\nA zero on the display can mean \"no voltage\", \"broken lead\" or \"flat meter battery\". Before you rely on a zero, prove the meter on something you know: a good battery for volts, or the probes touched together for ohms, which should show close to zero.\n\n## Reading the display\n\n- **OL** on ohms means the resistance is too high to read. If your meter has ranges, try the highest one. If it still shows OL, the path is open.\n- A **minus sign** on volts means the red probe is on the more negative point. Usually the probes are swapped; if they are not, the supply is connected backward.\n- On volts and amps, start on the highest range and step down.\n\n## Worked example\n\nDev's 9 V circuit has one 450 Ω resistor and seems weak. By Ohm's law the current should be 9 ÷ 450 = 0.02 A, or 20 mA. Dev wants to see the real figure.\n\nDev switches off, moves the red lead to the mA jack, opens the loop at one wire and connects the meter into the gap. Switched on, it reads 12 mA. So the loop's resistance must be 9 ÷ 0.012 = 750 Ω, far more than 450.\n\nDev switches off, rejoins the wire and moves the red lead **back to the volts jack** before anything else. The spare fuse from the drawer is loose, so it can be tested straight away on continuity: probes together, beep; probes on the fuse, beep. The leads are fine and so is the fuse. The extra 300 Ω is somewhere else in the loop."
@@ -60,7 +68,8 @@
         "strip_diacritics": false
       }
     },
-    "accessible_equivalent": "Keyboard-operated move up and move down buttons, with each new position announced; scored the same way."
+    "accessible_equivalent": "Keyboard-operated move up and move down buttons, with each new position announced; scored the same way.",
+    "revisit": "What you must check before you can believe a reading"
   },
   "analog_synthesis": {
     "taxonomy_type": "SEQUENTIAL",

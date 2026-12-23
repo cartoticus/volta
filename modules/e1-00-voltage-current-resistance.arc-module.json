@@ -19,13 +19,22 @@
   "content": {
     "title": "Voltage, Current and Resistance",
     "prequestion": {
-      "prompt": "Before reading: one bulb is lit by one battery. How does the current in the wire going to the bulb compare with the current in the wire coming back?",
+      "prompt": "Before reading: a battery lights a bulb. What does the bulb take from the electric charge that passes through it?",
       "options": [
-        "Less comes back, because the bulb used some up",
-        "The same amount comes back",
-        "None comes back; it all became light",
+        "Energy",
+        "Some of the charge itself, which it uses up",
+        "Nothing at all",
         "Not sure"
-      ]
+      ],
+      "answer": 0,
+      "why": "Each bit of charge arrives with a lot of energy and leaves with little. The difference became heat and light in the bulb.",
+      "why_not": [
+        null,
+        "The bulb does not swallow any charge. Think of a bicycle chain: it drives the wheel, but no links are lost there.",
+        "The bulb gives off heat and light, and that energy has to come from somewhere. The charge delivers it.",
+        null
+      ],
+      "reworded": "0.6.0"
     },
     "reading_markdown": "## A circuit is a loop\n\nElectricity does useful work only when it has a complete path: out of the source, through the parts, and back to the source. Break the path anywhere and everything in that loop stops.\n\n![fig:loop]\n\nThree quantities describe what is happening in the loop. Nearly every mistake a beginner makes comes from mixing them up.\n\n## Voltage is the push\n\n**Voltage** is the difference in electrical push between two points. It is measured in **volts (V)**. A 9 V battery holds its two terminals 9 volts apart whether or not anything is connected, the way a full water tank has pressure behind a closed tap. Batteries stacked end to end add their voltages: two 1.5 V cells give 3 V.\n\nBecause it is a difference, voltage always belongs to *two* points. \"The voltage at this wire\" only makes sense if you also say compared with what.\n\n## Current is the flow\n\n**Current** is how much electric charge passes a point each second. It is measured in **amperes**, or amps (A). Small circuits usually run on thousandths of an amp, called **milliamps (mA)**: 1000 mA = 1 A.\n\nCurrent needs a closed loop. Open the switch and the current is zero everywhere in that loop at once, not just past the switch.\n\n## Resistance is the opposition\n\n**Resistance** is how strongly a part opposes current. It is measured in **ohms (Ω)**. A long thin wire resists more than a short thick one. Resistance is a property of the part itself, so a resistor sitting in a drawer still has it.\n\n## The bulb does not use up current\n\nHere is the trap. In a single loop, the current is the same at every point. The bulb does not swallow any of it. What the bulb takes is **energy**: each bit of charge arrives with a lot of energy and leaves with little, because it gave the difference to the bulb as heat and light.\n\nThink of a bicycle chain. The same chain passes the pedals and the wheel at the same rate. No links are lost at the wheel, yet the wheel receives all the effort.\n\n## Worked example\n\nA garden light has a battery, a switch and a lamp in one loop. With the switch open, a meter across the battery still reads about 6 V: the push is there, but no current flows. Close the switch and 200 mA flows. Test the wire before the lamp and the wire after it: 200 mA in both.\n\nNow corrosion builds up on one battery contact. That adds resistance to the loop. The battery pushes just as hard, but less current flows, and the lamp goes dim. Voltage at the source, resistance in the way, current as the result."
   },
@@ -68,7 +77,8 @@
         "strip_diacritics": false
       }
     },
-    "accessible_equivalent": "A keyboard-operated list that pairs each item with one category; scored the same way."
+    "accessible_equivalent": "A keyboard-operated list that pairs each item with one category; scored the same way.",
+    "revisit": "Telling voltage, current and resistance apart"
   },
   "analog_synthesis": {
     "taxonomy_type": "SPATIAL",

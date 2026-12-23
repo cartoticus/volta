@@ -23,13 +23,22 @@
   "content": {
     "title": "Components and Symbols",
     "prequestion": {
-      "prompt": "Before reading: a toy stops working after someone puts the battery in backward, but once the battery is turned around it works again. What kind of part most likely saved it?",
+      "prompt": "Before reading: you find a small blue disc soldered into a circuit, and you have the circuit's diagram. Which of these tells you most reliably what kind of part it is?",
       "options": [
-        "A resistor",
-        "A diode",
-        "A capacitor",
+        "Its size",
+        "Its color and shape",
+        "Its symbol on the circuit diagram",
         "Not sure"
-      ]
+      ],
+      "answer": 2,
+      "why": "Each kind of part has its own symbol on the diagram, and the symbol stays the same whatever the part looks like.",
+      "why_not": [
+        "Parts come in many sizes and packages, so size does not settle it.",
+        "Appearance can mislead you. A small blue disc could be one of several things.",
+        null,
+        null
+      ],
+      "reworded": "0.6.0"
     },
     "reading_markdown": "## Know the job, not just the shape\n\nParts come in many sizes and packages, so appearance can mislead you. A small blue disc could be one of several things. What stays constant is the **job** a part does and the **symbol** used for it on a circuit diagram, called a **schematic**.\n\n![fig:symbols]\n\n## Resistor: limits\n\nA **resistor** opposes current by a set amount. Use one to keep current down to a safe level, or use two in a row to divide a voltage into smaller shares. It works the same in both directions.\n\n## Capacitor: stores and smooths\n\nA **capacitor** holds a small charge and can give it back quickly. Placed across a supply, it fills in brief dips. Once it has charged up, steady DC can no longer pass, but a changing signal still gets through. Many large ones are **polarized**: they must go in the right way around and can burst if reversed. Can-shaped ones usually have a stripe on the negative side, but some other types mark the positive side, so look for a + or − sign.\n\n## Diode: one way only\n\nA **diode** lets current through in one direction and blocks it in the other. The band on its body marks the end the current leaves by, called the **cathode**. That makes it useful for guarding against a reversed battery, and for turning AC into one-way pulses. An **LED** is a diode that gives off light, so it also works only one way around. It always needs something to limit its current. Plain resistors, fuses, wires and simple switches do not care which way around they go.\n\n## Transistor: a small signal controls a large one\n\nA **transistor** has three legs. A small current or voltage at one leg controls a much larger current between the other two. It can act as an electronic switch, letting a tiny chip run a motor, or as an amplifier that makes a weak signal stronger.\n\n## Switch: opens and closes the loop\n\nA **switch** makes or breaks the path mechanically. Something physical moves: a finger, a lid, a magnet.\n\n## Fuse: a deliberate weak point\n\nA **fuse** is a thin link that melts when the current is too high, opening the circuit for good. It must be replaced, and always with the same rating. Swapping in a bigger one removes the protection.\n\n## Telling similar jobs apart\n\n- Resistor or fuse? Both sit in the current's path. A resistor limits *all the time*; a fuse does nothing until something goes wrong, then opens.\n- Switch or transistor? Both turn things on and off. A switch is moved physically; a transistor is moved by an electrical signal.\n- Diode or fuse? Both protect. A diode blocks the wrong *direction*; a fuse stops too much *current*.\n\n## Worked example\n\nOpen a battery-powered bike light and follow the current. A **switch** under the rubber button closes the loop. A **transistor**, told what to do by a small chip, flashes the light. A **resistor** sets how bright it can get, and the **LED** makes the light. One look at the schematic tells you all of this before you identify a single physical part."
   },
@@ -78,7 +87,8 @@
         "strip_diacritics": false
       }
     },
-    "accessible_equivalent": "A keyboard-operated list that pairs each item with one category; scored the same way."
+    "accessible_equivalent": "A keyboard-operated list that pairs each item with one category; scored the same way.",
+    "revisit": "Telling apart parts that do similar jobs"
   },
   "analog_synthesis": {
     "taxonomy_type": "COMPARATIVE",

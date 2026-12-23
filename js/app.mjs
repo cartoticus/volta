@@ -23,18 +23,18 @@ function status(id) {
   const p = arc.phase(id);
   if (p === 'LOCKED') {
     const need = arc.missingPrereqs(id);
-    if (!need.length) return { text: 'Ready to start', cta: 'Start', cls: 'active' };
+    if (!need.length) return { text: 'Ready to start', cls: 'active' };
     const waiting = need.map(n => arc.phase(n) === 'CONSOLIDATION_PENDING' ? `${title(n)} (${duration(arc.waitMs(n))} left)` : title(n));
-    return { text: `Opens after ${waiting.join(' and ')}`, cta: '', cls: '', wait: true };
+    return { text: `Opens after ${waiting.join(' and ')}`, cls: '', wait: true };
   }
-  if (p === 'CONSOLIDATION_PENDING') return { text: `Passed. First review in ${duration(arc.waitMs(id))}`, cta: '', cls: 'passed', wait: true };
-  if (p === 'NEEDS_RECALIBRATION') return { text: 'Slipped in review. Pass the gate again', cta: 'Retake gate', cls: 'passed' };
-  if (arc.reviewReady(id)) return { text: 'Review ready', cta: 'Review', cls: `passed${p === 'MASTERED' ? ' mastered' : ''}` };
+  if (p === 'CONSOLIDATION_PENDING') return { text: `Passed. First review in ${duration(arc.waitMs(id))}`, cls: 'passed', wait: true };
+  if (p === 'NEEDS_RECALIBRATION') return { text: 'Slipped in review. Pass the gate again', cls: 'passed' };
+  if (arc.reviewReady(id)) return { text: 'Review ready', cls: `passed${p === 'MASTERED' ? ' mastered' : ''}` };
   if (p === 'PHASE_4_SPACED_QUEUE' || p === 'MASTERED') {
     const d = Math.max(1, Math.ceil((Date.parse(arc.state.cards[id].due) - Date.now()) / 864e5));
-    return { text: `${p === 'MASTERED' ? 'Mastered' : 'Passed'}. Next review in ${plural(d, 'day')}`, cta: '', cls: `passed${p === 'MASTERED' ? ' mastered' : ''}`, wait: true };
+    return { text: `${p === 'MASTERED' ? 'Mastered' : 'Passed'}. Next review in ${plural(d, 'day')}`, cls: `passed${p === 'MASTERED' ? ' mastered' : ''}`, wait: true };
   }
-  return { text: p === 'PHASE_3_SYNTHESIS' ? 'Gate passed. One exercise left' : 'In progress', cta: 'Resume', cls: p === 'PHASE_3_SYNTHESIS' ? 'passed active' : 'active' };
+  return { text: p === 'PHASE_3_SYNTHESIS' ? 'Gate passed. One exercise left' : 'In progress', cls: p === 'PHASE_3_SYNTHESIS' ? 'passed active' : 'active' };
 }
 
 /* ================= views ================= */
@@ -100,25 +100,25 @@ function home() {
   main.innerHTML = `<h1 class="sr">Home</h1>
     ${arc.loadProblem ? `<div class="note bad">${esc(arc.loadProblem)}</div>` : ''}
     <section class="today"><div><h2>${esc(t.h)}</h2><p>${esc(t.p)}</p></div><button class="btn" id="todayGo">${esc(t.cta)}</button></section>
-    <div class="home-grid"><section><h2>Your path</h2><ol class="trace">${shown().map(x => { const s = status(x.id); return `<li class="${s.cls}"><i class="pad" aria-hidden="true"></i><button data-open="${esc(x.id)}"><b>${esc(x.content.title)}</b><span class="st">${esc(s.text)}</span></button></li>`; }).join('')}</ol></section>
+    <div class="home-grid"><section><h2>Your path</h2><ol class="trace">${shown().map(x => { const s = status(x.id); return `<li class="${s.cls}"><i class="pad" aria-hidden="true"></i><button data-status="${esc(x.id)}"><b>${esc(x.content.title)}</b><span class="st">${esc(s.text)}</span></button></li>`; }).join('')}</ol></section>
     <section><h2>Progress</h2><div class="meters">${bar('Read', m.read, 'Lessons you have finished reading.')}${bar('Gates passed', m.passed, 'You proved you understood it that day.')}${bar('Mastered', m.mastered, 'You kept recalling it over weeks: 60 days between reviews, or 30 for skill modules.', 'm')}</div></section></div>`;
   $('#todayGo').onclick = () => (t.id ? openModule(t.id) : show(t.view));
-  $$('[data-open]').forEach(b => { b.onclick = () => openModule(b.dataset.open); });
+  $$('[data-status]').forEach(b => { b.onclick = () => openStatus(b.dataset.status); });
 }
 
 const pct = (n, name) => `<div class="pct"><div class="bar${n === 100 ? ' m' : ''}" role="progressbar" aria-label="${esc(name)} completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${n}"><i style="width:${n}%"></i></div><span>${n}%</span></div>`;
 function modulesView() {
   const units = [...new Set(shown().map(m => m.unit))];
-  main.innerHTML = `<div class="view-head"><h1>Modules</h1><p>Every lesson is open to read at any time. Gates open in order, because later ones rely on earlier ones. Percentages come from gates and reviews, not from reading.</p></div>
+  main.innerHTML = `<div class="view-head"><h1>Modules</h1><p>Every lesson is open to read at any time, and starts with one quick guess. Status shows your next step. Gates open in order, because later ones rely on earlier ones. Percentages come from gates and reviews, not from reading.</p></div>
     <article class="mod rules-card"><div><h3>OSHA and governance</h3><p>Who sets the safety rules for electrical and mechanical work, and what the main ones say.</p></div><button class="btn quiet" id="toRules">Read the rules</button></article>
     ${inFocus(GUIDE) ? `<article class="mod rules-card"><div><h3>How to use a multimeter</h3><p>Every setting on the dial: what it measures, what it is commonly used for, and how to connect it.</p></div><button class="btn quiet" data-meter>Open the guide</button></article>` : ''}
     <article class="mod rules-card"><div><h3>Tools and materials</h3><p>What common tools and materials are for, how to choose them, and how to use them safely.</p></div><button class="btn quiet" id="toKit">See tools and materials</button></article>
     ${units.map(u => `<section class="unit"><div class="unit-head"><h2>${esc(u)}</h2>${pct(arc.topicCompletion(shown().filter(m => m.unit === u)), u)}</div>${shown().filter(m => m.unit === u).map(m => {
       const s = status(m.id);
       return `<article class="mod"><div><h3>${esc(m.content.title)}</h3><p>${esc(m.summary)}</p><p class="st${s.wait ? ' wait' : ''}">${esc(s.text)}</p>${pct(arc.completion(m.id), m.content.title)}</div>
-        <div class="row">${s.cta ? `<button class="btn" data-open="${esc(m.id)}">${s.cta}<span class="sr">: ${esc(m.content.title)}</span></button>` : ''}<button class="btn quiet" data-read="${esc(m.id)}">Read<span class="sr">: ${esc(m.content.title)}</span></button>${labFor(m.id) ? `<button class="btn quiet" data-lab="${esc(labFor(m.id).id)}">Lab<span class="sr">: ${esc(labFor(m.id).title)}</span></button>` : ''}</div></article>`;
+        <div class="row"><button class="btn" data-status="${esc(m.id)}">Status<span class="sr">: ${esc(m.content.title)}</span></button><button class="btn quiet" data-read="${esc(m.id)}">Read<span class="sr">: ${esc(m.content.title)}</span></button>${labFor(m.id) ? `<button class="btn quiet" data-lab="${esc(labFor(m.id).id)}">Lab<span class="sr">: ${esc(labFor(m.id).title)}</span></button>` : ''}</div></article>`;
     }).join('')}</section>`).join('')}`;
-  $$('[data-open]').forEach(b => { b.onclick = () => openModule(b.dataset.open); });
+  $$('[data-status]').forEach(b => { b.onclick = () => openStatus(b.dataset.status); });
   $$('[data-read]').forEach(b => { b.onclick = () => openReader(b.dataset.read); });
   openLabs(); openMeter();
   $('#toRules').onclick = () => show('rules');
@@ -215,6 +215,7 @@ function progressView() {
   const log = arc.state.log.filter(e => arc.byId(e.module_id) && e.computed_q !== undefined).slice(-15).reverse();
   main.innerHTML = `<div class="view-head"><h1>Progress</h1><p>Saved in this browser only. Clearing site data erases it.</p></div>
     <section class="section"><h2>How progress works</h2>
+      <p><b>The guess</b> comes before every lesson. It is never scored. Trying first, then finding out why, makes the reading stick.</p>
       <p><b>Reading</b> shows what you have covered. It earns no credit on its own. Labs and bench tools are practice, so they earn none either.</p>
       <p><b>A gate</b> is a task you have to get right. You record how sure you are before you see the result, so you find out when you only felt you knew it.</p>
       <p><b>Then you wait 24 hours</b> before the first review, and the next modules open. Recalling something after a night's sleep builds memory; repeating it the same afternoon mostly does not.</p>
@@ -253,18 +254,24 @@ function sheet(phase, heading, body) {
 }
 function closeSheet() {
   overlay.hidden = true; overlay.innerHTML = ''; $('#app').inert = false; document.body.style.overflow = ''; open = null;
-  const id = back?.dataset?.open || back?.dataset?.read, kind = back?.dataset?.open ? 'open' : 'read';
+  const id = back?.dataset?.status || back?.dataset?.read, kind = back?.dataset?.status ? 'status' : 'read';
   refresh();
   (id && $$(`[data-${kind}]`).find(b => b.dataset[kind] === id) || main).focus({ preventScroll: true });
 }
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !overlay.hidden) closeSheet(); });
 
-function openReader(id) {
+/** The lesson on its own. The guess still comes first, whichever button led here. */
+function openReader(id, fromStatus = false) {
   open = { id, reader: true };
-  sheet('Lesson', title(id), `${lesson(arc.byId(id))}<div class="foot"><button class="btn quiet" id="readDone">Mark as read</button></div>`);
-  $('#readDone').onclick = () => { arc.markRead(id); closeSheet(); };
+  if (arc.guessPending(id)) return drawGuess(id, () => { arc.guessSeen(id); openReader(id, fromStatus); });
+  sheet('Lesson', title(id), `${lesson(arc.byId(id))}<div class="foot">${fromStatus ? '<button class="btn quiet" id="toStatus">Back to status</button>' : ''}<button class="btn quiet" id="readDone">Mark as read</button></div>`);
+  $('#readDone').onclick = () => { arc.markRead(id); if (fromStatus) openStatus(id); else closeSheet(); };
+  go('#toStatus', () => openStatus(id));
 }
-function openModule(id) { open = { id }; arc.tick(); draw(); }
+/** The next step itself. A module that is ready begins; one that is locked or paused shows why. */
+function openModule(id) { open = { id }; arc.tick(); if (arc.phase(id) === 'LOCKED') arc.begin(id); draw(); }
+/** Where the module stands. Looking changes nothing. */
+function openStatus(id) { open = { id }; drawStatus(arc.byId(id)); }
 
 /** Runs an action only if the click belongs to the module still on screen. */
 const go = (sel, fn) => { const b = $(sel, overlay); if (b) b.onclick = fn; };
@@ -272,16 +279,10 @@ const go = (sel, fn) => { const b = $(sel, overlay); if (b) b.onclick = fn; };
 function draw() {
   const id = open.id, m = arc.byId(id), p = arc.phase(id);
   if (open.result) return drawGateResult(m);
-  if (p === 'LOCKED') return drawLocked(m);
-  if (p === 'PHASE_0_PREQUESTION') {
-    const q = m.content.prequestion;
-    sheet('Before you read', title(id), `<p class="muted">Commit to an answer. Getting it wrong here is useful, and it is not scored.</p><p class="ask">${esc(q.prompt)}</p>${q.options.map((o, i) => `<button class="choice" data-i="${i}">${esc(o)}</button>`).join('')}`);
-    $$('.choice', overlay).forEach(b => { b.onclick = () => { arc.answerPrequestion(id, +b.dataset.i); draw(); }; });
-    return;
-  }
+  if (p === 'PHASE_0_PREQUESTION') return drawGuess(id, () => { arc.guessSeen(id); arc.finishGuess(id); draw(); });
   if (p === 'PHASE_1_CHUNK') {
     const t0 = Date.now();
-    sheet('Read', title(id), `${lesson(m)}${m.profile === 'SKILL' ? `<div class="note">Next is a <b>skill gate</b>. The clock starts when you open it, and you get ${Math.round(m.gate.expected_duration_s / 60)} minutes. Have paper ready.</div>` : ''}<div class="foot"><button class="btn" id="toGate">Go to the gate</button></div>`);
+    sheet('Read', title(id), `${sentBack(m)}${lesson(m)}${m.profile === 'SKILL' ? `<div class="note">Next is a <b>skill gate</b>. The clock starts when you open it, and you get ${Math.round(m.gate.expected_duration_s / 60)} minutes. Have paper ready.</div>` : ''}<div class="foot"><button class="btn" id="toGate">Go to the gate</button></div>`);
     go('#toGate', () => { arc.finishReading(id, Date.now() - t0); draw(); });
     return;
   }
@@ -292,26 +293,112 @@ function draw() {
     go('#didIt', () => { arc.finishSynthesis(id); draw(); });
     return;
   }
-  if (p === 'CONSOLIDATION_PENDING') {
-    sheet('Passed', title(id), `<p>The first review opens in</p><p class="count">${duration(arc.waitMs(id))}</p><p>The wait is part of the method. Recalling this tomorrow will do far more than repeating it today. When you open it then, any modules that depend on it will open too.</p><div class="foot"><button class="btn quiet" id="toRead">Read another lesson</button><button class="btn" id="toBench">Practice on the bench</button></div>`);
-    go('#toBench', () => { closeSheet(); show('bench'); }); go('#toRead', () => { closeSheet(); show('modules'); });
-    return;
-  }
   if (arc.reviewReady(id)) return drawReview(m);
-  sheet(p === 'MASTERED' ? 'Mastered' : 'Scheduled', title(id), `<p>${esc(status(id).text)}.</p><div class="foot"><button class="btn quiet" id="reread">Read the lesson</button></div>`);
-  go('#reread', () => openReader(id));
+  drawStatus(m);
 }
 
-function drawLocked(m) {
-  const need = arc.missingPrereqs(m.id), pause = need.length ? '' : arc.newMaterialPaused(), first = pause && arc.due()[0];
-  const list = need.map(n => `<li><b>${esc(title(n))}</b>: ${esc(status(n).text)}</li>`).join('');
-  sheet(need.length ? 'Not open yet' : 'Ready', title(m.id), `<p>${esc(m.summary)}</p>
-    ${need.length ? `<p>This gate opens once these modules are passed and the wait after each one is over:</p><ul class="read">${list}</ul><p>You can read the lesson now.</p>` : ''}
-    ${pause ? `<div class="note bad"><b>New modules are paused because ${esc(pause)}.</b> Clear your reviews first. Reading and the bench stay open.</div>` : ''}
-    <div class="foot"><button class="btn quiet" id="readOnly">Read the lesson</button>${first ? `<button class="btn" id="reviewFirst">Review ${esc(title(first.id))}</button>` : need.length ? '' : '<button class="btn" id="begin">Begin</button>'}</div>`);
-  go('#readOnly', () => openReader(m.id));
-  go('#reviewFirst', () => openModule(first.id));
-  go('#begin', () => { arc.begin(m.id); draw(); });
+/* ---- the guess, then why ---- */
+function drawGuess(id, next) {
+  const m = arc.byId(id), q = m.content.prequestion, g = arc.guessOf(id);
+  if (!q?.options?.length || (g && !arc.guessExplained(id))) return next();
+  if (!g) {
+    sheet('Guess first', title(id), `<p class="muted">Commit to an answer before you read. A wrong guess costs nothing and is never scored.</p><p class="ask">${esc(q.prompt)}</p>${q.options.map((o, i) => `<button class="choice" data-i="${i}">${esc(o)}</button>`).join('')}`);
+    $$('.choice', overlay).forEach(b => { b.onclick = () => { arc.saveGuess(id, +b.dataset.i); drawGuess(id, next); }; });
+    return;
+  }
+  const mine = g.answer, right = q.answer, whyNot = q.why_not?.[mine], last = q.options.length - 1;
+  const mark = i => (i === right ? (i === mine ? 'Your guess, and right' : 'Answer') : i === mine ? 'Your guess' : '');
+  sheet('Your guess', title(id), `<p class="ask">${esc(q.prompt)}</p>
+    <ul class="guess">${q.options.map((o, i) => (i === last && i !== mine ? '' : `<li class="${i === right ? 'right' : i === mine && whyNot ? 'wrong' : ''}"><span>${esc(o)}</span>${mark(i) ? `<b>${mark(i)}</b>` : ''}</li>`)).join('')}</ul>
+    ${whyNot ? `<div class="note bad" id="whyNot"><h3>Why your guess does not fit</h3><p>${esc(whyNot)}</p></div>` : ''}
+    <div class="note good" id="whyRight"><h3>Why this is the answer</h3><p>${esc(q.why)}</p></div>
+    ${m.provenance.reviewed_by ? '' : '<p class="small muted">Reviewed by AI only. The lesson links to its sources.</p>'}
+    <div class="foot"><button class="btn" id="toLesson">Now read the lesson</button></div>`);
+  go('#toLesson', next);
+}
+
+/* ================= module status ================= */
+/** Before a pass: the same line whatever was missed, so it cannot say which answers were wrong. */
+const ideas = m => (m.gate.revisit ? `<p class="ideas"><b>Ideas to go back over:</b> ${esc(m.gate.revisit)}.</p>` : '');
+const row = (a, b) => `<div class="st-row"><span>${esc(a)}</span><span>${esc(b)}</span></div>`;
+const missList = (id, missed) => arc.explainMisses(id, missed).map(x => `<div class="miss">${x.order
+  ? `<b>The right order</b><ol>${x.order.map((s, i) => `<li>${esc(s.text)}${s.at === i + 1 ? '' : ` <span class="muted">(you put it ${s.at})</span>`}</li>`).join('')}</ol>`
+  : `<b>${esc(x.q)}</b>${row('Your answer', x.chose)}${row('Right answer', x.right)}`}</div>`).join('');
+function sentBack(m) {
+  const last = arc.gateLog(m.id).at(-1);
+  return last?.state_after === 'PHASE_1_CHUNK' ? `<div class="note" id="sentBack"><b>Back to the lesson after ${arc.timing(m.id).remediation_threshold} misses in a row.</b> The gate opens again when you have read it.${ideas(m)}</div>` : '';
+}
+
+/** The one next step: {h, p, cta, go}. No cta means there is nothing to press. */
+function nextStep(m) {
+  const id = m.id, p = arc.phase(id), f = arc.fsm(id), on = () => openModule(id);
+  if (p === 'LOCKED') {
+    const need = arc.missingPrereqs(id).filter(n => !(arc.phase(n) === 'CONSOLIDATION_PENDING' && !arc.waitMs(n)));
+    if (need.length) {
+      const first = need.find(n => arc.phase(n) !== 'CONSOLIDATION_PENDING') || need[0];
+      return { h: `Locked until ${need.map(title).join(' and ')} ${need.length > 1 ? 'are' : 'is'} in review`,
+        p: `To unlock it, pass the gate there and finish the ${arc.timing(first).consolidation_hours}-hour wait. You can read this lesson now.`,
+        list: need.map(n => `${title(n)}: ${status(n).text}`), cta: `Open ${title(first)}`, go: () => openStatus(first) };
+    }
+    const pause = arc.newMaterialPaused(), late = pause && arc.due()[0];
+    if (pause) return { h: 'New modules are paused', p: `This is because ${pause}. Clear your reviews first. Reading and the bench stay open.`, cta: `Review ${title(late.id)}`, go: () => openModule(late.id) };
+    return { h: 'Ready to start', p: arc.guessOf(id) ? 'Your guess is in. See why, then read.' : `${m.summary} It opens with one quick guess.`, cta: 'Begin', go: on };
+  }
+  if (p === 'PHASE_0_PREQUESTION') return arc.guessOf(id) ? { h: 'Next: see why, then read', p: 'Your guess is in.', cta: 'See why', go: on } : { h: 'Next: make your guess', p: 'One question before the lesson. It is never scored.', cta: 'Make your guess', go: on };
+  if (p === 'PHASE_1_CHUNK') return { h: 'Next: read the lesson', p: 'The gate opens when you have read it.', cta: 'Read the lesson', go: on };
+  if (p === 'PHASE_2_GATE' || p === 'NEEDS_RECALIBRATION') {
+    const again = p === 'NEEDS_RECALIBRATION', miss = f.consecutive_failures, left = arc.timing(id).remediation_threshold - miss, live = arc.openAttempt(id);
+    return { h: again ? 'Next: pass the gate again' : miss ? 'Next: try the gate again' : 'Next: pass the gate',
+      p: [again ? 'A review slipped, so prove it once more.' : '', miss ? `${plural(miss, 'miss', 'misses')} in a row so far. ${left === 1 ? 'One more sends' : `${left} more send`} you back to the lesson.` : again ? '' : 'A task you have to get right.', live ? 'You have an attempt open, and its clock is running.' : ''].filter(Boolean).join(' '),
+      cta: live ? 'Continue the gate' : 'Start the gate', go: on };
+  }
+  if (p === 'PHASE_3_SYNTHESIS') return { h: 'Next: do it on paper', p: 'You passed the gate. Now do it once away from the screen.', cta: 'See the exercise', go: on };
+  if (p === 'CONSOLIDATION_PENDING' && arc.waitMs(id)) return { h: 'Passed. Your first review opens in', count: duration(arc.waitMs(id)), p: 'The wait is part of the method. Recalling this tomorrow will do far more than repeating it today. Modules that depend on it open then too.', wait: true };
+  if (p === 'CONSOLIDATION_PENDING' || arc.reviewReady(id)) return { h: 'Your review is ready', p: 'Answer it from memory.', cta: 'Start the review', go: on };
+  const other = arc.due().find(x => x.id !== id);
+  return { h: `${status(id).text}`, p: 'Nothing is due here today.', cta: other ? `Review ${title(other.id)}` : '', go: () => openModule(other.id) };
+}
+const AT = { PHASE_1_CHUNK: 2, PHASE_2_GATE: 3, NEEDS_RECALIBRATION: 3, PHASE_3_SYNTHESIS: 4, CONSOLIDATION_PENDING: 5, PHASE_4_SPACED_QUEUE: 6, MASTERED: 7 };
+function stepList(m) {
+  const id = m.id, p = arc.phase(id), g = arc.guessOf(id), early = !(p in AT), at = early ? (g?.seen ? 2 : g ? 1 : 0) : AT[p];
+  const names = ['Guess', 'See why', 'Read the lesson', 'Pass the gate', 'Do it on paper', `Wait ${arc.timing(id).consolidation_hours} hours`, 'Reviews', 'Mastered'];
+  return `<ol class="steps">${names.map((n, i) => {
+    const done = i < at || p === 'MASTERED', now = !done && i === at && p !== 'LOCKED';
+    return `<li class="${done ? 'done' : now ? 'now' : ''}"${now ? ' aria-current="step"' : ''}><i aria-hidden="true">${done ? '✓' : ''}</i><span>${n}</span>${done ? '<span class="sr">Done</span>' : now ? '<em>You are here</em>' : ''}</li>`;
+  }).join('')}</ol>`;
+}
+function reviewsHTML(m) {
+  const id = m.id, past = arc.reviewLog(id), goal = arc.timing(id).mastery_interval_days, p = arc.phase(id), queued = ['PHASE_4_SPACED_QUEUE', 'MASTERED'].includes(p), card = arc.state.cards[id];
+  const next = !queued ? '' : row('Next review', arc.reviewReady(id) ? 'Ready now' : new Date(card.due).toLocaleDateString());
+  const gap = arc.fsm(id).interval_days || 0;
+  return `${next}${past.slice(-5).reverse().map((e, i) => row(`Review ${past.length - i}, ${new Date(e.ts).toLocaleDateString()}`, `${e.computed_q >= 3 ? 'Recalled' : 'Slipped'}, ${tally(e)}`)).join('')}
+    ${!past.length ? `<p>Reviews start after the gate, the exercise and the ${arc.timing(id).consolidation_hours}-hour wait.</p>` : ''}
+    <p>${p === 'MASTERED' ? `Mastered: the gap between reviews reached ${plural(goal, 'day')}. It still comes back, just rarely.` : `It counts as mastered when the gap between reviews reaches ${plural(goal, 'day')}.${queued && past.length ? ` It is ${plural(gap, 'day')} now.` : ''}`}</p>`;
+}
+function wrongHTML(m) {
+  const id = m.id, log = arc.gateLog(id), last = log.at(-1), old = log.some(e => !e.missed) ? '<p>Details were not recorded for attempts made before version 0.6.0.</p>' : '';
+  if (!last) return '<p>No gate attempts yet.</p>';
+  const slow = last.passed && last.state_after === 'PHASE_2_GATE';     // all right, but not fluent
+  if (!arc.answersOpen(id)) return `${row('Latest gate attempt', gateTally(m, last))}${slow ? '<p>All right, but a skill gate also needs no hints and has a time limit.</p>' : `${ideas(m)}<p>You will see each question you missed, and its answer, once the gate is passed.</p>`}${old}`;
+  const list = missList(id, arc.missesSoFar(id));
+  return `${row('Gate passed', gateTally(m, last))}${list ? `<p>Missed along the way:</p>${list}<p>These are hidden again if a slipped review reopens the gate.</p>` : old ? '' : '<p>Nothing. You got every part right.</p>'}${old}`;
+}
+const gateTally = (m, e) => tally(e, m.gate.type === 'ORDER_SEQUENCE' ? ' pairs in order' : '');
+function guessHTML(m) {
+  const q = m.content.prequestion, g = arc.guessOf(m.id);
+  if (!g) return `<p>${arc.guessOutdated(m.id) ? 'You answered an earlier version of this question, so that guess is not shown.' : arc.phase(m.id) in AT ? 'None on record.' : 'Not made yet.'}</p>`;
+  return `<p>${esc(q.prompt)}</p>${row('You said', q.options[g.answer] ?? '')}${arc.guessExplained(m.id) ? row('Answer', q.options[q.answer]) : ''}`;
+}
+function drawStatus(m) {
+  const id = m.id, n = nextStep(m), p = arc.phase(id), offerLesson = !['PHASE_0_PREQUESTION', 'PHASE_1_CHUNK'].includes(p);
+  const part = (key, h, body) => `<section class="st-part" data-part="${key}"><h3>${h}</h3>${body}</section>`;
+  sheet('Module status', title(id), `<div class="next-step"><h3>${esc(n.h)}</h3>${n.count ? `<p class="count">${n.count}</p>` : ''}<p>${esc(n.p)}</p>${n.list ? `<ul>${n.list.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
+      <div class="row">${n.cta ? `<button class="btn" id="stGo">${esc(n.cta)}</button>` : ''}${offerLesson ? `<button class="btn quiet" id="reread">${p === 'LOCKED' ? 'Read the lesson' : 'Reread the lesson'}</button>` : ''}${n.wait ? '<button class="btn quiet" id="toBench">Practice on the bench</button>' : ''}</div></div>
+    ${part('steps', 'Where you are', stepList(m))}
+    ${part('reviews', 'Reviews', reviewsHTML(m))}
+    ${part('wrong', 'What you got wrong', wrongHTML(m))}
+    ${part('guess', 'Your first guess', guessHTML(m))}`);
+  go('#stGo', n.go); go('#reread', () => openReader(id, true)); go('#toBench', () => { closeSheet(); show('bench'); });
 }
 
 /* ---- answer widgets, shared by gates and reviews ---- */
@@ -390,10 +477,12 @@ function drawGateResult(m) {
   const again = r.state === 'PHASE_1_CHUNK';
   sheet(r.cleared ? 'Gate passed' : 'Not yet', title(m.id), `<div class="note ${r.cleared ? 'good' : 'bad'}"><h3>${r.cleared ? 'You passed' : 'Not yet'}</h3>${esc(what)}
       ${skillMiss ? ` But this attempt ${esc(why)}, and a skill gate needs no hints and at most ${Math.round(gate.expected_duration_s / 60)} minutes.` : ''}
-      ${again ? ' That is too many misses in a row, so read the lesson again before the next try.' : r.cleared ? '' : ' Your next try is a fresh attempt.'}</div>
+      ${again ? ' That is too many misses in a row, so read the lesson again before the next try.' : r.cleared ? '' : ' Your next try is a fresh attempt.'}${r.cleared || !r.missed.length ? '' : ideas(m)}</div>
+    ${r.cleared && r.missed.length ? `<h3 class="miss-h">What you missed</h3>${missList(m.id, r.missed)}` : ''}
     ${r.alert === 'OVERCONFIDENCE' ? `<div class="note"><b>You said "${CONF[open.confidence].toLowerCase()}", but it did not hold up.</b> That gap is worth more attention than the score: it shows where knowing and feeling sure have come apart.</div>` : ''}
     ${r.alert === 'UNDERCONFIDENCE' ? '<div class="note"><b>You knew this better than you thought.</b></div>' : ''}
-    <div class="foot"><button class="btn" id="next">${again ? 'Read again' : r.cleared ? 'Continue' : 'Try again'}</button></div>`);
+    <div class="foot"><button class="btn quiet" id="toStatus">Module status</button><button class="btn" id="next">${again ? 'Read again' : r.cleared ? 'Continue' : 'Try again'}</button></div>`);
+  go('#toStatus', () => openStatus(m.id));
   go('#next', () => { open = { id: m.id }; draw(); });
 }
 

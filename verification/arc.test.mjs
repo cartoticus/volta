@@ -15,7 +15,7 @@ async function load(over = {}) {
   arc.reset(); return arc.byId(id);
 }
 const sorted = (m, right) => { const b = m.gate.validation_payload.buckets, names = Object.keys(b); return Object.fromEntries(names.flatMap(n => b[n].map(it => [it, right ? n : names.find(x => x !== n)]))); };
-const toGate = () => { arc.begin(id); arc.answerPrequestion(id, 0); arc.finishReading(id, 6e4); assert.equal(arc.phase(id), 'PHASE_2_GATE'); };
+const toGate = () => { arc.begin(id); arc.saveGuess(id, 0); arc.finishGuess(id); arc.finishReading(id, 6e4); assert.equal(arc.phase(id), 'PHASE_2_GATE'); };
 const pass = m => { const r = arc.submitGate(id, sorted(m, true), 4); assert.equal(r.cleared, true, r.error); return r; };
 
 test('the ARC copies, the module index and the README name the same version', () => {
