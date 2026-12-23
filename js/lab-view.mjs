@@ -7,7 +7,7 @@ import { tidyNumber } from './numeric.mjs';
 import { bumpStreak } from './arc.mjs';
 import { REAL_CARE, context, stationOf } from './labs.mjs';
 import { mountDial } from './meter-view.mjs';
-import { NAME, advance, findWire, glow, hot, jackFor, partOf, replacePart, stress, terminalName, terminals } from './board.mjs';
+import { NAME, advance, findWire, glow, hot, jackFor, partOf, replacePart, shortPath, stillBlows, stillShort, stress, terminalName, terminals } from './board.mjs';
 
 /* ---- which labs have been done; practice only, never credit ---- */
 const KEY = 'volta.labs.v1';
@@ -39,7 +39,7 @@ export function mountLab(root, lab, opts) {
   function load(next) {
     const old = board?.meter;
     board = next; from = undo = null; measured.clear();
-    Object.assign(board.meter, old ? { mode: old.mode, jack: old.jack, blown: old.blown } : { mode: modes[0], jack: lab.jacks ? 'V' : null });
+    Object.assign(board.meter, old ? { mode: old.mode, jack: old.jack, blown: old.blown, why: old.why } : { mode: modes[0], jack: lab.jacks ? 'V' : null });
     at = Object.fromEntries(board.parts.map((p, i) => [p.id, [X[i % 2], 46 + Math.floor(i / 2) * ROW]]));
     tool = full || board.wires.length || !has('switch') ? 'red' : 'wire';
     const svg = $('#labSvg', root), sw = $('#labSwitch', root);
@@ -56,6 +56,7 @@ export function mountLab(root, lab, opts) {
       <section class="bench" aria-label="Lab board">
         ${full ? '' : '<div class="lcd" id="labLcd"></div>'}
         <svg class="bench-svg" id="labSvg" role="group" aria-label="Parts and terminals"></svg>
+        <div id="labShort" role="alert"></div>
         <p class="small lab-say" id="labSay" role="status"></p>
         <div class="seg lab-tools" role="group" aria-label="What a tap does">${lab.wiring === false ? '' : '<button type="button" data-tool="wire">Wire</button>'}<button type="button" data-tool="red">Red probe</button><button type="button" data-tool="black">Black probe</button></div>
         <div class="bench-ctl${full ? ' pair' : ''}">
@@ -90,7 +91,7 @@ export function mountLab(root, lab, opts) {
     }
     return `M${x1} ${y1}C${x1 + (x2 - x1) * 0.2} ${y1 + sag} ${x1 + (x2 - x1) * 0.8} ${y2 + sag} ${x2} ${y2}`;
   };
-  const value = p => ({ battery: `${p.volts} V`, resistor: p.bands ? 'see bands' : p.hidden ? '? Ω' : formatOhms(p.ohms || 0), lamp: p.watts >= 40 ? `${p.watts} W` : `${p.ohms} Ω`, led: 'LED', fuse: '250 mA fuse', capacitor: `${Math.round(p.farads * 1e6)} µF`, diode: 'diode', motor: 'motor', thermocouple: 'on heat sink', outlet: `${p.volts} V AC`, switch: board.closed ? 'closed' : 'open' }[p.type]);
+  const value = p => ({ battery: board.tripped ? 'shut off' : `${p.volts} V`, resistor: p.bands ? 'see bands' : p.hidden ? '? Ω' : formatOhms(p.ohms || 0), lamp: p.watts >= 40 ? `${p.watts} W` : `${p.ohms} Ω`, led: 'LED', fuse: '250 mA fuse', capacitor: `${Math.round(p.farads * 1e6)} µF`, diode: 'diode', motor: 'motor', thermocouple: 'on heat sink', outlet: `${p.volts} V AC`, switch: board.closed ? 'closed' : 'open' }[p.type]);
   const body = p => {
     if (p.bands) return `<path class="w" d="M-30 0H30"/><rect class="body" x="-27" y="-11" width="54" height="22" rx="7"/>${p.bands.map((c, i) => `<rect x="${[-20, -9, 2, 16][i]}" y="-11" width="6" height="22" fill="${BAND[c]}"/>`).join('')}`;
     return SYMBOL[p.type === 'switch' ? (board.closed ? 'switchClosed' : 'switchOpen') : p.type];
@@ -98,6 +99,7 @@ export function mountLab(root, lab, opts) {
   const toolName = t => (t === 'wire' ? 'Wire' : TOOLS[board.meter.mode]?.[t === 'red' ? 0 : 1] ?? (t === 'red' ? 'Red probe' : 'Black probe'));
   function paint() {
     const focus = document.activeElement?.dataset?.t, m = board.meter;
+    const path = board.tripped ? (shortPath(board) || []).map(x => x.wire) : [];
     $('#labSvg', root).innerHTML = board.parts.map(p => {
       const [x, y] = at[p.id];
       return `<g transform="translate(${x} ${y})">${/lamp|led/.test(p.type) ? `<circle class="lamp-glow" data-glow="${p.id}" r="25" opacity="0"/>` : ''}<path class="w" d="M-48 0H-30M30 0H48"/>${body(p)}
@@ -105,8 +107,9 @@ export function mountLab(root, lab, opts) {
         ${p.type === 'battery' ? '<text x="-24" y="-9" text-anchor="middle">+</text><text x="24" y="-9" text-anchor="middle">−</text>' : /^(capacitor|thermocouple)$/.test(p.type) ? '<text x="-16" y="-9" text-anchor="middle">+</text>' : ''}
         </g>`;
     }).join('')
-      + board.wires.map((w, i) => `<g class="lab-wire" data-w="${i}"><path class="lab-hit" d="${wirePath(w)}"/><path d="${wirePath(w)}" stroke="${WIRE[i % WIRE.length]}"/></g>`).join('')
+      + board.wires.map((w, i) => `<g class="lab-wire${path.includes(w) ? ' short-wire' : ''}" data-w="${i}"><path class="lab-hit" d="${wirePath(w)}"/><path d="${wirePath(w)}" stroke="${WIRE[i % WIRE.length]}"/></g>`).join('')
       + board.parts.map(p => `<g class="lab-label" transform="translate(${at[p.id].join(' ')})"><text y="-22" text-anchor="middle" class="tag">${esc(p.id)}</text><text y="29" text-anchor="middle" class="small">${esc(value(p))}</text></g>`).join('')
+      + board.parts.filter(p => p.type === 'battery' && board.tripped).map(p => `<g class="short-bolt" transform="translate(${at[p.id][0]} ${at[p.id][1]})"><circle r="15"/><path d="M3 -10L-6 2H-1L-3 10L6 -2H1Z"/></g>`).join('')
       + board.parts.flatMap(terminals).map(t => {
         const [redName, blackName] = TOOLS[m.mode] ? ['here', '2nd'] : ['red', 'black'], [x, y] = spot(t), red = m.red === t, black = m.black === t, joined = board.wires.filter(w => w.a === t || w.b === t).map(w => terminalName(board, w.a === t ? w.b : w.a));
         const label = `${terminalName(board, t)}${joined.length ? `, wired to ${joined.join(' and ')}` : ', no wire'}${red ? `, ${toolName('red').toLowerCase()} here` : ''}${black ? `, ${toolName('black').toLowerCase()} here` : ''}${from === t ? ', wire started here' : ''}`;
@@ -123,21 +126,35 @@ export function mountLab(root, lab, opts) {
     $('#labSwitch', root).textContent = board.closed ? 'Open switch' : 'Close switch';
 
     const swaps = board.parts.filter(p => p.damaged || (lab.repair && step > 0 && p.type !== 'battery'));
-    $('#labFix', root).innerHTML = `${board.tripped ? '<button class="btn" id="labTrip">Reset the battery pack</button>' : ''}${m.blown ? '<button class="btn" id="labFuse">Replace the meter fuse</button>' : ''}${swaps.filter(p => p.damaged).map(p => `<button class="btn" data-swap="${p.id}">Replace ${p.id}</button>`).join('')}`;
+    $('#labFix', root).innerHTML = `${swaps.filter(p => p.damaged).map(p => `<button class="btn" data-swap="${p.id}">Replace ${p.id}</button>`).join('')}`;
     $('#labParts', root).innerHTML = board.parts.map(p => `<li><span><b>${esc(p.id)}</b>, ${NAME[p.type]}${/^(led|diode|motor)$/.test(p.type) ? '' : `, ${p.bands ? `bands ${esc(p.bands.join(', '))}` : esc(value(p))}`}</span>${swaps.includes(p) && !p.damaged ? `<button class="btn quiet" data-swap="${p.id}">Replace<span class="sr"> ${p.id}</span></button>` : ''}</li>`).join('');
     $('#labCount', root).textContent = board.wires.length;
     $('#labWires', root).innerHTML = board.wires.map((w, i) => `<li><span>${esc(terminalName(board, w.a))} to ${esc(terminalName(board, w.b))}</span><button class="btn quiet" data-cut="${i}">Remove<span class="sr"> wire ${esc(terminalName(board, w.a))} to ${esc(terminalName(board, w.b))}</span></button></li>`).join('') || '<li>No wires yet.</li>';
     $$('[data-cut]', root).forEach(b => { b.onclick = () => { cut(+b.dataset.cut); $('.lab-more:last-of-type summary', root).focus(); }; });
     $$('[data-swap]', root).forEach(b => { b.onclick = () => swap(b.dataset.swap); });
-    const trip = $('#labTrip', root), fuse = $('#labFuse', root);
-    if (trip) trip.onclick = () => { board.tripped = false; say('Battery pack reset.'); change(); };
-    if (fuse) fuse.onclick = () => { m.blown = false; say('New fuse in the meter.'); change(); };
+    alarm();
     readout();
+  }
+  /** The short circuit notice: that it happened, why, and how to go on. It stays until the reset. */
+  function alarm() {
+    const m = board.meter, box = $('#labShort', root), n = lab.steps.length, on = free ? 'Carry on with your circuit.' : `Carry on with step ${Math.min(step + 1, n)}.`;
+    const notice = (id, title, what, { why, fix }, still, button) => `<div class="short-note" id="${id}"><h3><svg viewBox="-16 -16 32 32" aria-hidden="true"><circle r="15"/><path d="M3 -10L-6 2H-1L-3 10L6 -2H1Z"/></svg>${title}</h3><p>${what}</p>
+      <h4>Why it happened</h4><p>${esc(why)}</p><h4>How to continue</h4>
+      <ol><li${still ? '' : ' class="done"'}>${esc(fix)} <b class="short-state">${still ? 'Not fixed yet.' : '✓ Fixed.'}</b></li><li>${button}</li><li>${on}</li></ol></div>`;
+    const html = `${board.tripped ? notice('shortPack', 'Short circuit', 'The battery pack shut itself off, so there is no voltage until you reset it. A real battery would get dangerously hot.', board.short, stillShort(board), `<button type="button" class="btn" id="labTrip"${stillShort(board) ? ' disabled' : ''}>Reset the battery pack</button>`) : ''}
+      ${m.blown ? notice('shortFuse', "The meter's fuse blew", 'Too much current went through the meter. Until the fuse is replaced, the current settings do not work.', m.why, stillBlows(board), `<button type="button" class="btn" id="labFuse"${stillBlows(board) ? ' disabled' : ''}>Replace the meter fuse</button>`) : ''}`.trim();
+    if (box.dataset.html === html) return;
+    const before = $$('.short-note', box).map(x => x.id); box.dataset.html = html; box.innerHTML = html;
+    const fresh = $$('.short-note', box).find(x => !before.includes(x.id)); if (fresh) { fresh.classList.add('fresh'); fresh.scrollIntoView({ block: 'nearest' }); }
+    const trip = $('#labTrip', box), fuse = $('#labFuse', box), after = text => { say(`${text} ${on}`); change(); $('#labClear', root).focus({ preventScroll: true }); };
+    if (trip) trip.onclick = () => { board.tripped = false; board.short = null; after('The battery pack is back on.'); };
+    if (fuse) fuse.onclick = () => { m.blown = false; m.why = null; after('There is a new fuse in the meter.'); };
   }
   function readout() {
     const { view } = ctx, m = board.meter, r = view.meter, [, , unit, digits] = FULL[m.mode], point = m.mode === 'ncv' || m.mode === 'clamp', name = full ? FULL[m.mode][0] : DIAL[m.mode];
     const big = { none: '- - -', off: '\u00a0', jack: 'LEAD', live: m.mode === 'cap' ? 'CHARGED' : 'POWER ON', open: 'OL', beside: 'OL', blown: 'FUSE' }[r.kind] ?? (m.mode === 'ncv' ? (r.value ? 'VOLTAGE ~' : 'quiet') : `${r.value.toFixed(digits)} ${unit}${r.beep ? ' BEEP' : ''}`);
-    const why = { none: point ? `Choose ${toolName('red')} and tap a terminal` : 'Place both probes', off: 'The meter is off', jack: 'The red lead is in the wrong jack for this setting', live: m.mode === 'cap' ? 'The capacitor is still charged. Drain it first.' : `There is voltage here. Make it dead before using ${full ? 'this setting' : 'ohms'}.`,
+    const dead = board.tripped && r.kind === 'value' && !r.value && ['volts', 'mv', 'ua', 'amps', 'a10'].includes(m.mode);      // a true zero, but not for the reason the learner expects
+    const why = dead ? 'Zero, because the battery pack has shut itself off. Reset it, then measure again.' : { none: point ? `Choose ${toolName('red')} and tap a terminal` : 'Place both probes', off: 'The meter is off', jack: 'The red lead is in the wrong jack for this setting', live: m.mode === 'cap' ? 'The capacitor is still charged. Drain it first.' : `There is voltage here. Make it dead before using ${full ? 'this setting' : 'ohms'}.`,
       beside: 'Something else is wired across it. Take that away first.', blown: 'The meter fuse has blown' }[r.kind] ?? (point ? `${name}: ${m.mode === 'clamp' ? 'around the wire at' : 'held at'} ${terminalName(board, m.red)}${m.mode === 'clamp' && m.black ? ` and ${terminalName(board, m.black)}` : ''}` : `${name}: red on ${terminalName(board, m.red)}, black on ${terminalName(board, m.black)}`);
     if (dial) {
       const text = why.startsWith(`${name}: `) ? why : `${name}: ${why}`, line = $('#labWhy', root);
@@ -155,8 +172,8 @@ export function mountLab(root, lab, opts) {
 
   /* ---- actions ---- */
   function change() {
-    const said = stress(board);
-    if (said.length) say(said.join(' '));
+    const said = stress(board), other = said.filter(x => !/^(Short circuit|The fuse inside the meter)/.test(x));      // those two get their own notice
+    if (said.length) say(other.join(' '));
     ctx = context(board, measured);
     if (!said.length) { const h = hot(board, ctx.view)[0]; if (h) say(`${h.id} is running at ${h.watts.toFixed(2)} W. Common small resistors are rated for 0.25 W, so a real one would overheat.`); }
     paint(); check();

@@ -31,6 +31,8 @@ const CASES = [
   ['voltage warning missing from the AC lab', 'js/lab-view.mjs', "lab.theory ? DANGER : ''", "''", B, 'meter guide'],
   ['a symbol turns the dial instead of explaining it', 'js/meter-view.mjs', 'pop.showModal();', 'action.run(id);', B, 'each symbol opens'],
   ['the dial turns the wrong way', 'js/meter-view.mjs', 'onTurn(+b.dataset.turn)', 'onTurn(-b.dataset.turn)', B, 'meter dial'],
+  ['a shut-off pack reads zero with no reason', 'js/lab-view.mjs', "const dead = board.tripped &&", "const dead = false &&", B, 'short circuit shows'],
+  ['a reset offered while the short is still there', 'js/lab-view.mjs', "stillShort(board) ? ' disabled' : ''", "''", B, 'short circuit shows'],
   ['jack ignored', 'js/board.mjs', "const jackOf = m => m.jack || jackFor(m.mode);", "const jackOf = m => jackFor(m.mode);", 'labs', 'the jack decides'],
   ['a zero-volt AC trap gone', 'js/board.mjs', "show(isAC ? 0 : s.probe, 2)", "show(s.probe, 2)", 'labs', 'each setting reads'],
   ['a guide setting with no station', 'js/labs.mjs', "at: 'temp',", '', U, 'meter guide'],

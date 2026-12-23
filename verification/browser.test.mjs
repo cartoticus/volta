@@ -178,7 +178,7 @@ test('lab: mistakes have consequences you can undo', async () => {
   assert.match(await page.locator('#labSay').textContent(), /burned out/);
   await page.click('[data-swap=D1]'); assert.match(await page.locator('#labSay').textContent(), /Open the switch/);
   await page.click('#labSwitch'); await page.click('[data-swap=D1]'); assert.equal(await page.locator('[data-swap=D1]').count(), 0);
-  await wireUp(page, 'BAT1.a BAT1.b'); assert.match(await page.locator('#labSay').textContent(), /Short circuit/);
+  await wireUp(page, 'BAT1.a BAT1.b'); assert.match(await page.locator('#labShort').textContent(), /Short circuit/);
   await wireUp(page, 'BAT1.b BAT1.a'); assert.equal(await page.locator('.lab-wire').count(), 4, 'the same two terminals again removes the wire');
   await page.getByRole('button', { name: 'Undo' }).click(); assert.equal(await page.locator('.lab-wire').count(), 5); await unwire(page, 'BAT1 plus to BAT1 minus');
   await page.click('#labTrip'); await probes(page, 'amps', 'BAT1.a', 'BAT1.b'); assert.match(await lcdOf(page), /FUSE/);
@@ -243,6 +243,20 @@ test('meter dial: each symbol opens what it is, when to use it and why, and does
   await page.evaluate(() => { location.hash = 'meter'; }); await page.waitForSelector('.setting'); await page.click('[data-help=cont]'); assert.match(await pop.textContent(), /beeps/); await page.click('[data-pop-do]');
   assert.equal(await page.evaluate(() => document.activeElement.id), 'set-cont'); assert.deepEqual(page.errors, []); await page.context().close();
 });
+test('lab: a short circuit shows an alert with the cause and a way back, whatever caused it', async () => {
+  const page = await openPage({ width: 320 }), note = () => page.locator('#shortPack').textContent(), off = () => page.locator('#labTrip').isDisabled(); await openLab(page, 'every-setting');
+  await jack(page, '10A'); await probes(page, 'volts', 'BAT1.b', 'BAT1.a');                                     // through the meter
+  assert.equal(await page.locator('#labShort').getAttribute('role'), 'alert'); assert.match(await note(), /Short circuit.*Why it happened.*10 A jack.*How to continue.*VΩ jack.*Not fixed yet.*Reset the battery pack.*Carry on with step 1/s); assert.ok(await off()); assert.equal(await page.locator('.short-bolt').count(), 1);
+  assert.ok(await page.locator('#shortPack h3').evaluate(h => { const r = h.getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight; }), 'the alert is on the screen');
+  await jack(page, 'V'); assert.match(await lcdOf(page), /^\s*0\.00 V/); assert.match(await page.locator('#labWhy').textContent(), /battery pack has shut itself off/); assert.match(await note(), /✓ Fixed/);
+  await page.click('#labTrip'); await page.waitForSelector('.lab-ok'); assert.equal(await page.locator('.short-note').count(), 0); assert.match(await stepNow(page), /DC millivolts/);
+  await openLab(page, 'light-a-lamp'); await wireUp(page, 'BAT1.a BAT1.b'); assert.match(await note(), /through the wire from BAT1 plus to BAT1 minus/); assert.equal(await page.locator('.short-wire').count(), 1); assert.ok(await off());      // one wire
+  await probes(page, 'volts', 'BAT1.a', 'BAT1.b'); assert.match(await lcdOf(page), /shut itself off/); await unwire(page, 'BAT1 plus to BAT1 minus'); await page.click('#labTrip'); assert.match(await lcdOf(page), /9\.00 V/); assert.match(await page.locator('#labSay').textContent(), /back on\. Carry on with step 1/);
+  await wireUp(page, 'BAT1.a S1.a', 'S1.b BAT1.b'); assert.equal(await page.locator('.short-note').count(), 0); await page.click('#labSwitch'); assert.match(await note(), /S1, which was closed.*Open S1/s);                                   // a switch and no load
+  await page.click('#labSwitch'); assert.match(await note(), /✓ Fixed/); await page.click('#labTrip'); assert.equal(await page.locator('.short-note').count(), 0);
+  await openLab(page, 'every-setting'); await jack(page, 'mA'); await probes(page, 'volts', 'BAT1.a', 'BAT1.b'); assert.match(await page.locator('#shortFuse').textContent(), /fuse blew.*mA jack.*Not fixed yet/s); await page.click('#labClear'); await page.click('#labFuse'); assert.equal(await page.locator('.short-note').count(), 0);
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)); assert.deepEqual(page.errors, []); await page.context().close();
+});
 test('meter pop-up fits a small phone', async () => {
   const page = await openPage({ width: 300, height: 560 }); await openLab(page, 'ac-settings');
   for (const id of ['clamp', 'acv']) {
@@ -263,7 +277,7 @@ test('lab: every setting on the meter, from the first station to the last', asyn
   await unwire(page, 'C1 plus to R1 left'); await at('Temperature'); await read('temp', 'TC1.a', 'TC1.b'); await at('Microamps');
   await read('ua', 'R1.b', 'BAT1.b'); assert.match(await lcdOf(page), /LEAD/, 'the red lead is still in the volts jack'); await jack(page, 'mA'); await page.click('#labSwitch'); await at('Milliamps');
   await read('amps', 'R1.b', 'BAT1.b'); await page.click('#labSwitch'); await at('10 A');
-  await read('amps', 'M1.b', 'BAT1.b'); await page.click('#labSwitch'); assert.match(await page.locator('#labSay').textContent(), /under 400 mA/, 'the wrong jack blows the fuse');
+  await read('amps', 'M1.b', 'BAT1.b'); await page.click('#labSwitch'); assert.match(await page.locator('#labShort').textContent(), /under 400 mA/, 'the wrong jack blows the fuse');
   await page.click('#labClear'); await page.click('#labFuse'); await jack(page, '10A'); await read('a10', 'M1.b', 'BAT1.b'); await at('Put it away');
   await page.click('#labClear'); await jack(page, 'V'); await setDial(page, 'off');
   for (const o of ['DC millivolts', 'Continuity', 'Resistance', 'DC volts', 'Microamps']) await page.click(`[data-o="${o}"]`);

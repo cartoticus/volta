@@ -162,6 +162,42 @@ export function advance(board, dt) {
   for (const p of board.parts) if (p.type === 'capacitor' && !p.fault) board.charge[p.id] = (board.charge[p.id] || 0) + s.part[p.id].amps * dt / p.farads;
 }
 
+/** The way from one side of the supply to the other with almost nothing in it, as a list of steps:
+    {wire}, {part} or {meter: true}. Null when there is none. */
+export function shortPath(board) {
+  const supply = sourceOf(board), m = board.meter; if (!supply) return null;
+  const [start, end] = terminals(supply), links = board.wires.filter(w => !w.broken).map(w => ({ a: w.a, b: w.b, wire: w }));
+  for (const p of board.parts) if (p !== supply && ohmsOf(board, p) < 1) links.push({ a: `${p.id}.a`, b: `${p.id}.b`, part: p });
+  if (m.red && m.black && jackOf(m) === '10A' && !ONE_POINT.includes(m.mode)) links.push({ a: m.red, b: m.black, meter: true });
+  const from = { [start]: null }, queue = [start];
+  for (let t; (t = queue.shift());) {
+    if (t === end) { const path = []; for (let x = end; from[x]; x = from[x].t) path.unshift(from[x].link); return path; }
+    for (const link of links) { const next = link.a === t ? link.b : link.b === t ? link.a : null; if (next && !(next in from)) { from[next] = { t, link }; queue.push(next); } }
+  }
+  return null;
+}
+/** Would the pack shut off again, or the meter's new fuse blow again, if it were reset now? */
+export function stillShort(board) {
+  const supply = sourceOf(board), s = run({ ...board, tripped: false }, { caps: 'open' });
+  return !!supply && Math.abs(s.part[supply.id].amps) > LIMIT.supply;
+}
+export function stillBlows(board) {
+  const s = run({ ...board, meter: { ...board.meter, blown: false } }, { caps: 'open' });
+  return jackOf(board.meter) === 'mA' && s.placed && Math.abs(s.probe / AMP_METER) > LIMIT.meterFuse;
+}
+const listed = (list, word) => (list.length < 2 ? list.join('') : `${list.slice(0, -1).join(', ')} ${word} ${list.at(-1)}`);
+/** Why the pack is about to shut off, and what to change, in words. */
+function explainShort(board) {
+  const path = shortPath(board), m = board.meter, supply = sourceOf(board);
+  if (!path) return { why: `The parts together drew more than the ${LIMIT.supply} A the pack can give.`, fix: 'Open the switch, or take a part out of the circuit.' };
+  const wires = path.filter(x => x.wire).map(x => `the wire from ${terminalName(board, x.wire.a)} to ${terminalName(board, x.wire.b)}`), parts = path.filter(x => x.part).map(x => x.part);
+  if (path.some(x => x.meter)) return { why: `The red lead was in the 10 A jack, which makes the meter almost a plain wire. The probes then joined ${supply.id} plus to ${supply.id} minus${wires.length || parts.length ? ' through the circuit' : ''}, with nothing to limit the current.`,
+    fix: m.mode === 'a10' ? 'Take the probes off. To measure current, open the path and put the meter in the gap, never across the battery.' : 'Take the probes off, and move the red lead to the VΩ jack.' };
+  const shut = parts.find(p => p.type === 'switch');
+  return { why: `Current could run straight from ${supply.id} plus to ${supply.id} minus through ${listed([...parts.map(p => (p.type === 'switch' ? `${p.id}, which was closed,` : p.id)), ...(wires.length > 1 ? ['the wires marked in red'] : wires)], 'and')}. Nothing in that path limits the current, so far too much flowed.`,
+    fix: `${shut ? `Open ${shut.id}, then remove` : 'Remove'} ${wires.length > 1 ? 'one of those wires' : wires[0] || 'a wire'}. The current has to go through a part such as a lamp or a resistor.` };
+}
+
 /** Applies what too much current does, and returns a message for each thing that happened. */
 export function stress(board) {
   const said = [];
@@ -169,8 +205,9 @@ export function stress(board) {
     const s = run(board, { caps: 'open' }), m = board.meter;
     if (jackOf(m) === 'mA' && s.placed && !m.blown && Math.abs(s.probe / AMP_METER) > LIMIT.meterFuse) {
       m.blown = true;
-      said.push(m.jack && jackFor(m.mode) !== 'mA' ? 'The fuse inside the meter blew. The dial was not on a current setting, but the red lead was still in the mA jack, and that makes the meter almost a plain wire. Move the lead to VΩ, then replace the meter fuse.'
-        : 'The fuse inside the meter blew. On this setting the meter is almost a plain wire, so it must go in the path, never across a supply, and the current must stay under 400 mA. Move a probe, then replace the meter fuse.');
+      m.why = m.jack && jackFor(m.mode) !== 'mA' ? { why: 'The dial was not on a current setting, but the red lead was still in the mA jack. That makes the meter almost a plain wire, and more than 400 mA went through it.', fix: 'Take the probes off, and move the red lead to VΩ.' }
+        : { why: 'On this setting the meter is almost a plain wire. It must go in the path, never across a supply, and the current must stay under 400 mA.', fix: 'Take the probes off. To measure current, open the path and put the meter in the gap.' };
+      said.push(`The fuse inside the meter blew. ${m.why.why}`);
       continue;
     }
     const worn = board.parts.find(p => !p.fault && ((p.type === 'fuse' && Math.abs(s.part[p.id].amps) > LIMIT.fuse) || (p.type === 'led' && s.part[p.id].amps > LIMIT.led)));
@@ -182,8 +219,8 @@ export function stress(board) {
     }
     const battery = sourceOf(board);
     if (battery && !board.tripped && Math.abs(s.part[battery.id].amps) > LIMIT.supply) {
-      board.tripped = true;
-      said.push('Short circuit. There is a path from plus to minus with almost no resistance, so the battery pack shut itself off. A real battery would get dangerously hot. Fix the wiring, then reset the pack.');
+      board.short = explainShort(board); board.tripped = true;
+      said.push(`Short circuit. ${board.short.why} The battery pack shut itself off.`);
       continue;
     }
     break;

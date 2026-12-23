@@ -69,6 +69,15 @@ test('meter: each setting reads what it should, and refuses what it cannot', () 
   const ac = one({ id: 'OUT1', type: 'outlet', volts: 120 }); assert.deepEqual([at(ac, 'acv').value, at(ac, 'volts').value, at(ac, 'hz').value], [120, 0, 60]);
 });
 
+test('meter: every lab source reads its full voltage either way round, with a minus sign when the probes are swapped', () => {
+  let seen = 0;
+  for (const l of LABS) for (const make of [l.setup, ...l.steps.map(s => s.board).filter(Boolean)]) for (const [r, k, sign] of [['a', 'b', 1], ['b', 'a', -1]]) {
+    const b = make(seeded(3)), s = b.parts.find(p => p.type === 'battery'); if (!s) continue;
+    Object.assign(b.meter, { mode: 'volts', red: `${s.id}.${r}`, black: `${s.id}.${k}` }); assert.deepEqual(stress(b), []); close(look(b).meter.value, sign * s.volts, 0.1); seen++;
+  }
+  assert.ok(seen > 20);
+});
+
 /* ---- each lab, start to finish ---- */
 const wire = (b, ...list) => list.forEach(w => { const [a, z] = w.split(' '); b.wires.push({ a, b: z }); });
 const cut = (b, w) => { const [a, z] = w.split(' '), i = findWire(b, a, z); assert.ok(i >= 0, w); b.wires.splice(i, 1); };
