@@ -74,3 +74,9 @@ export const openStat = async (page, id) => { await page.click('[data-view=home]
 export const openMod = async (page, id) => { await openStat(page, id); if (await page.locator('#stGo').count()) await page.click('#stGo'); };
 /** Presses a button that leads to a lesson, answers "Not sure" if asked, and lands on the lesson. */
 export const toLesson = async (page, button) => { await button.click(); if (await page.locator('.choice').count()) { await page.locator('.choice').last().click(); await page.click('#toLesson'); } };
+/** Reads a bench: the line under the circuit, after checking that the meter's display agrees with it. */
+export const benchRead = (page, root = '#gateBench') => async () => {
+  const line = await page.locator(`${root} .bench-read`).textContent(), digits = await page.locator(`${root} .mm-digits`).textContent();
+  if (!/Place both|meter is off/.test(line) && !line.endsWith(`: ${digits}`)) throw new Error(`the meter shows "${digits}" but the line says "${line}"`);
+  return line;
+};

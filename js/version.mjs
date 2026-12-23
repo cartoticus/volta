@@ -1,6 +1,7 @@
 /* Keep in step with sw.js and package.json; verification/version.mjs checks all of them. */
-export const VERSION = '0.8.1';
+export const VERSION = '0.8.2';
 export const CHANGES = [
+  { v: '0.8.2', date: 'December 2026', items: ['The meter bench and the car bench now use the realistic meter too, and so do the gates that have a bench. The reading also shows as text under the circuit.'] },
   { v: '0.8.1', date: 'December 2026', items: ['Every lab now uses the realistic meter with the turning dial. Settings a lab does not need are dim, and you can still tap them to read what they are for.'] },
   { v: '0.8.0', date: 'December 2026', items: ['New optional track, College theory: ten lessons on working out circuits with pencil and paper, from Kirchhoff\'s laws to AC power. Add it on the new Choose your path page, under Modules.', 'It needs first-year college math. The page has a quick check for each kind.', 'The main path has not changed and never needs it. Your progress carries over.'] },
   { v: '0.7.2', date: 'December 2026', items: ['A short circuit in a lab now shows an alert that stays on the screen: that it happened, why, and the steps to fix it, reset and carry on. A blown meter fuse does the same.'] },

@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { ROOT, mods, HOUR, DAY, T0, openPage, saved, phaseOf, phases, answer, gate, openStat, openMod, toLesson } from './browser-kit.mjs';
+import { ROOT, mods, HOUR, DAY, T0, openPage, saved, phaseOf, phases, answer, gate, openStat, openMod, toLesson, benchRead } from './browser-kit.mjs';
 
 for (const m of mods) test(`full loop: ${m.content.title}`, async () => {
   const page = await openPage({ state: phases(Object.fromEntries(m.prerequisites.map(p => [p, 'PHASE_4_SPACED_QUEUE']))) });
@@ -109,10 +109,12 @@ test('locked modules cannot be started but every lesson can be read', async () =
 });
 test('bench: the fault can be found with taps, and with the keyboard', async () => {
   const m = mods.find(x => x.id.endsWith('fault-finding')), page = await openPage({ state: atGate(m) }); await openMod(page, m.id);
-  const lcd = () => page.locator('.lcd').textContent();
+  const lcd = benchRead(page);
   await page.click('[data-power="1"]'); await page.click('[data-tp="3"] .hit'); await page.click('[data-tp="4"] .hit'); assert.match(await lcd(), /12\.00 V/);
   await page.locator('[data-tp="4"]').focus(); await page.keyboard.press('Enter'); await page.locator('[data-tp="5"]').focus(); await page.keyboard.press(' '); assert.match(await lcd(), /0\.00 V/);
-  await page.click('[data-mode="ohms"]'); assert.match(await lcd(), /POWER ON/);
+  assert.equal(await page.locator('#gateBench [data-help], #gateBench dialog').count(), 0, 'a gate does not explain the settings');
+  await page.click('#gateBench [data-turn="1"]'); assert.match(await lcd(), /POWER ON/); await page.click('#gateBench [data-turn="-1"]'); await page.click('#gateBench [data-turn="-1"]'); assert.match(await lcd(), /meter is off/);
+  await page.click('#gateBench [data-turn="1"]'); await page.click('#gateBench [data-turn="1"]');
   await page.click('[data-power="0"]'); assert.match(await lcd(), /0\.0 Ω/);
   await page.selectOption('[data-probe=red]', '3'); await page.selectOption('[data-probe=black]', '4'); assert.match(await lcd(), /470\.0 Ω/); await page.context().close();
 });
@@ -248,7 +250,7 @@ test('every lab has the realistic meter, and its dial stops only at the settings
   const round = async () => { const start = await on(), seen = [start]; for (let i = 0; i < 12; i++) { await page.click('[data-turn="1"]'); if (await on() === start) break; seen.push(await on()); } return seen.sort().join(); };
   await page.click('[data-view=bench]'); const ids = await page.locator('.labs [data-lab]').evaluateAll(b => b.map(x => x.dataset.lab)); assert.equal(ids.length, withLab.length + 3);
   const want = { 'every-setting': 'a10,cap,cont,dcv,diode,ma,mv,off,ohms,temp,ua', 'ac-settings': 'acv,clamp,dcv,hz,ncv', 'hidden-resistor': 'dcv,ma,off', 'odd-one-out': 'off,ohms' };
-  for (const id of ids) { await openLab(page, id); assert.equal(await page.locator('.bench .mm').count(), 1, id); assert.equal(await page.locator('.bench .lcd, .bench [data-mode]').count(), 0, id); assert.equal(await round(), want[id] || 'dcv,ma,off,ohms', id); }
+  for (const id of ids) { await openLab(page, id); assert.equal(await page.locator('.bench .mm').count(), 1, id); assert.equal(await page.locator('.lcd, [data-mode]').count(), 0, id); assert.equal(await round(), want[id] || 'dcv,ma,off,ohms', id); }
   await openLab(page, 'three-measurements'); await setDial(page, 'ohms'); const from = await angle(); await page.click('[data-turn="1"]'); assert.equal(await on(), 'ma'); assert.ok(await angle() > from, 'a skip still turns the way it was pressed');
   assert.match(await page.locator('.mm-lead.red').evaluate(g => g.style.transform), /128px/, 'the red lead follows the dial');
   await page.click('[data-help=temp]'); assert.match(await page.locator('.mm-pop').textContent(), /does not use this setting.*thermocouple/s); assert.equal(await page.locator('[data-pop-do]').count(), 0); await page.keyboard.press('Escape');
@@ -310,7 +312,7 @@ for (const width of [300, 320, 360, 390, 1280]) test(`layout holds at ${width}px
   const check = async where => bad.push(...await page.evaluate(w => {
     const W = document.documentElement.clientWidth, o = document.querySelector('#overlay'), root = o.hidden ? document.body : o, out = [];
     if (document.documentElement.scrollWidth > W || o.scrollWidth > o.clientWidth) out.push(`${w}: scrolls sideways`);
-    for (const e of root.querySelectorAll('button,select,input,textarea,p,h1,h2,h3,li,svg,.lcd')) {
+    for (const e of root.querySelectorAll('button,select,input,textarea,p,h1,h2,h3,li,svg,.bench-read')) {
       if (e.closest('nav.tabs') || e.closest('.sr') || e.classList.contains('sr') || !e.getClientRects().length) continue;
       const r = e.getBoundingClientRect(); if (r.right > W + 1 || r.left < -1) out.push(`${w}: ${e.tagName} ${e.textContent.slice(0, 30)}`);
       if (e.tagName === 'BUTTON' && r.height < 43) out.push(`${w}: small button ${e.textContent}`);

@@ -3,6 +3,7 @@
 import { $, $$, esc, announce } from './ui.mjs';
 import { SYMBOL } from './figures.mjs';
 import { measure, lampLevel } from './circuit.mjs';
+import { mountDial } from './meter-view.mjs';
 import { carMeasure, carWords, loadLevel, relayOn, unplug } from './car-circuits.mjs';
 
 const TP = { 1: [70, 46], 2: [190, 46], 3: [330, 46], 4: [330, 196], 5: [190, 196], 6: [70, 196] };
@@ -56,37 +57,47 @@ const CAR_ART = {
 };
 const carRig = c => ({ ...CAR_ART[c.id](c), words: carWords(c), read: s => carMeasure(s.unplugged ? unplug(c) : c, s), plug: c.id === 'sensor', glow: power => (c.id === 'sensor' ? 0 : loadLevel(c, power)), relay: c.id === 'fan' ? power => relayOn(c, power) : null });
 
-export const mountBench = (root, circuit) => mount(root, loopRig(circuit));
-export const mountCarBench = (root, circuit) => mount(root, carRig(circuit));
+/* The dial, clockwise from the top. The bench reads volts and ohms, so it skips the rest. */
+const NAMES = { off: 'Off', dcv: 'DC volts', mv: 'DC mV', ohms: 'Ohms', cont: 'Continuity', diode: 'Diode', cap: 'Capacitance', temp: 'Temperature', ua: 'Microamps', ma: 'Milliamps', a10: 'Amps' };
+const MODE = { off: 'off', dcv: 'volts', ohms: 'ohms' };
+
+/** help: a function that returns data/meter.json, for the windows behind the dial's symbols. A gate leaves it out,
+    because those windows say how to measure and a gate's hints are counted. */
+export const mountBench = (root, circuit, help) => mount(root, loopRig(circuit), help);
+export const mountCarBench = (root, circuit, help) => mount(root, carRig(circuit), help);
 
 /** Draws the bench in root for one circuit. Probing is free; nothing here is scored. */
-function mount(root, rig) {
-  const s = { power: false, mode: 'volts', red: null, black: null, next: 'red', unplugged: false };
-  root.innerHTML = `<div class="bench">
-    <div class="lcd" aria-live="polite"></div>
+function mount(root, rig, help = false) {
+  const s = { power: false, mode: 'dcv', red: null, black: null, next: 'red', unplugged: false };
+  root.innerHTML = `<div class="bench bench-split"><div class="bench-cols"><div class="bench-board">
     <svg class="bench-svg" viewBox="${rig.box}" role="group" aria-label="${rig.label}">
       ${rig.art}
       ${Object.entries(rig.points).map(([n, [x, y, side = rig.above(+n) ? 'above' : 'below']]) => `<g class="tp" data-tp="${n}" role="button" tabindex="0"><circle class="hit" cx="${x}" cy="${y}" r="27"/><circle class="ring" cx="${x}" cy="${y}" r="9"/><text class="tag" x="${side === 'right' ? x + 16 : x}" y="${{ above: y - 18, below: y + 30, right: y + 5 }[side]}" text-anchor="${side === 'right' ? 'start' : 'middle'}">TP${n}</text></g>`).join('')}
     </svg>
+    <p class="bench-read" aria-live="polite"></p>
     ${rig.words ? `<details class="small"><summary>The same circuit in words</summary><ul>${rig.words.map(w => `<li>${esc(w)}</li>`).join('')}</ul></details>` : ''}
     <div class="bench-ctl">
       <div class="seg" role="group" aria-label="Supply"><button type="button" data-power="1">Power on</button><button type="button" data-power="0">Power off</button></div>
-      <div class="seg" role="group" aria-label="Meter dial"><button type="button" data-mode="volts">Volts DC</button><button type="button" data-mode="ohms">Ohms</button></div>
       ${rig.plug ? '<div class="seg" role="group" aria-label="Sensor"><button type="button" data-plug="1">Sensor plugged in</button><button type="button" data-plug="0">Unplugged</button></div>' : ''}
       <label>Red probe<select data-probe="red">${options()}</select></label>
       <label>Black probe<select data-probe="black">${options()}</select></label>
     </div>
-    <p class="small muted" style="margin:12px 0 0">Tap test points to place the red probe, then the black. Power off also disconnects the supply.</p>
+    <p class="small muted" style="margin:12px 0 0">Tap test points to place the red probe, then the black. Power off also disconnects the supply.</p></div>
+    <div class="bench-meter"><div class="meter-box" role="group" aria-label="Meter"></div>
+      <p class="small muted lab-turn">Tap the left or right side of the dial to turn it that way.${help ? ' Tap a symbol to see what it is for.' : ''} The dial skips the dim settings, which this bench does not use.</p></div></div>
   </div>`;
   function options() { return '<option value="">not placed</option>' + Object.keys(rig.points).map(n => `<option value="${n}">TP${n}</option>`).join(''); }
 
-  const read = () => rig.read(s);
+  const read = () => (s.mode === 'off' ? { kind: 'off' } : rig.read({ ...s, mode: MODE[s.mode] }));
+  const dial = mountDial($('.meter-box', root), { ring: Object.keys(NAMES), live: Object.keys(MODE), names: NAMES, data: help, place: 'bench', onSet: id => { s.mode = id; display(); } });
   function display() {
-    const r = read(), unit = s.mode === 'volts' ? 'V' : 'Ω';
-    const big = { none: '- - -', live: 'POWER ON', open: 'OL' }[r.kind] ?? `${(r.value || 0).toFixed(s.mode === 'volts' ? 2 : 1)} ${unit}`;
-    const why = { none: 'Place both probes', live: 'Turn the power off before measuring ohms' }[r.kind]
-      ?? `${s.mode === 'volts' ? 'DC volts' : 'Ohms'}, TP${s.red} to TP${s.black}`;
-    $('.lcd', root).innerHTML = `<small>${esc(why)}</small>${esc(big)}`;
+    const r = read(), volts = s.mode === 'dcv', unit = volts ? 'V' : 'Ω';
+    const big = { off: '', none: '- - -', live: 'POWER ON', open: 'OL' }[r.kind] ?? `${(r.value || 0).toFixed(volts ? 2 : 1)} ${unit}`;
+    const why = { off: 'The meter is off. Turn the dial to measure', none: 'Place both probes', live: 'Turn the power off before measuring ohms' }[r.kind]
+      ?? `${NAMES[s.mode]}, TP${s.red} to TP${s.black}`;
+    const line = `${esc(why)}${['off', 'none'].includes(r.kind) ? '' : `: <b>${esc(big)}</b>`}`;
+    if ($('.bench-read', root).innerHTML !== line) $('.bench-read', root).innerHTML = line;
+    dial.set({ on: s.mode, display: big, jack: 'V', leads: true });
     $$('.tp', root).forEach(g => {
       const n = +g.dataset.tp;
       g.setAttribute('class', `tp${s.red === n ? ' red' : ''}${s.black === n ? ' black' : ''}`);
@@ -94,7 +105,6 @@ function mount(root, rig) {
     });
     $$('[data-power]', root).forEach(b => b.setAttribute('aria-pressed', String(!!+b.dataset.power === s.power)));
     $$('[data-plug]', root).forEach(b => b.setAttribute('aria-pressed', String(!+b.dataset.plug === s.unplugged)));
-    $$('[data-mode]', root).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === s.mode)));
     $$('[data-probe]', root).forEach(x => { x.value = s[x.dataset.probe] || ''; });
     $('.lamp-glow', root)?.setAttribute('opacity', String(Math.min(0.85, rig.glow(s.power) * 0.6)));
     if (rig.relay) $('.contacts', root).innerHTML = at(rig.relay(s.power) ? 'switchClosed' : 'switchOpen', 197, 46);
@@ -109,7 +119,6 @@ function mount(root, rig) {
     announce(s.power ? `Power on. ${rig.say(rig.glow(true), rig.relay?.(true))}`.trim() : 'Power off');
   }; });
   $$('[data-plug]', root).forEach(b => { b.onclick = () => { s.unplugged = !+b.dataset.plug; display(); }; });
-  $$('[data-mode]', root).forEach(b => { b.onclick = () => { s.mode = b.dataset.mode; display(); }; });
   $$('[data-probe]', root).forEach(x => { x.onchange = () => { s[x.dataset.probe] = +x.value || null; display(); }; });
   display();
 }
