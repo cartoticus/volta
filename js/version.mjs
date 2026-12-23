@@ -1,6 +1,7 @@
 /* Keep in step with sw.js and package.json; verification/version.mjs checks all of them. */
-export const VERSION = '0.7.2';
+export const VERSION = '0.7.3';
 export const CHANGES = [
+  { v: '0.7.3', date: 'December 2026', items: ['Every lab now uses the realistic meter with the turning dial. Settings a lab does not need are dim, and you can still tap them to read what they are for.'] },
   { v: '0.7.2', date: 'December 2026', items: ['A short circuit in a lab now shows an alert that stays on the screen: that it happened, why, and the steps to fix it, reset and carry on. A blown meter fuse does the same.'] },
   { v: '0.7.1', date: 'December 2026', items: ['The multimeter labs now show a realistic meter. Tap the left or right side of its dial to turn it, and tap a jack to move the red lead.', 'Tap a symbol on the dial to see what the setting is, when to use it and why.'] },
   { v: '0.7.0', date: 'December 2026', items: ['Eight automotive lessons, from car power and grounds to finding a car fault. They open after Finding a Fault, and you can read them now.', 'New car bench: a tail lamp, a radiator fan with a relay, and a temperature sensor, each with faults to find.', 'Every car lesson names the parts to recognize and leave alone: airbags, hybrid and electric high voltage, and ignition.', 'Your progress carries over. The older lessons have not changed.'] },
