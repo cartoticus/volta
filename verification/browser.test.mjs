@@ -73,7 +73,7 @@ test('set questions: right and wrong picks are both shown, in the review result 
   for (const [m, d] of drills) {
     const { correct_set: good, distractors: bad } = d.validation_payload, n = good.length;
     for (const [picks, want] of [[[...good.slice(1), bad[0]], `${n - 1} of ${n} right, and 1 wrong pick.`], [[...good, ...bad], `${n} of ${n} right, and ${bad.length} wrong picks.`], [good, `${n} of ${n} right.`]]) {
-      const st = phases({ [m.id]: 'PHASE_4_SPACED_QUEUE' }, T0 - HOUR); st.cards[m.id].last_review = new Date(T0 - HOUR - 10 * DAY).toISOString();
+      const st = phases({ [m.id]: 'PHASE_4_SPACED_QUEUE' }, T0 - HOUR); st.fsm[m.id].interval_days = 10;
       const page = await openPage({ state: st }); await openMod(page, m.id); assert.equal(await page.locator('.ask').textContent(), d.prompt);
       for (const it of picks) await page.locator('#answer label.check', { has: page.getByText(it, { exact: true }) }).locator('input').check();
       await page.click('#submit'); await page.waitForSelector('#reread');

@@ -20,6 +20,10 @@ const getJSON = async url => { const r = await fetch(url); if (!r.ok) throw new 
 
 /* ================= status text ================= */
 function status(id) {
+  const s = phaseStatus(id);
+  return arc.pendingUpdate(id) ? { ...s, text: `${s.text}. Lesson updated` } : s;
+}
+function phaseStatus(id) {
   const p = arc.phase(id);
   if (p === 'LOCKED') {
     const need = arc.missingPrereqs(id);
@@ -268,8 +272,9 @@ function openReader(id, fromStatus = false) {
   $('#readDone').onclick = () => { arc.markRead(id); if (fromStatus) openStatus(id); else closeSheet(); };
   go('#toStatus', () => openStatus(id));
 }
-/** The next step itself. A module that is ready begins; one that is locked or paused shows why. */
-function openModule(id) { open = { id }; arc.tick(); if (arc.phase(id) === 'LOCKED') arc.begin(id); draw(); }
+/** The next step itself. A module that is ready begins; one that is locked or paused shows why.
+    A lesson updated since the learner's last attempt opens on its status page first, which says so. */
+function openModule(id, told = false) { open = { id }; arc.tick(); if (!told && arc.pendingUpdate(id)) return drawStatus(arc.byId(id)); if (arc.phase(id) === 'LOCKED') arc.begin(id); draw(); }
 /** Where the module stands. Looking changes nothing. */
 function openStatus(id) { open = { id }; drawStatus(arc.byId(id)); }
 
@@ -331,7 +336,7 @@ function sentBack(m) {
 
 /** The one next step: {h, p, cta, go}. No cta means there is nothing to press. */
 function nextStep(m) {
-  const id = m.id, p = arc.phase(id), f = arc.fsm(id), on = () => openModule(id);
+  const id = m.id, p = arc.phase(id), f = arc.fsm(id), on = () => openModule(id, true);
   if (p === 'LOCKED') {
     const need = arc.missingPrereqs(id).filter(n => !(arc.phase(n) === 'CONSOLIDATION_PENDING' && !arc.waitMs(n)));
     if (need.length) {
@@ -375,13 +380,21 @@ function reviewsHTML(m) {
     ${!past.length ? `<p>Reviews start after the gate, the exercise and the ${arc.timing(id).consolidation_hours}-hour wait.</p>` : ''}
     <p>${p === 'MASTERED' ? `Mastered: the gap between reviews reached ${plural(goal, 'day')}. It still comes back, just rarely.` : `It counts as mastered when the gap between reviews reaches ${plural(goal, 'day')}.${queued && past.length ? ` It is ${plural(gap, 'day')} now.` : ''}`}</p>`;
 }
+function updateNote(m) {
+  const u = arc.pendingUpdate(m.id); if (!u) return '';
+  const on = new Date(u.ts).toLocaleDateString(), queued = u.state_after === 'PHASE_4_SPACED_QUEUE';
+  const [h, p] = u.policy === 'INVALIDATE' ? ['An answer in this lesson was corrected', `So the module starts again from the beginning, and any earlier pass no longer counts. VOLTA found the correction on ${on}.`]
+    : ['This lesson was updated', `${queued ? 'Reread it before your next review. The gap between reviews starts again at one day, so the percentage may be lower for now.' : 'It changed after you read it, so reread it before you go on. Your place is kept.'} VOLTA found the update on ${on}.`];
+  return `<div class="note" id="updated"><h3>${h}</h3><p>${p}</p></div>`;
+}
 function wrongHTML(m) {
   const id = m.id, log = arc.gateLog(id), last = log.at(-1), old = log.some(e => !e.missed) ? '<p>Details were not recorded for attempts made before version 0.6.0.</p>' : '';
-  if (!last) return '<p>No gate attempts yet.</p>';
+  const outdated = arc.hasOutdatedAttempts(id) ? '<p>What you missed before the lesson was updated is not shown.</p>' : '';
+  if (!last) return `<p>No gate attempts yet.</p>${outdated}`;
   const slow = last.passed && last.state_after === 'PHASE_2_GATE';     // all right, but not fluent
-  if (!arc.answersOpen(id)) return `${row('Latest gate attempt', gateTally(m, last))}${slow ? '<p>All right, but a skill gate also needs no hints and has a time limit.</p>' : `${ideas(m)}<p>You will see each question you missed, and its answer, once the gate is passed.</p>`}${old}`;
+  if (!arc.answersOpen(id)) return `${row('Latest gate attempt', gateTally(m, last))}${slow ? '<p>All right, but a skill gate also needs no hints and has a time limit.</p>' : `${ideas(m)}<p>You will see each question you missed, and its answer, once the gate is passed.</p>`}${outdated || old}`;
   const list = missList(id, arc.missesSoFar(id));
-  return `${row('Gate passed', gateTally(m, last))}${list ? `<p>Missed along the way:</p>${list}<p>These are hidden again if a slipped review reopens the gate.</p>` : old ? '' : '<p>Nothing. You got every part right.</p>'}${old}`;
+  return `${row('Gate passed', gateTally(m, last))}${list ? `<p>Missed along the way:</p>${list}<p>These are hidden again if a slipped review reopens the gate.</p>` : old || outdated ? '' : '<p>Nothing. You got every part right.</p>'}${outdated || old}`;
 }
 const gateTally = (m, e) => tally(e, m.gate.type === 'ORDER_SEQUENCE' ? ' pairs in order' : '');
 function guessHTML(m) {
@@ -392,7 +405,7 @@ function guessHTML(m) {
 function drawStatus(m) {
   const id = m.id, n = nextStep(m), p = arc.phase(id), offerLesson = !['PHASE_0_PREQUESTION', 'PHASE_1_CHUNK'].includes(p);
   const part = (key, h, body) => `<section class="st-part" data-part="${key}"><h3>${h}</h3>${body}</section>`;
-  sheet('Module status', title(id), `<div class="next-step"><h3>${esc(n.h)}</h3>${n.count ? `<p class="count">${n.count}</p>` : ''}<p>${esc(n.p)}</p>${n.list ? `<ul>${n.list.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
+  sheet('Module status', title(id), `${updateNote(m)}<div class="next-step"><h3>${esc(n.h)}</h3>${n.count ? `<p class="count">${n.count}</p>` : ''}<p>${esc(n.p)}</p>${n.list ? `<ul>${n.list.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
       <div class="row">${n.cta ? `<button class="btn" id="stGo">${esc(n.cta)}</button>` : ''}${offerLesson ? `<button class="btn quiet" id="reread">${p === 'LOCKED' ? 'Read the lesson' : 'Reread the lesson'}</button>` : ''}${n.wait ? '<button class="btn quiet" id="toBench">Practice on the bench</button>' : ''}</div></div>
     ${part('steps', 'Where you are', stepList(m))}
     ${part('reviews', 'Reviews', reviewsHTML(m))}
