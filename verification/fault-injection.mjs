@@ -7,7 +7,7 @@ import { join } from 'node:path';
 import { spawn } from 'node:child_process';
 
 const ROOT = new URL('..', import.meta.url).pathname;
-const U = 'unit', B = 'browser', G = 'guess-status', C = 'car', CB = 'car-browser';
+const U = 'unit', B = 'browser', G = 'guess-status', C = 'car', CB = 'car-browser', T = 'theory', TB = 'theory-browser';
 const CASES = [
   ['hints forgotten on reopen', 'js/arc.mjs', 'if (a && Date.now() - a.started < ATTEMPT_LIFE) return a;', '', B, 'skill gate'],
   ['confidence not required', 'js/arc.mjs', "return { error: 'Record your confidence first.' }", '{}', B, 'unfinished or unreadable'],
@@ -21,7 +21,7 @@ const CASES = [
   ['content wider than a phone', 'css/app.css', 'main.wrap{', '.trace{min-width:420px}main.wrap{', B, 'layout holds at 300px'],
   ['a view hides a needed lesson', 'modules/index.json', '"shared"', '"electrical"', U, 'no view ever'],
   ['reading earns a percentage', 'js/arc.mjs', "if (!['PHASE_3_SYNTHESIS', 'CONSOLIDATION_PENDING'", "if (!['PHASE_2_GATE', 'PHASE_3_SYNTHESIS', 'CONSOLIDATION_PENDING'", B, 'percentages'],
-  ['field filter ignored', 'js/app.mjs', 'arc.modules.filter(m => inFocus(m))', 'arc.modules', B, 'field switch'],
+  ['field filter ignored', 'js/app.mjs', 'onPath().filter(m => inFocus(m))', 'onPath()', B, 'field switch'],
   ['wires that do not join', 'js/board.mjs', 'if (!w.broken) up[root(w.a)]', 'if (w.broken) up[root(w.a)]', 'labs', 'series divides'],
   ['LEDs never burn out', 'js/board.mjs', 's.part[p.id].amps > LIMIT.led', 'false', 'labs', 'consequences'],
   ['ohms allowed on a live board', 'js/board.mjs', 'Math.abs(s.probe) > LIVE', 'false', 'labs', 'dead circuit'],
@@ -109,6 +109,25 @@ const CASES = [
   ['a gate diagram with no words', 'js/figures.mjs', 'FIG[id].list ?', 'false ?', C, 'gate diagrams'],
   ['the car gate bench missing', 'js/app.mjs', "if (gate.workspace === 'car-bench')", 'if (false)', CB, 'car gates'],
   ['hours not understood', 'js/numeric.mjs', 'hours', 'hrz', C, 'battery life'],
+  ['theory listed before anyone adds it', 'js/focus.mjs', 'state.theory === true', 'true', TB, 'left alone'],
+  ['the choice of track forgotten', 'js/focus.mjs', 'state.theory = on; save();', 'state.theory = on;', TB, 'choose your path'],
+  ['an earned review dropped with the track', 'js/arc.mjs', "return modules.filter(m => ['PHASE_4_SPACED_QUEUE', 'MASTERED'].includes(phase(m.id)))", "return modules.filter(m => (state.theory || !m.id.includes('theory')) && ['PHASE_4_SPACED_QUEUE', 'MASTERED'].includes(phase(m.id)))", TB, 'taking the track off'],
+  ['the AC warning missing', 'js/app.mjs', "m.dag_branch === 'ee.theory.ac' ? GRID_DANGER : ''", "''", TB, 'warning'],
+  ['paper-only note missing', 'js/app.mjs', "isTheory(m) ? PAPER_ONLY : ''", "''", TB, 'warning'],
+  ['a main lesson that needs theory', 'modules/a2-00-car-power.arc-module.json', '"volta.ee.fault-finding"', '"volta.theory.kirchhoff"', T, 'nothing on the main path'],
+  ['a wrong key: loop currents', 'modules/t3-00-kirchhoff.arc-module.json', '"-1"', '"1"', T, 'Kirchhoff'],
+  ['a wrong key: node voltages', 'modules/t3-01-node-voltage.arc-module.json', '"12"', '"13"', T, 'node voltages'],
+  ['a wrong key: mesh currents', 'modules/t3-02-mesh-current.arc-module.json', '"54"', '"36"', T, 'mesh currents'],
+  ['a wrong key: Thévenin', 'modules/t3-03-thevenin-norton.arc-module.json', '"2.4"', '"6"', T, 'Thévenin'],
+  ['a wrong key: superposition', 'modules/t3-04-superposition.arc-module.json', '"-0.4"', '"0.4"', T, 'superposition'],
+  ['a wrong key: op-amps', 'modules/t3-05-op-amps.arc-module.json', '"-6"', '"6"', T, 'op-amps'],
+  ['a wrong key: sudden changes', 'modules/t3-06-cap-inductor.arc-module.json', '"1.5"', '"2"', T, 'sudden changes'],
+  ['a wrong key: transients', 'modules/t3-07-transients.arc-module.json', '"13.65"', '"12.97"', T, 'transients'],
+  ['a wrong key: phasors', 'modules/t3-08-phasors.arc-module.json', '"37"', '"-37"', T, 'phasors'],
+  ['a wrong key: AC power', 'modules/t3-09-ac-power.arc-module.json', '"1.12"', '"4"', T, 'AC power'],
+  ['a wrong number in a worked example', 'modules/t3-07-transients.arc-module.json', '**6.92 V**', '**5.06 V**', T, 'transients'],
+  ['a typographic minus refused', 'js/numeric.mjs', "replace(/^[-−–]\\s*/, '-')", "replace(/^x/, '-')", T, 'however a learner'],
+  ['a theory drawing with labels on top of each other', 'js/theory-figures.mjs', "text(165, 242, 'BEHAVES LIKE'", "text(165, 270, 'BEHAVES LIKE'", TB, 'drawings hold at 300px'],
   ['prefixes ignored', 'js/numeric.mjs', 'm: 1e-3', 'm: 1', U, 'numbers are tidied'],
 ];
 const run = (dir, suite, name) => new Promise(done => {

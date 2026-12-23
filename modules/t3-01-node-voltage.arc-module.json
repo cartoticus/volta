@@ -1,0 +1,244 @@
+{
+  "id": "volta.theory.node-voltage",
+  "version": "1.0.0",
+  "domain": "VOLTA College Theory",
+  "dag_branch": "ee.theory.circuits",
+  "profile": "SKILL",
+  "prerequisites": [
+    "volta.theory.kirchhoff"
+  ],
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "agent",
+    "generator_id": "claude-volta-theory/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "kuphaldt-dc",
+      "doe-es1",
+      "mit-6071-nm"
+    ]
+  },
+  "content": {
+    "title": "Node Voltage Analysis",
+    "prequestion": {
+      "prompt": "Before reading: one end of a 1 kΩ resistor sits at 9 V and the other end at 4 V, both measured from ground. How much current flows in it?",
+      "options": [
+        "13 mA",
+        "9 mA",
+        "5 mA",
+        "Not sure"
+      ],
+      "answer": 2,
+      "why": "Current depends on the difference between the two ends. That is 9 − 4 = 5 V, and 5 V across 1 kΩ drives 5 mA, from the higher end to the lower.",
+      "why_not": [
+        "The two voltages both count up from ground, so they partly cancel. The resistor only feels the difference.",
+        "That would be right if the other end were at ground. It is at 4 V, so the resistor has less than 9 V across it.",
+        null,
+        null
+      ]
+    },
+    "reading_markdown": "## Fewer unknowns\n\nKirchhoff's laws always work, but one unknown for every branch soon becomes a lot of algebra. The **node voltage method** asks a smaller question: what is the voltage at each joint? Once you know that, Ohm's law gives you every current.\n\n## The method\n\n1. Pick one node as the **reference** and call it 0 V. The return wire is a good choice, because so much connects to it.\n2. Name the other unknown nodes A, B and so on. If a voltage source joins a node straight to the reference, you already know that node's voltage.\n3. At each unknown node, write the current law. Every resistor's current is a **difference of two node voltages, divided by the resistance between them**.\n4. Solve the equations together, then work out any current you need.\n\nFor a resistor from A to B, the current **from A to B** is (A − B) ÷ R. If it comes out negative, it really flows from B to A.\n\n**Units that help.** Volts divided by kilohms gives milliamps. Keep every resistor in kΩ, and every current is in mA with no powers of ten to track.\n\n## Current sources\n\nA **current source** pushes a fixed current, whatever voltage that takes. In a node equation it is the easiest term of all: just add its value on the \"in\" side, or on the \"out\" side if it pulls current away.\n\n## Worked example\n\n![fig:two-node]\n\nKenji takes the bottom wire as 0 V. Nodes A and B are unknown, and the left end of R1 is known to be 12 V.\n\nAt A, what comes in through R1 leaves through R2 and R3:\n\n- (12 − A) ÷ 1 = A ÷ 4 + (A − B) ÷ 1\n- times 4: 48 − 4A = A + 4A − 4B, so **9A − 4B = 48**\n\nAt B, what comes in through R3 leaves through R4:\n\n- (A − B) ÷ 1 = B ÷ 3\n- times 3: 3A − 3B = B, so **3A = 4B**\n\nPut 3A in place of 4B: 9A − 3A = 48, so **A = 8 V** and **B = 6 V**.\n\nNow the currents: R1 carries 12 − 8 = 4 mA. R2 carries 8 ÷ 4 = 2 mA. R3 carries 8 − 6 = 2 mA. R4 carries 6 ÷ 3 = 2 mA.\n\n**Check at A:** 4 mA in, 2 + 2 = 4 mA out. Always make this check. It takes seconds and catches nearly every slip.\n\n## The slip to avoid\n\nDo not write A ÷ R3 for a resistor that joins A to B. That is only right if the far end is at 0 V. Every resistor has two ends, and both belong in the equation."
+  },
+  "gate": {
+    "type": "CLOZE",
+    "scoring_class": "B",
+    "expected_duration_s": 900,
+    "pass_threshold": {
+      "min_correct": 5,
+      "item_count": 5
+    },
+    "workspace": "diagram",
+    "diagram": "gate-node",
+    "prompt": "The bottom wire is 0 V. Find the voltages at A and B, then the currents.",
+    "validation_payload": {
+      "accuracy_metric": "correct_slot_ratio",
+      "accept": [
+        [
+          "12"
+        ],
+        [
+          "10"
+        ],
+        [
+          "2"
+        ],
+        [
+          "3"
+        ],
+        [
+          "5"
+        ]
+      ],
+      "slot_labels": [
+        "Voltage at A, in V",
+        "Voltage at B, in V",
+        "Current in R3 from A to B, in mA",
+        "Current that the 16 V source delivers, in mA",
+        "Current in R4, in mA"
+      ],
+      "slot_units": [
+        "V",
+        "V",
+        "mA",
+        "mA",
+        "mA"
+      ],
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+    "revisit": "Writing each current as a difference of two node voltages over a resistance, and one current equation for each unknown node",
+    "hints": [
+      "Three resistors meet at each unknown node, so each equation needs three currents.",
+      "Multiply each equation through by a number that clears its fractions before you combine them."
+    ]
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "GENERATIVE",
+    "prompt": "Draw a circuit with two unknown nodes, one source and four resistors. Write one equation for each node and solve them. Then write every current on your drawing and check both nodes.",
+    "calibration_question": "At which node did your check fail first, or which resistor were you most likely to give only one voltage?",
+    "accessible_equivalent": "Describe the circuit as a list of which two nodes each part joins, then dictate the equations and the checks."
+  },
+  "drills": [
+    {
+      "id": "volta.theory.node-voltage.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 90,
+      "pass_threshold": {
+        "min_correct": 3,
+        "item_count": 3
+      },
+      "prompt": "Complete each statement.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "0"
+          ],
+          [
+            "2"
+          ],
+          [
+            "8"
+          ]
+        ],
+        "slot_labels": [
+          "The voltage of the reference node, in V",
+          "2 kΩ joins a node at 10 V to a node at 6 V. Its current, in mA",
+          "12 V feeds a node through 1 kΩ, and 2 kΩ goes from the node to 0 V. The node sits at, in V"
+        ],
+        "slot_units": [
+          "V",
+          "mA",
+          "V"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+      "explanation": "The reference is 0 V by definition. (10 − 6) ÷ 2 = 2 mA. (12 − A) ÷ 1 = A ÷ 2 gives A = 8 V."
+    },
+    {
+      "id": "volta.theory.node-voltage.d7.set",
+      "type": "CONSTRUCT_SET",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "ratio": 1
+      },
+      "prompt": "A 12 V source feeds node A through 2 kΩ. A current source pushes 3 mA into A. A 4 kΩ resistor goes from A to 0 V. Select the three true statements.",
+      "validation_payload": {
+        "accuracy_metric": "set_f1",
+        "correct_set": [
+          "Node A sits at 12 V",
+          "No current flows in the 2 kΩ resistor",
+          "The 4 kΩ resistor carries 3 mA"
+        ],
+        "distractors": [
+          "Node A sits at 8 V",
+          "Node A sits at 20 V",
+          "The 12 V source delivers 2 mA",
+          "The 3 mA splits evenly between the two resistors",
+          "The 4 kΩ resistor carries 2 mA"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A labelled checkbox list; scored the same way.",
+      "explanation": "(12 − A) ÷ 2 + 3 = A ÷ 4 gives A = 12 V. Both ends of the 2 kΩ resistor are then at 12 V, so it carries nothing and all 3 mA goes through the 4 kΩ."
+    },
+    {
+      "id": "volta.theory.node-voltage.d30.recall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 7
+      },
+      "prompt": "Without notes: explain the node voltage method, from choosing a reference to finding a current, and how you would check it.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "reference",
+          "unknown",
+          "current",
+          "difference",
+          "resistance",
+          "equation",
+          "out"
+        ],
+        "keyword_synonyms": {
+          "reference": [
+            "ground",
+            "0 v",
+            "zero volts"
+          ],
+          "unknown": [
+            "name",
+            "label",
+            "each node",
+            "letters"
+          ],
+          "current": [
+            "currents",
+            "amps"
+          ],
+          "difference": [
+            "minus",
+            "subtract",
+            "between"
+          ],
+          "resistance": [
+            "resistor",
+            "ohms",
+            "divided by r"
+          ],
+          "equation": [
+            "equations",
+            "solve"
+          ],
+          "out": [
+            "leaving",
+            "leaves",
+            "balance",
+            "add up"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A spoken answer turned into text by the device; scored the same way.",
+      "explanation": "Pick a reference node at 0 V and name each unknown node. At each one, write an equation: the current in equals the current out, where every resistor's current is a difference of two node voltages divided by the resistance between them. Solve, then check that the currents balance at each node."
+    }
+  ]
+}

@@ -1,0 +1,251 @@
+{
+  "id": "volta.theory.thevenin-norton",
+  "version": "1.0.0",
+  "domain": "VOLTA College Theory",
+  "dag_branch": "ee.theory.circuits",
+  "profile": "SKILL",
+  "prerequisites": [
+    "volta.theory.node-voltage"
+  ],
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "agent",
+    "generator_id": "claude-volta-theory/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "kuphaldt-dc",
+      "mit-6002-l3"
+    ]
+  },
+  "content": {
+    "title": "Thévenin and Norton Equivalents",
+    "prequestion": {
+      "prompt": "Before reading: a sealed box holds only batteries and resistors, with two wires coming out. What is the least that could replace it, so that nothing connected to the wires could tell the difference?",
+      "options": [
+        "One battery alone",
+        "One battery and one resistor",
+        "It depends on how many parts are inside",
+        "Not sure"
+      ],
+      "answer": 1,
+      "why": "However many sources and resistors are inside, the two wires behave like one source in series with one resistor. That is Thévenin's theorem.",
+      "why_not": [
+        "A battery alone would hold its voltage under any load. In general, the voltage of a box with resistors inside sags as more current is drawn.",
+        null,
+        "It feels that way, but only two numbers can be seen from the outside: the voltage with nothing connected, and how much it sags.",
+        null
+      ]
+    },
+    "reading_markdown": "## A box with two terminals\n\nSuppose you need to know what one part will do in a circuit, and you want to try ten different values for it. Solving the whole circuit ten times is a waste. Instead, remove that part, the **load**, and shrink everything that is left to two components.\n\n**Thévenin's theorem:** seen from two terminals, any circuit of sources and resistors behaves like **one voltage source in series with one resistor**.\n\n**Norton's theorem:** it also behaves like **one current source in parallel with that same resistor**, then called the Norton resistance.\n\nThis holds for **linear** circuits: ones where doubling every source doubles every current. Resistors qualify. Lamps and diodes do not.\n\n![fig:thevenin]\n\n## Finding the two numbers\n\n1. **Remove the load.** Leave its terminals open.\n2. **Vth** is the voltage between the open terminals. Use a divider, node voltages or whatever is quickest.\n3. **Rth** is the resistance seen looking into the terminals with every source **set to zero**. A voltage source of 0 V is a **wire**. A current source of 0 A is a **gap**.\n4. **In**, the Norton current, is what would flow if the terminals were joined by a wire: **In = Vth ÷ Rth**. Do this only on paper: a wire across a real battery or supply can cause burns or a fire.\n\nThen put the load back on the simple version: **I = Vth ÷ (Rth + load)**. Rth is why the voltage at the terminals sags when a load draws current.\n\n## Worked example\n\nIn the drawing, 15 V feeds R1 = 2 kΩ and R2 = 3 kΩ in series. The output is taken from the joint between them, through R3 = 0.8 kΩ. Omar wants to know what a 1 kΩ load will do.\n\n**Vth.** With the load removed, no current flows in R3, so it drops nothing. The terminals show the voltage across R2: 15 × 3 ÷ (2 + 3) = **9 V**.\n\n**Rth.** Replace the source by a wire. R1 and R2 now both run from the joint to the return wire, so they are in **parallel**: 2 × 3 ÷ (2 + 3) = 1.2 kΩ. R3 is in series with that pair: 1.2 + 0.8 = **2 kΩ**.\n\n**In** = 9 ÷ 2 = **4.5 mA**.\n\n**With the load:** 9 ÷ (2 + 1) = **3 mA**, and the load gets 3 × 1 = **3 V**. For any other load, only that last line changes.\n\n## Two common slips\n\n- Leaving the source in place when finding Rth, so that R1 and R2 look as if they are in series. Set it to zero first, then look.\n- Expecting the inside to match. The equivalent is only right **from the terminals outward**. It does not tell you how hot R1 gets."
+  },
+  "gate": {
+    "type": "CLOZE",
+    "scoring_class": "B",
+    "expected_duration_s": 720,
+    "pass_threshold": {
+      "min_correct": 5,
+      "item_count": 5
+    },
+    "workspace": "diagram",
+    "diagram": "gate-thevenin",
+    "prompt": "Find the equivalents seen from terminals X and Y with nothing connected. Then a 2 kΩ load is connected between X and Y.",
+    "validation_payload": {
+      "accuracy_metric": "correct_slot_ratio",
+      "accept": [
+        [
+          "12"
+        ],
+        [
+          "3"
+        ],
+        [
+          "4"
+        ],
+        [
+          "2.4"
+        ],
+        [
+          "4.8"
+        ]
+      ],
+      "slot_labels": [
+        "Thévenin voltage, in V",
+        "Thévenin resistance, in kΩ",
+        "Norton current, in mA",
+        "Current in the 2 kΩ load, in mA",
+        "Voltage across the 2 kΩ load, in V"
+      ],
+      "slot_units": [
+        "V",
+        "kΩ",
+        "mA",
+        "mA",
+        "V"
+      ],
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+    "revisit": "Finding the open terminal voltage, then the resistance with the source set to zero, before the load goes back on",
+    "hints": [
+      "Redraw the circuit with the voltage source replaced by a wire, and trace every path from X to Y.",
+      "With nothing connected at X, ask how much current R3 can carry."
+    ]
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "GENERATIVE",
+    "prompt": "Draw a source, two resistors and a pair of terminals of your own. Find the Thévenin and Norton equivalents. Then connect a load and find its current twice: once from the equivalent, and once from the full circuit.",
+    "calibration_question": "When you set the source to zero, which two resistors changed from looking like series to being in parallel?",
+    "accessible_equivalent": "Describe the circuit as a list of which two points each part joins, and dictate both calculations."
+  },
+  "drills": [
+    {
+      "id": "volta.theory.thevenin-norton.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 90,
+      "pass_threshold": {
+        "min_correct": 3,
+        "item_count": 3
+      },
+      "prompt": "Complete each statement.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "3"
+          ],
+          [
+            "a wire"
+          ],
+          [
+            "a gap"
+          ]
+        ],
+        "slot_labels": [
+          "Vth is 6 V and Rth is 2 kΩ. The Norton current, in mA",
+          "To find Rth, replace an ideal voltage source with",
+          "To find Rth, replace an ideal current source with"
+        ],
+        "slot_units": [
+          "mA",
+          null,
+          null
+        ],
+        "slot_options": [
+          null,
+          [
+            "a gap",
+            "a wire",
+            "a resistor equal to the load"
+          ],
+          [
+            "a gap",
+            "a wire",
+            "a resistor equal to the load"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+      "explanation": "In = 6 ÷ 2 = 3 mA. A voltage source set to 0 V holds its two ends at the same voltage, like a wire. A current source set to 0 A passes nothing, like a gap."
+    },
+    {
+      "id": "volta.theory.thevenin-norton.d7.set",
+      "type": "CONSTRUCT_SET",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "ratio": 1
+      },
+      "prompt": "A box of sources and resistors shows 8 V between its open terminals, and passes 4 mA through a wire that joins them. Select the three true statements.",
+      "validation_payload": {
+        "accuracy_metric": "set_f1",
+        "correct_set": [
+          "Its Thévenin resistance is 2 kΩ",
+          "A 2 kΩ load gets 4 V",
+          "Its Norton current is 4 mA"
+        ],
+        "distractors": [
+          "A 2 kΩ load gets 8 V",
+          "Its Thévenin resistance is 32 kΩ",
+          "Its Norton resistance is 4 kΩ",
+          "A 6 kΩ load carries 4 mA",
+          "It must contain exactly one source and one resistor"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A labelled checkbox list; scored the same way.",
+      "explanation": "Rth = 8 V ÷ 4 mA = 2 kΩ, and the Norton resistance is the same. A 2 kΩ load takes half of the 8 V. The equivalent says nothing about what is really inside."
+    },
+    {
+      "id": "volta.theory.thevenin-norton.d30.recall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 7
+      },
+      "prompt": "Without notes: state Thévenin's and Norton's theorems, and explain how you find each number in the equivalent.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "voltage",
+          "series",
+          "parallel",
+          "resistor",
+          "load",
+          "open",
+          "zero"
+        ],
+        "keyword_synonyms": {
+          "voltage": [
+            "vth",
+            "volts"
+          ],
+          "series": [
+            "in line"
+          ],
+          "parallel": [
+            "side by side"
+          ],
+          "resistor": [
+            "resistance",
+            "rth"
+          ],
+          "load": [
+            "terminals",
+            "terminal"
+          ],
+          "open": [
+            "disconnected",
+            "removed",
+            "nothing connected",
+            "remove"
+          ],
+          "zero": [
+            "wire",
+            "short",
+            "shorted",
+            "turned off"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A spoken answer turned into text by the device; scored the same way.",
+      "explanation": "Any linear circuit seen from two terminals acts like a voltage source in series with a resistor, or a current source in parallel with the same resistor. Remove the load: the open voltage is Vth. Set the sources to zero to find the resistance. The Norton current is Vth divided by Rth."
+    }
+  ]
+}

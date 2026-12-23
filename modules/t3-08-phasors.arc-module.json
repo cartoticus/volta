@@ -1,0 +1,258 @@
+{
+  "id": "volta.theory.phasors",
+  "version": "1.0.0",
+  "domain": "VOLTA College Theory",
+  "dag_branch": "ee.theory.ac",
+  "profile": "SKILL",
+  "prerequisites": [
+    "volta.theory.cap-inductor"
+  ],
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "agent",
+    "generator_id": "claude-volta-theory/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "kuphaldt-ac",
+      "doe-es3"
+    ]
+  },
+  "content": {
+    "title": "Phasors and Impedance",
+    "prequestion": {
+      "prompt": "Before reading: on AC, a 3 Ω resistor is in series with a coil that has 4 Ω of \"reactance\". What does the pair add up to?",
+      "options": [
+        "7 Ω",
+        "5 Ω",
+        "1 Ω",
+        "Not sure"
+      ],
+      "answer": 1,
+      "why": "The two voltages peak at different times, a quarter of a cycle apart, so they add like the sides of a right triangle: √(3² + 4²) = 5 Ω.",
+      "why_not": [
+        "That would be right if both voltages peaked together. The coil's peaks a quarter of a cycle earlier, so the total is less.",
+        null,
+        "Subtracting is right for a coil and a capacitor, which pull in opposite directions. A resistor and a coil are a quarter of a cycle apart.",
+        null
+      ]
+    },
+    "reading_markdown": "## Sine waves have two numbers\n\nWhen one sine wave drives a circuit of resistors, coils and capacitors, and the circuit has had time to settle, every voltage and current is a sine wave of the **same frequency**. Only two things differ from one to the next: its **size** and its **phase**, meaning how far it is ahead or behind. A **phasor** packs both into one complex number.\n\nSizes here are **RMS** values, the ones a meter shows. For a sine wave, RMS is about 0.707 of the peak.\n\n## Complex numbers, briefly\n\nEngineers write **j** for the square root of −1, because i already means current. So j × j = −1, and 1 ÷ j = −j.\n\n- **Rectangular:** 30 + j40. Best for adding.\n- **Polar:** 50 at an angle of 53°. Best for multiplying and dividing: multiply the sizes and add the angles, or divide the sizes and subtract the angles.\n\nSize = √(30² + 40²) = 50. Angle = arctan(40 ÷ 30) = 53°.\n\n## Impedance\n\n**Impedance**, Z, is resistance made wide enough for coils and capacitors. Ohm's law still holds: **V = I × Z**.\n\n- resistor: **Z = R**\n- inductor: **Z = jXL**, with XL = ωL\n- capacitor: **Z = −jXC**, with XC = 1 ÷ (ωC)\n\nXL and XC are **reactances**, in ohms. ω (omega) is **2π × frequency**, in radians per second.\n\nThese come straight from calculus. The slope of a sine wave is another sine wave, a quarter of a cycle earlier and ω times as large. Multiplying by jω does exactly that. So v = L × di/dt turns into V = jωL × I.\n\nImpedances combine just as resistances do: add them in series, and use the parallel rule in parallel.\n\n![fig:impedance]\n\n## Worked example\n\nA 10 V source at ω = 1000 rad/s feeds R = 30 Ω, L = 60 mH and C = 50 µF in series. Find the current.\n\n- XL = 1000 × 0.060 = 60 Ω\n- XC = 1 ÷ (1000 × 0.000050) = 20 Ω\n- Z = 30 + j60 − j20 = **30 + j40 Ω**, which is 50 Ω at 53°\n\nInes takes the source as the reference, at 0°. I = 10 ÷ 50 = **0.2 A**, at 0 − 53 = **−53°**.\n\nThe angle is negative, so the current **lags** the voltage. That is what an inductive circuit does. When XC is larger than XL, the angle of Z is negative, the current's angle is positive, and the current **leads**.\n\n**A surprise worth knowing:** the inductor's voltage is 0.2 × 60 = 12 V, more than the source gives. It is no mistake. The capacitor's 4 V points exactly the other way, so together they make 8 V. With the resistor's 6 V, √(6² + 8²) = 10 V. AC voltages around a loop add as phasors, not as plain sizes.\n\n## The slips to avoid\n\n- Adding R and X as plain numbers. They are at right angles.\n- Giving the current the angle of Z. Dividing **flips** its sign."
+  },
+  "gate": {
+    "type": "CLOZE",
+    "scoring_class": "B",
+    "expected_duration_s": 900,
+    "pass_threshold": {
+      "min_correct": 6,
+      "item_count": 6
+    },
+    "workspace": "diagram",
+    "diagram": "gate-phasor",
+    "prompt": "A source of 15 V RMS at ω = 2000 rad/s feeds three parts in series. The source voltage is the reference, at 0°.",
+    "validation_payload": {
+      "accuracy_metric": "correct_slot_ratio",
+      "accept": [
+        [
+          "20"
+        ],
+        [
+          "80"
+        ],
+        [
+          "100"
+        ],
+        [
+          "0.15"
+        ],
+        [
+          "37",
+          "36.9",
+          "36.87"
+        ],
+        [
+          "12"
+        ]
+      ],
+      "slot_labels": [
+        "Reactance of the inductor, in Ω",
+        "Reactance of the capacitor, in Ω",
+        "Size of the total impedance, in Ω",
+        "Size of the current, in A",
+        "Angle of the current, in whole degrees with its sign",
+        "Size of the voltage across the capacitor, in V"
+      ],
+      "slot_units": [
+        "Ω",
+        "Ω",
+        "Ω",
+        "A",
+        "°",
+        "V"
+      ],
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+    "revisit": "Turning each part into an impedance with the right sign on j, adding them, then dividing sizes and subtracting angles",
+    "hints": [
+      "Write the total as one real part and one j part before you work out any size or angle.",
+      "The current's angle is the source's angle minus the impedance's angle. Give the impedance's angle its own sign before you subtract it."
+    ]
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "GENERATIVE",
+    "prompt": "Pick a resistor, an inductor and a frequency. Draw the impedance triangle to scale and measure its long side and its angle with a ruler and protractor. Then calculate both and compare. Add a capacitor and draw how the triangle changes.",
+    "calibration_question": "How large a capacitor reactance would make your triangle flat, and what would the current then do compared with the voltage?",
+    "accessible_equivalent": "Work with the numbers alone: write each impedance as a real part and a j part, and describe how each new part changes the size and the angle."
+  },
+  "drills": [
+    {
+      "id": "volta.theory.phasors.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 90,
+      "pass_threshold": {
+        "min_correct": 3,
+        "item_count": 3
+      },
+      "prompt": "Complete each statement.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "20"
+          ],
+          [
+            "10"
+          ],
+          [
+            "−jXC"
+          ]
+        ],
+        "slot_labels": [
+          "0.2 H at ω = 100 rad/s. Reactance, in Ω",
+          "Z = 6 + j8 Ω. Its size, in Ω",
+          "The impedance of a capacitor is"
+        ],
+        "slot_units": [
+          "Ω",
+          "Ω",
+          null
+        ],
+        "slot_options": [
+          null,
+          null,
+          [
+            "jXC",
+            "−jXC",
+            "XC"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+      "explanation": "XL = ωL = 100 × 0.2 = 20 Ω. √(6² + 8²) = 10 Ω. A capacitor's impedance is 1 ÷ (jωC), and 1 ÷ j = −j."
+    },
+    {
+      "id": "volta.theory.phasors.d7.set",
+      "type": "CONSTRUCT_SET",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "ratio": 1
+      },
+      "prompt": "A 26 V RMS source feeds a series circuit whose total impedance is 12 − j5 Ω. Select the three true statements.",
+      "validation_payload": {
+        "accuracy_metric": "set_f1",
+        "correct_set": [
+          "The size of the impedance is 13 Ω",
+          "The current is 2 A",
+          "The current leads the voltage"
+        ],
+        "distractors": [
+          "The size of the impedance is 17 Ω",
+          "The current lags the voltage",
+          "The circuit is inductive overall",
+          "The resistor's voltage is 26 V",
+          "The size of the impedance is 7 Ω"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A labelled checkbox list; scored the same way.",
+      "explanation": "√(12² + 5²) = 13 Ω, so 26 ÷ 13 = 2 A. The impedance has a negative angle, so the circuit is capacitive and the current leads. The resistor gets 2 × 12 = 24 V."
+    },
+    {
+      "id": "volta.theory.phasors.d30.recall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 7
+      },
+      "prompt": "Without notes: explain what a phasor and an impedance are, give the impedance of each kind of part, and say how to tell whether the current leads or lags.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "size",
+          "angle",
+          "resistor",
+          "inductor",
+          "capacitor",
+          "leads",
+          "lags"
+        ],
+        "keyword_synonyms": {
+          "size": [
+            "magnitude",
+            "amplitude",
+            "rms"
+          ],
+          "angle": [
+            "phase",
+            "degrees"
+          ],
+          "resistor": [
+            "resistance"
+          ],
+          "inductor": [
+            "coil",
+            "jxl",
+            "jωl",
+            "inductance",
+            "inductive"
+          ],
+          "capacitor": [
+            "−jxc",
+            "capacitance",
+            "capacitive"
+          ],
+          "leads": [
+            "lead",
+            "ahead",
+            "leading"
+          ],
+          "lags": [
+            "lag",
+            "behind",
+            "lagging"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A spoken answer turned into text by the device; scored the same way.",
+      "explanation": "A phasor is a complex number that holds the size and phase angle of a sine wave. Impedance is voltage divided by current: R for a resistor, jωL for an inductor and −j ÷ (ωC) for a capacitor. In an inductive circuit the current lags, and in a capacitive one it leads."
+    }
+  ]
+}

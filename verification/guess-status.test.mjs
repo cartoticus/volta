@@ -172,7 +172,7 @@ test('a locked module says how to unlock it, and leads there', async () => {
 
 /* ---- progress saved by 0.5.1 ---- */
 test('progress saved by 0.5.1 loads unchanged: no one past the guess is asked, and old attempts say what is missing', async () => {
-  const old = JSON.parse(readFileSync(join(ROOT, 'verification/state-0.5.1.json'))), now = Date.parse(old.saved_at), page = await openPage({ state: old.state, now });
+  const old = JSON.parse(readFileSync(join(ROOT, 'verification/state-0.5.1.json'))), now = Date.parse(old.saved_at), page = await openPage({ state: old.state, now, theory: false });
   assert.deepEqual(await saved(page), old.state);
   const stat = async (m, k) => { await openStat(page, m.id); const t = await part(page, k).textContent(); await page.click('#closeSheet'); return t; };
   assert.match(await stat(basics, 'guess'), /earlier version/, 'reworded: the old answer is not replayed'); assert.match(await stat(by('components'), 'guess'), /earlier version/);

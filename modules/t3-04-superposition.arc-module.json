@@ -1,0 +1,256 @@
+{
+  "id": "volta.theory.superposition",
+  "version": "1.0.0",
+  "domain": "VOLTA College Theory",
+  "dag_branch": "ee.theory.circuits",
+  "profile": "SKILL",
+  "prerequisites": [
+    "volta.theory.node-voltage"
+  ],
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "agent",
+    "generator_id": "claude-volta-theory/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "kuphaldt-dc",
+      "mit-6002-l3"
+    ]
+  },
+  "content": {
+    "title": "Superposition",
+    "prequestion": {
+      "prompt": "Before reading: in a 1 Ω resistor, one source alone drives 2 A, which makes 4 W of heat. Another source alone drives 1 A the same way, which makes 1 W. How much heat with both on?",
+      "options": [
+        "5 W",
+        "3 W",
+        "9 W",
+        "Not sure"
+      ],
+      "answer": 2,
+      "why": "The currents add up to 3 A. Heat is current squared times resistance, so it is 3 × 3 × 1 = 9 W. Currents may be added source by source, but power may not.",
+      "why_not": [
+        "That adds the two powers. Power goes with the square of the current, so it has to be worked out from the total current.",
+        "That is the total current in amps. Heat is the current squared, times the resistance.",
+        null,
+        null
+      ]
+    },
+    "reading_markdown": "## One source at a time\n\nA circuit with several sources can feel like several people talking at once. In a **linear** circuit, one made of sources and ordinary resistors, you may listen to them one at a time.\n\n**Superposition:** the voltage or current anywhere is the sum of what each source would cause **on its own**.\n\nIt works because the equations contain no squares, only sums of voltages and currents times fixed numbers. Double a source, and its share doubles. Lamps and diodes do not behave like that, so it does not apply to them.\n\n## The method\n\n1. Choose the current you want, and **draw its arrow**. That arrow stays the same all the way through.\n2. Keep one source. Set the others to zero: a voltage source becomes a **wire**, and a current source becomes a **gap**.\n3. Work out the current this source causes. It is **positive along** your arrow and **negative against** it.\n4. Repeat for each source, then add the results with their signs.\n\nWith one source left, the circuit is usually plain series and parallel again. That is the attraction.\n\nOne tool you will need is the **current divider**. When a current splits between two resistors, each takes a share in proportion to the **other** resistor. If a current I meets R1 and R2 side by side, the current in R2 is I × R1 ÷ (R1 + R2).\n\n## Worked example\n\n![fig:super]\n\nLena wants the current down through R3.\n\n**The 24 V source alone.** The 18 V source becomes a wire, so R2 and R3 are in parallel: 3 × 6 ÷ (3 + 6) = 2 Ω. The source sees 6 + 2 = 8 Ω and delivers 3 A. The pair drops 3 × 2 = 6 V, so R3 carries 6 ÷ 6 = **1 A down**.\n\n**The 18 V source alone.** Now R1 and R3 are in parallel: 6 × 6 ÷ (6 + 6) = 3 Ω. The source sees 3 + 3 = 6 Ω and delivers 3 A. The pair drops 3 × 3 = 9 V, so R3 carries 9 ÷ 6 = **1.5 A down**.\n\n**Together:** 1 + 1.5 = **2.5 A down**, and R3 drops 2.5 × 6 = 15 V.\n\n**What if a share points the other way?** Turn the 18 V source around, and its share is 1.5 A **up**, so −1.5 A. The total is then 1 − 1.5 = −0.5 A: half an amp up. A current source is no harder. Set the voltage sources to wires, see which resistors its current can return through, and split it with the current divider.\n\n## Never add powers\n\nPower goes with the **square** of the current, so the sources' powers do not add. In R3, the separate currents would give 1 × 1 × 6 = 6 W and 1.5 × 1.5 × 6 = 13.5 W, which is 19.5 W in all. The true value is 2.5 × 2.5 × 6 = **37.5 W**. Add the currents first, then work out the power once.\n\n## When to use it\n\nFor numbers alone, node voltages are often quicker. Superposition earns its place when you want to know **which source is responsible** for what, such as how much of a signal is hum from the supply."
+  },
+  "gate": {
+    "type": "CLOZE",
+    "scoring_class": "B",
+    "expected_duration_s": 720,
+    "pass_threshold": {
+      "min_correct": 5,
+      "item_count": 5
+    },
+    "workspace": "diagram",
+    "diagram": "gate-super",
+    "prompt": "Find the current in R2 by superposition. Count current down through R2 as positive and up as negative.",
+    "validation_payload": {
+      "accuracy_metric": "correct_slot_ratio",
+      "accept": [
+        [
+          "2"
+        ],
+        [
+          "-0.4"
+        ],
+        [
+          "1.6"
+        ],
+        [
+          "9.6"
+        ],
+        [
+          "15.36",
+          "15.4"
+        ]
+      ],
+      "slot_labels": [
+        "Current in R2 from the 20 V source alone, in A",
+        "Current in R2 from the 1 A source alone, in A",
+        "Current in R2 with both on, in A",
+        "Voltage across R2 with both on, in V",
+        "Power in R2 with both on, in W"
+      ],
+      "slot_units": [
+        "A",
+        "A",
+        "A",
+        "V",
+        "W"
+      ],
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+    "revisit": "Setting the other source to zero the right way, giving each share a sign, and leaving power until the end",
+    "hints": [
+      "Look at which way the arrow in the current source points. Then ask where the current it takes from joint A has to come from.",
+      "With the current source alone, R1 and R2 both join A to the return wire."
+    ]
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "GENERATIVE",
+    "prompt": "Draw a circuit with two sources and three resistors, and pick one resistor. Find its current by superposition, with one small sketch for each source. Then check it with node voltages.",
+    "calibration_question": "Which of your two sketches changed the circuit more, and did both shares point the same way?",
+    "accessible_equivalent": "Describe each of the two reduced circuits aloud or in writing, then dictate the shares and the sum."
+  },
+  "drills": [
+    {
+      "id": "volta.theory.superposition.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 90,
+      "pass_threshold": {
+        "min_correct": 3,
+        "item_count": 3
+      },
+      "prompt": "Complete each statement.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "2"
+          ],
+          [
+            "a gap"
+          ],
+          [
+            "powers"
+          ]
+        ],
+        "slot_labels": [
+          "One source alone gives 3 A down, the other alone gives 1 A up. Together, in A down",
+          "A current source set to zero becomes",
+          "Superposition cannot be used to add"
+        ],
+        "slot_units": [
+          "A",
+          null,
+          null
+        ],
+        "slot_options": [
+          null,
+          [
+            "a wire",
+            "a gap"
+          ],
+          [
+            "voltages",
+            "powers",
+            "currents"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+      "explanation": "Opposite directions subtract: 3 − 1 = 2 A. A current source of 0 A passes nothing, so it is a gap. Power depends on the square of the current, so it cannot be added source by source."
+    },
+    {
+      "id": "volta.theory.superposition.d7.set",
+      "type": "CONSTRUCT_SET",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "ratio": 1
+      },
+      "prompt": "In a 2 Ω resistor, source A alone drives 3 A to the right and source B alone drives 1 A to the left. Select the three statements that are true with both on.",
+      "validation_payload": {
+        "accuracy_metric": "set_f1",
+        "correct_set": [
+          "The resistor carries 2 A to the right",
+          "The resistor drops 4 V",
+          "The resistor turns 8 W into heat"
+        ],
+        "distractors": [
+          "The resistor carries 4 A to the right",
+          "The resistor turns 20 W into heat",
+          "The resistor turns 16 W into heat",
+          "The resistor drops 8 V",
+          "Reversing source B would leave the total current the same"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A labelled checkbox list; scored the same way.",
+      "explanation": "3 − 1 = 2 A, so 2 × 2 = 4 V and 2 × 2 × 2 = 8 W. Adding the separate powers, 18 + 2 = 20 W, is the classic mistake."
+    },
+    {
+      "id": "volta.theory.superposition.d30.recall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 7
+      },
+      "prompt": "Without notes: explain superposition, how you turn a source off, and what it cannot be used for.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "source",
+          "alone",
+          "wire",
+          "gap",
+          "add",
+          "direction",
+          "power"
+        ],
+        "keyword_synonyms": {
+          "source": [
+            "sources"
+          ],
+          "alone": [
+            "one at a time",
+            "on its own",
+            "by itself",
+            "separately"
+          ],
+          "wire": [
+            "short",
+            "shorted"
+          ],
+          "gap": [
+            "open",
+            "open circuit",
+            "break"
+          ],
+          "add": [
+            "sum",
+            "adding",
+            "total"
+          ],
+          "direction": [
+            "sign",
+            "signs",
+            "arrow",
+            "negative"
+          ],
+          "power": [
+            "watts",
+            "heat",
+            "squared",
+            "square"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A spoken answer turned into text by the device; scored the same way.",
+      "explanation": "In a linear circuit, find what each source does alone, then add the results, with a sign for direction. A voltage source turned off is a wire, and a current source turned off is a gap. It works for voltage and current but not for power, which depends on the square."
+    }
+  ]
+}

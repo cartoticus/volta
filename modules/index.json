@@ -1,8 +1,8 @@
 {
-  "corpus_version": "1.1.0",
+  "corpus_version": "1.2.0",
   "spec_version": "4.4.0",
   "domain": "ee",
-  "generated_for": "VOLTA 0.7.1",
+  "generated_for": "VOLTA 0.8.0",
   "modules": [
     {
       "file": "e1-00-voltage-current-resistance.arc-module.json",
@@ -256,6 +256,157 @@
       "tracks": [
         "electrical",
         "automotive"
+      ]
+    },
+    {
+      "file": "t3-00-kirchhoff.arc-module.json",
+      "id": "volta.theory.kirchhoff",
+      "title": "Kirchhoff's Laws",
+      "unit": "Circuit analysis",
+      "summary": "Write one equation for each joint and loop, and solve circuits that series and parallel cannot.",
+      "profile": "SKILL",
+      "dag_branch": "ee.theory.circuits",
+      "prerequisites": [
+        "volta.ee.series-parallel"
+      ],
+      "tracks": [
+        "electrical"
+      ]
+    },
+    {
+      "file": "t3-01-node-voltage.arc-module.json",
+      "id": "volta.theory.node-voltage",
+      "title": "Node Voltage Analysis",
+      "unit": "Circuit analysis",
+      "summary": "Find the voltage at each joint first, and every current follows.",
+      "profile": "SKILL",
+      "dag_branch": "ee.theory.circuits",
+      "prerequisites": [
+        "volta.theory.kirchhoff"
+      ],
+      "tracks": [
+        "electrical"
+      ]
+    },
+    {
+      "file": "t3-02-mesh-current.arc-module.json",
+      "id": "volta.theory.mesh-current",
+      "title": "Mesh Current Analysis",
+      "unit": "Circuit analysis",
+      "summary": "Give each loop of the drawing its own current, and need fewer equations.",
+      "profile": "SKILL",
+      "dag_branch": "ee.theory.circuits",
+      "prerequisites": [
+        "volta.theory.kirchhoff"
+      ],
+      "tracks": [
+        "electrical"
+      ]
+    },
+    {
+      "file": "t3-03-thevenin-norton.arc-module.json",
+      "id": "volta.theory.thevenin-norton",
+      "title": "Thévenin and Norton Equivalents",
+      "unit": "Circuit analysis",
+      "summary": "Shrink any circuit of sources and resistors to one source and one resistor.",
+      "profile": "SKILL",
+      "dag_branch": "ee.theory.circuits",
+      "prerequisites": [
+        "volta.theory.node-voltage"
+      ],
+      "tracks": [
+        "electrical"
+      ]
+    },
+    {
+      "file": "t3-04-superposition.arc-module.json",
+      "id": "volta.theory.superposition",
+      "title": "Superposition",
+      "unit": "Circuit analysis",
+      "summary": "Work out what each source does alone, then add the results.",
+      "profile": "SKILL",
+      "dag_branch": "ee.theory.circuits",
+      "prerequisites": [
+        "volta.theory.node-voltage"
+      ],
+      "tracks": [
+        "electrical"
+      ]
+    },
+    {
+      "file": "t3-05-op-amps.arc-module.json",
+      "id": "volta.theory.op-amps",
+      "title": "Ideal Op-Amp Circuits",
+      "unit": "Circuit analysis",
+      "summary": "Use two simple rules to find the gain and output of an amplifier.",
+      "profile": "SKILL",
+      "dag_branch": "ee.theory.circuits",
+      "prerequisites": [
+        "volta.theory.node-voltage"
+      ],
+      "tracks": [
+        "electrical"
+      ]
+    },
+    {
+      "file": "t3-06-cap-inductor.arc-module.json",
+      "id": "volta.theory.cap-inductor",
+      "title": "Capacitors and Inductors",
+      "unit": "Circuits that change",
+      "summary": "Predict what each part does just after a sudden change, and long after it.",
+      "profile": "CONCEPT",
+      "dag_branch": "ee.theory.dynamics",
+      "prerequisites": [
+        "volta.theory.kirchhoff"
+      ],
+      "tracks": [
+        "electrical"
+      ]
+    },
+    {
+      "file": "t3-07-transients.arc-module.json",
+      "id": "volta.theory.transients",
+      "title": "RC and RL Transients",
+      "unit": "Circuits that change",
+      "summary": "Find how fast a circuit settles, and its value at any moment.",
+      "profile": "SKILL",
+      "dag_branch": "ee.theory.dynamics",
+      "prerequisites": [
+        "volta.theory.cap-inductor",
+        "volta.theory.thevenin-norton"
+      ],
+      "tracks": [
+        "electrical"
+      ]
+    },
+    {
+      "file": "t3-08-phasors.arc-module.json",
+      "id": "volta.theory.phasors",
+      "title": "Phasors and Impedance",
+      "unit": "AC circuits",
+      "summary": "Solve sine-wave circuits with complex numbers and Ohm's law.",
+      "profile": "SKILL",
+      "dag_branch": "ee.theory.ac",
+      "prerequisites": [
+        "volta.theory.cap-inductor"
+      ],
+      "tracks": [
+        "electrical"
+      ]
+    },
+    {
+      "file": "t3-09-ac-power.arc-module.json",
+      "id": "volta.theory.ac-power",
+      "title": "AC Power and Power Factor",
+      "unit": "AC circuits",
+      "summary": "Tell real, reactive and apparent power apart, and correct a power factor.",
+      "profile": "SKILL",
+      "dag_branch": "ee.theory.ac",
+      "prerequisites": [
+        "volta.theory.phasors"
+      ],
+      "tracks": [
+        "electrical"
       ]
     }
   ]

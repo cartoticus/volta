@@ -1,6 +1,7 @@
 /* Keep in step with sw.js and package.json; verification/version.mjs checks all of them. */
-export const VERSION = '0.7.1';
+export const VERSION = '0.8.0';
 export const CHANGES = [
+  { v: '0.8.0', date: 'December 2026', items: ['New optional track, College theory: ten lessons on working out circuits with pencil and paper, from Kirchhoff\'s laws to AC power. Add it on the new Choose your path page, under Modules.', 'It needs first-year college math. The page has a quick check for each kind.', 'The main path has not changed and never needs it. Your progress carries over.'] },
   { v: '0.7.1', date: 'December 2026', items: ['The multimeter labs now show a realistic meter. Tap the left or right side of its dial to turn it, and tap a jack to move the red lead.', 'Tap a symbol on the dial to see what the setting is, when to use it and why.'] },
   { v: '0.7.0', date: 'December 2026', items: ['Eight automotive lessons, from car power and grounds to finding a car fault. They open after Finding a Fault, and you can read them now.', 'New car bench: a tail lamp, a radiator fan with a relay, and a temperature sensor, each with faults to find.', 'Every car lesson names the parts to recognize and leave alone: airbags, hybrid and electric high voltage, and ignition.', 'Your progress carries over. The older lessons have not changed.'] },
   { v: '0.6.1', date: 'December 2026', items: ['When a lesson you have passed is revised, VOLTA now tells you and brings it back for review. No lesson has changed yet, and your progress carries over.'] },
