@@ -49,8 +49,9 @@ export function meterArt({ ring, on, jack = 'V', display = '', label }) {
 
 /** Puts a button over each symbol on a drawn meter. Pressing one opens a small window that says what
     the setting is, when to use it and why. data: data/meter.json, or null if it did not load.
-    action: {label, run(id)} adds a button at the end; label(id) returns '' to leave it out. */
-function symbolHelp(box, { ring, data, names, action }) {
+    action: {label, run(id)} adds a button at the end; label(id) returns '' to leave it out.
+    note(id): a line for the top, or ''. */
+function symbolHelp(box, { ring, data, names, action, note }) {
   const step = 360 / ring.length, about = id => (id === 'off' ? data?.off : data?.settings.find(s => s.id === id));
   box.insertAdjacentHTML('beforeend', `${ring.map((id, n) => {
     const [x, y] = polar(102, n * step).split(' ');
@@ -59,7 +60,7 @@ function symbolHelp(box, { ring, data, names, action }) {
   const pop = $('.mm-pop', box);
   $$('[data-help]', box).forEach(b => { b.onclick = () => {
     const id = b.dataset.help, s = about(id), extra = action?.label(id);
-    pop.innerHTML = `<div class="mm-pop-in"><h2 id="mmPopTitle" tabindex="-1">${dialIcon(id)} ${esc(s?.name || names?.[id] || id)}</h2>${s ? `${s.theory ? DANGER : ''}
+    pop.innerHTML = `<div class="mm-pop-in"><h2 id="mmPopTitle" tabindex="-1">${dialIcon(id)} ${esc(s?.name || names?.[id] || id)}</h2>${note?.(id) ? `<p class="muted">${esc(note(id))}</p>` : ''}${s ? `${s.theory ? DANGER : ''}
       <h3>What it is</h3><p>${esc(s.what)}</p>
       <h3>${s.theory ? 'When electricians use it' : 'When to use it'}</h3><ul>${s.uses.map(u => `<li>${esc(u)}</li>`).join('')}</ul>
       <h3>Why this setting</h3><p>${esc(s.why)}</p>
@@ -76,27 +77,32 @@ function symbolHelp(box, { ring, data, names, action }) {
 
 /** The same meter with a dial that turns and, when jacks is true, a red lead that moves.
     Pressing left of the dial turns it one setting left, and right of it one setting right.
-    names: setting id to name. data: what the symbols' windows say. onTurn(-1 or 1), onSet(id), onJack(jack). Returns {set({on, display, jack, leads})}. */
-export function mountDial(box, { ring, names, data, jacks, onTurn, onSet, onJack }) {
+    live: the settings this dial stops at; it skips the others, which are drawn dim. names: setting id to
+    name. data: what the symbols' windows say. onSet(id), onJack(jack). Returns {set({on, display, jack, leads})}. */
+export function mountDial(box, { ring, live = ring, names, data, jacks, onSet, onJack }) {
   const step = 360 / ring.length, first = ring[0];
-  let angle = 0;
+  let angle = 0, now = first, way = 0;
+  const beside = by => { let i = ring.indexOf(now); do i = (i + by + ring.length) % ring.length; while (!live.includes(ring[i])); return ring[i]; };
+  const turn = by => { way = by; onSet(beside(by)); way = 0; };
   box.innerHTML = `${meterArt({ ring, on: first, label: 'Multimeter' })}
     <button type="button" class="mm-turn left" data-turn="-1"></button><button type="button" class="mm-turn right" data-turn="1"></button>
     ${jacks ? Object.entries({ '10A': '10 A', mA: 'mA µA', V: 'VΩ' }).map(([id, name]) => `<button type="button" class="mm-jack" style="left:${(PORTS[id] - 31) / 3.2}%" data-jack="${id}" aria-label="Put the red lead in the ${name} jack"></button>`).join('') : ''}`;
-  symbolHelp(box, { ring, data, names, action: { label: id => (box.dataset.on === id ? '' : 'Turn the dial to this'), run: onSet } });
-  $$('[data-turn]', box).forEach(b => { b.onclick = () => onTurn(+b.dataset.turn); });
+  symbolHelp(box, { ring, data, names, action: { label: id => (box.dataset.on === id || !live.includes(id) ? '' : 'Turn the dial to this'), run: onSet }, note: id => (live.includes(id) ? '' : 'This lab does not use this setting, so the dial skips it.') });
+  $$('[data-mark]', box).forEach(g => g.toggleAttribute('data-dim', !live.includes(g.dataset.mark)));
+  $$('[data-turn]', box).forEach(b => { b.onclick = () => turn(+b.dataset.turn); });
   $$('[data-jack]', box).forEach(b => { b.onclick = () => onJack(b.dataset.jack); });
-  box.onkeydown = e => { const by = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (by && e.target.dataset.turn) { e.preventDefault(); onTurn(by); } };
+  box.onkeydown = e => { const by = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (by && e.target.dataset.turn) { e.preventDefault(); turn(by); } };
   return { set({ on, display, jack, leads }) {
-    const at = ring.indexOf(on), turn = ((at * step - angle) % 360 + 540) % 360 - 180;       // the short way round
-    angle += turn; box.dataset.on = on;
+    let move = ((ring.indexOf(on) * step - angle) % 360 + 540) % 360 - 180;       // the short way round, unless a side was pressed
+    if (way && on !== now && Math.sign(move) !== way) move += way * 360;
+    angle += move; now = on; box.dataset.on = on;
     $('.mm-dial', box).style.transform = `rotate(${angle}deg)`;
     $$('[data-mark]', box).forEach(g => g.toggleAttribute('data-on', g.dataset.mark === on));
     const digits = $('.mm-digits', box);
     if (digits.textContent !== display) { digits.textContent = display; digits.style.fontSize = `${Math.min(44, 204 / (display.length * 0.61)).toFixed(1)}px`; }
     $('.mm-leads', box).toggleAttribute('hidden', !leads); $('.mm-lead.red', box).style.transform = `translateX(${PORTS[jack]}px)`;
     $$('[data-jack]', box).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.jack === jack)));
-    $$('[data-turn]', box).forEach(b => b.setAttribute('aria-label', `Turn the dial ${b.dataset.turn < 0 ? 'left' : 'right'}, to ${names[ring[(at + +b.dataset.turn + ring.length) % ring.length]]}`));
+    $$('[data-turn]', box).forEach(b => b.setAttribute('aria-label', `Turn the dial ${b.dataset.turn < 0 ? 'left' : 'right'}, to ${names[beside(+b.dataset.turn)]}`));
     $('.mm', box).setAttribute('aria-label', `Multimeter. The dial is on ${names[on]}.${display.trim() ? ` The display shows ${display}.` : ' The display is blank.'}`);
   } };
 }

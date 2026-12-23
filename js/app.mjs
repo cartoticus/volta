@@ -171,7 +171,8 @@ async function meterView() {
 const meterSources = id => (meter ? `<ul>${meter.settings.filter(s => s.lab === id).map(s => `<li>${esc(s.name)}: ${s.src.map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.t)}</a>`).join(' and ')}</li>`).join('')}</ul>` : '<p>The source list could not be loaded. Reload the page when you are online.</p>');
 async function labView() {
   if ($('.lab', main)?.dataset.labOpen === labId) return;      // closing a lesson must not clear the board
-  if (labById(labId).guide && !await loadMeter()) return;
+  if (!meter) main.innerHTML = `<div class="view-head"><h1>${esc(labById(labId).title)}</h1><p>Loading…</p></div>`;
+  if (!await loadMeter()) return;
   const lab = labById(labId), m = lab.module && arc.byId(lab.module), after = labsShown().find(l => LABS.indexOf(l) > LABS.indexOf(lab));
   mountLab(main, lab, { lessonTitle: m?.content.title, sources: lab.module ? sourceList({ id: lab.module }) : lab.guide ? meterSources(lab.id) : '', meter, next: after, start: part,
     onBack: () => show('bench'), onLesson: () => openReader(lab.module), onGuide: at => show(at ? `meter/${at}` : 'meter'), onNext: id => show('labs/' + id) });
