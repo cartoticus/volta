@@ -266,6 +266,22 @@
       "url": "https://www.brakeandfrontend.com/diagnostic-solutions-throttle-position-sensors/",
       "tier": "C",
       "license": "All rights reserved. Linked only; nothing copied"
+    },
+    {
+      "id": "hella-xenon",
+      "title": "Xenon headlights explained",
+      "publisher": "HELLA",
+      "url": "https://www.hella.com/techworld/us/technical/automotive-lighting/xenon-headlights/",
+      "tier": "C",
+      "license": "All rights reserved. Linked only; nothing copied"
+    },
+    {
+      "id": "carb-facts",
+      "title": "On-Board Diagnostic II (OBD II) Systems Fact Sheet",
+      "publisher": "California Air Resources Board",
+      "url": "https://ww2.arb.ca.gov/resources/fact-sheets/board-diagnostic-ii-obd-ii-systems-fact-sheet",
+      "tier": "B",
+      "license": "All rights reserved. Linked only; nothing copied"
     }
   ],
   "reading": {
@@ -471,9 +487,15 @@
           "title": "Auto Repair Safety Tips, AA1Car",
           "url": "https://www.aa1car.com/library/repair_safety_tips.htm",
           "covers": "ignition voltage and yellow airbag wiring"
+        },
+        {
+          "source": "hella-xenon",
+          "title": "Xenon headlights explained, HELLA",
+          "url": "https://www.hella.com/techworld/us/technical/automotive-lighting/xenon-headlights/",
+          "covers": "the voltage of a xenon headlamp's starting pulse"
         }
       ],
-      "not_covered": "The 12 V limit and the rule to treat unknown wires as dangerous are this course's own. The notes on heavy trucks and on fans that start by themselves are not taken from these links."
+      "not_covered": "The 12 V limit and the rule to treat unknown wires as dangerous are this course's own. The notes on heavy trucks and on fans that start by themselves are not taken from these links. The links on airbags do not mention seat belt tensioners. Treating them the same way is this course's own rule."
     },
     "volta.auto.relays": {
       "links": [
@@ -537,7 +559,7 @@
           "covers": "tracing a lamp circuit from the battery (page 8-44)"
         }
       ],
-      "not_covered": "The label letters, the rule that the second color is the stripe, and the dot for a joint are common practice, but are not covered by these links. Check the legend of the diagram in front of you."
+      "not_covered": "The label letters, the short color codes, the rule that the second color is the stripe, and the dot for a joint are common practice, but are not covered by these links. Check the legend of the diagram in front of you."
     },
     "volta.auto.voltage-drop": {
       "links": [
@@ -595,7 +617,7 @@
           "covers": "battery safety"
         }
       ],
-      "not_covered": "Counting only half of a battery's capacity is this course's own rule of thumb. Lost radio codes and settings are not covered by these links."
+      "not_covered": "Counting only half of a battery's capacity is this course's own rule of thumb. Lost radio codes and settings, and the amp-hour arithmetic, are not covered by these links."
     },
     "volta.auto.sensors": {
       "links": [
@@ -630,7 +652,7 @@
           "covers": "why a test light can damage computer circuits"
         }
       ],
-      "not_covered": "How oxygen sensors work is left out, because no source we may build a lesson from was found."
+      "not_covered": "How oxygen sensors work is left out, because no source we may build a lesson from was found. The airbag warning is sourced in Car Power and Grounds."
     },
     "volta.auto.trouble-codes": {
       "links": [
@@ -644,7 +666,7 @@
           "source": "carb-obd",
           "title": "13 CCR 1968.2, On-board diagnostic requirements, State of California",
           "url": "https://www.law.cornell.edu/regulations/california/13-CCR-1968.2",
-          "covers": "pending and confirmed codes, and when the light goes on and off"
+          "covers": "pending and confirmed codes, freeze frames, and when the light goes on and off"
         },
         {
           "source": "toyota-obd",
@@ -663,9 +685,15 @@
           "title": "Construction Mechanic Basic, Chapter 4, US Navy",
           "url": "https://media.defense.gov/2014/Jun/20/2002655896/-1/-1/1/140620-N-ZZ182-6545.pdf",
           "covers": "the engine computer and its sensors"
+        },
+        {
+          "source": "carb-facts",
+          "title": "On-Board Diagnostic II (OBD II) Systems Fact Sheet, California Air Resources Board",
+          "url": "https://ww2.arb.ca.gov/resources/fact-sheets/board-diagnostic-ii-obd-ii-systems-fact-sheet",
+          "covers": "a blinking light, and inspections after the memory is cleared"
         }
       ],
-      "not_covered": "The official code list is SAE J2012, which is sold, so no code numbers are taught here. The order of tests is this course's own."
+      "not_covered": "The official code list is SAE J2012, which is sold, so no code numbers are taught here. The order of tests is this course's own. The warnings about airbags and high voltage are sourced in Car Power and Grounds."
     },
     "volta.auto.car-fault": {
       "links": [
@@ -706,7 +734,7 @@
           "covers": "opens, shorts and grounds (page 7-17)"
         }
       ],
-      "not_covered": "The routine puts these together in an order of this course's own. The simulated circuits use simple round values."
+      "not_covered": "The routine puts these together in an order of this course's own. The simulated circuits use simple round values. The note on fans that start by themselves is not taken from these links. The warnings about airbags and high voltage are sourced in Car Power and Grounds."
     }
   }
 }

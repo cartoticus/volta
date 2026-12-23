@@ -42,6 +42,11 @@ export const carCircuit = (id, fault = null) => ({ ...CIRCUITS[id], id, fault })
 export const carParts = c => c.parts.filter(p => !p.of);
 /** The circuit with its sensor unplugged. */
 export const unplug = c => ({ ...c, unplugged: true });
+/** The drawing as a list, for anyone who cannot use it. */
+export const carWords = c => [
+  c.pullup ? 'The computer feeds TP1. TP4 is its ground pin.' : `Battery positive is TP1. Battery negative is TP${c.end}.`,
+  ...c.parts.map(p => `TP${p.a} to TP${p.b}: ${p.of || p.id}, ${p.kind === 'contacts' ? 'relay contacts, 30 to 87' : p.name}.`),
+];
 /** Every way a part of this circuit could be said to fail, for the answer list. */
 export const carWays = c => Object.keys(HOW).filter(h => c.faults.some(f => f[1] === h) || (h === 'short' && c.id !== 'sensor'));
 

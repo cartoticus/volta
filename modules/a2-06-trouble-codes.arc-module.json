@@ -18,7 +18,8 @@
       "carb-obd",
       "toyota-obd",
       "alldata-codes",
-      "navy-cm4"
+      "navy-cm4",
+      "carb-facts"
     ]
   },
   "content": {
@@ -32,7 +33,7 @@
         "Not sure"
       ],
       "answer": 1,
-      "why": "With the code, the computer saves a snapshot of the moment: speed, temperature, load and more. It is often the best clue to an occasional fault, and erasing codes wipes it.",
+      "why": "With the code, the computer saves a snapshot of the moment, such as engine speed, road speed and coolant temperature. It is often the best clue to an occasional fault, and erasing codes wipes it.",
       "why_not": [
         "The code may return, perhaps days later. The snapshot of what the car was doing the first time is gone.",
         null,
@@ -40,7 +41,7 @@
         null
       ]
     },
-    "reading_markdown": "## A computer that checks its own inputs\n\nAn engine computer reads its sensors, decides how much fuel and spark to use, and drives parts such as injectors and relays. While it works, it also tests itself. In the United States, rules on exhaust emissions require this self-checking, called **on-board diagnostics**, or **OBD**.\n\nFor a sensor circuit, it asks two kinds of question:\n\n- **Is the voltage possible?** A signal pinned at the top or bottom of its range suggests an open or a short.\n- **Does it make sense?** A coolant reading that never warms up while the engine runs is possible but unlikely.\n\nWhen a check fails, the computer stores a **fault code** (also called a trouble code or DTC).\n\n## From one failure to a warning light\n\nOne odd reading does not always turn on the light. A common pattern is:\n\n1. **Pending.** The check failed once. The code is stored, but the light stays off.\n2. **Confirmed.** The check failed again on the next drive in which it ran. The code is confirmed, and the light comes on.\n\nSome faults, such as a plainly open or shorted circuit, may be confirmed the first time. If the problem does not come back, a pending code clears itself. After several good drives the light can go out by itself, but the confirmed code stays in memory for a while.\n\nSo a code can describe something that is **no longer happening**. And no light does not mean no fault: these checks are mostly about emissions. A dead tail lamp or a rusty ground may never set a code.\n\n## The freeze frame\n\nWith a code, the computer saves a **freeze frame**: a snapshot of readings such as engine speed, road speed and coolant temperature from the moment the fault was detected. It tells you the conditions to recreate.\n\n**Write down the codes and the freeze frame before you clear anything.** Clearing wipes the snapshot.\n\n## What a code proves\n\nA code reports what the **computer saw**. It does not name the broken part.\n\nTake a code that says \"intake air temperature circuit, voltage high\". It proves that the computer saw a voltage above the limit on that circuit. From the last lesson you know that several faults look exactly like that from the computer's pin:\n\n- the sensor is open\n- the signal wire is broken\n- the ground wire is broken\n- the connector is loose or corroded\n\nReplacing the sensor fixes one of the four. The other three still set the code, now with a new sensor fitted.\n\nAsk of any statement: **could the computer have measured this?** It can measure a voltage, count drives and note the engine speed. It cannot see corrosion, a chafed wire, or which side of a plug is at fault. Those need you and a meter.\n\n## From code to cause\n\n1. Write down all codes and the freeze frame.\n2. Look the code up in the maker's information. Read what the computer checks and what sets the code.\n3. Find the circuit on the wiring diagram.\n4. List **every** fault that would give that reading.\n5. Test until one is left. Start with what is easy to reach: connectors and grounds.\n6. Repair, clear the code, then drive in the conditions from the freeze frame and check that it stays away.\n\nIf a code points to an **airbag**, seat belt tensioner or **high-voltage** battery system, stop. That work belongs to trained technicians, and so does the testing.\n\n## Worked example\n\nSam reads one confirmed code: \"throttle position circuit, voltage low\". The freeze frame shows road speed 0 and engine speed 750.\n\nWhat is proven: the computer saw too low a voltage on that signal while the car was idling. What is not proven: that the sensor is bad.\n\nSam lists what would pull the signal low: a missing 5 V supply, a signal wire touching ground, a sensor broken inside. At the sensor plug, with the key on, the 5 V wire reads **0 V**. The sensor never had a supply. The wire has broken where it bends at the firewall. The sensor on the shelf at the store would have been money wasted."
+    "reading_markdown": "## A computer that checks its own inputs\n\nAn engine computer reads its sensors, decides how much fuel and spark to use, and drives parts such as injectors and relays. While it works, it also tests itself. In the United States, rules on exhaust emissions require this self-checking, called **on-board diagnostics**, or **OBD**.\n\nFor a sensor circuit, it asks two kinds of question:\n\n- **Is the voltage possible?** A signal pinned at the top or bottom of its range suggests an open or a short.\n- **Does it make sense?** A coolant reading that never warms up while the engine runs is possible but unlikely.\n\nWhen a check fails, the computer stores a **fault code** (also called a trouble code or DTC).\n\n## From one failure to a warning light\n\nOne odd reading does not always turn on the light. A common pattern is:\n\n1. **Pending.** The check failed once. The code is stored, but the light stays off.\n2. **Confirmed.** The check failed again on the next drive in which it ran. The code is confirmed, and the light comes on.\n\nA light that **flashes** is more urgent. The fault may be damaging the exhaust system's catalytic converter right now. Ease off, stop when it is safe, and have the car looked at before you drive much further.\n\nSome faults, such as a plainly open or shorted circuit, may be confirmed the first time. If the problem does not come back, a pending code clears itself. After several good drives the light can go out by itself, but the confirmed code stays in memory for a while.\n\nSo a code can describe something that is **no longer happening**. And no light does not mean no fault: these checks are mostly about emissions. A dead tail lamp or a rusty ground may never set a code.\n\n## The freeze frame\n\nWith a code, the computer saves a **freeze frame**: a snapshot of readings such as engine speed, road speed and coolant temperature from the moment the fault was detected. It tells you the conditions to recreate.\n\n**Write down the codes and the freeze frame before you clear anything.** Clearing wipes the snapshot. It also resets the car's self-tests, so the car may not pass an emissions inspection until it has been driven for a while.\n\n## What a code proves\n\nA code reports what the **computer saw**. It does not name the broken part.\n\nTake a code that says \"intake air temperature circuit, voltage high\". It proves that the computer saw a voltage above the limit on that circuit. From the last lesson you know that several faults look exactly like that from the computer's pin:\n\n- the sensor is open\n- the signal wire is broken\n- the ground wire is broken\n- the connector is loose or corroded\n\nReplacing the sensor fixes one of the four. The other three still set the code, now with a new sensor fitted.\n\nAsk of any statement: **could the computer have measured this?** It can measure a voltage, count drives and note the engine speed. It works out a temperature from a voltage, so a false voltage gives it a false temperature. It cannot see corrosion, a chafed wire, or which side of a plug is at fault. Those need you and a meter.\n\n## From code to cause\n\n1. Write down all codes and the freeze frame.\n2. Look the code up in the maker's information. Read what the computer checks and what sets the code.\n3. Find the circuit on the wiring diagram.\n4. List **every** fault that would give that reading.\n5. Test until one is left. Start with what is easy to reach: connectors and grounds.\n6. Repair, clear the code, then drive in the conditions from the freeze frame and check that it stays away.\n\nIf a code points to an **airbag**, seat belt tensioner or **high-voltage** battery system, stop. That work belongs to trained technicians, and so does the testing.\n\n## Worked example\n\nSam reads one confirmed code: \"throttle position circuit, voltage low\". The freeze frame shows road speed 0 and engine speed 750.\n\nWhat is proven: the computer saw too low a voltage on that signal while the car was idling. What is not proven: that the sensor is bad.\n\nSam lists what could leave the signal low: a missing 5 V supply, a signal wire that is broken or touching ground, a sensor broken inside. (This sensor has three wires. Its 5 V comes in on a wire of its own, so on this car a broken signal wire leaves the computer's pin with nothing, and it reads low.) At the sensor plug, with the key on, the 5 V wire reads **0 V**. So the sensor has no supply, but that alone does not say why.\n\nAt the computer's end, the same wire reads 5 V, so the computer is sending it. With the key off and both ends unplugged, the wire measures **OL** from end to end. Now it is proven: the 5 V wire is broken. A new sensor would have been money wasted."
   },
   "gate": {
     "type": "CLASSIFY",
@@ -50,25 +51,25 @@
       "min_correct": 11,
       "item_count": 12
     },
-    "prompt": "A scan tool shows one confirmed code: \"coolant temperature circuit, voltage high\". Its freeze frame shows coolant −40°, engine speed 800 and road speed 0. Nobody has touched a meter yet. Sort each statement: is it already shown by the code and its freeze frame, or does it still need testing?",
+    "prompt": "A scan tool shows one confirmed code: \"coolant temperature circuit, voltage low\". Its freeze frame shows coolant 140 °C (284 °F), engine speed 800 and road speed 0. Both speed readings are known to be right. Nobody has touched a meter yet. Sort each statement: is it already shown by the code and its freeze frame, or does it still need testing?",
     "validation_payload": {
       "accuracy_metric": "bucket_assignment",
       "buckets": {
         "Already shown": [
-          "The computer saw a voltage above its limit on this circuit",
-          "The computer's check of this circuit failed",
+          "The computer saw a voltage below the limit on this circuit",
+          "This circuit failed its check",
           "The car was standing still when the snapshot was saved",
           "The engine was turning when the snapshot was saved",
-          "The computer was reading the coolant as −40° at that moment",
-          "The fault got past the pending stage"
+          "The computer was reading the coolant as 140 °C at that moment",
+          "The code is no longer only pending"
         ],
         "Still needs testing": [
-          "The temperature sensor has failed",
-          "The signal wire is broken",
-          "The sensor's ground wire is broken",
-          "The connector at the sensor is corroded",
-          "A new sensor will cure the problem",
-          "The fault is present right now"
+          "The engine was overheating when the snapshot was saved",
+          "The sensor is shorted inside",
+          "The signal wire is touching the body",
+          "The computer's own input is working correctly",
+          "A new sensor will stop the code from coming back",
+          "The computer would see the same low voltage today"
         ]
       },
       "normalisation": {
@@ -79,7 +80,7 @@
     "revisit": "What a computer can measure from its own pins, and what only a meter at the circuit can settle",
     "hints": [
       "For each line, ask whether the computer could have measured it from its own pin.",
-      "Watch for lines about now. A stored code is about the past."
+      "The computer sees only its own pins. For each line, ask what else could have given it the same reading."
     ]
   },
   "analog_synthesis": {
@@ -164,26 +165,27 @@
       "pass_threshold": {
         "ratio": 1
       },
-      "prompt": "A code says \"intake air temperature circuit, voltage low\" on a two-wire sensor. Its 5 V supply is good. Select the two faults that would give that reading.",
+      "prompt": "A code says \"fuel temperature circuit, voltage high\" on a two-wire sensor. Its 5 V supply is good. Select the three faults that would give that reading.",
       "validation_payload": {
         "accuracy_metric": "set_f1",
         "correct_set": [
-          "The sensor is shorted inside",
-          "The signal wire is touching the body"
+          "The sensor is open inside",
+          "The signal wire is broken",
+          "The sensor's ground wire is broken"
         ],
         "distractors": [
-          "The sensor is unplugged",
-          "The signal wire is broken",
-          "The sensor's ground wire is broken",
-          "The air is very cold",
-          "The sensor is open inside"
+          "The sensor is shorted inside",
+          "The signal wire is touching the body",
+          "The signal wire is touching the sensor's ground wire",
+          "Water in the connector has joined its two pins",
+          "The fuel is very hot"
         ],
         "normalisation": {
           "strip_diacritics": false
         }
       },
       "accessible_equivalent": "A labelled checkbox list; scored the same way.",
-      "explanation": "Low voltage means that the pin is being pulled to ground: a shorted sensor or a grounded signal wire. Every kind of open gives a high voltage, and cold air also raises it."
+      "explanation": "High voltage means that no current is flowing through the sensor, and any open in the loop does that. A short or a grounded signal wire pulls the voltage to 0 V, and heat lowers it too."
     },
     {
       "id": "volta.auto.trouble-codes.d30.recall",

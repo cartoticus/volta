@@ -19,7 +19,7 @@ test('car bench: a fault can be found and named, a wrong call is not told the an
   await page.selectOption('#cPart', 'G1'); await page.selectOption('#cHow', 'open'); await page.click('#cCheck');
   assert.doesNotMatch(await page.locator('#cOut').textContent(), /F1|fuse/i);
   await page.selectOption('#cPart', 'F1'); await page.click('#cCheck'); assert.match(await page.locator('#cOut').textContent(), /Found it.*F1.*open/s);
-  await page.selectOption('#cPick', 'fan'); assert.equal(await page.locator('#cBench .tp').count(), 10);
+  await page.selectOption('#cPick', 'fan'); assert.equal(await page.locator('#cBench details li').count(), 11, 'the drawing is also given in words'); assert.equal(await page.locator('#cBench .tp').count(), 10);
   await page.selectOption('#cPick', 'sensor'); assert.equal(await page.locator('#cBench .tp').count(), 4);
   assert.deepEqual(page.errors, []); await page.context().close();
 });

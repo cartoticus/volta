@@ -3,7 +3,7 @@
 import { $, $$, esc, announce } from './ui.mjs';
 import { SYMBOL } from './figures.mjs';
 import { measure, lampLevel } from './circuit.mjs';
-import { carMeasure, loadLevel, relayOn, unplug } from './car-circuits.mjs';
+import { carMeasure, carWords, loadLevel, relayOn, unplug } from './car-circuits.mjs';
 
 const TP = { 1: [70, 46], 2: [190, 46], 3: [330, 46], 4: [330, 196], 5: [190, 196], 6: [70, 196] };
 const at = (name, x, y, deg = 0) => `<g transform="translate(${x} ${y}) rotate(${deg})">${SYMBOL[name]}</g>`;
@@ -54,7 +54,7 @@ const CAR_ART = {
     say: () => '',
   }),
 };
-const carRig = c => ({ ...CAR_ART[c.id](c), read: s => carMeasure(s.unplugged ? unplug(c) : c, s), plug: c.id === 'sensor', glow: power => (c.id === 'sensor' ? 0 : loadLevel(c, power)), relay: c.id === 'fan' ? power => relayOn(c, power) : null });
+const carRig = c => ({ ...CAR_ART[c.id](c), words: carWords(c), read: s => carMeasure(s.unplugged ? unplug(c) : c, s), plug: c.id === 'sensor', glow: power => (c.id === 'sensor' ? 0 : loadLevel(c, power)), relay: c.id === 'fan' ? power => relayOn(c, power) : null });
 
 export const mountBench = (root, circuit) => mount(root, loopRig(circuit));
 export const mountCarBench = (root, circuit) => mount(root, carRig(circuit));
@@ -68,6 +68,7 @@ function mount(root, rig) {
       ${rig.art}
       ${Object.entries(rig.points).map(([n, [x, y, side = rig.above(+n) ? 'above' : 'below']]) => `<g class="tp" data-tp="${n}" role="button" tabindex="0"><circle class="hit" cx="${x}" cy="${y}" r="27"/><circle class="ring" cx="${x}" cy="${y}" r="9"/><text class="tag" x="${side === 'right' ? x + 16 : x}" y="${{ above: y - 18, below: y + 30, right: y + 5 }[side]}" text-anchor="${side === 'right' ? 'start' : 'middle'}">TP${n}</text></g>`).join('')}
     </svg>
+    ${rig.words ? `<details class="small"><summary>The same circuit in words</summary><ul>${rig.words.map(w => `<li>${esc(w)}</li>`).join('')}</ul></details>` : ''}
     <div class="bench-ctl">
       <div class="seg" role="group" aria-label="Supply"><button type="button" data-power="1">Power on</button><button type="button" data-power="0">Power off</button></div>
       <div class="seg" role="group" aria-label="Meter dial"><button type="button" data-mode="volts">Volts DC</button><button type="button" data-mode="ohms">Ohms</button></div>

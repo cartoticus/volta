@@ -33,34 +33,34 @@
   },
   "volta.auto.car-power": {
     "version": "1.0.0",
-    "print": "812c5bb5a7df41b5"
+    "print": "b27fc9ed8f0f50a2"
   },
   "volta.auto.relays": {
     "version": "1.0.0",
-    "print": "cfe016bf1545d3f0"
+    "print": "6503ffe8edeff2f9"
   },
   "volta.auto.wiring-diagram": {
     "version": "1.0.0",
-    "print": "6202217260657368"
+    "print": "3ff698731b1f1f1c"
   },
   "volta.auto.voltage-drop": {
     "version": "1.0.0",
-    "print": "64738fca6772cf65"
+    "print": "4b4fccca6c1b61d7"
   },
   "volta.auto.battery-drain": {
     "version": "1.0.0",
-    "print": "77c69d242ad46221"
+    "print": "c14fb093bff6e3cc"
   },
   "volta.auto.sensors": {
     "version": "1.0.0",
-    "print": "eca8ad79aa633321"
+    "print": "3f020e50e8a64d21"
   },
   "volta.auto.trouble-codes": {
     "version": "1.0.0",
-    "print": "48c470f7b9629c30"
+    "print": "c91c07768b48c67b"
   },
   "volta.auto.car-fault": {
     "version": "1.0.0",
-    "print": "4e7b1cdb871f7942"
+    "print": "3eb41b2cc01f2dc6"
   }
 }

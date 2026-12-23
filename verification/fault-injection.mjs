@@ -7,7 +7,7 @@ import { join } from 'node:path';
 import { spawn } from 'node:child_process';
 
 const ROOT = new URL('..', import.meta.url).pathname;
-const U = 'unit', B = 'browser', G = 'guess-status';
+const U = 'unit', B = 'browser', G = 'guess-status', C = 'car', CB = 'car-browser';
 const CASES = [
   ['hints forgotten on reopen', 'js/arc.mjs', 'if (a && Date.now() - a.started < ATTEMPT_LIFE) return a;', '', B, 'skill gate'],
   ['confidence not required', 'js/arc.mjs', "return { error: 'Record your confidence first.' }", '{}', B, 'unfinished or unreadable'],
@@ -95,6 +95,18 @@ const CASES = [
   ['the learner is not told', 'js/app.mjs', '`${updateNote(m)}<div', '`<div', 'updates-browser', 'mastered module'],
   ['a review opens without the notice', 'js/app.mjs', 'if (!told && arc.pendingUpdate(id))', 'if (false)', 'updates-browser', 'mastered module'],
   ['a lesson changed without a new version', 'modules/e1-00-voltage-current-resistance.arc-module.json', '"reading_markdown": "', '"reading_markdown": "New. ', 'updates', 'without a new version'],
+  ['the car warning missing from lessons', 'js/app.mjs', "isCar(m) ? CAR_DANGER : ''", "''", CB, 'car warning'],
+  ['the car warning missing from the bench', 'js/tools.mjs', 'how it failed.</p>${CAR_DANGER}', 'how it failed.</p>', CB, 'car warning'],
+  ['the warning stops naming airbags', 'js/ui.mjs', 'airbag or seat belt tensioner wiring', 'other wiring', C, 'warning'],
+  ['car gate fault moved', 'js/car-circuits.mjs', "{ part: 'G1', how: 'high', ohms: 1.5 }", "{ part: 'C1', how: 'high', ohms: 1.5 }", C, 'car fault gate'],
+  ['the relay ignores its coil', 'js/car-circuits.mjs', 'coil.ohms < PULL_IN) break;', 'coil.ohms < -1) break;', C, 'open takes'],
+  ['good car wiring loses voltage', 'js/car-circuits.mjs', 'const WIRE = 1e-5;', 'const WIRE = 1e-2;', C, 'healthy circuits'],
+  ['unplugging the sensor does nothing', 'js/car-circuits.mjs', 'if (c.unplugged && p.id === c.load) return Infinity;', '', C, 'told from every other'],
+  ['the unplug control does nothing', 'js/bench.mjs', 's.unplugged ? unplug(c) : c', 'c', CB, 'unplugging'],
+  ['a wrong call is told the answer', 'js/tools.mjs', "'Measure at the part that is misbehaving first,", "name + ' Measure at the part that is misbehaving first,", CB, 'found and named'],
+  ['a gate diagram with no words', 'js/figures.mjs', 'FIG[id].list ?', 'false ?', C, 'gate diagrams'],
+  ['the car gate bench missing', 'js/app.mjs', "if (gate.workspace === 'car-bench')", 'if (false)', CB, 'car gates'],
+  ['hours not understood', 'js/numeric.mjs', 'hours', 'hrz', C, 'battery life'],
   ['prefixes ignored', 'js/numeric.mjs', 'm: 1e-3', 'm: 1', U, 'numbers are tidied'],
 ];
 const run = (dir, suite, name) => new Promise(done => {

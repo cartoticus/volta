@@ -39,7 +39,7 @@
         null
       ]
     },
-    "reading_markdown": "## A map of connections, not a picture\n\nA car can have hundreds of wires. A **wiring diagram** shows how they connect: which fuse feeds a wire, which connectors it passes and where it reaches the body. It does not show where things are or how long a wire is. For that, manuals add location pictures.\n\nThe skill is not reading the whole page. It is following **one** circuit and ignoring the rest.\n\n## How the page is laid out\n\nMany diagrams put power at the **top** and ground at the **bottom**, so current runs down the page. Not all do, so check.\n\n- The label at a feed tells you when it has power. **Hot at all times** means it comes straight from the battery. **Hot in run** means only with the key on.\n- Switches and relays are drawn **at rest**, with the circuit off. Picture them closing.\n- Look for the **legend**, which explains the symbols and letters. Makers differ.\n\n![fig:wiring-read]\n\n## What the labels mean\n\nMaker by maker the letters change, but this course uses a common pattern:\n\n- **F** is a fuse, **K** a relay, **S** with one digit a switch, **M** a motor.\n- **C** is a **connector**, where a plug joins two lengths of wire. The number after it is the terminal, or pin.\n- **S** with three digits is a **splice**, a permanent joint where one wire becomes several.\n- **G** is a **ground point** on the body.\n\n**Wire colors** are short codes such as RD (red), BK (black), BN (brown), PK (pink), GY (gray), OG (orange), BU (blue) and WH (white). With two codes, the **first is the main color and the second is the stripe**. So PK/BK is a pink wire with a black stripe. A color identifies a wire. It does not promise that the wire has power.\n\nA dot where lines meet means they are joined. Lines that cross with no dot are not connected.\n\n## Trace one circuit\n\n1. **Find the part** that has the problem.\n2. **Trace up** to its feed. Write down each point you pass: wire color, connector, splice, switch, relay contacts, fuse.\n3. **Trace down** to its ground, and write those points down too.\n4. If there is a **relay**, trace its coil as a second circuit, with its own feed and its own ground.\n5. **Mark what is shared.** Find every splice, fuse and ground that also serves another part.\n\nEach point on your list is a place to put a probe. A trace is a test plan.\n\n## Let the shared points do the work\n\nSay two parts are fed from one splice. If only one is dead, everything above the splice must be good, because it is feeding the other. You have ruled out half the circuit without lifting a tool.\n\nIf both are dead, look at what they share: the fuse, the connector, the splice or the ground.\n\n## Worked example\n\nLook at the diagram above. Ravi's rear wiper does not move, but the rear washer pump works.\n\nRavi traces **up** from the wiper motor M3: brown wire, switch S5, splice S215, connector C210 pin 4, pink wire with a black stripe, fuse F12. Then **down**: black wire, splice S420, ground point G402.\n\nThe washer pump P1 uses the same fuse, the same connector, both splices and the same ground. It works, so all of those are good. What is left belongs to the wiper alone: switch S5, the brown wire, the motor, and its own short wires to the two splices. Ravi has cut the list to a few places, using only the page and one look at the washer."
+    "reading_markdown": "## A map of connections, not a picture\n\nA car can have hundreds of wires. A **wiring diagram** shows how they connect: which fuse feeds a wire, which connectors it passes and where it reaches the body. It does not show where things are or how long a wire is. For that, manuals add location pictures.\n\nThe skill is not reading the whole page. It is following **one** circuit and ignoring the rest.\n\n## How the page is laid out\n\nMany diagrams put power at the **top** and ground at the **bottom**, so current runs down the page. Not all do, so check.\n\n- The label at a feed tells you when it has power. **Hot at all times** means it comes straight from the battery. **Hot in run** means only with the key on.\n- Switches and relays are drawn **at rest**, with the circuit off. Picture them closing.\n- Look for the **legend**, which explains the symbols and letters. Makers differ.\n\n![fig:wiring-read]\n\n## What the labels mean\n\nMaker by maker the letters change, but this course uses a common pattern:\n\n- **F** is a fuse, **K** a relay, **S** with one digit a switch, **M** a motor, **P** a pump, **H** a heater.\n- **C** is a **connector**, where a plug joins two lengths of wire. C210 is the connector's own number. \"Pin 4\" beside it says which terminal of that plug the wire uses.\n- **S** with three digits is a **splice**, a permanent joint where one wire becomes several.\n- **G** is a **ground point** on the body.\n\n**Wire colors** are short codes such as RD (red), BK (black), BN (brown), PK (pink), GY (gray), OG (orange), BU (blue), GN (green), YE (yellow) and WH (white). With two codes, the **first is the main color and the second is the stripe**. So PK/BK is a pink wire with a black stripe. A color identifies a wire. It does not promise that the wire has power.\n\nA dot where lines meet means they are joined. Lines that cross with no dot are not connected.\n\n## Trace one circuit\n\n1. **Find the part** that has the problem.\n2. **Trace up** to its feed. Write down each point you pass: wire color, connector, splice, switch, relay contacts, fuse.\n3. **Trace down** to its ground, and write those points down too.\n4. If there is a **relay**, trace its coil as a second circuit, with its own feed and its own ground.\n5. **Mark what is shared.** Find every splice, fuse and ground that also serves another part.\n\nEach point on your list is a place to put a probe. A trace is a test plan.\n\n## Let the shared points do the work\n\nSay two parts are fed from one splice. If only one is dead, nothing above the splice can be open, because it is feeding the other. You have ruled out half the circuit without lifting a tool.\n\nIf both are dead, look at what they share: the fuse, the connector, the splice or the ground.\n\n## Worked example\n\nLook at the diagram above. Ravi's rear wiper does not move, but the rear washer pump works.\n\nRavi traces **up** from the wiper motor M3: brown wire, switch S5, splice S215, connector C210 pin 4, pink wire with a black stripe, fuse F12. Then **down**: black wire, splice S420, ground point G402.\n\nThe washer pump P1 uses the same fuse, the same connector, both splices and the same ground. It works, so none of those is open. What is left belongs to the wiper alone: switch S5, the brown wire, the motor, and its own short wires to the two splices. Ravi has cut the list to a few places, using only the page and one look at the washer."
   },
   "gate": {
     "type": "CLOZE",
@@ -76,10 +76,10 @@
       ],
       "slot_labels": [
         "Fuse that carries the rear window heater's own current",
-        "Wire from the relay to the first connector",
+        "Wire that leaves the relay for the heater",
         "Connector the heater's feed passes through",
         "Where the heater's current reaches the body",
-        "Splice that feeds the relay coil and one other part",
+        "Point that feeds the relay coil and one other part",
         "With the switch on, what stops if F9 blows?"
       ],
       "slot_units": [
@@ -111,15 +111,15 @@
         ],
         [
           "G105",
-          "G118",
+          "S118",
           "G201",
-          "G305"
+          "C305"
         ],
         [
           "S8",
-          "S105",
           "S118",
-          "S201"
+          "C118",
+          "G105"
         ],
         [
           "rear window heater only",
@@ -240,7 +240,7 @@
         }
       },
       "accessible_equivalent": "A labelled checkbox list; scored the same way.",
-      "explanation": "Lamp B works, so everything the two share is good: battery, fuse, connector and splice. Only the parts that belong to lamp A are left."
+      "explanation": "Lamp B works, so nothing the two share is open: battery, fuse, connector and splice. Only the parts that belong to lamp A are left."
     },
     {
       "id": "volta.auto.wiring-diagram.d30.recall",
@@ -307,7 +307,7 @@
         }
       },
       "accessible_equivalent": "A spoken answer turned into text by the device; scored the same way.",
-      "explanation": "Start at the part. Trace up to its fuse and down to its ground, writing down each wire color, connector and splice. Trace a relay coil as a circuit of its own. If two parts share a point and one of them works, that shared point is good."
+      "explanation": "Start at the part. Trace up to its fuse and down to its ground, writing down each wire color, connector and splice. Trace a relay coil as a circuit of its own. If two parts share a point and one of them works, that shared point is not open."
     }
   ]
 }

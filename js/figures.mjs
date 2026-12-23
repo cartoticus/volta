@@ -103,7 +103,7 @@ const FIG = {
   /* ---- automotive ---- */
   'car-loop': {
     cap: 'One tail lamp. The body is the wire home.',
-    alt: 'Current leaves the battery\'s positive post, passes fuse, switch and lamp along the feed side, reaches the ground bolt G1, returns through the metal body, and enters the negative post through the ground cable.',
+    alt: 'Current leaves the battery\'s positive post, passes fuse, switch and lamp along the feed side, reaches the ground bolt, returns through the metal body, and enters the negative post through the negative cable.',
     draw: () => svg(340, 230, FIG['car-loop'].alt,
       wire('M40 75V40H70M130 40H150M210 40H300V60M300 120V165') + put('battery', 40, 105, 90) + put('fuse', 100, 40) + put('switchClosed', 180, 40) + put('lamp', 300, 90, 90)
       + wire('M40 135V165') + '<path class="chassis" d="M24 172H316"/><circle class="dot" cx="300" cy="168" r="5"/><circle class="dot" cx="40" cy="168" r="5"/><path class="flowhead" d="M180 150L169 145V155Z" transform="rotate(180 175 150)"/>'
@@ -122,7 +122,7 @@ const FIG = {
   },
   'horn-brake': {
     cap: 'Horn and brake lamps, drawn at rest.', alt: 'Horn and brake lamp circuit, as a list.',
-    list: ['Battery feeds fuse F1. F1 feeds relay K1 terminal 30.', 'K1 terminal 87 feeds the horn. The horn goes to ground G1.', 'Battery feeds fuse F2. F2 splits two ways.', 'First: F2 to K1 coil terminal 86. Coil terminal 85 to the horn button. The button goes to ground G2.', 'Second: F2 to the brake switch, then the brake lamps, then ground G3.', 'Both switches are pressed only by the driver.'],
+    list: ['Battery feeds fuse F1. F1 feeds relay K1 terminal 30.', 'K1 terminal 87 feeds the horn. The horn goes to ground G1.', 'Battery feeds fuse F2. F2 splits two ways.', 'First: F2 to K1 coil terminal 86. Coil terminal 85 to the horn button. The button goes to ground G2.', 'Second: F2 to the brake switch, then the brake lamps, then ground G3.', 'The driver works both switches.'],
     draw: () => svg(340, 400, FIG['horn-brake'].alt,
       text(170, 16, 'HOT AT ALL TIMES', 'tag') + wire('M30 24H310M64 24V34M64 94V148M64 208V248M64 296V340M230 24V34M230 94V112M160 112H290M160 112V158M160 198V250M160 310V340M290 112V160M290 220V245M290 275V340')
       + put('fuse', 64, 64, 90) + put('fuse', 230, 64, 90) + '<circle class="dot" cx="230" cy="112" r="4"/>' + put('switchOpen', 64, 178, 90)
