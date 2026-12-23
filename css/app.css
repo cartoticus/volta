@@ -143,8 +143,9 @@ textarea{min-height:170px;resize:vertical}
 .tp{cursor:pointer} .tp .hit{fill:transparent} .tp .ring{fill:var(--board);stroke:var(--copper);stroke-width:2.5} .tp:focus{outline:none} .tp:focus .ring{stroke:var(--text);stroke-width:4}
 .tp.red .ring{fill:#e5484d;stroke:#ffb3b0} .tp.black .ring{fill:#050505;stroke:#fff} .tp text{pointer-events:none}
 .lamp-glow{fill:#ffd257}
-.lcd{background:var(--lcd);color:var(--lcd-ink);font-family:var(--mono);font-weight:700;border-radius:8px;padding:10px 14px;text-align:right;font-size:29px;line-height:1.25;min-height:58px;font-variant-numeric:tabular-nums}
-.lcd small{display:block;font-size:13px;font-weight:500;text-align:left}
+.bench-read{margin:10px 0 0;font-size:16px;min-height:3em;font-variant-numeric:tabular-nums} .bench-read b{color:var(--copper-2);white-space:nowrap} .bench-meter{margin-top:18px}
+/* Where there is room, the meter sits beside the board. The width that counts is the bench's own: a gate's sheet is narrower than the page. */
+.bench-split{container-type:inline-size} .bench-split .seg{grid-column:1/-1} @container(min-width:620px){.bench-cols{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:24px;align-items:start}.bench-meter{order:-1;margin:0}.bench-meter .meter-box{max-width:270px}}
 .bench-ctl{display:grid;gap:10px;margin-top:12px} @media(min-width:560px){.bench-ctl{grid-template-columns:1fr 1fr}}
 .seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden} .seg button{flex:1;background:none;border:0;min-height:46px;padding:8px} .seg button[aria-pressed=true]{background:var(--copper);color:#1b0f06;font-weight:600}
 .bench-ctl label{font-size:14px;color:var(--muted)}

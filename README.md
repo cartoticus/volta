@@ -38,7 +38,7 @@ No build step. Serve the folder with any static server.
 npm run test:arc                           # the arc/ files match the ARC release
 npm run test:unit                          # that check, schema, ARC rules, live scoring, content
 npm run test:browser                       # real page: every module, phone widths, offline (needs Playwright)
-node verification/fault-injection.mjs      # breaks 122 things and expects a test to notice each one
+node verification/fault-injection.mjs      # breaks 123 things and expects a test to notice each one
 ```
 
 To move to a new ARC version, copy the same files from its tag into `arc/`, then run the tests.

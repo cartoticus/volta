@@ -151,7 +151,7 @@ function tracksView() {
 const labsShown = () => LABS.filter(l => inFocus(arc.byId(l.module) || l));
 const openLabs = () => $$('[data-lab]').forEach(b => { b.onclick = () => show('labs/' + b.dataset.lab); });
 function benchView() {
-  mountTools(main);
+  mountTools(main, () => meter); loadMeter();
   $('.view-head', main).insertAdjacentHTML('afterend', `${inFocus(GUIDE) ? `<article class="mod rules-card"><div><h3>How to use a multimeter</h3><p>Every setting on the dial: what it measures, what it is commonly used for, and how to connect it.</p></div><button class="btn quiet" data-meter>Open the guide</button></article>` : ''}<section class="section labs"><h2>Labs</h2><p class="muted">One lab for each basics lesson, and two for the multimeter. Wire the circuit yourself, measure it, and get told when it is right. All are open now.</p>${labCards(labsShown())}</section><h2 class="block-h">Quick tools</h2>`);
   openLabs(); openMeter();
 }

@@ -106,6 +106,7 @@ const CASES = [
   ['the relay ignores its coil', 'js/car-circuits.mjs', 'coil.ohms < PULL_IN) break;', 'coil.ohms < -1) break;', C, 'open takes'],
   ['good car wiring loses voltage', 'js/car-circuits.mjs', 'const WIRE = 1e-5;', 'const WIRE = 1e-2;', C, 'healthy circuits'],
   ['unplugging the sensor does nothing', 'js/car-circuits.mjs', 'if (c.unplugged && p.id === c.load) return Infinity;', '', C, 'told from every other'],
+  ['a gate bench that explains the settings', 'js/bench.mjs', 'help = false', 'help = () => null', B, 'the fault can be found'],
   ['the unplug control does nothing', 'js/bench.mjs', 's.unplugged ? unplug(c) : c', 'c', CB, 'unplugging'],
   ['a wrong call is told the answer', 'js/tools.mjs', "'Measure at the part that is misbehaving first,", "name + ' Measure at the part that is misbehaving first,", CB, 'found and named'],
   ['a gate diagram with no words', 'js/figures.mjs', 'FIG[id].list ?', 'false ?', C, 'gate diagrams'],

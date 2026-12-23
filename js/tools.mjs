@@ -12,7 +12,10 @@ const PART = { F1: 'fuse F1', S1: 'switch S1', R1: 'resistor R1', L1: 'lamp L1',
 const HOW = { open: 'open', short: 'shorted', value: 'the wrong value' };
 const pick = a => a[Math.floor(Math.random() * a.length)];
 
-export function mountTools(root) {
+let help;
+/** meterWords: a function that returns data/meter.json, for the windows behind the dial's symbols. */
+export function mountTools(root, meterWords) {
+  help = meterWords;
   const fault = inFocus({ tracks: ['electrical', 'automotive'] }), bands = inFocus({ tracks: ['electrical'] });
   root.innerHTML = `<div class="view-head"><h1>Bench</h1><p>Labs and practice tools with fresh problems every time. Nothing here is gated or counted against you.</p></div>
     <div class="tools">${fault ? '<section class="tool" id="tFault"></section><section class="tool" id="tCar"></section>' : ''}<section class="tool" id="tOhm"></section>${bands ? '<section class="tool" id="tBands"></section>' : ''}</div>`;
@@ -29,7 +32,7 @@ function faultTool(root) {
     <div class="dec-selects"><label class="small">Failed part<select id="tfPart"><option value="">Choose</option>${Object.entries(PART).map(([k, v]) => `<option value="${k}">${v}</option>`).join('')}</select></label>
       <label class="small">How<select id="tfHow"><option value="">Choose</option>${Object.entries(HOW).map(([k, v]) => `<option value="${k}">${v}</option>`).join('')}</select></label></div>
     <div class="row"><button class="btn" id="tfCheck">Check</button><button class="btn quiet" id="tfNew">New fault</button></div><div id="tfOut" aria-live="polite" style="margin-top:14px"></div>`;
-  mountBench($('#tfBench', root), c);
+  mountBench($('#tfBench', root), c, help);
   $('#tfNew', root).onclick = () => faultTool(root);
   $('#tfCheck', root).onclick = () => {
     const part = $('#tfPart', root).value, how = $('#tfHow', root).value, f = c.fault;
@@ -50,7 +53,7 @@ function carTool(root, id = CAR_IDS[0]) {
     <div class="dec-selects"><label class="small">Failed part<select id="cPart"><option value="">Choose</option>${parts.map(p => `<option value="${p.id}">${p.id} (${esc(p.name)})</option>`).join('')}</select></label>
       <label class="small">How<select id="cHow"><option value="">Choose</option>${carWays(c).map(k => `<option value="${k}">${CAR_HOW[k]}</option>`).join('')}</select></label></div>
     <div class="row"><button class="btn" id="cCheck">Check</button><button class="btn quiet" id="cNew">New fault</button></div><div id="cOut" aria-live="polite" style="margin-top:14px"></div>`;
-  mountCarBench($('#cBench', root), c);
+  mountCarBench($('#cBench', root), c, help);
   $('#cPick', root).onchange = e => { carTool(root, e.target.value); $('#cPick', root).focus(); };
   $('#cNew', root).onclick = () => { carTool(root, id); $('#cNew', root).focus(); };
   $('#cCheck', root).onclick = () => {

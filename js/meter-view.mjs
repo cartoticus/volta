@@ -48,11 +48,12 @@ export function meterArt({ ring, on, jack = 'V', display = '', label }) {
 }
 
 /** Puts a button over each symbol on a drawn meter. Pressing one opens a small window that says what
-    the setting is, when to use it and why. data: data/meter.json, or null if it did not load.
+    the setting is, when to use it and why. data: data/meter.json, or null if it did not load, or a function that returns it.
     action: {label, run(id)} adds a button at the end; label(id) returns '' to leave it out.
     note(id): a line for the top, or ''. */
 function symbolHelp(box, { ring, data, names, action, note }) {
-  const step = 360 / ring.length, about = id => (id === 'off' ? data?.off : data?.settings.find(s => s.id === id));
+  const step = 360 / ring.length, words = () => (typeof data === 'function' ? data() : data);
+  const about = id => (id === 'off' ? words()?.off : words()?.settings.find(s => s.id === id));
   box.insertAdjacentHTML('beforeend', `${ring.map((id, n) => {
     const [x, y] = polar(102, n * step).split(' ');
     return `<button type="button" class="mm-help" style="left:${(x / 3.2).toFixed(2)}%;top:${(y / 5.88).toFixed(2)}%" data-help="${id}" aria-haspopup="dialog" aria-label="What is ${esc(about(id)?.name || names?.[id] || id)}?"></button>`;
@@ -78,8 +79,8 @@ function symbolHelp(box, { ring, data, names, action, note }) {
 /** The same meter with a dial that turns and, when jacks is true, a red lead that moves.
     Pressing left of the dial turns it one setting left, and right of it one setting right.
     live: the settings this dial stops at; it skips the others, which are drawn dim. names: setting id to
-    name. data: what the symbols' windows say. onSet(id), onJack(jack). Returns {set({on, display, jack, leads})}. */
-export function mountDial(box, { ring, live = ring, names, data, jacks, onSet, onJack }) {
+    name. data: what the symbols' windows say, or false for a dial without them. place: what a skipped setting's window calls this screen. onSet(id), onJack(jack). Returns {set({on, display, jack, leads})}. */
+export function mountDial(box, { ring, live = ring, names, data, place = 'lab', jacks, onSet, onJack }) {
   const step = 360 / ring.length, first = ring[0];
   let angle = 0, now = first, way = 0;
   const beside = by => { let i = ring.indexOf(now); do i = (i + by + ring.length) % ring.length; while (!live.includes(ring[i])); return ring[i]; };
@@ -87,7 +88,7 @@ export function mountDial(box, { ring, live = ring, names, data, jacks, onSet, o
   box.innerHTML = `${meterArt({ ring, on: first, label: 'Multimeter' })}
     <button type="button" class="mm-turn left" data-turn="-1"></button><button type="button" class="mm-turn right" data-turn="1"></button>
     ${jacks ? Object.entries({ '10A': '10 A', mA: 'mA µA', V: 'VΩ' }).map(([id, name]) => `<button type="button" class="mm-jack" style="left:${(PORTS[id] - 31) / 3.2}%" data-jack="${id}" aria-label="Put the red lead in the ${name} jack"></button>`).join('') : ''}`;
-  symbolHelp(box, { ring, data, names, action: { label: id => (box.dataset.on === id || !live.includes(id) ? '' : 'Turn the dial to this'), run: onSet }, note: id => (live.includes(id) ? '' : 'This lab does not use this setting, so the dial skips it.') });
+  if (data !== false) symbolHelp(box, { ring, data, names, action: { label: id => (box.dataset.on === id || !live.includes(id) ? '' : 'Turn the dial to this'), run: onSet }, note: id => (live.includes(id) ? '' : `This ${place} does not use this setting, so the dial skips it.`) });
   $$('[data-mark]', box).forEach(g => g.toggleAttribute('data-dim', !live.includes(g.dataset.mark)));
   $$('[data-turn]', box).forEach(b => { b.onclick = () => turn(+b.dataset.turn); });
   $$('[data-jack]', box).forEach(b => { b.onclick = () => onJack(b.dataset.jack); });
