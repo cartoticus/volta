@@ -1,0 +1,254 @@
+{
+  "id": "volta.auto.sensors",
+  "version": "1.0.0",
+  "domain": "VOLTA Automotive — Car sensors and faults",
+  "dag_branch": "ee.auto.sensors",
+  "profile": "CONCEPT",
+  "prerequisites": [
+    "volta.auto.car-power"
+  ],
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "agent",
+    "generator_id": "claude-volta-automotive/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "navy-cm4",
+      "aa1car-ect",
+      "samarins-ect",
+      "babcox-tps",
+      "fluke-auto"
+    ]
+  },
+  "content": {
+    "title": "Sensors and Signals",
+    "prequestion": {
+      "prompt": "Before reading: most engine temperature sensors are resistors that change with heat. What happens to the resistance as the engine warms up?",
+      "options": [
+        "It rises",
+        "It falls",
+        "It stays the same until the engine overheats",
+        "Not sure"
+      ],
+      "answer": 1,
+      "why": "In most of these sensors the resistance falls as they get hotter. The computer uses that change to work out the temperature.",
+      "why_not": [
+        "Most of these sensors work the other way around. Their resistance falls as they get hotter.",
+        null,
+        "It changes smoothly all the way. That is how the car can tell cold from warm from hot.",
+        null
+      ]
+    },
+    "reading_markdown": "## A sensor turns a condition into a voltage\n\nA car's computer cannot feel heat or see a pedal. It reads voltages. A **sensor** is a part whose resistance or voltage changes with some condition, and its wire carries the result, the **signal**, to the computer.\n\nTwo kinds of signal matter here:\n\n- **Analog:** varies smoothly, such as a voltage that slides up and down with temperature.\n- **Digital, or on/off:** jumps between two levels. Many crankshaft sensors send a stream of on and off pulses, and the computer counts them to work out engine speed.\n\n## The 5-volt supply\n\nMany sensors run on **5 V** that the computer makes itself. It is steady, while battery voltage wanders between about 12 and 14.7 V. With a steady supply, a change in the signal comes from the sensor or its wiring, not from the battery.\n\n## Two wires: temperature sensors\n\n![fig:sensor]\n\nThe computer feeds 5 V through a resistor of its own and out along the **signal wire** to the sensor. The sensor's other wire returns to a ground pin at the computer. This is a series circuit, so the two resistances share the 5 V, and the computer reads the voltage at its signal pin.\n\nMost of these sensors have a resistance that **falls as they get hotter**. A cold engine might give about 3 V, and a hot one about 1 V or less. The exact figures depend on the car. On some cars the computer changes range as the engine warms, so the voltage jumps up once and then falls again. That is normal on those cars.\n\nNow use what you know about series circuits:\n\n- **Open circuit.** The sensor or a wire is broken, so no current flows. Nothing is lost in the computer's resistor, and the signal pin sits at the full **5 V**. The computer takes that for extreme cold. A scan tool often shows **−40°**.\n- **Short to ground.** The signal wire touches the body, or the sensor has shorted inside. The signal pin is held at **0 V**. The computer takes that for extreme heat.\n\nSo the ends of the range are warnings. A healthy temperature sensor works **between** them and never sits exactly at either.\n\n## Three wires: position sensors\n\nThe throttle is the valve that lets air into the engine, and a sensor reports how far it is open. A throttle position sensor has a **5 V** wire, a **ground** wire and a **signal** wire. Inside, a contact slides along a resistor and picks off part of the 5 V. Closed, it may give about half a volt; fully open, about 4 to 4.5 V. The signal should move **smoothly**. A sudden jump means a worn spot.\n\n## Test it in steps\n\n1. **Read the signal** at the computer's signal pin, or as a value on a scan tool, with the sensor connected and the key on, engine off. Compare it with what makes sense: is this engine hot or cold?\n2. If it is stuck near 0 V, turn the key off, **unplug the sensor**, and read the same pin again. On a two-wire sensor the signal should go to 5 V. If it does, the sensor was shorted. If it stays at 0 V, the wire is touching ground, or the 5 V supply is missing. If the signal was stuck at 5 V, unplugging changes nothing, so go on to step 3.\n3. **Measure the unplugged sensor in ohms.** OL means it is open. Near zero means it is shorted.\n4. **Check the wires**, with the key off and both ends unplugged.\n\nMind where you measure. At the sensor's unplugged connector, a broken signal wire reads 0 V, because the computer's 5 V cannot get that far. At the computer's pin, the same break reads 5 V.\n\nUse a digital meter. A test light draws enough current to damage a computer circuit.\n\nNever use this method to hunt through unknown wires. Airbag circuits have sensors too, and a meter can set an airbag off.\n\n## Worked example\n\nAna's car thinks the engine is at −40°, on a mild morning. That reading points to an **open**.\n\nWith the key on, the signal pin shows 5.0 V, which agrees. Ana turns the key off, unplugs the sensor and measures it: 2.4 kΩ. That is a sensible value, so the sensor is not open.\n\nThe break must be in the wiring. The signal wire measures 0.2 Ω from end to end. The sensor's **ground wire** measures OL. It has broken inside its insulation, beside the plug. A new sensor would have changed nothing."
+  },
+  "gate": {
+    "type": "CLASSIFY",
+    "scoring_class": "B",
+    "expected_duration_s": 420,
+    "pass_threshold": {
+      "min_correct": 11,
+      "item_count": 12
+    },
+    "prompt": "A two-wire coolant temperature sensor gets 5 V through a resistor inside the computer. Its resistance falls as it heats up, and this computer uses only one range. Voltages are read at the computer's signal pin with the key on. The computer and its 5 V supply have been checked and are good. Each line is a separate case. Sort them.",
+    "validation_payload": {
+      "accuracy_metric": "bucket_assignment",
+      "buckets": {
+        "Normal": [
+          "Cold engine in the morning: 3.1 V",
+          "Engine fully warm: 0.9 V",
+          "The voltage falls smoothly as the engine warms",
+          "Unplugged sensor at room temperature: 2.3 kΩ"
+        ],
+        "Open circuit": [
+          "Engine fully warm: 5.0 V",
+          "Scan tool shows −40° on a summer day",
+          "Unplugged sensor: OL on the ohmmeter",
+          "Sensor ground wire, unplugged at both ends: OL from end to end"
+        ],
+        "Shorted (signal pulled to 0 V)": [
+          "Cold engine in the morning: 0.0 V",
+          "Sensor unplugged, and the pin still reads 0.0 V",
+          "Unplugged sensor: 0.3 Ω",
+          "Scan tool shows 150 °C (302 °F) on an engine that sat overnight"
+        ]
+      },
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "A keyboard-operated list that pairs each item with one category; scored the same way.",
+    "revisit": "How a two-wire sensor shares 5 V with the computer's resistor, and what each end of the range means",
+    "hints": [
+      "For each voltage, ask whether any current is flowing through the computer's own resistor, and what that leaves at the pin.",
+      "Check whether the reading makes sense for the temperature the line describes."
+    ]
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "COMPARATIVE",
+    "prompt": "Draw a two-wire temperature sensor circuit with the computer's 5 V supply, its resistor of 2,000 Ω, and the sensor. Work out the signal voltage when the sensor is 3,000 Ω and again when it is 500 Ω. Then write what the pin reads if the sensor wire breaks, and if it touches the body.",
+    "calibration_question": "Which of your two healthy voltages belongs to the hotter engine, and how do you know without looking it up?",
+    "accessible_equivalent": "Describe the circuit in words and state the four voltages aloud or in writing, saying what each one means."
+  },
+  "drills": [
+    {
+      "id": "volta.auto.sensors.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 75,
+      "pass_threshold": {
+        "min_correct": 3,
+        "item_count": 3
+      },
+      "prompt": "A two-wire temperature sensor is fed 5 V through a resistor in the computer. Complete each statement.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "5 V"
+          ],
+          [
+            "0 V"
+          ],
+          [
+            "falls"
+          ]
+        ],
+        "slot_labels": [
+          "If the sensor is unplugged, the signal pin reads",
+          "If the signal wire touches the body, the pin reads",
+          "As the engine warms, the signal voltage usually"
+        ],
+        "slot_units": [
+          null,
+          null,
+          null
+        ],
+        "slot_options": [
+          [
+            "0 V",
+            "2.5 V",
+            "5 V"
+          ],
+          [
+            "0 V",
+            "2.5 V",
+            "5 V"
+          ],
+          [
+            "rises",
+            "falls"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+      "explanation": "Unplugged, no current flows, so the pin sits at the full 5 V. Touching the body holds it at 0 V. Resistance falls with heat, so the sensor takes a smaller share."
+    },
+    {
+      "id": "volta.auto.sensors.d7.set",
+      "type": "CONSTRUCT_SET",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 120,
+      "pass_threshold": {
+        "ratio": 1
+      },
+      "prompt": "A temperature signal is stuck at 0 V with the sensor connected. The 5 V supply is good. You unplug the sensor and the signal jumps to 5 V. Select the two true statements.",
+      "validation_payload": {
+        "accuracy_metric": "set_f1",
+        "correct_set": [
+          "The sensor is shorted inside",
+          "The signal wire is not touching the body"
+        ],
+        "distractors": [
+          "The signal wire is broken",
+          "The sensor is open",
+          "The signal wire is shorted to the body",
+          "The computer has failed",
+          "The engine was very cold"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A labelled checkbox list; scored the same way.",
+      "explanation": "Unplugging the sensor removed the short, so the short was in the sensor. If the wire itself touched the body, the signal would have stayed at 0 V."
+    },
+    {
+      "id": "volta.auto.sensors.d30.recall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 8
+      },
+      "prompt": "Without notes: explain how a two-wire temperature sensor makes a signal, and how an open and a short to ground each show up.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "resistance",
+          "signal",
+          "5 v",
+          "open",
+          "short",
+          "0 v",
+          "cold",
+          "hot"
+        ],
+        "keyword_synonyms": {
+          "resistance": [
+            "resistor",
+            "ohms"
+          ],
+          "signal": [
+            "voltage"
+          ],
+          "5 v": [
+            "5 volts",
+            "5v",
+            "five volts",
+            "5 V"
+          ],
+          "open": [
+            "broken",
+            "break",
+            "unplugged"
+          ],
+          "short": [
+            "shorted",
+            "touches",
+            "touching"
+          ],
+          "0 v": [
+            "0 volts",
+            "zero",
+            "0v",
+            "0 V"
+          ],
+          "cold": [
+            "-40",
+            "−40",
+            "colder"
+          ],
+          "hot": [
+            "heat",
+            "hotter",
+            "warm",
+            "warms"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A spoken answer turned into text by the device; scored the same way.",
+      "explanation": "The computer sends 5 V through its own resistor, and the sensor's resistance sets the signal voltage. Most sensors fall in resistance as they get hot. An open leaves the pin at 5 V, read as extreme cold. A short to ground holds it at 0 V, read as extreme heat."
+    }
+  ]
+}

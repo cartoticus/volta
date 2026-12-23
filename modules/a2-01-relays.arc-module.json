@@ -1,0 +1,262 @@
+{
+  "id": "volta.auto.relays",
+  "version": "1.0.0",
+  "domain": "VOLTA Automotive — Car wiring",
+  "dag_branch": "ee.auto.wiring",
+  "profile": "CONCEPT",
+  "prerequisites": [
+    "volta.auto.car-power"
+  ],
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "agent",
+    "generator_id": "claude-volta-automotive/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "neets-03",
+      "hagerty-relay",
+      "oreilly-relay",
+      "navy-cm7"
+    ]
+  },
+  "content": {
+    "title": "Fuses, Relays and Switches",
+    "prequestion": {
+      "prompt": "Before reading: you press a switch and hear its relay click, but the part it runs stays dead. What does the click tell you?",
+      "options": [
+        "The relay is good, so the part must have failed",
+        "The control half works, but the power half is not proven",
+        "The fuse for the part has blown",
+        "Not sure"
+      ],
+      "answer": 1,
+      "why": "The click is the coil pulling the contacts. It shows that the control circuit works. It does not show that the contacts are clean, or that power is reaching them.",
+      "why_not": [
+        "The contacts can be burned and still move. A click shows that they moved, not that they pass current.",
+        null,
+        "That is possible, but the click cannot tell you so. It comes from the control half, which may have a different fuse.",
+        null
+      ]
+    },
+    "reading_markdown": "## Three parts that decide what gets power\n\nMost car circuits have the same three gatekeepers. A **fuse** protects the wiring, a **switch** lets a person or a sensor choose, and a **relay** lets a small current control a large one. If you know what depends on each, you can predict what stops when one fails.\n\n## Fuses\n\nA fuse melts when too much current flows, and opens the circuit before the wiring overheats. One fuse often feeds **several** parts, so when it opens, all of them stop. That is a clue: if several things die together, look for a fuse they share.\n\n- Replace a fuse with one of the **same rating, never higher**. A bigger fuse lets the wire become the part that burns.\n- Switch everything off before you pull or fit one.\n- If the new fuse blows too, something is wrong in the circuit. Most often a feed wire is touching the body.\n\n## Switches\n\nA switch opens or closes the loop, and it can sit on either side of the part.\n\n- **On the feed side**, it controls whether power reaches the part.\n- **On the ground side**, power is always waiting at the part, and the switch completes the path to the body.\n\nThis changes what a rubbed-through wire does. Touch the body on the feed side, after the fuse, and the fuse blows as soon as that wire has power. Touch the body between the part and a **ground-side** switch, and you have completed the loop. The part runs all the time, as if the switch were stuck on.\n\n## Relays\n\n![fig:relay]\n\nA relay is a switch worked by an electromagnet. It holds two separate circuits:\n\n- **Control circuit:** a small current through the **coil**. Many car relays number its terminals **85 and 86**.\n- **Power circuit:** the **contacts** that carry the large current. Usually **30** is the feed in and **87** the way out. Some relays add **87a**, which is connected only while the relay is off.\n\nWhen current flows in the coil, the contacts close, often with a click. Because there are two circuits, a relay often depends on **two fuses**, one for each.\n\nNumbering varies between makers, so go by the diagram printed on the relay or in the wiring diagram.\n\n## Ways each one fails\n\n- **Fuse:** opens. Everything it feeds stops.\n- **Switch:** will not close, so its part never runs. Or it sticks closed, so its part never stops.\n- **Relay coil:** goes open. No click, and the contacts never close.\n- **Relay contacts:** burn and stop passing current, although you may still hear a click. Or they weld together, so the part never stops, even with the coil off.\n\n## Predict before you test\n\nAsk three questions about the failed part:\n\n1. What gets its power **through** this?\n2. What is **controlled** by what gets its power through this?\n3. What has its own path, and so carries on?\n\nQuestion 2 is the one people miss. A fuse that feeds only a relay's coil can stop a large motor that has a perfectly good fuse of its own.\n\n## Worked example\n\nIn Omar's car, fuse F5 feeds the contacts of the blower fan relay. Fuse F6 feeds that relay's coil and also the radio. The blower switch grounds the coil.\n\n- **F5 blows.** The blower stops. The relay still clicks and the radio still plays.\n- **F6 blows.** The radio stops. The coil has no power, so the blower stops too, although F5 is fine.\n- **The relay's contacts weld.** The blower will not turn off.\n- **The wire from the coil to the switch rubs through to the body.** The coil is grounded all the time, so the blower runs whether the switch is on or not.\n\nOmar's blower and radio are both dead. One fault explains both: F6."
+  },
+  "gate": {
+    "type": "CLASSIFY",
+    "scoring_class": "B",
+    "expected_duration_s": 480,
+    "pass_threshold": {
+      "min_correct": 11,
+      "item_count": 12
+    },
+    "workspace": "diagram",
+    "diagram": "horn-brake",
+    "prompt": "The diagram shows a horn and the brake lamps. Each line below is a separate case with exactly one fault. For each, choose what the driver would notice.",
+    "validation_payload": {
+      "accuracy_metric": "bucket_assignment",
+      "buckets": {
+        "Horn dead, brake lamps fine": [
+          "Fuse F1 has blown",
+          "The coil of K1 is open",
+          "The contacts of K1 are burned and pass no current",
+          "The horn button no longer closes"
+        ],
+        "Brake lamps dead, horn fine": [
+          "The brake switch no longer closes",
+          "Ground point G3 has come loose and hangs in the air"
+        ],
+        "Horn and brake lamps both dead": [
+          "Fuse F2 has blown",
+          "The wire from F2 rubs through and touches the body"
+        ],
+        "Horn will not stop": [
+          "The contacts of K1 have welded together",
+          "The horn button is stuck closed",
+          "The wire from the coil to the horn button touches the body"
+        ],
+        "Brake lamps will not go off": [
+          "The brake switch is stuck closed"
+        ]
+      },
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "The diagram is also given as a written list of connections, and the answers are a keyboard-operated list; scored the same way.",
+    "revisit": "What each fuse, switch and relay feeds or controls, and what a path to the body does on each side of a part",
+    "hints": [
+      "For each fault, name the first thing that loses power or gains a path. Then ask what that thing controls.",
+      "For each switch, check which side of its part it sits on before you decide what a path to the body does."
+    ]
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "REDUCTIVE",
+    "prompt": "Draw one motor run by a relay, with a fuse for the contacts, a second fuse for the coil, and a switch on the ground side of the coil. Number the five things that could fail. Beside each number, write what the driver would notice.",
+    "calibration_question": "Which of your failures would look the same to the driver, and what could you listen for or measure to tell them apart?",
+    "accessible_equivalent": "List the control circuit and the power circuit in words, then say what the driver would notice for each of the five failures."
+  },
+  "drills": [
+    {
+      "id": "volta.auto.relays.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 75,
+      "pass_threshold": {
+        "min_correct": 4,
+        "item_count": 4
+      },
+      "prompt": "Complete each statement.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "85 and 86"
+          ],
+          [
+            "the same rating"
+          ],
+          [
+            "always on"
+          ],
+          [
+            "ground side"
+          ]
+        ],
+        "slot_labels": [
+          "The two terminals of a car relay's coil are usually numbered",
+          "Replace a blown fuse with one of",
+          "A relay whose contacts have welded leaves its part",
+          "A switch between the part and the body is on the"
+        ],
+        "slot_units": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "slot_options": [
+          [
+            "30 and 87",
+            "85 and 86",
+            "87 and 87a"
+          ],
+          [
+            "a higher rating",
+            "the same rating"
+          ],
+          [
+            "always on",
+            "always off"
+          ],
+          [
+            "feed side",
+            "ground side"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+      "explanation": "The coil is 85 and 86, and the contacts are 30 and 87. A bigger fuse no longer protects the wire. Welded contacts cannot open."
+    },
+    {
+      "id": "volta.auto.relays.d7.set",
+      "type": "CONSTRUCT_SET",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 120,
+      "pass_threshold": {
+        "ratio": 1
+      },
+      "prompt": "Fuse F3 feeds a relay's contacts, which run a pump. Fuse F4 feeds the same relay's coil and a clock. A switch grounds the coil. Select the three true statements.",
+      "validation_payload": {
+        "accuracy_metric": "set_f1",
+        "correct_set": [
+          "If F4 blows, the pump and the clock both stop",
+          "If F3 blows, the relay can still click",
+          "If the wire between the coil and the switch touches the body, the pump runs all the time"
+        ],
+        "distractors": [
+          "If F3 blows, the clock stops",
+          "If F4 blows, the pump keeps running because F3 is good",
+          "If the coil goes open, the clock stops",
+          "If the switch sticks open, the pump runs all the time",
+          "A click proves that the pump is getting power"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A labelled checkbox list; scored the same way.",
+      "explanation": "F4 feeds the coil, so losing it stops the pump as well as the clock. F3 feeds only the contacts, so the coil can still pull and click. The wire between the coil and the switch does the switch's job when it touches the body."
+    },
+    {
+      "id": "volta.auto.relays.d30.recall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 7
+      },
+      "prompt": "Without notes: explain what a fuse, a switch and a relay each do, how a relay fails, and how you predict what stops working.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "fuse",
+          "coil",
+          "contacts",
+          "small",
+          "open",
+          "weld",
+          "shared"
+        ],
+        "keyword_synonyms": {
+          "fuse": [
+            "fuses"
+          ],
+          "coil": [
+            "electromagnet"
+          ],
+          "contacts": [
+            "contact"
+          ],
+          "small": [
+            "smaller",
+            "low current",
+            "little current"
+          ],
+          "open": [
+            "opens",
+            "blows",
+            "blown",
+            "melts"
+          ],
+          "weld": [
+            "welded",
+            "welds",
+            "stuck",
+            "stick",
+            "sticks"
+          ],
+          "shared": [
+            "share",
+            "shares",
+            "several",
+            "both",
+            "feeds",
+            "depends"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A spoken answer turned into text by the device; scored the same way.",
+      "explanation": "A fuse opens when the current is too high, and everything it feeds stops. A relay uses a small current in its coil to close contacts that carry a large one. The coil can go open, and the contacts can burn or weld. To predict, list what is fed by the failed part, then what that controls."
+    }
+  ]
+}

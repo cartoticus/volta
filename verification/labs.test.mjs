@@ -136,8 +136,8 @@ test('find and fix: every fault shows on the meter and is cured only by replacin
 });
 /* Wayne's rule, 2026-12-22: hands-on practice stays at 24 V DC or below. A lab above that may only
    be theory on the screen: no real-parts section, and a prominent voltage warning. */
-test('every module has one lab, and no lab goes over 24 V DC unless it is theory with no real parts', () => {
-  assert.deepEqual(LABS.map(l => l.module).filter(Boolean).sort(), index.modules.map(m => m.id).sort());
+test('every basics lesson has one lab, and no lab goes over 24 V DC unless it is theory with no real parts', () => {
+  assert.deepEqual(LABS.map(l => l.module).filter(Boolean).sort(), index.modules.map(m => m.id).filter(id => id.startsWith('volta.ee.')).sort());
   for (const l of LABS) {
     const most = Math.max(0, ...[l.setup, ...l.steps.map(s => s.board).filter(Boolean)].flatMap(f => f(seeded(5)).parts.map(p => p.volts || 0)));
     if (l.theory) { assert.ok(most > 24, `${l.id} is marked as theory`); assert.equal(l.real, undefined, `${l.id} must not have real-parts steps`); } else assert.ok(most <= 24, l.id);

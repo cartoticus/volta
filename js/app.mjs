@@ -1,15 +1,16 @@
 /* VOLTA: screens. The learning rules live in arc.mjs and the ARC engine in arc/; this file asks them
    which phase a module is in, draws that phase, and reports what the learner did. */
 import * as arc from './arc.mjs';
-import { $, $$, esc, markdown, toast, announce, plural, duration, DANGER } from './ui.mjs';
+import { $, $$, esc, markdown, toast, announce, plural, duration, DANGER, CAR_DANGER } from './ui.mjs';
 import { mountTools } from './tools.mjs';
-import { mountBench } from './bench.mjs';
+import { mountBench, mountCarBench } from './bench.mjs';
 import { GATE_CIRCUIT } from './circuit.mjs';
+import { CAR_GATE } from './car-circuits.mjs';
 import { LABS, labById, labFor } from './labs.mjs';
 import { mountLab, labCards, resetLabs } from './lab-view.mjs';
 import { mountMeter } from './meter-view.mjs';
 import { mountKit } from './kit-view.mjs';
-import { bandSVG } from './figures.mjs';
+import { bandSVG, figure } from './figures.mjs';
 import { FOCUS, focus, setFocus, inFocus, termInFocus } from './focus.mjs';
 import { VERSION, CHANGES } from './version.mjs';
 
@@ -67,9 +68,10 @@ function refresh() {
 
 /* The bar above the page that chooses the field. */
 const NOTE = { electrical: 'All electrical topics.', automotive: 'Automotive topics and the shared electrical basics they build on.', mechanical: 'Mechanical topics and what they share with electrical.' };
+const isCar = m => m.dag_branch.startsWith('ee.auto');
 const OWN = {                              // does this field have lessons of its own yet?
   electrical: () => true,
-  automotive: m => m.dag_branch.startsWith('ee.auto'),
+  automotive: m => isCar(m),
   mechanical: m => m.dag_branch.startsWith('me.'),
 };
 function drawFocus() {
@@ -91,7 +93,7 @@ function today() {
   if (next) {
     const first = !arc.meters().passed;
     return { h: first ? 'Start with one loop and one battery' : `Next: ${title(next.id)}`,
-      p: first ? `${shown().length} modules take you from "what is voltage?" to ${shown().some(m => m.id === 'volta.ee.fault-finding') ? 'finding a fault with a meter' : 'Ohm\'s law and safe habits'}. Each one ends in a gate: a task you have to get right. No kit is needed.` : next.summary, id: next.id, cta: first ? 'Start the first module' : 'Start' };
+      p: first ? `${shown().length} modules take you from "what is voltage?" to ${shown().some(isCar) ? 'finding a fault in a car' : 'Ohm\'s law and safe habits'}. Each one ends in a gate: a task you have to get right. No kit is needed.` : next.summary, id: next.id, cta: first ? 'Start the first module' : 'Start' };
   }
   const wait = arc.modules.filter(m => arc.phase(m.id) === 'CONSOLIDATION_PENDING').map(m => arc.waitMs(m.id));
   if (wait.length) return { h: 'Good work. Now let it settle', p: `Your next review opens in ${duration(Math.min(...wait))}. Until then, every lesson is open to read and the bench has fresh faults.`, view: 'bench', cta: 'Go to the bench' };
@@ -134,7 +136,7 @@ const labsShown = () => LABS.filter(l => inFocus(arc.byId(l.module) || l));
 const openLabs = () => $$('[data-lab]').forEach(b => { b.onclick = () => show('labs/' + b.dataset.lab); });
 function benchView() {
   mountTools(main);
-  $('.view-head', main).insertAdjacentHTML('afterend', `${inFocus(GUIDE) ? `<article class="mod rules-card"><div><h3>How to use a multimeter</h3><p>Every setting on the dial: what it measures, what it is commonly used for, and how to connect it.</p></div><button class="btn quiet" data-meter>Open the guide</button></article>` : ''}<section class="section labs"><h2>Labs</h2><p class="muted">One lab for each lesson, and two for the multimeter. Wire the circuit yourself, measure it, and get told when it is right. All are open now.</p>${labCards(labsShown())}</section><h2 class="block-h">Quick tools</h2>`);
+  $('.view-head', main).insertAdjacentHTML('afterend', `${inFocus(GUIDE) ? `<article class="mod rules-card"><div><h3>How to use a multimeter</h3><p>Every setting on the dial: what it measures, what it is commonly used for, and how to connect it.</p></div><button class="btn quiet" data-meter>Open the guide</button></article>` : ''}<section class="section labs"><h2>Labs</h2><p class="muted">One lab for each basics lesson, and two for the multimeter. Wire the circuit yourself, measure it, and get told when it is right. All are open now.</p>${labCards(labsShown())}</section><h2 class="block-h">Quick tools</h2>`);
   openLabs(); openMeter();
 }
 /* The multimeter guide goes with the multimeter lesson's fields. */
@@ -246,7 +248,7 @@ function reviewNotice(m) {
   if (m.dag_branch === SAFETY) return `<div class="note bad ai-notice"><h3>Warning: reviewed by AI only</h3><p>No electrician, engineer or other qualified person has checked this safety lesson. It may contain mistakes, and a mistake about electricity can injure or kill.</p><p>Do not rely on it alone. Check it against the sources below, and ask a qualified person before doing electrical work.</p>${sourceList(m)}<p>For the workplace rules, see <b>OSHA and governance</b> on the Modules page.</p></div>`;
   return '<div class="note ai-notice"><b>Reviewed by AI only.</b> No qualified person has checked this lesson yet, so it may contain mistakes. The sources are listed at the end.</div>';
 }
-const lesson = m => `${reviewNotice(m)}<div class="read">${markdown(m.content.reading_markdown)}</div>${m.dag_branch === SAFETY && !m.provenance.reviewed_by ? '' : `<div class="read sources"><h3>Sources</h3>${sourceList(m)}</div>`}`;
+const lesson = m => `${isCar(m) ? CAR_DANGER : ''}${reviewNotice(m)}<div class="read">${markdown(m.content.reading_markdown)}</div>${m.dag_branch === SAFETY && !m.provenance.reviewed_by ? '' : `<div class="read sources"><h3>Sources</h3>${sourceList(m)}</div>`}`;
 
 /* ================= overlay ================= */
 let open = null, back = null;           // open: {id, reader, draft, confidence, result, started, order}
@@ -463,12 +465,14 @@ function drawGate(m) {
     <p class="ask">${esc(gate.prompt)}</p>
     ${skill && !retake ? `<div class="note"><b>Skill gate.</b> It clears only with all ${gate.pass_threshold.item_count} right, no hint, and within ${mins} minutes. Closing it does not stop the clock.</div>` : ''}
     ${gate.workspace === 'bands' ? `<div class="band-row">${gate.bands.map(b => `<div class="band-one"><b>Resistor ${esc(b.label)}</b>${bandSVG(b.colors, b.label)}<p>${esc(b.colors.join(', '))}</p></div>`).join('')}</div>` : ''}
-    ${gate.workspace === 'meter-bench' ? '<div id="gateBench"></div>' : ''}
+    ${gate.workspace === 'diagram' ? figure(gate.diagram) : ''}
+    ${['meter-bench', 'car-bench'].includes(gate.workspace) ? '<div id="gateBench"></div>' : ''}
     <div id="answer"></div>
     ${hints.length ? `<div style="margin-top:20px"><button class="btn quiet" id="hint">${skill && !retake ? 'Show a hint (this attempt then cannot clear)' : 'Show a hint (lowers your score, not your pass)'}</button><div id="hints" aria-live="polite" style="margin-top:12px"></div></div>` : ''}
     <fieldset class="conf"><legend>How sure are you? Say before you see the result.</legend><div class="row">${[1, 2, 3, 4, 5].map(v => `<button type="button" data-c="${v}" aria-pressed="${open.confidence === v}">${CONF[v]}</button>`).join('')}</div></fieldset>
     <div class="foot"><span class="why" id="why" role="status"></span><button class="btn" id="submit">Submit</button></div>`);
   if (gate.workspace === 'meter-bench') mountBench($('#gateBench'), GATE_CIRCUIT);
+  if (gate.workspace === 'car-bench') mountCarBench($('#gateBench'), CAR_GATE);
   const showHints = list => { $('#hints').innerHTML = list.map(h => `<div class="note">${esc(h)}</div>`).join(''); $('#hint').disabled = list.length >= hints.length; };
   if (hints.length) { showHints(hints.slice(0, a.hints)); go('#hint', () => showHints(arc.useHint(id))); }
   const ready = () => { $('#why').textContent = ''; };

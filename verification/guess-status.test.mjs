@@ -43,7 +43,7 @@ test('every other route to a lesson asks first: home, status, locked, paused, la
   page = await openPage(); await openStat(page, safety.id); assert.match(await page.locator('.next-step').textContent(), /Locked until Voltage/); await page.click('#reread'); await asks(page, safety.content.prequestion.prompt, safety); await done(page);
   page = await openPage({ state: at(safety, 'LOCKED', T0 - 3 * DAY) }); await openStat(page, safety.id); assert.match(await page.locator('.next-step').textContent(), /paused/); await page.click('#reread'); await asks(page, safety.content.prequestion.prompt, safety);
   await page.locator('.choice').last().click(); await page.click('#toLesson'); assert.ok((await sheet(page)).includes(lead(safety)), 'a paused module can still be read'); await done(page);
-  for (const m of mods) {
+  for (const m of mods.filter(x => x.id.startsWith('volta.ee.'))) {   // the lessons with a lab
     page = await openPage(); await page.click('[data-view=modules]'); await page.locator('article.mod', { has: page.locator(`[data-read="${m.id}"]`) }).locator('[data-lab]').click(); await page.waitForSelector('#labLesson');
     await page.click('#labLesson'); await asks(page, m.content.prequestion.prompt, m); await done(page);
   }

@@ -1,6 +1,7 @@
-/* The Bench tab: three practice tools. Always open, never scored toward a module. */
-import { $, $$, esc } from './ui.mjs';
-import { mountBench } from './bench.mjs';
+/* The Bench tab: four practice tools. Always open, never scored toward a module. */
+import { $, $$, esc, CAR_DANGER } from './ui.mjs';
+import { mountBench, mountCarBench } from './bench.mjs';
+import { CAR_IDS, HOW as CAR_HOW, carCircuit, carParts, carWays, practiceCar, symptom } from './car-circuits.mjs';
 import { practiceCircuit, decodeBands, encodeOhms, formatOhms, COLORS, TOLERANCE, lampLevel } from './circuit.mjs';
 import { bandSVG } from './figures.mjs';
 import { tidyNumber, canonical } from './numeric.mjs';
@@ -14,8 +15,8 @@ const pick = a => a[Math.floor(Math.random() * a.length)];
 export function mountTools(root) {
   const fault = inFocus({ tracks: ['electrical', 'automotive'] }), bands = inFocus({ tracks: ['electrical'] });
   root.innerHTML = `<div class="view-head"><h1>Bench</h1><p>Labs and practice tools with fresh problems every time. Nothing here is gated or counted against you.</p></div>
-    <div class="tools">${fault ? '<section class="tool" id="tFault"></section>' : ''}<section class="tool" id="tOhm"></section>${bands ? '<section class="tool" id="tBands"></section>' : ''}</div>`;
-  if (fault) faultTool($('#tFault', root));
+    <div class="tools">${fault ? '<section class="tool" id="tFault"></section><section class="tool" id="tCar"></section>' : ''}<section class="tool" id="tOhm"></section>${bands ? '<section class="tool" id="tBands"></section>' : ''}</div>`;
+  if (fault) { faultTool($('#tFault', root)); carTool($('#tCar', root)); }
   ohmTool($('#tOhm', root)); if (bands) bandTool($('#tBands', root));
 }
 
@@ -38,6 +39,27 @@ function faultTool(root) {
     $('#tfOut', root).innerHTML = right
       ? `<div class="note good"><h3>Found it</h3>The ${PART[f.part]} is ${HOW[f.how]}${f.ohms ? `: ${f.ohms} Ω instead of ${c.r1} Ω` : ''}.</div>`
       : `<div class="note bad"><h3>Not that one</h3>${part === f.part ? 'Right part, but it failed a different way.' : 'Work out what each part should read, then look for the one that does not match.'} Keep measuring.</div>`;
+  };
+}
+
+function carTool(root, id = CAR_IDS[0]) {
+  const c = practiceCar(id), f = c.fault, parts = carParts(c);
+  root.innerHTML = `<h2>Car bench</h2><p>One part of this ${c.volts} V circuit has failed. Find it with the meter, then say how it failed.</p>${CAR_DANGER}
+    <div class="dec-selects"><label class="small">Circuit<select id="cPick">${CAR_IDS.map(k => `<option value="${k}"${k === id ? ' selected' : ''}>${esc(carCircuit(k).name)}</option>`).join('')}</select></label></div>
+    <p><b>${esc(symptom(c))}</b> ${esc(c.good)}</p><div id="cBench"></div>
+    <div class="dec-selects"><label class="small">Failed part<select id="cPart"><option value="">Choose</option>${parts.map(p => `<option value="${p.id}">${p.id} (${esc(p.name)})</option>`).join('')}</select></label>
+      <label class="small">How<select id="cHow"><option value="">Choose</option>${carWays(c).map(k => `<option value="${k}">${CAR_HOW[k]}</option>`).join('')}</select></label></div>
+    <div class="row"><button class="btn" id="cCheck">Check</button><button class="btn quiet" id="cNew">New fault</button></div><div id="cOut" aria-live="polite" style="margin-top:14px"></div>`;
+  mountCarBench($('#cBench', root), c);
+  $('#cPick', root).onchange = e => { carTool(root, e.target.value); $('#cPick', root).focus(); };
+  $('#cNew', root).onclick = () => { carTool(root, id); $('#cNew', root).focus(); };
+  $('#cCheck', root).onclick = () => {
+    const part = $('#cPart', root).value, how = $('#cHow', root).value, right = part === f.part && how === f.how, name = `${f.part} (${parts.find(p => p.id === f.part).name})`;
+    if (!part || !how) { $('#cOut', root).textContent = 'Choose a part and how it failed.'; return; }
+    if (right) bumpStreak();
+    $('#cOut', root).innerHTML = right
+      ? `<div class="note good"><h3>Found it</h3>${esc(name)}: ${CAR_HOW[f.how]}${f.ohms ? `, ${f.ohms} Ω where there should be almost none` : ''}.${/^F/.test(f.part) ? ' In a real car, find out why a fuse blew before you replace it.' : ''}</div>`
+      : `<div class="note bad"><h3>Not that one</h3>${part === f.part ? 'Right part, but it failed a different way.' : 'Measure at the part that is misbehaving first, then find which side loses the voltage.'} Keep measuring.</div>`;
   };
 }
 

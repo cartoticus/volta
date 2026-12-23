@@ -34,6 +34,7 @@ for (const m of mods) test(`full loop: ${m.content.title}`, async () => {
   assert.deepEqual(page.errors, []); await page.context().close();
 });
 
+const withLab = mods.filter(m => m.id.startsWith('volta.ee.'));   // the car lessons use the bench, not a lab
 const ohm = mods.find(m => m.id.endsWith('ohms-law')), atGate = m => phases({ ...Object.fromEntries(m.prerequisites.map(p => [p, 'PHASE_4_SPACED_QUEUE'])), [m.id]: 'PHASE_2_GATE' });
 test('skill gate: a hint or a slow answer cannot clear it, even after closing and reopening', async () => {
   let page = await openPage({ state: atGate(ohm) });
@@ -69,7 +70,7 @@ test('a slipped review returns to the gate, then to the queue a day later', asyn
   const due = Date.parse((await saved(page)).cards[m.id].due) - await page.evaluate(() => Date.now()); assert.ok(due > 0.9 * DAY && due < 1.1 * DAY); await page.context().close();
 });
 test('set questions: right and wrong picks are both shown, in the review result and in the attempts table', async () => {
-  const drills = mods.flatMap(m => m.drills.filter(d => d.validation_payload.correct_set).map(d => [m, d])); assert.equal(drills.length, 5);
+  const drills = mods.flatMap(m => m.drills.filter(d => d.validation_payload.correct_set).map(d => [m, d])); assert.equal(drills.length, 10);
   for (const [m, d] of drills) {
     const { correct_set: good, distractors: bad } = d.validation_payload, n = good.length;
     for (const [picks, want] of [[[...good.slice(1), bad[0]], `${n - 1} of ${n} right, and 1 wrong pick.`], [[...good, ...bad], `${n} of ${n} right, and ${bad.length} wrong picks.`], [good, `${n} of ${n} right.`]]) {
@@ -107,7 +108,7 @@ test('locked modules cannot be started but every lesson can be read', async () =
   assert.deepEqual((await saved(page)).fsm, {}); assert.deepEqual(page.errors, []); await page.context().close();
 });
 test('bench: the fault can be found with taps, and with the keyboard', async () => {
-  const m = mods.at(-1), page = await openPage({ state: atGate(m) }); await openMod(page, m.id);
+  const m = mods.find(x => x.id.endsWith('fault-finding')), page = await openPage({ state: atGate(m) }); await openMod(page, m.id);
   const lcd = () => page.locator('.lcd').textContent();
   await page.click('[data-power="1"]'); await page.click('[data-tp="3"] .hit'); await page.click('[data-tp="4"] .hit'); assert.match(await lcd(), /12\.00 V/);
   await page.locator('[data-tp="4"]').focus(); await page.keyboard.press('Enter'); await page.locator('[data-tp="5"]').focus(); await page.keyboard.press(' '); assert.match(await lcd(), /0\.00 V/);
@@ -186,9 +187,9 @@ test('lab: a circuit can be wired and measured with the keyboard alone', async (
   assert.match(await stepNow(page), /3 of 4/); await page.clock.runFor(1000); assert.match(await page.locator('#live').textContent(), /V\. L1 is lit/); await page.context().close();
 });
 test('labs follow the field switch, open from their lesson, and a bad address falls back to the bench', async () => {
-  const page = await openPage(); await page.click('[data-view=bench]'); const all = await page.locator('.labs .mod').count(); assert.equal(all, mods.length + 3);
+  const page = await openPage(); await page.click('[data-view=bench]'); const all = await page.locator('.labs .mod').count(); assert.equal(all, withLab.length + 3);
   await page.click('[data-focus=automotive]'); assert.equal(await page.locator('.labs [data-lab=odd-one-out]').count(), 0); assert.equal(await page.locator('.labs .mod').count(), all - 1);
-  await page.click('[data-focus=all]'); await page.click('[data-view=modules]'); assert.equal(await page.locator('[data-lab]').count(), mods.length);
+  await page.click('[data-focus=all]'); await page.click('[data-view=modules]'); assert.equal(await page.locator('[data-lab]').count(), withLab.length);
   await page.click('[data-lab=odd-one-out]'); assert.match(await page.locator('h1').textContent(), /resistor that lies/);
   await page.reload(); await page.waitForSelector('.lab'); await page.evaluate(() => { location.hash = 'labs/nothing'; }); await page.waitForSelector('.labs');
   assert.deepEqual(page.errors, []); await page.context().close();
@@ -266,7 +267,7 @@ for (const width of [300, 320, 360, 390, 1280]) test(`layout holds at ${width}px
 test('offline: works after one visit, survives another app clearing the cache, and leaves other caches alone', async () => {
   const page = await openPage({ sw: 'allow', otherCache: 'aegis-v1.8.0' }), ctx = page.context();
   const keys = () => page.evaluate(async () => { const o = {}; for (const k of await caches.keys()) o[k] = (await (await caches.open(k)).keys()).length; return o; });
-  const full = async () => { for (let i = 0; i < 50; i++) { const k = await keys(); const n = k[Object.keys(k).find(x => x.startsWith('volta-'))] || 0; if (n >= 27 + mods.length) return true; await new Promise(r => setTimeout(r, 100)); } return false; };
+  const full = async () => { for (let i = 0; i < 50; i++) { const k = await keys(); const n = k[Object.keys(k).find(x => x.startsWith('volta-'))] || 0; if (n >= 28 + mods.length) return true; await new Promise(r => setTimeout(r, 100)); } return false; };
   await page.evaluate(() => navigator.serviceWorker.ready); assert.ok(await full(), 'first visit fills the cache');
   await page.waitForFunction(() => navigator.serviceWorker.controller?.state === 'activated');
   await page.evaluate(async () => { for (const k of await caches.keys()) if (k.startsWith('volta-')) await caches.delete(k); });   // what an AEGIS update does
@@ -299,7 +300,7 @@ test('field switch, automotive: shared basics stay, bench-only topics go, and no
   assert.equal(await page.locator(`.trace [data-status="${color}"]`).count(), 0);
   assert.equal(await page.locator('.trace li').count(), mods.length - 1);
   assert.match(await page.locator('.today').textContent(), /Resistor Color Code/, 'a review that is due still shows');
-  assert.match(await page.locator('.meters').textContent(), /of 7/);
+  assert.match(await page.locator('.meters').textContent(), /of 15/);
   await page.click('[data-view=modules]'); assert.equal(await page.locator('[data-read]').count(), mods.length - 1);
   await page.click('[data-view=bench]'); assert.deepEqual([await page.locator('#tOhm').count(), await page.locator('#tFault').count(), await page.locator('#tBands').count()], [1, 1, 0]);
   await page.click('[data-view=glossary]'); await page.waitForSelector('.gl');
@@ -377,6 +378,7 @@ test('tools and materials: warns, follows the field switch, and links to labs an
 test('a damaged module is left out without breaking the course', async () => {
   const page = await openPage(); await page.route('**/e1-02-*', r => r.fulfill({ status: 200, contentType: 'application/json', body: '{"id":"broken"}' }));
   await page.reload(); await page.waitForSelector('.trace li');
-  assert.equal(await page.locator('.trace li').count(), 4, 'Ohm\'s law and the three that depend on it are out');
-  assert.match(await page.locator('.note.bad').textContent(), /4 of 8/); await page.context().close();
+  const out = new Set([ohm.id]); for (const m of mods) if (m.prerequisites.some(p => out.has(p))) out.add(m.id);
+  assert.equal(await page.locator('.trace li').count(), mods.length - out.size, 'Ohm\'s law and everything that depends on it are out');
+  assert.match(await page.locator('.note.bad').textContent(), new RegExp(`${out.size} of ${mods.length}`)); await page.context().close();
 });

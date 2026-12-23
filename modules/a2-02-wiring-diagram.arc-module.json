@@ -1,0 +1,313 @@
+{
+  "id": "volta.auto.wiring-diagram",
+  "version": "1.0.0",
+  "domain": "VOLTA Automotive — Car wiring",
+  "dag_branch": "ee.auto.wiring",
+  "profile": "CONCEPT",
+  "prerequisites": [
+    "volta.auto.relays"
+  ],
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "agent",
+    "generator_id": "claude-volta-automotive/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "neets-04",
+      "vsp-schematic",
+      "fenderbender-diagrams",
+      "navy-cm8"
+    ]
+  },
+  "content": {
+    "title": "Reading a Wiring Diagram",
+    "prequestion": {
+      "prompt": "Before reading: a wiring diagram shows a switch drawn open. The car it belongs to is parked with that switch turned on. What is wrong with the diagram?",
+      "options": [
+        "It is for a different car",
+        "Nothing, because diagrams show parts at rest",
+        "It is out of date",
+        "Not sure"
+      ],
+      "answer": 1,
+      "why": "Diagrams usually draw switches and relays at rest, with the circuit off. You have to picture them closing.",
+      "why_not": [
+        "A drawing cannot follow a switch as you move it. It shows one fixed state, usually the off state, whatever car it is for.",
+        null,
+        "Age has nothing to do with it. New diagrams also show switches in one fixed state, usually off.",
+        null
+      ]
+    },
+    "reading_markdown": "## A map of connections, not a picture\n\nA car can have hundreds of wires. A **wiring diagram** shows how they connect: which fuse feeds a wire, which connectors it passes and where it reaches the body. It does not show where things are or how long a wire is. For that, manuals add location pictures.\n\nThe skill is not reading the whole page. It is following **one** circuit and ignoring the rest.\n\n## How the page is laid out\n\nMany diagrams put power at the **top** and ground at the **bottom**, so current runs down the page. Not all do, so check.\n\n- The label at a feed tells you when it has power. **Hot at all times** means it comes straight from the battery. **Hot in run** means only with the key on.\n- Switches and relays are drawn **at rest**, with the circuit off. Picture them closing.\n- Look for the **legend**, which explains the symbols and letters. Makers differ.\n\n![fig:wiring-read]\n\n## What the labels mean\n\nMaker by maker the letters change, but this course uses a common pattern:\n\n- **F** is a fuse, **K** a relay, **S** with one digit a switch, **M** a motor, **P** a pump, **H** a heater.\n- **C** is a **connector**, where a plug joins two lengths of wire. C210 is the connector's own number. \"Pin 4\" beside it says which terminal of that plug the wire uses.\n- **S** with three digits is a **splice**, a permanent joint where one wire becomes several.\n- **G** is a **ground point** on the body.\n\n**Wire colors** are short codes such as RD (red), BK (black), BN (brown), PK (pink), GY (gray), OG (orange), BU (blue), GN (green), YE (yellow) and WH (white). With two codes, the **first is the main color and the second is the stripe**. So PK/BK is a pink wire with a black stripe. A color identifies a wire. It does not promise that the wire has power.\n\nA dot where lines meet means they are joined. Lines that cross with no dot are not connected.\n\n## Trace one circuit\n\n1. **Find the part** that has the problem.\n2. **Trace up** to its feed. Write down each point you pass: wire color, connector, splice, switch, relay contacts, fuse.\n3. **Trace down** to its ground, and write those points down too.\n4. If there is a **relay**, trace its coil as a second circuit, with its own feed and its own ground.\n5. **Mark what is shared.** Find every splice, fuse and ground that also serves another part.\n\nEach point on your list is a place to put a probe. A trace is a test plan.\n\n## Let the shared points do the work\n\nSay two parts are fed from one splice. If only one is dead, nothing above the splice can be open, because it is feeding the other. You have ruled out half the circuit without lifting a tool.\n\nIf both are dead, look at what they share: the fuse, the connector, the splice or the ground.\n\n## Worked example\n\nLook at the diagram above. Ravi's rear wiper does not move, but the rear washer pump works.\n\nRavi traces **up** from the wiper motor M3: brown wire, switch S5, splice S215, connector C210 pin 4, pink wire with a black stripe, fuse F12. Then **down**: black wire, splice S420, ground point G402.\n\nThe washer pump P1 uses the same fuse, the same connector, both splices and the same ground. It works, so none of those is open. What is left belongs to the wiper alone: switch S5, the brown wire, the motor, and its own short wires to the two splices. Ravi has cut the list to a few places, using only the page and one look at the washer."
+  },
+  "gate": {
+    "type": "CLOZE",
+    "scoring_class": "B",
+    "expected_duration_s": 480,
+    "pass_threshold": {
+      "min_correct": 6,
+      "item_count": 6
+    },
+    "workspace": "diagram",
+    "diagram": "wiring-gate",
+    "prompt": "The diagram shows a heated rear window H1 and a heated mirror H2. Follow the rear window heater's own current from its fuse to the body, then answer the questions about its relay.",
+    "validation_payload": {
+      "accuracy_metric": "correct_slot_ratio",
+      "accept": [
+        [
+          "F3"
+        ],
+        [
+          "blue with a white stripe"
+        ],
+        [
+          "C305 pin 2"
+        ],
+        [
+          "G201"
+        ],
+        [
+          "S118"
+        ],
+        [
+          "both heaters"
+        ]
+      ],
+      "slot_labels": [
+        "Fuse that carries the rear window heater's own current",
+        "Wire that leaves the relay for the heater",
+        "Connector the heater's feed passes through",
+        "Where the heater's current reaches the body",
+        "Point that feeds the relay coil and one other part",
+        "With the switch on, what stops if F9 blows?"
+      ],
+      "slot_units": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "slot_options": [
+        [
+          "F3",
+          "F9"
+        ],
+        [
+          "orange",
+          "pink",
+          "gray",
+          "black",
+          "blue with a white stripe",
+          "white with a blue stripe"
+        ],
+        [
+          "C305 pin 2",
+          "C305 pin 7",
+          "C118 pin 2",
+          "C118 pin 7"
+        ],
+        [
+          "G105",
+          "S118",
+          "G201",
+          "C305"
+        ],
+        [
+          "S8",
+          "S118",
+          "C118",
+          "G105"
+        ],
+        [
+          "rear window heater only",
+          "mirror heater only",
+          "both heaters",
+          "neither heater"
+        ]
+      ],
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "The diagram is also given as a written list of connections, and the blanks are labelled fields; scored the same way.",
+    "revisit": "Tracing one circuit from feed to ground, reading wire and connector labels, and treating a relay as two circuits",
+    "hints": [
+      "Put a finger on H1 and trace up to a fuse, then go back and trace down to a ground. Do the relay coil separately.",
+      "For the last question, ask what else depends on that fuse, and then what that part controls."
+    ]
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "SEQUENTIAL",
+    "prompt": "Draw your own wiring diagram for two lamps that share a fuse and a ground point, each with its own switch. Give every wire a color code and every connector, splice and ground a label. Put it aside for a minute. Then trace one lamp from its fuse to the body and write down every point you pass.",
+    "calibration_question": "If only one of your lamps is dead, which points on your list are already proven good, and how do you know?",
+    "accessible_equivalent": "Write the diagram as a list of connections, one per line, then trace one lamp through the list from fuse to body."
+  },
+  "drills": [
+    {
+      "id": "volta.auto.wiring-diagram.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 75,
+      "pass_threshold": {
+        "min_correct": 4,
+        "item_count": 4
+      },
+      "prompt": "Complete each statement, using the labels from this course.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "green with a yellow stripe"
+          ],
+          [
+            "not connected"
+          ],
+          [
+            "ground point"
+          ],
+          [
+            "at rest"
+          ]
+        ],
+        "slot_labels": [
+          "A wire marked GN/YE is",
+          "Lines that cross without a dot are",
+          "A label such as G203 marks a",
+          "Switches are usually drawn"
+        ],
+        "slot_units": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "slot_options": [
+          [
+            "green with a yellow stripe",
+            "yellow with a green stripe"
+          ],
+          [
+            "connected",
+            "not connected"
+          ],
+          [
+            "green wire",
+            "ground point",
+            "relay"
+          ],
+          [
+            "at rest",
+            "as if turned on"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+      "explanation": "The first color is the wire and the second is the stripe. Only a dot joins crossing lines. G marks a ground point, and parts are drawn at rest."
+    },
+    {
+      "id": "volta.auto.wiring-diagram.d7.set",
+      "type": "CONSTRUCT_SET",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 120,
+      "pass_threshold": {
+        "ratio": 1
+      },
+      "prompt": "Two lamps are fed from one splice. Each has its own switch after the splice and its own ground point. Only lamp A is dead. Select the three places that could still hold the fault.",
+      "validation_payload": {
+        "accuracy_metric": "set_f1",
+        "correct_set": [
+          "Lamp A's own switch",
+          "The wire from the splice to lamp A",
+          "Lamp A's ground point"
+        ],
+        "distractors": [
+          "The fuse",
+          "The connector between the fuse and the splice",
+          "Lamp B's switch",
+          "Lamp B's ground point",
+          "The battery"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A labelled checkbox list; scored the same way.",
+      "explanation": "Lamp B works, so nothing the two share is open: battery, fuse, connector and splice. Only the parts that belong to lamp A are left."
+    },
+    {
+      "id": "volta.auto.wiring-diagram.d30.recall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 7
+      },
+      "prompt": "Without notes: describe how you would trace one circuit on a wiring diagram, and how shared points narrow down a fault.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "fuse",
+          "ground",
+          "connector",
+          "splice",
+          "color",
+          "relay",
+          "shared"
+        ],
+        "keyword_synonyms": {
+          "fuse": [
+            "fuses",
+            "feed",
+            "power"
+          ],
+          "ground": [
+            "grounds",
+            "body"
+          ],
+          "connector": [
+            "connectors",
+            "plug",
+            "pin",
+            "pins"
+          ],
+          "splice": [
+            "splices",
+            "joint",
+            "joints"
+          ],
+          "color": [
+            "colors",
+            "colour",
+            "stripe",
+            "colored"
+          ],
+          "relay": [
+            "relays",
+            "coil"
+          ],
+          "shared": [
+            "share",
+            "shares",
+            "common",
+            "both"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A spoken answer turned into text by the device; scored the same way.",
+      "explanation": "Start at the part. Trace up to its fuse and down to its ground, writing down each wire color, connector and splice. Trace a relay coil as a circuit of its own. If two parts share a point and one of them works, that shared point is not open."
+    }
+  ]
+}
