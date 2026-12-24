@@ -1,6 +1,8 @@
 /* Choose your path: the main path is always on, college theory is a track the learner may add, and the
    master electrician lessons can be hidden until a qualified person has reviewed them. */
 import { $, $$, esc, plural } from './ui.mjs';
+import { edition } from './arc.mjs';
+import { editionSwitch, mountEditions } from './editions.mjs';
 import { theoryOn, setTheory, hidingUnreviewed } from './focus.mjs';
 
 /* One quick check for each kind of math. The links are for reading elsewhere; nothing here is taken from them. */
@@ -16,7 +18,7 @@ const MATH = [
 ];
 
 /** main, theory and master are module lists. waiting is how many of master nobody qualified has reviewed. */
-export function mountTracks(root, { main, theory, master, waiting, opensAfter, onChange, onHide, onRead }) {
+export function mountTracks(root, { main, theory, master, waiting, opensAfter, onChange, onHide, onRead, onEdition }) {
   const on = theoryOn(), units = [...new Set(theory.map(m => m.unit))], hiding = hidingUnreviewed() && waiting > 0;
   root.innerHTML = `<div class="view-head"><h1>Choose your path</h1><p>There is one main path, and two parts you can add or hide. You can change your mind at any time, and your progress is always kept.</p></div>
     <div class="paths">
@@ -24,7 +26,7 @@ export function mountTracks(root, { main, theory, master, waiting, opensAfter, o
       <section class="path${on ? ' on' : ''}" id="theoryPath"><p class="phase">${on ? 'On your path' : 'Optional'}</p><h2>College theory</h2><p>${plural(theory.length, 'lesson')} on working out a circuit before anyone builds it. Pencil and paper only: no labs, and nothing to buy.</p><p>It uses first-year college math. Its gates open after ${esc(opensAfter)}, so you can take it beside the main path.</p>
         <button class="btn${on ? ' quiet' : ''}" id="theoryToggle">${on ? 'Take it off my path' : 'Add it to my path'}</button>
         ${on ? '<p class="small muted">If you take it off, your progress stays, and reviews you have earned still come back when they are due.</p>' : ''}</section>
-      ${master.length ? `<section class="path${hiding ? '' : ' on'}" id="masterPath"><p class="phase">${hiding ? 'Hidden on this device' : 'On your path'}</p><h2>Master electrician theory</h2><p>${plural(master.length, 'lesson')} on master electrician exam topics, by the 2026 National Electrical Code: load calculations, services, grounding, wires and conduit. Theory and on-screen labs only. Nothing here is a project to try.</p>
+      ${master.length ? `<section class="path${hiding ? '' : ' on'}" id="masterPath"><p class="phase">${hiding ? 'Hidden on this device' : 'On your path'}</p><h2>Master electrician theory</h2><p>${plural(master.length, 'lesson')} on master electrician exam topics, by the ${edition()} National Electrical Code: load calculations, services, grounding, wires and conduit. Theory and on-screen labs only. Nothing here is a project to try.</p>${hiding ? '' : editionSwitch()}
         ${waiting ? `<p><b>${waiting === master.length ? 'No electrician has reviewed these lessons.' : `${plural(waiting, 'lesson')} not yet reviewed by an electrician.`}</b> You can hide them until one has. Each lesson comes back by itself once its review is recorded.</p>
         <button class="btn${hiding ? '' : ' quiet'}" id="masterHide">${hiding ? 'Show them' : 'Hide until reviewed'}</button>
         <p class="small muted">This is saved on this device only. Other people, and your other devices, still see them. Your progress is kept, and hidden lessons do not ask for reviews.</p>` : '<p>A qualified person has reviewed every one of them.</p>'}</section>` : ''}
@@ -34,6 +36,7 @@ export function mountTracks(root, { main, theory, master, waiting, opensAfter, o
     <section class="section"><h2>What is in the track</h2><p>You can read any lesson now, before you decide.</p>
       ${units.map(u => `<h3 class="block-h">${esc(u)}</h3>${theory.filter(m => m.unit === u).map(m => `<article class="mod"><div><h4>${esc(m.content.title)}</h4><p>${esc(m.summary)}</p></div><button class="btn quiet" data-read="${esc(m.id)}">Read<span class="sr">: ${esc(m.content.title)}</span></button></article>`).join('')}`).join('')}</section>`;
   $('#theoryToggle', root).onclick = () => { setTheory(!on); onChange(!on); $('#theoryToggle', root).focus(); };
+  mountEditions(root, onEdition);
   if ($('#masterHide', root)) $('#masterHide', root).onclick = onHide;
   $$('[data-read]', root).forEach(b => { b.onclick = () => onRead(b.dataset.read); });
 }

@@ -1,7 +1,7 @@
 /* VOLTA: screens. The learning rules live in arc.mjs and the ARC engine in arc/; this file asks them
    which phase a module is in, draws that phase, and reports what the learner did. */
 import * as arc from './arc.mjs';
-import { $, $$, esc, markdown, toast, announce, plural, duration, DANGER, CAR_DANGER, PAPER_ONLY, GRID_DANGER, REPAIR_DANGER, AC_DANGER, MASTER_DANGER } from './ui.mjs';
+import { $, $$, esc, markdown, toast, announce, plural, duration, DANGER, CAR_DANGER, PAPER_ONLY, GRID_DANGER, REPAIR_DANGER, AC_DANGER, masterDanger } from './ui.mjs';
 import { mountTools } from './tools.mjs';
 import { mountBench, mountCarBench, mountRepairBench } from './bench.mjs';
 import { GATE_CIRCUIT } from './circuit.mjs';
@@ -14,8 +14,9 @@ import { mountLab, labCards, resetLabs } from './lab-view.mjs';
 import { mountMeter } from './meter-view.mjs';
 import { mountKit } from './kit-view.mjs';
 import { bandSVG, figure } from './figures.mjs';
-import { FOCUS, focus, setFocus, inFocus, termInFocus, isTheory, theoryOn, isMaster, hidingUnreviewed, setHiding } from './focus.mjs';
+import { FOCUS, focus, setFocus, inFocus, termInFocus, isTheory, theoryOn, isMaster, hidingUnreviewed, setHiding, changesOnly } from './focus.mjs';
 import { mountTracks } from './tracks.mjs';
+import { changeBox, changeList, editionCard, mountEditions } from './editions.mjs';
 import { VERSION, CHANGES } from './version.mjs';
 
 const main = $('#main'), overlay = $('#overlay');
@@ -123,22 +124,25 @@ function home() {
 
 const pct = (n, name) => `<div class="pct"><div class="bar${n === 100 ? ' m' : ''}" role="progressbar" aria-label="${esc(name)} completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${n}"><i style="width:${n}%"></i></div><span>${n}%</span></div>`;
 function modulesView() {
-  const units = [...new Set(shown().map(m => m.unit))];
+  const master = shown().filter(isMaster), only = changesOnly() && master.length > 0;      // with the changes alone, nothing else is listed
+  const list = only ? master.filter(m => arc.changesFor(m).length) : shown(), units = [...new Set(list.map(m => m.unit))];
   main.innerHTML = `<div class="view-head"><h1>Modules</h1><p>Every lesson is open to read at any time, and starts with one quick guess. Status shows your next step. Gates open in order, because later ones rely on earlier ones. Percentages come from gates and reviews, not from reading.</p></div>
     <article class="mod rules-card"><div><h3>OSHA and governance</h3><p>Who sets the safety rules for electrical and mechanical work, and what the main ones say.</p></div><button class="btn quiet" id="toRules">Read the rules</button></article>
     ${inFocus(GUIDE) ? `<article class="mod rules-card"><div><h3>How to use a multimeter</h3><p>Every setting on the dial: what it measures, what it is commonly used for, and how to connect it.</p></div><button class="btn quiet" data-meter>Open the guide</button></article>` : ''}
     <article class="mod rules-card"><div><h3>Tools and materials</h3><p>What common tools and materials are for, how to choose them, and how to use them safely.</p></div><button class="btn quiet" id="toKit">See tools and materials</button></article>
     ${inFocus(TRACK) ? `<article class="mod rules-card"><div><h3>College theory</h3><p>${theoryOn() ? 'This optional track is on your path. Its lessons are at the end of this page.' : 'An optional track of ten pencil-and-paper lessons, from Kirchhoff\'s laws to AC power.'}</p></div><button class="btn quiet" data-tracks>Choose your path</button></article>` : ''}
     ${inFocus(TRACK) && waiting().length ? `<article class="mod rules-card" id="masterCard"><div><h3>Master electrician theory</h3><p>${hidingUnreviewed() ? `${plural(waiting().length, 'lesson')} hidden on this device until an electrician has reviewed them.` : `${plural(waiting().length, 'lesson')} not yet reviewed by an electrician. You can hide them on this device until they are.`}</p></div><button class="btn quiet" id="masterHide">${hidingUnreviewed() ? 'Show them' : 'Hide until reviewed'}</button></article>` : ''}
-    ${units.map(u => `<section class="unit"><div class="unit-head"><h2>${esc(u)}</h2>${pct(arc.topicCompletion(shown().filter(m => m.unit === u)), u)}</div>${shown().filter(m => m.unit === u).map(m => {
+    ${master.length ? editionCard(master.reduce((n, m) => n + arc.changesFor(m).length, 0)) : ''}
+    ${units.map(u => `<section class="unit"><div class="unit-head"><h2>${esc(u)}</h2>${pct(arc.topicCompletion(shown().filter(m => m.unit === u)), u)}</div>${list.filter(m => m.unit === u).map(m => {
       const s = status(m.id);
       return `<article class="mod"><div><h3>${esc(m.content.title)}</h3><p>${esc(m.summary)}</p><p class="st${s.wait ? ' wait' : ''}">${esc(s.text)}</p>${pct(arc.completion(m.id), m.content.title)}</div>
-        <div class="row"><button class="btn" data-status="${esc(m.id)}">Status<span class="sr">: ${esc(m.content.title)}</span></button><button class="btn quiet" data-read="${esc(m.id)}">Read<span class="sr">: ${esc(m.content.title)}</span></button>${labFor(m.id) ? `<button class="btn quiet" data-lab="${esc(labFor(m.id).id)}">Lab<span class="sr">: ${esc(labFor(m.id).title)}</span></button>` : ''}</div></article>`;
+        <div class="row"><button class="btn" data-status="${esc(m.id)}">Status<span class="sr">: ${esc(m.content.title)}</span></button><button class="btn quiet" data-read="${esc(m.id)}">Read<span class="sr">: ${esc(m.content.title)}</span></button>${labFor(m.id) ? `<button class="btn quiet" data-lab="${esc(labFor(m.id).id)}">Lab<span class="sr">: ${esc(labFor(m.id).title)}</span></button>` : ''}</div></article>${only ? changeList(m) : ''}`;
     }).join('')}</section>`).join('')}`;
   $$('[data-status]').forEach(b => { b.onclick = () => openStatus(b.dataset.status); });
   $$('[data-read]').forEach(b => { b.onclick = () => openReader(b.dataset.read); });
   openLabs(); openMeter(); openTracks();
   if ($('#masterHide')) $('#masterHide').onclick = () => { flipHiding(); modulesView(); $('#masterHide').focus({ preventScroll: true }); };
+  mountEditions(main, text => { modulesView(); toast(text); });
   $('#toRules').onclick = () => show('rules');
   $('#toKit').onclick = () => show('kit');
 }
@@ -147,15 +151,15 @@ function modulesView() {
 const TRACK = { tracks: ['electrical'] };
 const openTracks = () => $$('[data-tracks]').forEach(b => { b.onclick = () => show('tracks'); });
 /** The master electrician lessons that nobody qualified has signed off. */
-const waiting = () => arc.modules.filter(arc.unreviewed);
+const waiting = () => arc.modules.filter(m => arc.unreviewed(m) && arc.inEdition(m));
 function flipHiding() {
   const on = !hidingUnreviewed(); setHiding(on);
   toast(on ? 'Hidden on this device until reviewed' : 'Master electrician lessons are showing');
 }
 function tracksView() {
   const theory = arc.modules.filter(isTheory), first = theory[0];
-  mountTracks(main, { main: arc.modules.filter(m => !isTheory(m) && !isMaster(m)), theory, master: arc.modules.filter(isMaster), waiting: waiting().length, onHide: () => { flipHiding(); tracksView(); $('#masterHide').focus({ preventScroll: true }); }, opensAfter: first ? first.prerequisites.map(title).join(' and ') : 'the basics',
-    onRead: openReader, onChange: on => { tracksView(); toast(on ? 'College theory is on your path' : 'College theory is off your path'); } });
+  mountTracks(main, { main: arc.modules.filter(m => !isTheory(m) && !isMaster(m)), theory, master: arc.modules.filter(m => isMaster(m) && arc.inEdition(m)), waiting: waiting().length, onHide: () => { flipHiding(); tracksView(); $('#masterHide').focus({ preventScroll: true }); }, opensAfter: first ? first.prerequisites.map(title).join(' and ') : 'the basics',
+    onRead: openReader, onEdition: text => { tracksView(); toast(text); }, onChange: on => { tracksView(); toast(on ? 'College theory is on your path' : 'College theory is off your path'); } });
 }
 
 /* A lab is listed wherever its lesson is. */
@@ -278,7 +282,7 @@ function reviewNotice(m) {
   if (m.dag_branch === SAFETY) return `<div class="note bad ai-notice"><h3>Warning: reviewed by AI only</h3><p>No electrician, engineer or other qualified person has checked this safety lesson. It may contain mistakes, and a mistake about electricity can injure or kill.</p><p>Do not rely on it alone. Check it against the sources below, and ask a qualified person before doing electrical work.</p>${sourceList(m)}<p>For the workplace rules, see <b>OSHA and governance</b> on the Modules page.</p></div>`;
   return '<div class="note ai-notice"><b>Reviewed by AI only.</b> No qualified person has checked this lesson yet, so it may contain mistakes. The sources are listed at the end.</div>';
 }
-const lesson = m => `${isCar(m) ? CAR_DANGER : ''}${m.dag_branch === 'ee.repair' ? REPAIR_DANGER : ''}${m.dag_branch === 'ee.ac' ? AC_DANGER : ''}${isMaster(m) ? MASTER_DANGER : ''}${m.dag_branch === 'ee.theory.ac' ? GRID_DANGER : ''}${isTheory(m) ? PAPER_ONLY : ''}${reviewNotice(m)}<div class="read">${markdown(m.content.reading_markdown)}</div>${m.dag_branch === SAFETY && !m.provenance.reviewed_by ? '' : `<div class="read sources"><h3>Sources</h3>${sourceList(m)}</div>`}`;
+const lesson = (m, brief = false) => `${isCar(m) ? CAR_DANGER : ''}${m.dag_branch === 'ee.repair' ? REPAIR_DANGER : ''}${m.dag_branch === 'ee.ac' ? AC_DANGER : ''}${isMaster(m) ? masterDanger(arc.edition()) : ''}${m.dag_branch === 'ee.theory.ac' ? GRID_DANGER : ''}${isTheory(m) ? PAPER_ONLY : ''}${reviewNotice(m)}${changeBox(m, brief)}${brief ? '' : `<div class="read">${markdown(m.content.reading_markdown)}</div>`}${m.dag_branch === SAFETY && !m.provenance.reviewed_by ? '' : `<div class="read sources"><h3>Sources</h3>${sourceList(m)}</div>`}`;
 
 /* ================= overlay ================= */
 let open = null, back = null;           // open: {id, reader, draft, confidence, result, started, order}
@@ -296,10 +300,15 @@ function closeSheet() {
 }
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !overlay.hidden) closeSheet(); });
 
-/** The lesson on its own. The guess still comes first, whichever button led here. */
-function openReader(id, fromStatus = false) {
+/** The lesson on its own. The guess still comes first, whichever button led here.
+    A learner who asked for the changes alone gets those first, and the whole lesson on request. */
+function openReader(id, fromStatus = false, whole = false) {
   open = { id, reader: true };
   if (arc.guessPending(id)) return drawGuess(id, () => { arc.guessSeen(id); openReader(id, fromStatus); });
+  if (!whole && changesOnly() && arc.changesFor(arc.byId(id)).length) {
+    sheet('What changed', title(id), `${lesson(arc.byId(id), true)}<div class="foot"><button class="btn" id="whole">Show the whole lesson</button></div>`);
+    go('#whole', () => openReader(id, fromStatus, true)); return;
+  }
   sheet('Lesson', title(id), `${lesson(arc.byId(id))}<div class="foot">${fromStatus ? '<button class="btn quiet" id="toStatus">Back to status</button>' : ''}<button class="btn quiet" id="readDone">Mark as read</button></div>`);
   $('#readDone').onclick = () => { arc.markRead(id); if (fromStatus) openStatus(id); else closeSheet(); };
   go('#toStatus', () => openStatus(id));

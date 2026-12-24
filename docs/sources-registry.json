@@ -1,5 +1,5 @@
 {
-  "registry_version": "1.7.0",
+  "registry_version": "1.8.0",
   "last_reviewed": "2026-12-24",
   "note": "Every id in a module's provenance.sources must appear here. Lessons are original writing; these were used for facts and cross-checking. 'reading' is what each lesson shows the learner: where to check it, and what the links do not cover.",
   "sources": [
@@ -866,6 +866,78 @@
       "url": "https://open-exam-prep.com/study-guides/mn-electrician/ch11-wiring-methods-general/underground-burial-cover",
       "tier": "C",
       "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "iaei-2026",
+      "title": "Significant changes in the 2026 NEC",
+      "publisher": "IAEI Magazine",
+      "url": "https://iaeimagazine.org/standards/nec-2026-significant-code-changes/",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "ecmag-changeup",
+      "title": "Code change-up (lighting loads in 2023 and 2026)",
+      "publisher": "Electrical Contractor magazine",
+      "url": "https://www.ecmag.com/magazine/articles/article-detail/code-change-up",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "ecmag-islands",
+      "title": "Islands and peninsulas in the 2023 NEC",
+      "publisher": "Electrical Contractor magazine",
+      "url": "https://www.ecmag.com/magazine/articles/article-detail/islands-and-peninsulas-cqd-spotlight",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "ecmag-emergency",
+      "title": "Outdoor emergency disconnects in the 2023 NEC",
+      "publisher": "Electrical Contractor magazine",
+      "url": "https://www.ecmag.com/magazine/articles/article-detail/outdoor-emergency-disconnecting-means-installing-and-marking-this-equipment-for-one--and-two-family-dwellings",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "ecmag-ch3-2026",
+      "title": "What is new for Chapter 3 in the 2026 NEC",
+      "publisher": "Electrical Contractor magazine",
+      "url": "https://www.ecmag.com/magazine/articles/article-detail/wired-for-change--what-s-new-for-chapter-3-in-the-2026-nec",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "ecm-optional",
+      "title": "Dwelling load calculations (2020 edition)",
+      "publisher": "EC&M",
+      "url": "https://www.ecmweb.com/national-electrical-code/code-basics/article/21212489/dwelling-load-calculations-per-the-national-electrical-code",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "kopper-loads",
+      "title": "Load calculations in the 2026 NEC (company blog, not the code)",
+      "publisher": "Kopperfield",
+      "url": "https://www.kopperfield.com/blog/nec-2026-load-calculations",
+      "tier": "C",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "nfpa-panel2",
+      "title": "Code panel 2 statements, second draft of the 2026 NEC",
+      "publisher": "National Fire Protection Association",
+      "url": "https://docinfofiles.nfpa.org/files/AboutTheCodes/70/70_A2025_NEC_P02_SD_SRStatements.pdf",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "mckinney-2026",
+      "title": "2026 National Electrical Code significant changes",
+      "publisher": "City of McKinney, Texas",
+      "url": "https://www.mckinneytexas.org/DocumentCenter/View/39888/2026-National-Electrical-Code-Significant-Changes",
+      "tier": "B",
+      "license": "City government publication. Linked and used to check facts; nothing copied"
     }
   ],
   "reading": {
@@ -2367,6 +2439,81 @@
         }
       ],
       "not_covered": "The full table of burial depths is in section 300.7 of the 2026 edition. The study site is not the code."
+    },
+    "volta.master.code-2023": {
+      "links": [
+        {
+          "source": "ecm-2026",
+          "title": "Global code-wide changes in the 2026 NEC, EC&M",
+          "url": "https://www.ecmweb.com/national-electrical-code/code-basics/article/55387143/global-code-wide-changes-and-overview",
+          "covers": "what moved between the two editions"
+        },
+        {
+          "source": "iaei-2026",
+          "title": "Significant changes in the 2026 NEC, IAEI Magazine",
+          "url": "https://iaeimagazine.org/standards/nec-2026-significant-code-changes/",
+          "covers": "which 2023 articles were replaced"
+        },
+        {
+          "source": "nfpa-free",
+          "title": "Free online access to codes and standards, National Fire Protection Association",
+          "url": "https://www.nfpa.org/for-professionals/codes-and-standards/list-of-codes-and-standards/free-access",
+          "covers": "the code itself, free to read online with an account"
+        }
+      ],
+      "not_covered": "The chapter outline is described in our own words. The code itself is sold by its publisher and is not copied here."
+    },
+    "volta.master.house-load-2023": {
+      "links": [
+        {
+          "source": "ecm-top25",
+          "title": "Top 25 changes to the 2026 NEC, EC&M",
+          "url": "https://ecmweb.com/national-electrical-code/article/55330438/top-25-changes-to-the-2026-national-electrical-code",
+          "covers": "3 VA and the first 10,000 VA in 2023, beside the 2026 numbers"
+        },
+        {
+          "source": "ecm-optional",
+          "title": "Dwelling load calculations (2020 edition), EC&M",
+          "url": "https://www.ecmweb.com/national-electrical-code/code-basics/article/21212489/dwelling-load-calculations-per-the-national-electrical-code",
+          "covers": "the steps of the optional method, from the edition before 2023"
+        },
+        {
+          "source": "ecm-dwelling-2026",
+          "title": "Changes to dwelling unit calculations in the 2026 NEC, EC&M",
+          "url": "https://www.ecmweb.com/national-electrical-code/article/55371139/changes-to-dwelling-unit-calculations-in-the-2026-nec",
+          "covers": "Article 220 and 3 VA in 2023"
+        },
+        {
+          "source": "kopper-loads",
+          "title": "Load calculations in the 2026 NEC (company blog, not the code), Kopperfield",
+          "url": "https://www.kopperfield.com/blog/nec-2026-load-calculations",
+          "covers": "the 2023 and 2026 numbers side by side, on a company blog"
+        }
+      ],
+      "not_covered": "The 2023 code itself was not available to us. How the optional method treats a car charger in 2023 is a reading of trade articles, not a quote of the rule. Ask your local office."
+    },
+    "volta.master.commercial-load-2023": {
+      "links": [
+        {
+          "source": "ecmag-changeup",
+          "title": "Code change-up (lighting loads in 2023 and 2026), Electrical Contractor magazine",
+          "url": "https://www.ecmag.com/magazine/articles/article-detail/code-change-up",
+          "covers": "the 2023 note that the table includes the extra quarter"
+        },
+        {
+          "source": "study-120c",
+          "title": "Commercial lighting and receptacle loads (exam study site, not the code), Open Exam Prep",
+          "url": "https://open-exam-prep.com/study-guides/mn-electrician/ch06-load-calculations/commercial-lighting-receptacle-loads",
+          "covers": "the table values, and that the 2026 edition removed the note"
+        },
+        {
+          "source": "ecmag-feeders",
+          "title": "Feeders and Article 215, Electrical Contractor magazine",
+          "url": "https://www.ecmag.com/magazine/articles/article-detail/feeders-and-article-215--a-review-of-definitions-and-sizing-requirements",
+          "covers": "sizing for continuous loads"
+        }
+      ],
+      "not_covered": "Lighting values for each type of building are in the code's table. The questions give the value they need. The study site is not the code."
     }
   }
 }

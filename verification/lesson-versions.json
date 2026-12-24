@@ -119,6 +119,10 @@
     "version": "1.0.0",
     "print": "051f5a6aedca54e9"
   },
+  "volta.master.code-2023": {
+    "version": "1.0.0",
+    "print": "c31452b2a788001c"
+  },
   "volta.master.plans": {
     "version": "1.0.0",
     "print": "66e1a289afbf20ef"
@@ -151,9 +155,17 @@
     "version": "1.0.0",
     "print": "4ad7aa2c13bcfafd"
   },
+  "volta.master.house-load-2023": {
+    "version": "1.0.0",
+    "print": "e9e299753c78182c"
+  },
   "volta.master.commercial-load": {
     "version": "1.0.0",
     "print": "eceec09ec0e0253e"
+  },
+  "volta.master.commercial-load-2023": {
+    "version": "1.0.0",
+    "print": "3070f82f0dada8bf"
   },
   "volta.master.feeder": {
     "version": "1.0.0",

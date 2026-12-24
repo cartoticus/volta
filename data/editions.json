@@ -1,0 +1,256 @@
+{
+ "checked": "December 24, 2026",
+ "note": "Wording holds the sentences that differ in lessons whose test is the same in both editions. Lessons whose test differs have a file of their own for 2023.",
+ "changes": [
+  {
+   "lesson": "volta.master.code",
+   "t": "Where load calculations are",
+   "was": "Article 220, in Chapter 2.",
+   "now": "Article 120, in Chapter 1.",
+   "src": [
+    {
+     "t": "EC&M: Global code-wide changes in the 2026 NEC",
+     "url": "https://www.ecmweb.com/national-electrical-code/code-basics/article/55387143/global-code-wide-changes-and-overview"
+    },
+    {
+     "t": "IAEI Magazine: Significant changes in the 2026 NEC",
+     "url": "https://iaeimagazine.org/standards/nec-2026-significant-code-changes/"
+    }
+   ]
+  },
+  {
+   "lesson": "volta.master.code",
+   "t": "Where energy management is",
+   "was": "Article 750.",
+   "now": "Article 130.",
+   "src": [
+    {
+     "t": "EC&M: Top 25 changes to the 2026 NEC",
+     "url": "https://ecmweb.com/national-electrical-code/article/55330438/top-25-changes-to-the-2026-national-electrical-code"
+    },
+    {
+     "t": "IAEI Magazine: Significant changes in the 2026 NEC",
+     "url": "https://iaeimagazine.org/standards/nec-2026-significant-code-changes/"
+    }
+   ]
+  },
+  {
+   "lesson": "volta.master.code",
+   "t": "Branch circuits, feeders and services over 1,000 V",
+   "was": "Article 235.",
+   "now": "Articles 265 to 270. Article 235 is gone.",
+   "src": [
+    {
+     "t": "IAEI Magazine: Significant changes in the 2026 NEC",
+     "url": "https://iaeimagazine.org/standards/nec-2026-significant-code-changes/"
+    }
+   ]
+  },
+  {
+   "lesson": "volta.master.branch-circuits",
+   "t": "Receptacles below an island or peninsula counter",
+   "was": "A receptacle there could not serve the countertop, but one for another purpose was allowed.",
+   "now": "None is allowed within 24 in. below the countertop.",
+   "src": [
+    {
+     "t": "Electrical Contractor magazine: Islands and peninsulas in the 2023 NEC",
+     "url": "https://www.ecmag.com/magazine/articles/article-detail/islands-and-peninsulas-cqd-spotlight"
+    },
+    {
+     "t": "EC&M: Top 25 changes to the 2026 NEC",
+     "url": "https://ecmweb.com/national-electrical-code/article/55330438/top-25-changes-to-the-2026-national-electrical-code"
+    }
+   ]
+  },
+  {
+   "lesson": "volta.master.branch-circuits",
+   "t": "GFCI protection for outdoor outlets at a home",
+   "was": "Circuits of up to 50 A.",
+   "now": "Circuits of up to 60 A.",
+   "src": [
+    {
+     "t": "EC&M: Top 25 changes to the 2026 NEC",
+     "url": "https://ecmweb.com/national-electrical-code/article/55330438/top-25-changes-to-the-2026-national-electrical-code"
+    },
+    {
+     "t": "City of McKinney, Texas: 2026 National Electrical Code significant changes",
+     "url": "https://www.mckinneytexas.org/DocumentCenter/View/39888/2026-National-Electrical-Code-Significant-Changes"
+    }
+   ]
+  },
+  {
+   "lesson": "volta.master.service",
+   "t": "Where the main switch of a one-family or two-family house goes",
+   "was": "Outdoors, or indoors where the wires come in. If it was indoors, a separate emergency switch was needed outdoors.",
+   "now": "Outdoors, on the house or in sight of it and within 50 ft. The separate rule for an emergency switch is gone.",
+   "src": [
+    {
+     "t": "IAEI Magazine: Significant changes in the 2026 NEC",
+     "url": "https://iaeimagazine.org/standards/nec-2026-significant-code-changes/"
+    },
+    {
+     "t": "EC&M: Top 25 changes to the 2026 NEC",
+     "url": "https://ecmweb.com/national-electrical-code/article/55330438/top-25-changes-to-the-2026-national-electrical-code"
+    }
+   ]
+  },
+  {
+   "lesson": "volta.master.service",
+   "t": "The label on that switch",
+   "was": "It named the kind of switch as well, such as EMERGENCY DISCONNECT, SERVICE DISCONNECT.",
+   "now": "EMERGENCY DISCONNECT.",
+   "src": [
+    {
+     "t": "Electrical Contractor magazine: Outdoor emergency disconnects in the 2023 NEC",
+     "url": "https://www.ecmag.com/magazine/articles/article-detail/outdoor-emergency-disconnecting-means-installing-and-marking-this-equipment-for-one--and-two-family-dwellings"
+    },
+    {
+     "t": "EC&M: Top 25 changes to the 2026 NEC",
+     "url": "https://ecmweb.com/national-electrical-code/article/55330438/top-25-changes-to-the-2026-national-electrical-code"
+    }
+   ]
+  },
+  {
+   "lesson": "volta.master.house-load",
+   "t": "Lighting and ordinary receptacles in a home",
+   "was": "3 VA for each square foot.",
+   "now": "2 VA for each square foot.",
+   "src": [
+    {
+     "t": "EC&M: Changes to dwelling unit calculations in the 2026 NEC",
+     "url": "https://www.ecmweb.com/national-electrical-code/article/55371139/changes-to-dwelling-unit-calculations-in-the-2026-nec"
+    },
+    {
+     "t": "EC&M: Top 25 changes to the 2026 NEC",
+     "url": "https://ecmweb.com/national-electrical-code/article/55330438/top-25-changes-to-the-2026-national-electrical-code"
+    }
+   ]
+  },
+  {
+   "lesson": "volta.master.house-load",
+   "t": "Optional method: the part counted in full",
+   "was": "The first 10,000 VA.",
+   "now": "The first 8,000 VA. Above that it is still 40%.",
+   "src": [
+    {
+     "t": "EC&M: Top 25 changes to the 2026 NEC",
+     "url": "https://ecmweb.com/national-electrical-code/article/55330438/top-25-changes-to-the-2026-national-electrical-code"
+    }
+   ]
+  },
+  {
+   "lesson": "volta.master.house-load",
+   "t": "A car charger",
+   "was": "7,200 VA or its label, whichever was larger. The optional method had no line of its own for one.",
+   "now": "Its label. If there is none, 7,200 VA. In the optional method it is added in full, on its own line.",
+   "src": [
+    {
+     "t": "Kopperfield: Load calculations in the 2026 NEC (company blog, not the code)",
+     "url": "https://www.kopperfield.com/blog/nec-2026-load-calculations"
+    },
+    {
+     "t": "EC&M: Top 25 changes to the 2026 NEC",
+     "url": "https://ecmweb.com/national-electrical-code/article/55330438/top-25-changes-to-the-2026-national-electrical-code"
+    }
+   ]
+  },
+  {
+   "lesson": "volta.master.commercial-load",
+   "t": "The extra quarter for lighting that is on all day",
+   "was": "The table's lighting values already included it.",
+   "now": "The note that said so is gone, though the values stayed the same. The load leaves the quarter out, and it is added when the breaker and wires are sized. At least one trade writer thinks this counts it twice.",
+   "src": [
+    {
+     "t": "Electrical Contractor magazine: Code change-up (lighting loads in 2023 and 2026)",
+     "url": "https://www.ecmag.com/magazine/articles/article-detail/code-change-up"
+    },
+    {
+     "t": "National Fire Protection Association: Code panel 2 statements, second draft of the 2026 NEC",
+     "url": "https://docinfofiles.nfpa.org/files/AboutTheCodes/70/70_A2025_NEC_P02_SD_SRStatements.pdf"
+    },
+    {
+     "t": "Open Exam Prep: Commercial lighting and receptacle loads (exam study site, not the code)",
+     "url": "https://open-exam-prep.com/study-guides/mn-electrician/ch06-load-calculations/commercial-lighting-receptacle-loads"
+    }
+   ]
+  },
+  {
+   "lesson": "volta.master.fault-current",
+   "t": "Arc-flash labels outside homes",
+   "was": "On service and feeder equipment of 1,000 A or more.",
+   "now": "On all service and feeder equipment, with the date of the study.",
+   "src": [
+    {
+     "t": "EC&M: Top 25 changes to the 2026 NEC",
+     "url": "https://ecmweb.com/national-electrical-code/article/55330438/top-25-changes-to-the-2026-national-electrical-code"
+    },
+    {
+     "t": "City of McKinney, Texas: 2026 National Electrical Code significant changes",
+     "url": "https://www.mckinneytexas.org/DocumentCenter/View/39888/2026-National-Electrical-Code-Significant-Changes"
+    }
+   ]
+  },
+  {
+   "lesson": "volta.master.cables",
+   "t": "The table of burial depths",
+   "was": "Section 300.5.",
+   "now": "Section 300.7. The depths are the same.",
+   "src": [
+    {
+     "t": "Open Exam Prep: Underground burial and cover (exam study site, not the code)",
+     "url": "https://open-exam-prep.com/study-guides/mn-electrician/ch11-wiring-methods-general/underground-burial-cover"
+    }
+   ]
+  },
+  {
+   "lesson": "volta.master.cables",
+   "t": "Wire and cable damaged by heat, fire or water",
+   "was": "No rule of its own in Article 300.",
+   "now": "It must be replaced.",
+   "src": [
+    {
+     "t": "EC&M: Top 25 changes to the 2026 NEC",
+     "url": "https://ecmweb.com/national-electrical-code/article/55330438/top-25-changes-to-the-2026-national-electrical-code"
+    },
+    {
+     "t": "Electrical Contractor magazine: What is new for Chapter 3 in the 2026 NEC",
+     "url": "https://www.ecmag.com/magazine/articles/article-detail/wired-for-change--what-s-new-for-chapter-3-in-the-2026-nec"
+    }
+   ]
+  }
+ ],
+ "wording": {
+  "volta.master.service": [
+   [
+    "## The main switch in the 2026 edition\n\nFor a one-family or two-family house, the service disconnect must now be:\n\n- **outdoors**, and easy to reach\n- **on the house, or in sight of it and within 50 ft**\n- marked **EMERGENCY DISCONNECT**, in white letters on red\n\nFirefighters can then cut the power without going in. Older houses have their main breaker inside, and those are not made illegal by a new edition.",
+    "## The main switch in the 2023 edition\n\nThe service disconnect may be **outdoors**, or **indoors** where the wires come in. But a one-family or two-family house must also have an **emergency disconnect**:\n\n- **outdoors**, and easy to reach\n- **on the house, or in sight of it**\n- marked **EMERGENCY DISCONNECT**, in white letters on red\n\nIt can be the service disconnect itself, a switch at the meter, or another suitable switch ahead of the main. Firefighters can then cut the power without going in. The 2026 edition goes further, and puts the service disconnect itself outdoors."
+   ],
+   [
+    "A new house needs its main switch outdoors in the 2026 edition",
+    "A new house needs a way to shut off its power from outdoors"
+   ],
+   [
+    "Since 2026 the switch for a house is outdoors.",
+    "In 2023 a house needs a shut-off outdoors, which may be the main switch or another one ahead of it."
+   ]
+  ],
+  "volta.master.branch-circuits": [
+   [
+    "These are the main rules in the 2026 edition.",
+    "These are the main rules in the 2023 edition."
+   ],
+   [
+    "New in 2026: no receptacle may be placed on a cabinet or island within 24 in. **below** a countertop. Children have pulled down hot pans by a hanging cord.",
+    "An island needs no receptacle in the 2023 edition, but wiring must be ready for one later. One that serves the countertop goes **above** it, or pops up from it, and never below. Children have pulled down hot pans by a hanging cord. The 2026 edition goes further, and allows none at all within 24 in. below an island counter."
+   ],
+   [
+    "under the 2026 edition",
+    "under the 2023 edition"
+   ],
+   [
+    "Since 2026, receptacles may not be within 24 in. below a countertop.",
+    "A receptacle below a countertop may not serve it."
+   ]
+  ]
+ }
+}

@@ -20,27 +20,45 @@ export function save() {
   memory = state;
   try { localStorage.setItem(KEY, JSON.stringify(state)); return true; } catch { return false; }
 }
-export function reset() { state = fresh(); save(); }
+export function reset() { state = fresh(); save(); dress(); }
 
 export let modules = [];
+let corpus = [], indexed = [], editions = { changes: [], wording: {} };       // the lessons as written, and what differs between code editions
 export let loadProblem = '';
 export const byId = id => modules.find(m => m.id === id);
 
 /** Loads the corpus. A module that is broken, or whose prerequisite is missing, is left out. */
 export async function loadModules(getJSON) {
   const index = await getJSON('./modules/index.json');
+  editions = await getJSON('./data/editions.json').catch(() => ({ changes: [], wording: {} }));
   const got = await Promise.allSettled(index.modules.map(e => getJSON('./modules/' + e.file)));
   let ok = got.map((r, i) => (r.status === 'fulfilled' && engine.validateSemantics(r.value).length === 0
-    ? { ...r.value, unit: index.modules[i].unit, summary: index.modules[i].summary, tracks: index.modules[i].tracks } : null)).filter(Boolean);
+    ? { ...r.value, unit: index.modules[i].unit, summary: index.modules[i].summary, tracks: index.modules[i].tracks, edition: index.modules[i].edition, instead_of: index.modules[i].instead_of } : null)).filter(Boolean);
   for (let n = -1; n !== ok.length;) {
     n = ok.length;
     ok = ok.filter(m => m.prerequisites.every(p => ok.some(x => x.id === p)));
   }
-  modules = ok;
-  const missing = index.modules.length - ok.length;
+  corpus = ok; indexed = index.modules; dress();
   applyUpdates();
-  loadProblem = missing ? `${missing} of ${index.modules.length} modules could not be loaded. Your progress is safe; reload the page when you are online.` : '';
   return modules;
+}
+
+/* ---- code editions ----
+   A lesson whose test differs between the 2023 and 2026 codes comes twice, under two ids, so a pass in one is never
+   taken for a pass in the other. Where only the wording differs there is one lesson, and its 2023 sentences are put in
+   here. The words of a right answer may change that way, but never which answer is right. */
+export const EDITIONS = ['2023', '2026'];
+export const edition = () => (state.edition === '2023' && editions.changes.length ? '2023' : '2026');
+export function setEdition(e) { if (EDITIONS.includes(e)) { state.edition = e; save(); dress(); } }
+export const inEdition = m => !m.edition || m.edition === edition();
+const lessonOf = m => m.instead_of || m.id;
+export const changesFor = m => editions.changes.filter(c => c.lesson === lessonOf(m));
+const reword = (x, pairs) => (typeof x === 'string' ? pairs.reduce((s, [was, is]) => s.replace(was, () => is), x)
+  : Array.isArray(x) ? x.map(y => reword(y, pairs)) : x && typeof x === 'object' ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, reword(v, pairs)])) : x);
+function dress() {
+  modules = corpus.map(m => (edition() === '2023' && editions.wording[m.id] ? reword(m, editions.wording[m.id]) : m));
+  const all = indexed.filter(inEdition).length, missing = all - corpus.filter(inEdition).length;       // counted as the learner sees them
+  loadProblem = missing ? `${missing} of ${all} modules could not be loaded. Your progress is safe; reload the page when you are online.` : '';
 }
 
 export const fsm = id => state.fsm[id] || engine.initialState('LOCKED');
@@ -95,12 +113,16 @@ export function pendingUpdate(id) {
 /* ---- availability ---- */
 const REVIEWABLE = ['PHASE_4_SPACED_QUEUE', 'MASTERED', 'NEEDS_RECALIBRATION'];
 export const PASSED = ['PHASE_3_SYNTHESIS', 'CONSOLIDATION_PENDING', ...REVIEWABLE];
-export const missingPrereqs = id => byId(id).prerequisites.filter(p => !REVIEWABLE.includes(phase(p)));
+/** What still has to be passed first. Either edition of a lesson will do, and the one named is the one on the learner's list. */
+export const missingPrereqs = id => byId(id).prerequisites.map(p => modules.filter(m => lessonOf(m) === lessonOf(byId(p))))
+  .filter(same => !same.some(m => REVIEWABLE.includes(phase(m.id)))).map(same => (same.find(inEdition) || same[0]).id);
 
 /** The learner can hide master electrician lessons that no qualified person has reviewed. A hidden lesson keeps its
     progress and its dates, and is simply not asked for. Signing it off in provenance.reviewed_by brings it back. */
 export const unreviewed = m => m.dag_branch === 'ee.master' && !m.provenance.reviewed_by;
-export const held = m => state.hideUnreviewed === true && unreviewed(m);
+export const concealed = m => state.hideUnreviewed === true && unreviewed(m);
+/** Not on the learner's list now: hidden, or written for the other edition of the code. */
+export const held = m => concealed(m) || !inEdition(m);
 export function due(now = Date.now()) {
   return modules.filter(m => !held(m) && ['PHASE_4_SPACED_QUEUE', 'MASTERED'].includes(phase(m.id)))
     .map(m => ({ id: m.id, late: now - (state.cards[m.id] ? Date.parse(state.cards[m.id].due) : now) }))

@@ -23,6 +23,10 @@ export const isMaster = m => m.dag_branch === 'ee.master';
 export const hidingUnreviewed = () => state.hideUnreviewed === true;
 export function setHiding(on) { state.hideUnreviewed = on; save(); }
 
+/* Show only what changed from the 2023 to the 2026 code. It changes what is listed, never what is earned. */
+export const changesOnly = () => state.changesOnly === true;
+export function setChangesOnly(on) { state.changesOnly = on; save(); }
+
 /* The glossary file is written elsewhere and replaced whole, so automotive terms are picked here,
    by topic, with a few terms picked out of topics that are mostly about something else. */
 const TOPICS = new Set(['Automotive electrical', 'Electricity basics', 'Circuits and analysis', 'Components',

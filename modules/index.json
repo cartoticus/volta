@@ -1,8 +1,8 @@
 {
-  "corpus_version": "1.6.0",
+  "corpus_version": "1.7.0",
   "spec_version": "4.4.0",
   "domain": "ee",
-  "generated_for": "VOLTA 0.12.0",
+  "generated_for": "VOLTA 0.13.0",
   "modules": [
     {
       "file": "e1-00-voltage-current-resistance.arc-module.json",
@@ -474,7 +474,25 @@
       ],
       "tracks": [
         "electrical"
-      ]
+      ],
+      "edition": "2026"
+    },
+    {
+      "file": "m6-00-finding-a-rule-2023.arc-module.json",
+      "id": "volta.master.code-2023",
+      "title": "Finding a Rule in the Code (2023)",
+      "unit": "Electrician theory: code and plans",
+      "summary": "Know which part of the electrical code answers a question, before you open the book.",
+      "profile": "CONCEPT",
+      "dag_branch": "ee.master",
+      "prerequisites": [
+        "volta.ac.protection"
+      ],
+      "tracks": [
+        "electrical"
+      ],
+      "edition": "2023",
+      "instead_of": "volta.master.code"
     },
     {
       "file": "m6-01-building-plans.arc-module.json",
@@ -597,7 +615,25 @@
       ],
       "tracks": [
         "electrical"
-      ]
+      ],
+      "edition": "2026"
+    },
+    {
+      "file": "m6-08-house-load-2023.arc-module.json",
+      "id": "volta.master.house-load-2023",
+      "title": "Load Calculation for a House (2023)",
+      "unit": "Electrician theory: services and loads",
+      "summary": "Add up a house by the optional method, and choose the size of its service.",
+      "profile": "SKILL",
+      "dag_branch": "ee.master",
+      "prerequisites": [
+        "volta.master.service"
+      ],
+      "tracks": [
+        "electrical"
+      ],
+      "edition": "2023",
+      "instead_of": "volta.master.house-load"
     },
     {
       "file": "m6-09-commercial-load.arc-module.json",
@@ -613,7 +649,26 @@
       ],
       "tracks": [
         "electrical"
-      ]
+      ],
+      "edition": "2026"
+    },
+    {
+      "file": "m6-09-commercial-load-2023.arc-module.json",
+      "id": "volta.master.commercial-load-2023",
+      "title": "Load Calculation for a Shop (2023)",
+      "unit": "Electrician theory: services and loads",
+      "summary": "Add up a small commercial building, then size its breaker for long-running loads.",
+      "profile": "SKILL",
+      "dag_branch": "ee.master",
+      "prerequisites": [
+        "volta.master.house-load",
+        "volta.master.three-phase"
+      ],
+      "tracks": [
+        "electrical"
+      ],
+      "edition": "2023",
+      "instead_of": "volta.master.commercial-load"
     },
     {
       "file": "m6-10-feeder-sizing.arc-module.json",
