@@ -11,7 +11,7 @@ export const PICTURED = {
   'build-board': () => makeBread({ parts: [{ id: 'S2', type: 'button' }, R('R1', 1000), LED], legs: { 'S2.a': 'c2', 'S2.b': 'c5', 'R1.a': 'd5', 'R1.b': 'd9', 'D1.a': 'c9', 'D1.b': 'c12' }, jumpers: ['+1 a2', 'a12 -13'] }),
 };
 /* Where the jumpers' names go, for a picture that refers to them. */
-const NAMED = { 'gate-bread': [[-10, 16], [-30, 20]] };
+const NAMED = { 'gate-bread': [[49, 1], [-30, 20]] };
 
 export function buildFigures({ wire, text, put, spot, svg }) {
   const board = (id, more = '') => () => [WIDTH, HEIGHT, boardArt() + contentsArt(PICTURED[id](), { names: NAMED[id] }) + more];
@@ -50,13 +50,13 @@ export function buildFigures({ wire, text, put, spot, svg }) {
       list: ['Joint A: battery plus and one side of button S2.', 'Joint B: the other side of S2 and one end of R1, 1 kΩ.', 'Joint C: the other end of R1 and the anode of LED D1.', 'Joint D: the cathode of D1 and battery minus.'],
       body: () => [340, 190, wire('M40 65V40H70M130 40H140M200 40H215M275 40H305V155H40V125') + put('battery', 40, 95, 90) + put('button', 100, 40) + put('resistor', 170, 40) + put('led', 245, 40) + spot(40, 40) + spot(135, 40) + spot(207, 40) + spot(305, 40)
         + text(26, 32, 'A', 'tag') + text(135, 28, 'B', 'tag') + text(207, 28, 'C', 'tag') + text(319, 34, 'D', 'tag') + text(100, 66, 'S2', 'lbl') + text(170, 66, 'R1', 'lbl') + text(170, 82, '1 kΩ', 'small') + text(240, 66, 'D1', 'lbl') + text(64, 101, '9 V', 'lbl', 'start') + text(18, 82, '+', 'lbl')] },
-    'build-board': { cap: 'The same circuit on a breadboard. Each joint has its own row.',
+    'build-board': { cap: 'The same circuit on a breadboard, with a row for each joint.',
       list: ['A jumper from + rail hole 1 to a2. Row 2 is joint A.', 'Button S2 from c2 to c5. Row 5 is joint B.', 'Resistor R1 from d5 to d9. Row 9 is joint C.', 'LED D1 with its anode, marked +, in c9 and its cathode in c12. Row 12 is joint D.', 'A jumper from a12 to − rail hole 13.'], body: board('build-board') },
-    'lab-build': { cap: 'Build this. The battery pack is already on the + and − rails.',
+    'lab-build': { cap: 'Build this. The battery pack is already on the rails, switched off.',
       list: ['Battery plus goes to one side of button S2 and to one end of R2, 470 Ω.', 'The other side of S2 goes to one end of R1, 10 kΩ.', 'The other end of R1 goes to the base of Q1.', 'The other end of R2 goes to the anode of LED D1.', 'The cathode of D1 goes to the collector of Q1.', 'The emitter of Q1 goes to battery minus.'],
       body: () => [340, 262, rails(24, 236) + wire('M90 24V28M90 88V95M90 155V182H191M230 24V28M230 88V95M230 155V158M230 206V236') + put('button', 90, 58, 90) + put('resistor', 90, 125, 90) + put('resistor', 230, 58, 90) + put('led', 230, 125, 90) + put('transistor', 221, 182)
         + spot(90, 24) + spot(230, 24) + spot(230, 236) + text(72, 63, 'S2', 'lbl', 'end') + text(72, 122, 'R1', 'lbl', 'end') + text(72, 138, '10 kΩ', 'small', 'end') + text(248, 56, 'R2', 'lbl', 'start') + text(248, 72, '470 Ω', 'small', 'start') + text(264, 130, 'D1', 'lbl', 'start') + text(248, 187, 'Q1', 'lbl', 'start')] },
-    'gate-build': { cap: 'Build this. The battery pack is already on the + and − rails.',
+    'gate-build': { cap: 'Build this. The battery pack is already on the rails, switched off.',
       list: ['Battery plus goes to one end of R1, 10 kΩ, and to one end of R2, 470 Ω.', 'The other end of R1 goes to the base of Q1 and to one side of button S2.', 'The other end of R2 goes to the anode of LED D1.', 'The cathode of D1 goes to the collector of Q1.', 'The emitter of Q1 and the other side of S2 go to battery minus.'],
       body: () => [340, 296, rails(24, 270) + wire('M100 24V45M100 105V200M100 260V270M100 177H191M230 24V28M230 88V90M230 150V153M230 201V270') + put('resistor', 100, 75, 90) + put('button', 100, 230, 90) + put('resistor', 230, 58, 90) + put('led', 230, 120, 90) + put('transistor', 221, 177)
         + spot(100, 24) + spot(230, 24) + spot(100, 177) + spot(100, 270) + spot(230, 270) + text(82, 72, 'R1', 'lbl', 'end') + text(82, 88, '10 kΩ', 'small', 'end') + text(82, 235, 'S2', 'lbl', 'end') + text(248, 56, 'R2', 'lbl', 'start') + text(248, 72, '470 Ω', 'small', 'start') + text(264, 125, 'D1', 'lbl', 'start') + text(248, 182, 'Q1', 'lbl', 'start')] },

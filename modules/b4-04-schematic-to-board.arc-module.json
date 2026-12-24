@@ -39,7 +39,7 @@
         null
       ]
     },
-    "reading_markdown": "## A diagram is a list of joints\n\nA **schematic** tells you which legs are joined. It does not tell you where to put anything. So do not copy its shape. Copy its **joints**.\n\nA **joint**, which engineers call a **node**, is everything connected by plain wire with no part in between. However long the line is and however many corners it has, it is one joint. A dot where lines meet means they are joined. Lines that cross with no dot are not.\n\n## The method\n\n1. **Letter the joints.** Start at battery plus. Go around the diagram and give each joint a letter. You are on a new joint each time you pass through a part.\n2. **Write the list.** Beside each letter, write every leg that touches it.\n3. **Give each joint a strip.** Plus and minus get the rails. Every other joint gets a half row of its own, with a few empty rows between them.\n4. **Place the parts.** Each part goes from the strip of one joint to the strip of the other. Turn parts that have a direction the right way around as you go.\n5. **Add jumpers** for joints that still have to be brought together, and to reach the rails.\n6. **Check, then connect the battery.**\n\n## Worked example\n\nHere is a push button that lights an LED. Mei letters the joints first.\n\n![fig:build-diagram]\n\nHer list:\n\n- **A:** battery plus, S2\n- **B:** S2, R1\n- **C:** R1, D1 anode\n- **D:** D1 cathode, battery minus\n\nThere are four joints, so she picks four rows: 2, 5, 9 and 12. Each part then goes from one row to another, and two jumpers reach the rails.\n\n![fig:build-board]\n\nThe board looks nothing like the diagram, and it is the same circuit.\n\n## Parts with a direction\n\nResistors and simple jumpers work either way around. These do not:\n\n- **LEDs and diodes:** anode toward plus\n- **Polarized capacitors:** the striped side toward minus\n- **Transistors:** three legs, three different joints. Look up the leg order for the exact part, and give each leg its own row.\n\nA push button often has four legs, joined in pairs inside. Check with a meter which legs are joined before you place it. The one on VOLTA's board has just two.\n\n## Check before the battery\n\n- **Count legs.** For each joint, does its strip hold every leg on your list, and **nothing else**? An extra leg is as wrong as a missing one.\n- **Check for a short.** With the battery disconnected, measure between the two rails. A continuity beep there means plus and minus are joined. Find out why before you go on.\n- **Check directions** once more.\n\nThen connect the battery. If a part gets hot, or nothing works, disconnect it and go back to your list. Compare joint by joint. Do not start moving parts at random."
+    "reading_markdown": "## A diagram is a list of joints\n\nA **schematic** tells you which legs are joined. It does not tell you where to put anything. So do not copy its shape. Copy its **joints**.\n\nA **joint**, which engineers call a **node**, is everything connected by plain wire with no part in between. However long the line is and however many corners it has, it is one joint. A dot where lines meet means they are joined. Lines that cross with no dot are not.\n\n## The method\n\n1. **Letter the joints.** Start at battery plus. Go around the diagram and give each joint a letter. You are on a new joint each time you pass through a part.\n2. **Write the list.** Beside each letter, write every leg that touches it.\n3. **Give each joint a strip.** Plus and minus already have the rails. Every other joint gets a half row of its own. If it helps, plus and minus can have a row too, joined to the rail by a jumper.\n4. **Place the parts.** Each part goes from the strip of one joint to the strip of the other. Turn parts that have a direction the right way around as you go.\n5. **Add jumpers** for joints that still have to be brought together, and to reach the rails.\n6. **Check, then connect the battery.**\n\n## Worked example\n\nHere is a push button that lights an LED. Mei letters the joints first.\n\n![fig:build-diagram]\n\nHer list:\n\n- **A:** battery plus, S2\n- **B:** S2, R1\n- **C:** R1, D1 anode\n- **D:** D1 cathode, battery minus\n\nB and C need rows, so she picks 5 and 9. She also gives A and D a row each, 2 and 12, and joins them to the rails with jumpers. Each part then goes from one row to another.\n\n![fig:build-board]\n\nThe board looks nothing like the diagram, and it is the same circuit.\n\n## Parts with a direction\n\nResistors and simple jumpers work either way around. These do not:\n\n- **LEDs and diodes:** anode toward plus\n- **Polarized capacitors:** the striped side toward minus\n- **Transistors:** three legs, three different joints. Look up the leg order for the exact part, and give each leg its own row.\n\nA push button often has four legs, joined in pairs inside. Check with a meter which legs are joined before you place it. The one on VOLTA's board has just two.\n\n## Check before the battery\n\n- **Count legs.** For each joint, does its strip, together with any strip you joined to it, hold every leg on your list and **nothing else**? An extra leg is as wrong as a missing one.\n- **Check for a short.** With the battery disconnected, measure between the two rails. A continuity beep there means plus and minus are joined. Find out why before you go on.\n- **Check directions** once more.\n\nThen connect the battery. If a part gets hot, or nothing works, disconnect it and go back to your list. Compare joint by joint. Do not start moving parts at random."
   },
   "gate": {
     "type": "LABEL_DIAGRAM",
@@ -100,7 +100,7 @@
         "-"
       ]
     ],
-    "prompt": "Build this circuit on the breadboard. Place all five parts, and add any jumpers you need. Any layout is right if every joint matches the diagram. The board will not light up here, so check your work against the diagram before you submit.",
+    "prompt": "Build this circuit on the breadboard. Place all five parts, and add any jumpers you need. Any layout is right if every joint matches the diagram. The screen names each leg as you place it, and the transistor's legs can go in any order. The board will not light up here, so check your work against the diagram before you submit.",
     "validation_payload": {
       "accuracy_metric": "correct_slot_ratio",
       "accept": [
@@ -193,7 +193,7 @@
             "not joined"
           ],
           [
-            "4"
+            "5"
           ],
           [
             "last"
@@ -202,7 +202,7 @@
         "slot_labels": [
           "A schematic shows what is joined, and does not show",
           "Two lines cross with no dot. They are",
-          "A battery, a switch, a resistor and an LED form one loop. The number of joints is",
+          "A battery, a switch, two resistors and an LED form one loop. The number of joints is",
           "You connect the battery"
         ],
         "slot_options": [
@@ -217,9 +217,9 @@
           ],
           [
             "1",
-            "2",
-            "3",
-            "4"
+            "4",
+            "5",
+            "6"
           ],
           [
             "first",
@@ -231,7 +231,7 @@
         }
       },
       "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
-      "explanation": "A diagram is about connections. A dot marks a joint, and a bare crossing is not one. Four parts in one loop have four joints between them. The battery goes on last, after the check."
+      "explanation": "A diagram is about connections. A dot marks a joint, and a bare crossing is not one. Five parts in one loop have five joints between them. The battery goes on last, after the check."
     },
     {
       "id": "volta.build.schematic-to-board.d7.order",

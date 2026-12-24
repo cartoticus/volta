@@ -25,8 +25,8 @@ test('lab: build from the diagram, check for a short, power up and press the but
   await page.locator('.bb-tray .btn', { hasText: 'R1' }).click(); assert.equal(await page.locator('.bb-tray .btn', { hasText: 'Q1' }).count(), 1, 'a half-placed part goes back to the tray'); await page.locator('.bb-tray .btn', { hasText: 'R1' }).click();
   await build(page, '#labBread', { S2: ['b1', 'b3'], R1: ['c3', 'c7'], R2: ['h1', 'h5'], D1: ['i5', 'i8'], Q1: ['d7', 'd9', 'd11'] }, ['+1 a1', 'e1 f1', 'f8 e9']); assert.match(await step(page), /Step 2 of 5/);
   await build(page, '#labBread', {}, ['a11 -11']); assert.match(await step(page), /Step 3 of 5/); await probe(page, '+5', '-5'); assert.match(await step(page), /Step 4 of 5/);
-  await page.click('#labSwitch'); await page.click('[data-press=S2]'); assert.match(await step(page), /Step 5 of 5/); assert.match(await page.locator('[data-press=S2]').textContent(), /Let go/); assert.ok(Number(await page.locator('[data-glow=D1]').getAttribute('opacity')) > 0.5);
-  await page.click('[data-press=S2]'); await dial(page, 'DC volts'); await probe(page, 'a9', 'b11'); assert.match(await step(page), /Lab complete/); await done(page);
+  await page.click('#labClear'); await page.click('#labSwitch'); await page.click('[data-press=S2]'); assert.match(await step(page), /Step 5 of 5/); assert.match(await page.locator('[data-press=S2]').textContent(), /Let go/); assert.ok(Number(await page.locator('[data-glow=D1]').getAttribute('opacity')) > 0.5);
+  await page.click('[data-press=S2]'); await dial(page, 'DC volts'); assert.equal(await page.locator('.short-note').count(), 0, 'turning the dial past mA does not blow the fuse'); await probe(page, 'a9', 'b11'); assert.match(await step(page), /Lab complete/); await done(page);
 });
 test('lab: a short on the breadboard shows its jumper, the cause and the way back', async () => {
   const page = await openPage(); await openLab(page, 'build-from-diagram'); await build(page, '#labBread', {}, ['+3 -3']); await page.click('#labSwitch');

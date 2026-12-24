@@ -22,7 +22,7 @@
   "content": {
     "title": "How a Breadboard Connects",
     "prequestion": {
-      "prompt": "Before reading: on a breadboard, the five holes beside each other in a row are joined by a metal strip underneath. You push both legs of a resistor into the same row of five. How much of the circuit's current goes through the resistor?",
+      "prompt": "Before reading: a resistor is part of a working circuit. You lay a piece of bare wire across it, so that the wire touches both of its legs. How much of the current still goes through the resistor?",
       "options": [
         "Almost none",
         "All of it",
@@ -30,11 +30,11 @@
         "Not sure"
       ],
       "answer": 0,
-      "why": "The metal strip already joins both legs, so the current takes the strip and goes past the resistor. A part has to bridge two different strips to do its job.",
+      "why": "The wire is a far easier path, so nearly all of the current takes it and goes past the resistor. A breadboard has hidden metal that can do this to a part by accident.",
       "why_not": [
         null,
-        "It would be all of it if the resistor were the only way through. The strip under the holes is an easier way.",
-        "The strip has almost no resistance, so the current does not split evenly. Nearly all of it takes the strip.",
+        "It would be all of it if the resistor were the only way through. The wire is an easier way.",
+        "The wire has almost no resistance, so the current does not split evenly. Nearly all of it takes the wire.",
         null
       ]
     },

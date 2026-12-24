@@ -17,7 +17,7 @@ export function mountBread(root, { board, probes = false, onChange, say }) {
     <p class="bb-ask" role="status"></p>
     <svg class="bb-svg" viewBox="0 0 ${WIDTH} ${HEIGHT}" role="group" aria-label="Breadboard"><g data-art></g><g data-pins></g>
       ${HOLES.map(h => { const [x, y] = spot(h); return `<rect class="bb-hit" data-h="${h}" role="button" tabindex="-1" x="${x - 12}" y="${y - 12}" width="24" height="24" rx="5"/>`; }).join('')}</svg>
-    <form class="bb-type"><label>Or type a hole<input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="such as b7 or +3"></label><button class="btn quiet">Use it</button></form>
+    <form class="bb-type"><label>Holes hard to tap? Type one<input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="such as b7 or +3"></label><button class="btn quiet">Use it</button></form>
     <details class="lab-more bb-list" open><summary>On the board</summary><ul></ul></details>`;
   const list = $('.bb-list', root);              // kept, because a lab moves it below its own controls
   const b = () => board().bread, hole = h => $(`[data-h="${h}"]`, root);

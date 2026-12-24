@@ -220,8 +220,10 @@ function explainShort(board) {
   if (path.some(x => x.meter)) return { why: `The red lead was in the 10 A jack, which makes the meter almost a plain wire. The probes then joined ${supply.id} plus to ${supply.id} minus${wires.length || parts.length ? ' through the circuit' : ''}, with nothing to limit the current.`,
     fix: m.mode === 'a10' ? 'Take the probes off. To measure current, open the path and put the meter in the gap, never across the battery.' : 'Take the probes off, and move the red lead to the VΩ jack.' };
   const shut = parts.find(p => p.type === 'switch');
-  return { why: `Current could run straight from ${supply.id} plus to ${supply.id} minus through ${listed([...parts.map(p => (p.type === 'switch' ? `${p.id}, which was closed,` : p.id)), ...(wires.length > 1 ? [`the ${board.bread ? 'jumpers' : 'wires'} marked in red`] : wires)], 'and')}. Nothing in that path limits the current, so far too much flowed.`,
-    fix: `${shut ? `Open ${shut.id}, then remove` : 'Remove'} ${wires.length > 1 ? `one of those ${board.bread ? 'jumpers' : 'wires'}` : wires[0] || 'a wire'}. The current has to go through a part such as a lamp or a resistor.` };
+  if (board.bread) return { why: `Current could run straight from the + side of the battery pack to its − side through ${listed([...parts.filter(p => p !== shut).map(p => p.id), ...(wires.length > 1 ? ['the jumpers marked in red'] : wires)], 'and') || 'one strip'}. Nothing in that path limits the current, so far too much flowed.`,
+    fix: `Turn the battery pack off, then ${wires.length ? `remove ${wires.length > 1 ? 'one of those jumpers' : wires[0]}` : 'move a leg'}. The current has to go through a part such as a resistor.` };
+  return { why: `Current could run straight from ${supply.id} plus to ${supply.id} minus through ${listed([...parts.map(p => (p.type === 'switch' ? `${p.id}, which was closed,` : p.id)), ...(wires.length > 1 ? ['the wires marked in red'] : wires)], 'and')}. Nothing in that path limits the current, so far too much flowed.`,
+    fix: `${shut ? `Open ${shut.id}, then remove` : 'Remove'} ${wires.length > 1 ? 'one of those wires' : wires[0] || 'a wire'}. The current has to go through a part such as a lamp or a resistor.` };
 }
 
 /** Applies what too much current does, and returns a message for each thing that happened. */

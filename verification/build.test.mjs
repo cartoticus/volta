@@ -29,7 +29,7 @@ test('breadboard: parts work through the strips, come out again, and a short nam
   const b = PICTURED['bread-example'](); assert.deepEqual(stress(b), []); near(look(b).part.D1.amps, 0.015, 0.03);
   assert.equal(inHole(b, 'd2'), 'R1.a'); assert.equal(inHole(b, 'a9'), 'jumper'); assert.equal(inHole(b, 'j1'), null); assert.match(legName(b, 'D1.a'), /anode, the long leg/);
   lift(b, 'D1'); assert.ok(!isPlaced(b, partOf(b, 'D1'))); assert.ok(look(b).part.R1.amps < 1e-9);
-  b.bread.jumpers.push(['+5', '-5']); sync(b); assert.match(stress(b).join(), /Short circuit/); assert.match(b.short.why, /jumper from \+5 to −5/); assert.ok(b.tripped);
+  b.bread.jumpers.push(['+5', '-5']); sync(b); assert.match(stress(b).join(), /Short circuit/); assert.match(b.short.why, /^Current could run straight from the \+ side of the battery pack to its − side through the jumper from \+5 to −5\./); assert.match(b.short.fix, /Turn the battery pack off, then remove the jumper/); assert.doesNotMatch(b.short.why + b.short.fix, /BAT1|S1/); assert.ok(b.tripped);
 });
 test('lesson 1: the pictures do what the lesson and the gate say', () => {
   const gate = by('breadboard').gate, make = PICTURED['gate-bread'], amps = b => { b.closed = true; assert.deepEqual(stress(b), []); return look(b).part.D1.amps; };
@@ -60,7 +60,7 @@ test('lesson 3: every number, solved on the board as well as by hand', () => {
   const one = run(12, k['Circuit 1: resistance'], 2); near(one.R1.volts, k['Circuit 1: voltage'], 0.02); near(one.R1.amps, 0.02, 0.02);
   near(run(9, k['Circuit 2: resistance'], 2.1, 2.1).R1.amps, 0.012, 0.02); const three = run(5, 120, 3.2).R1; near(three.amps * 1000, k['Circuit 3: current'], 0.05); near(three.volts * three.amps * 1000, k['Circuit 3: heat'], 0.1);
   assert.deepEqual([10 / 0.02, (9 - 4.2) / 0.012, (5 - 3.2) / 120 * 1000, 1.8 * 15].map(x => +x.toFixed(6)), [500, 400, 15, 27]);
-  near(run(6, 470, 1.8).R1.amps, 8.9e-3, 0.02); near(run(12, 360, 2.2, 2.2, 2.2).R1.amps, 0.015, 0.03); near(run(12, 680, 3.2).R1.amps, 0.013, 0.02); near(8.8 * 8.8 / 680, 0.114, 0.01);
+  near(run(6, 470, 1.8).R1.amps, 8.9e-3, 0.02); near(run(10, 200, 2.2, 2.2, 2.2).R1.amps, 0.017, 0.03); near(run(12, 680, 3.2).R1.amps, 0.013, 0.02); near(8.8 * 8.8 / 680, 0.114, 0.01);
 });
 test('lesson 4: every case in the transistor gate, built and switched on', () => {
   const lit = 'The LED lights', dark = 'The LED stays dark', dead = 'A part is likely to be damaged';
@@ -68,7 +68,7 @@ test('lesson 4: every case in the transistor gate, built and switched on', () =>
     const parts = [BAT(9), R('R1', 10000), R('R2', 470), { id: 'D1', type: 'led' }, { id: 'Q1', type: 'transistor' }, R('R9', 10000)], wires = new Set(['BAT1.a R2.a', 'R2.b D1.a', 'D1.b Q1.collector', 'Q1.emitter BAT1.b', 'R1.b Q1.base']);
     const EDIT = { 'X is joined to battery plus': () => wires.add('R1.a BAT1.a'), 'X is joined to battery minus': () => wires.add('R1.a BAT1.b'), 'X is joined to nothing': () => {}, 'R1 is 1 kΩ': () => { parts[1].ohms = 1000; },
       'a 10 kΩ resistor is added from base to emitter': () => wires.add('R9.a Q1.base').add('R9.b Q1.emitter'), 'a wire joins the collector to the emitter': () => wires.add('Q1.collector Q1.emitter'), 'a wire joins the base to the emitter': () => wires.add('Q1.base Q1.emitter'),
-      'D1 is turned around': () => { wires.delete('R2.b D1.a'); wires.delete('D1.b Q1.collector'); wires.add('R2.b D1.b').add('D1.a Q1.collector'); }, "the emitter's wire has come loose": () => wires.delete('Q1.emitter BAT1.b'), 'R1 is replaced by a wire': () => wires.add('R1.a R1.b'), 'R2 is replaced by a wire': () => wires.add('R2.a R2.b') };
+      'R1 has come loose at one end': () => wires.delete('R1.b Q1.base'), "the emitter's wire has come loose": () => wires.delete('Q1.emitter BAT1.b'), 'R1 is replaced by a wire': () => wires.add('R1.a R1.b'), 'R2 is replaced by a wire': () => wires.add('R2.a R2.b') };
     for (const part of text.split(', and ')) { assert.ok(EDIT[part], part); EDIT[part](); }
     const b = makeBoard({ parts, wires: [...wires] }); if (stress(b).length) return dead; const mA = look(b).part.D1.amps * 1000; assert.ok(mA < 0.01 || mA > 10, `${text}: ${mA} mA is not clearly lit or dark`); return mA > 10 ? lit : dark;
   };

@@ -103,7 +103,7 @@ const MOVES = {
   'transistor-switch': [b => { wire(b, 'S1.b R1.a', 'R1.b Q1.base'); b.closed = true; }, b => { cut(b, 'R1.b Q1.base'); put(b, 'amps', 'R1.b', 'Q1.base'); }, b => { wire(b, 'R1.b Q1.base'); cut(b, 'D1.b Q1.collector'); put(b, 'amps', 'D1.b', 'Q1.collector'); },
     b => { wire(b, 'D1.b Q1.collector'); put(b, 'volts', 'Q1.collector', 'Q1.emitter'); }, b => { b.closed = false; }],
   'build-from-diagram': [b => place(b, { 'S2.a': 'b1', 'S2.b': 'b3', 'R1.a': 'c3', 'R1.b': 'c7', 'R2.a': 'h1', 'R2.b': 'h5', 'D1.a': 'i5', 'D1.b': 'i8', 'Q1.base': 'd7', 'Q1.collector': 'd9', 'Q1.emitter': 'd11' }, '+1 a1', 'e1 f1', 'f8 e9', 'a11 -11'),
-    b => holes(b, 'cont', '+5', '-5'), b => { b.closed = true; partOf(b, 'S2').pressed = true; }, b => { partOf(b, 'S2').pressed = false; holes(b, 'volts', 'a9', 'b11'); }],
+    b => holes(b, 'cont', '+5', '-5'), b => { put(b, 'cont', null, null); b.bread.probe = {}; b.closed = true; partOf(b, 'S2').pressed = true; }, b => { partOf(b, 'S2').pressed = false; holes(b, 'volts', 'a9', 'b11'); }],
   'every-setting': [b => dial(b, 'volts', 'V', 'BAT1.a', 'BAT1.b'), b => dial(b, 'mv', 'V', 'F1.a', 'F1.b'), b => dial(b, 'ohms', 'V', 'R1.a', 'R1.b'),
     (b, look4) => ['F1', 'F2'].forEach(id => { dial(b, 'cont', 'V', `${id}.a`, `${id}.b`); look4(); }), b => dial(b, 'diode', 'V', 'D1.a', 'D1.b'), b => dial(b, 'diode', 'V', 'D1.b', 'D1.a'),
     b => { wire(b, 'C1.a R1.a', 'C1.b R1.b'); for (let i = 0; i < 20; i++) advance(b, 0.1); cut(b, 'C1.a R1.a'); dial(b, 'cap', 'V', 'C1.a', 'C1.b'); }, b => dial(b, 'temp', 'V', 'TC1.a', 'TC1.b'),
@@ -138,6 +138,15 @@ for (const lab of LABS.filter(l => l.steps.length)) test(`lab can be finished, a
     assert.equal(moves.length, 0);
     assert.deepEqual(hot(board, look(board)), [], `${lab.id}: nothing runs over a quarter watt`);
   }
+});
+test('fill and drain: the capacitor has to charge through R1, whichever way round it is', () => {
+  const lab = labById('fill-and-drain'), after = (seconds, on, ...wires) => { const b = lab.setup(seeded(3)); wire(b, 'BAT1.a S1.a', ...wires); b.closed = true; put(b, 'volts', `${on}.a`, `${on}.b`); for (let i = 0; i < seconds * 10; i++) advance(b, 0.1); return lab.steps[on === 'C1' ? 1 : 2].test(context(b)); };
+  assert.ok(after(8, 'C1', 'S1.b R1.b', 'R1.a C1.a', 'C1.b BAT1.b')); assert.ok(after(8, 'C1', 'S1.b C1.a', 'C1.b R1.a', 'R1.b BAT1.b'), 'R1 on the minus side'); assert.ok(after(30, 'R1', 'S1.b R1.b', 'R1.a C1.a', 'C1.b BAT1.b'));
+  assert.ok(!after(8, 'C1', 'S1.b C1.a', 'C1.b BAT1.b'), 'no resistor'); assert.ok(!after(8, 'C1', 'S1.b R2.a', 'R2.b C1.a', 'C1.b BAT1.b'), 'the wrong resistor'); assert.ok(!after(8, 'R1', 'S1.b C1.a', 'C1.b BAT1.b'), 'a loose R1 reads zero');
+});
+test('inside the breadboard: the repair counts with the resistor either way round', () => {
+  const s = labById('inside-the-breadboard').steps, b = s[3].board(seeded(1)); lift(b, 'D1'); b.bread.jumpers.pop(); const l = b.bread.legs; [l['R1.a'], l['R1.b']] = [l['R1.b'], l['R1.a']]; const row = +l['R1.a'].slice(1);
+  place(b, { 'D1.a': `d${row}`, 'D1.b': `d${row + 3}` }, `a${row + 3} -13`); assert.deepEqual(stress(b), []); assert.equal(s[4].test(context(b)), true);
 });
 test('odd one out: exactly one resistor is out of tolerance, and the bands match the key', () => {
   for (let seed = 1; seed <= 200; seed++) {

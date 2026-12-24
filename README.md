@@ -2,7 +2,7 @@
 
 A free course in electrical basics that asks you to prove each step. Live at **https://cartoticus.github.io/volta/**
 
-Eight beginner modules go from "what is voltage?" to finding a fault with a meter. Eight automotive modules follow, from car power and grounds to finding a car fault. An optional college theory track adds ten more, on paper only, for learners with first-year college math. The main path never needs it. It runs in the browser, works offline after one visit, needs no account and no kit, and keeps your progress on your own device.
+Eight beginner modules go from "what is voltage?" to finding a fault with a meter. Eight automotive modules follow, from car power and grounds to finding a car fault. Five more teach building circuits, from how a breadboard connects to building a transistor switch from its diagram. An optional college theory track adds ten more, on paper only, for learners with first-year college math. The main path never needs it. It runs in the browser, works offline after one visit, needs no account and no kit, and keeps your progress on your own device.
 
 - **Learn:** short lessons. Each starts with one guess, explains it, and ends in a gate you have to get right. A status page shows where you stand in each module.
 - **Labs:** one for each lesson. Wire a circuit on screen, measure it, and get told when it is right. Each has optional steps for a 9 V battery and real parts. There is also a free-build board.
@@ -24,9 +24,9 @@ VOLTA runs on the [ARC](https://github.com/cartoticus/arc) learning engine v4.4.
 | Path | What it is |
 |---|---|
 | `arc/` | The ARC release: engine, scheduler, module schema, checksums and the tool that checks them. Never edit these |
-| `modules/` | The 26 modules, one JSON file each, and their index. `e1-` files are the basics, `a2-` files are automotive, `t3-` files are the optional theory track |
+| `modules/` | The 31 modules, one JSON file each, and their index. `e1-` files are the basics, `a2-` files are automotive, `b4-` files are building circuits, `t3-` files are the optional theory track |
 | `data/` | Glossary, the multimeter guide, the OSHA and governance section, and tools and materials |
-| `js/` | App, engine adapter, circuit solver, car circuits (`car-circuits.mjs`), tools, and the labs (`labs.mjs`, `board.mjs`, `lab-view.mjs`, `meter-view.mjs`), the track choice (`tracks.mjs`) and drawings (`figures.mjs`, `theory-figures.mjs`) |
+| `js/` | App, engine adapter, circuit solver, car circuits (`car-circuits.mjs`), tools, and the labs (`labs.mjs`, `board.mjs`, `lab-view.mjs`, `meter-view.mjs`), the breadboard (`breadboard.mjs`, `bread-art.mjs`, `bread-view.mjs`), the track choice (`tracks.mjs`) and drawings (`figures.mjs`, `theory-figures.mjs`, `build-figures.mjs`) |
 | `docs/` | Source registry and build reports |
 | `verification/` | Tests |
 
