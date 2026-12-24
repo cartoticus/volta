@@ -1,0 +1,305 @@
+{
+  "id": "volta.ac.power-supplies",
+  "version": "1.0.0",
+  "domain": "VOLTA AC Basics",
+  "dag_branch": "ee.ac",
+  "profile": "CONCEPT",
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "agent",
+    "generator_id": "claude-volta-ac/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "kuphaldt-ac",
+      "kuphaldt-semi",
+      "neets-07",
+      "aac-bridge-faults",
+      "instrtools-supply",
+      "asme-smps"
+    ]
+  },
+  "prerequisites": [
+    "volta.ac.what-ac-is",
+    "volta.build.diodes-leds",
+    "volta.build.capacitor"
+  ],
+  "content": {
+    "title": "Transformers and Power Supplies",
+    "prequestion": {
+      "prompt": "Before reading: a transformer is connected to a battery, which gives a steady voltage. What comes out of the other side once things have settled?",
+      "options": [
+        "A smaller steady voltage",
+        "Nothing",
+        "AC",
+        "Not sure"
+      ],
+      "answer": 1,
+      "why": "A transformer passes energy across only while the magnetism in its core is changing. A steady voltage soon makes steady magnetism, and then nothing comes out.",
+      "why_not": [
+        "A transformer can lower a voltage, but only one that keeps changing.",
+        null,
+        "A transformer cannot turn DC into AC. It passes on the shape that it is given.",
+        null
+      ]
+    },
+    "reading_markdown": "## Four jobs in a row\n\nMost electronics need a low, steady DC voltage, and the wall gives 120 V AC. A simple adapter gets from one to the other in four steps, and each step does one job.\n\n![fig:supply-chain]\n\n## 1. The transformer makes it smaller\n\nA **transformer** is two coils of wire on one iron core. AC in the first coil, the **primary**, makes a magnetic field that keeps changing. That field makes a voltage in the second coil, the **secondary**. No wire joins the two sides, so a transformer also **separates** the output from the wall.\n\nThe voltages follow the number of turns. With ten times fewer turns on the secondary, you get ten times less voltage.\n\n- **secondary voltage = primary voltage × secondary turns ÷ primary turns**\n\nPower is not made or lost, apart from a little heat. So when the voltage goes down by ten, the current available goes **up** by ten: 1 A at the secondary takes only 0.1 A from the wall.\n\nThe frequency stays the same. And a transformer needs AC. On steady DC it gives nothing out, and its primary can overheat.\n\n## 2. The diodes make it one-way\n\nA **bridge rectifier** is four diodes arranged so that both halves of the wave push current through the load in the same direction. The result is a row of humps, all positive: **two humps for each cycle**. At 60 Hz, that is 120 humps a second.\n\nThe current always passes through two diodes, and each silicon diode takes about 0.7 V. So the humps are about **1.4 V** lower than the peak at the secondary.\n\n## 3. The capacitor fills the gaps\n\nA large capacitor charges to the top of each hump and feeds the load in between. The voltage no longer falls to zero. It only sags a little until the next hump. That small rise and fall is the **ripple**. A larger capacitor gives less ripple, and a larger load gives more.\n\nNotice that the capacitor charges to the **peak**, not to the RMS value. So it must be rated for more than the number printed on the transformer.\n\n## 4. The regulator holds it still\n\nA **voltage regulator** takes the uneven voltage and gives out a steady, lower one. A simple type needs its input to stay a couple of volts above its output, even at the bottom of the ripple.\n\n## Worked example\n\nMei follows an adapter on paper: 120 V, 60 Hz in, a 10 to 1 transformer, a bridge, a capacitor and a 9 V regulator.\n\n- After the transformer: 120 ÷ 10 = **12 V RMS**.\n- Its peak: 12 × 1.414 = **17.0 V**.\n- After two diodes: 17.0 − 1.4 = **15.6 V** at the top of the ripple, 120 times a second.\n- After the regulator: a steady **9 V**.\n\n## Reading a failed part from the wave\n\nLook for the **first place where the wave is wrong**. The part just before it is the suspect.\n\n- **Nothing after the transformer:** a winding is open, or the fuse before it has blown.\n- **Humps that fall to zero, at the usual rate:** the diodes are fine, but nothing fills the gaps. The capacitor is open.\n- **Ripple that is larger, with only one hump for each cycle:** half of the wave is missing. One diode is open.\n- **A good wave into the regulator and nothing out:** the regulator has failed, or something after it is shorted.\n\n## Modern chargers\n\nA phone charger does the same jobs in another order. It rectifies the wall voltage **first**, then switches that high DC on and off many thousands of times a second. At such a high frequency a tiny transformer is enough, which is why chargers are small and light. It is called a **switch-mode** supply.\n\n**Never open either kind.** The wall side is at a deadly voltage, and a capacitor in there can hold its charge after you unplug it. Everything here is for paper and for the lab on the screen."
+  },
+  "gate": {
+    "type": "CLOZE",
+    "scoring_class": "B",
+    "expected_duration_s": 900,
+    "pass_threshold": {
+      "min_correct": 6,
+      "item_count": 7
+    },
+    "workspace": "diagram",
+    "diagram": "gate-supply",
+    "prompt": "This adapter was made for a country with a different wall supply. Treat the transformer as ideal, and take 0.7 V for each diode. The last two questions are about the same adapter after a part has failed. You need 6 of 7.",
+    "validation_payload": {
+      "accuracy_metric": "correct_slot_ratio",
+      "accept": [
+        [
+          "10"
+        ],
+        [
+          "14.1",
+          "14.14",
+          "14.142",
+          "14"
+        ],
+        [
+          "12.7",
+          "12.74",
+          "12.742",
+          "12.6"
+        ],
+        [
+          "100"
+        ],
+        [
+          "25"
+        ],
+        [
+          "The capacitor is open"
+        ],
+        [
+          "One diode is open"
+        ]
+      ],
+      "slot_labels": [
+        "Voltage after the transformer, in V RMS",
+        "Peak of that voltage, in V, to one decimal place",
+        "Highest voltage across the capacitor, in V, to one decimal place",
+        "Humps a second after the bridge, in Hz",
+        "The transformer gives out 0.6 A RMS. Current it takes from the wall, in mA",
+        "Fault 1: after the bridge, humps come at the usual rate and drop to zero in between",
+        "Fault 2: after the bridge, the ripple is larger than usual and comes 50 times a second"
+      ],
+      "slot_units": [
+        "V",
+        "V",
+        "V",
+        "Hz",
+        "mA",
+        null,
+        null
+      ],
+      "slot_options": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        [
+          "A transformer winding is open",
+          "One diode is open",
+          "The capacitor is open",
+          "The regulator has failed"
+        ],
+        [
+          "A transformer winding is open",
+          "One diode is open",
+          "The capacitor is open",
+          "The regulator has failed"
+        ]
+      ],
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+    "revisit": "What each stage does to the size and shape of the voltage, and the mark that each failed part leaves",
+    "hints": [
+      "Go through the stages in order and use each result for the next. Watch which values are RMS and which are peaks.",
+      "For the faults, ask two things about the wave: how many humps come in each cycle of the supply, and whether anything holds the voltage up between them."
+    ]
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "GENERATIVE",
+    "prompt": "Design an adapter on paper that turns 120 V AC into 5 V DC. Choose a turns ratio, and draw the wave after each stage with its highest value. Then choose one part to fail and draw what changes. Do not build it.",
+    "calibration_question": "How did you make sure that the regulator still had enough voltage at the bottom of the ripple?",
+    "accessible_equivalent": "Say the voltage and the shape after each stage aloud, first for the sound adapter and then with the failed part."
+  },
+  "drills": [
+    {
+      "id": "volta.ac.power-supplies.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 90,
+      "pass_threshold": {
+        "min_correct": 4,
+        "item_count": 4
+      },
+      "prompt": "Match each part of a simple power supply to its job.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "makes the voltage smaller"
+          ],
+          [
+            "makes the current one-way"
+          ],
+          [
+            "fills the gaps"
+          ],
+          [
+            "holds the output steady"
+          ]
+        ],
+        "slot_labels": [
+          "Transformer",
+          "Diode bridge",
+          "Capacitor",
+          "Regulator"
+        ],
+        "slot_options": [
+          [
+            "makes the voltage smaller",
+            "makes the current one-way",
+            "fills the gaps",
+            "holds the output steady"
+          ],
+          [
+            "makes the voltage smaller",
+            "makes the current one-way",
+            "fills the gaps",
+            "holds the output steady"
+          ],
+          [
+            "makes the voltage smaller",
+            "makes the current one-way",
+            "fills the gaps",
+            "holds the output steady"
+          ],
+          [
+            "makes the voltage smaller",
+            "makes the current one-way",
+            "fills the gaps",
+            "holds the output steady"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+      "explanation": "In order: smaller, one-way, filled in, steady."
+    },
+    {
+      "id": "volta.ac.power-supplies.d7.set",
+      "type": "CONSTRUCT_SET",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 150,
+      "pass_threshold": {
+        "ratio": 1
+      },
+      "prompt": "A transformer has 500 turns on its primary and 100 on its secondary. Its primary is on 120 V RMS, 60 Hz. Treat it as ideal. Select the three true statements.",
+      "validation_payload": {
+        "accuracy_metric": "set_f1",
+        "correct_set": [
+          "The secondary gives 24 V RMS",
+          "The peak at the secondary is about 34 V",
+          "When the secondary gives 1 A, the primary takes 0.2 A"
+        ],
+        "distractors": [
+          "The secondary gives 600 V RMS",
+          "The frequency at the secondary is 12 Hz",
+          "When the secondary gives 1 A, the primary takes 5 A",
+          "On 120 V DC it would give a steady 24 V DC",
+          "The peak at the secondary is 24 V"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A labelled checkbox list; scored the same way.",
+      "explanation": "The turns are 5 to 1, so the voltage drops by 5 and the current rises by 5. The frequency does not change, the peak is 1.414 times 24 V, and a transformer gives nothing on steady DC."
+    },
+    {
+      "id": "volta.ac.power-supplies.d30.recall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 7
+      },
+      "prompt": "Without notes: describe how a simple adapter turns wall AC into low, steady DC, stage by stage, and how you would recognize an open capacitor from the wave.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "transformer",
+          "diodes",
+          "capacitor",
+          "regulator",
+          "peak",
+          "ripple",
+          "zero"
+        ],
+        "keyword_synonyms": {
+          "transformer": [
+            "coils",
+            "turns"
+          ],
+          "diodes": [
+            "diode",
+            "bridge",
+            "rectifier",
+            "rectifies"
+          ],
+          "capacitor": [
+            "capacitors"
+          ],
+          "regulator": [
+            "regulates",
+            "regulated"
+          ],
+          "peak": [
+            "top",
+            "1.414",
+            "1.4"
+          ],
+          "ripple": [
+            "humps",
+            "hump",
+            "sags"
+          ],
+          "zero": [
+            "0 v",
+            "gaps"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A spoken answer turned into text by the device; scored the same way.",
+      "explanation": "A transformer lowers the voltage by the ratio of its turns. A bridge of diodes makes it one-way, with two humps for each cycle. A capacitor charges to the peak and fills the gaps, which leaves a little ripple. A regulator holds the output steady. With an open capacitor, the humps fall to zero."
+    }
+  ]
+}

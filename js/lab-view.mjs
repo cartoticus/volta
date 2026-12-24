@@ -9,6 +9,7 @@ import { REAL_CARE, context, stationOf } from './labs.mjs';
 import { mountDial } from './meter-view.mjs';
 import { mountBread } from './bread-view.mjs';
 import { mountSolder } from './solder-view.mjs';
+import { mountHouse, mountScope, mountSupply } from './ac-view.mjs';
 import { holeName, stripOf } from './breadboard.mjs';
 import { NAME, advance, findWire, glow, hot, jackFor, partOf, replacePart, shortPath, stillBlows, stillShort, stress, terminalName, terminals } from './board.mjs';
 
@@ -25,6 +26,8 @@ const FULL = { off: ['Off', 'off'], volts: ['DC volts', 'dcv', 'V', 2], mv: ['DC
   cap: ['Capacitance', 'cap', 'µF', 1], temp: ['Temperature', 'temp', '°C', 0], ua: ['Microamps', 'ua', 'µA', 1], amps: ['Milliamps', 'ma', 'mA', 2], a10: ['Amps', 'a10', 'A', 2],
   acv: ['AC volts', 'acv', 'V AC', 1], hz: ['Frequency', 'hz', 'Hz', 1], ncv: ['Non-contact', 'ncv'], clamp: ['Clamp', 'clamp', 'A AC', 2] };
 const RING = ['off', 'volts', 'mv', 'ohms', 'cont', 'diode', 'cap', 'temp', 'ua', 'amps', 'a10'];      // clockwise; a lab uses all of them or a few
+const MODEL = { solder: 'The joint is a simplified model. Real heating times depend on the iron, the pad and the part.', scope: 'The wave is a perfect sine wave. Real signals carry some noise.',
+  house: 'The circuit is a simplified model. Real currents depend on the wiring, the skin and the shoes, and real devices take a little time to act.', supply: 'The parts are simplified models. A real transformer and real diodes lose a little more voltage under load.' };
 const TOOLS = { ncv: ['Tester tip', ''], clamp: ['Clamp', 'Second wire'] };      // what the probe buttons are called on these settings
 
 export function labCards(labs) {
@@ -37,8 +40,8 @@ export function labCards(labs) {
 export function mountLab(root, lab, opts) {
   const measured = new Set(), modes = lab.modes || ['volts', 'amps', 'ohms'], guide = !!lab.guide, ring = modes.every(m => RING.includes(m)) ? RING : modes, live = ring === RING ? RING.filter(m => m === 'off' || modes.includes(m)) : modes, free = !lab.steps.length, done = new Set();
   const onBread = !!lab.bread;      // a breadboard, in place of loose parts and wires
-  const onIron = !!lab.solder;      // one solder joint, in place of a circuit: no wires and no meter
-  let bread, iron, board, at, station = 0, tool, from = null, step = 0, misses = 0, undo = null, ctx, spoken = '', speakTimer;
+  const own = { solder: mountSolder, scope: mountScope, house: mountHouse, supply: mountSupply }[lab.bench];      // a bench of its own, in place of a circuit: no wires and no meter
+  let bread, bench, board, at, station = 0, tool, from = null, step = 0, misses = 0, undo = null, ctx, spoken = '', speakTimer;
   const has = type => board.parts.some(p => p.type === type);
   /** Puts a board on the bench. The meter stays as the learner left it, apart from the probes. */
   function load(next) {
@@ -58,32 +61,32 @@ export function mountLab(root, lab, opts) {
     <div class="lab-grid">
       <section id="labStep" class="lab-step" aria-label="Current step"${free ? ' hidden' : ''}></section>
       <section class="bench" aria-label="Lab board">
-        ${lab.diagram ? figure(lab.diagram) : ''}${onBread ? '<div id="labBread"></div>' : onIron ? '<div id="labIron"></div>' : '<svg class="bench-svg" id="labSvg" role="group" aria-label="Parts and terminals"></svg>'}
+        ${lab.diagram ? figure(lab.diagram) : ''}${onBread ? '<div id="labBread"></div>' : own ? '<div id="labOwn"></div>' : '<svg class="bench-svg" id="labSvg" role="group" aria-label="Parts and terminals"></svg>'}
         <div id="labShort" role="alert"></div>
         <p class="small lab-say" id="labSay" role="status"></p>
-        ${onBread || onIron ? '' : `<div class="seg lab-tools" role="group" aria-label="What a tap does">${lab.wiring === false ? '' : '<button type="button" data-tool="wire">Wire</button>'}<button type="button" data-tool="red">Red probe</button><button type="button" data-tool="black">Black probe</button></div>`}
-        <div class="bench-ctl pair"${onIron ? ' hidden' : ''}>
+        ${onBread || own ? '' : `<div class="seg lab-tools" role="group" aria-label="What a tap does">${lab.wiring === false ? '' : '<button type="button" data-tool="wire">Wire</button>'}<button type="button" data-tool="red">Red probe</button><button type="button" data-tool="black">Black probe</button></div>`}
+        <div class="bench-ctl pair"${own ? ' hidden' : ''}>
           <button type="button" class="btn quiet" id="labSwitch"></button>
           <button type="button" class="btn quiet" id="labClear">Clear probes</button>
         </div>
         <div class="row" id="labPress"></div>
         <div class="row" id="labFix"></div>
       </section>
-      <section class="bench lab-meter" aria-label="Multimeter"${onIron ? ' hidden' : ''}>
+      <section class="bench lab-meter" aria-label="Multimeter"${own ? ' hidden' : ''}>
         <p class="lab-why" id="labWhy"></p><div class="meter-box" id="labLcd" role="group" aria-label="Meter"></div>
         <p class="small muted lab-turn">Tap the left or right side of the dial to turn it that way. Tap a symbol to see what it is for.${lab.jacks ? ' Tap a jack to move the red lead.' : ring === RING ? ' The dial skips the dim settings, which this lab does not use. The red lead moves to the right jack by itself here. On a real meter you move it.' : ''}</p>
       </section>
-      <section class="bench lab-lists" aria-label="Parts and wires"${onBread || onIron ? ' hidden' : ''}>
+      <section class="bench lab-lists" aria-label="Parts and wires"${onBread || own ? ' hidden' : ''}>
         <details class="lab-more"><summary>Parts</summary><ul id="labParts"></ul></details>
         <details class="lab-more"${lab.wiring === false ? ' hidden' : ''}><summary>Wires (<span id="labCount"></span>)</summary><ul id="labWires"></ul></details>
       </section>
     </div>
     <div class="row"><button class="btn quiet" id="labAgain">${free ? 'Clear the board' : 'Start over with new values'}</button>${lab.guide ? '<button class="btn quiet" id="labGuide">Read the guide</button>' : ''}${opts.lessonTitle ? `<button class="btn quiet" id="labLesson">Read the lesson: ${esc(opts.lessonTitle)}</button>` : ''}</div>
-    <p class="small muted lab-model">${onIron ? 'The joint is a simplified model. Real heating times depend on the iron, the pad and the part.' : 'The board is a simplified model. Real parts vary, and a real lamp changes resistance as it heats up.'}</p>
+    <p class="small muted lab-model">${own ? MODEL[lab.bench] : 'The board is a simplified model. Real parts vary, and a real lamp changes resistance as it heats up.'}</p>
     ${lab.real ? `<details class="lab-real"><summary>Do it with real parts (optional)</summary>
       <div class="note bad"><h3>Before you start</h3><p>${esc(lab.real.care || REAL_CARE)}</p><p>${esc(lab.real.note)}</p><p><b>Only AI has reviewed these steps.</b> If you are unsure about any of them, stay with the simulation or ask a qualified person.</p></div>
       <div class="read"><h3>What you need</h3><ul>${lab.real.need.map(x => `<li>${esc(x)}</li>`).join('')}</ul><h3>What to do</h3><ol>${lab.real.steps.map(x => `<li>${esc(x)}</li>`).join('')}</ol></div></details>` : ''}
-    ${lab.theory ? '<p class="note"><b>There is no real-parts version of this lab.</b> Work at this voltage is for licensed electricians and other qualified workers.</p>' : ''}
+    ${lab.theory ? '<p class="note"><b>There is no real-parts version of this lab.</b> Work at this voltage is for licensed electricians and other qualified workers.</p>' : lab.real || free ? '' : '<p class="note"><b>This lab is on the screen only.</b> Hands-on work in VOLTA uses DC.</p>'}
     ${free ? '' : `<div class="read sources"><h3>Sources</h3><p class="small muted">These cover the ideas in this lab. The lab steps and part values are VOLTA's own.</p>${opts.sources}</div>`}
   </div>`;
   const say = text => { $('#labSay', root).textContent = text; };
@@ -108,7 +111,7 @@ export function mountLab(root, lab, opts) {
   };
   const toolName = t => (t === 'wire' ? 'Wire' : TOOLS[board.meter.mode]?.[t === 'red' ? 0 : 1] ?? (t === 'red' ? 'Red probe' : 'Black probe'));
   function paint() {
-    if (onIron) { iron.paint(); return; }
+    if (own) { bench.paint(); return; }
     if (onBread) bread.paint(id => glow(board, ctx.view, id)); else { drawBoard(); drawLists(); }
     drawControls(); alarm(); readout();
   }
@@ -282,8 +285,8 @@ export function mountLab(root, lab, opts) {
   }
 
   if (onBread) { bread = mountBread($('#labBread', root), { board: () => board, probes: true, onChange: change, say }); $('#labFix', root).after($('.bb-list', root)); }
-  if (onIron) iron = mountSolder($('#labIron', root), { board: () => board, onChange: change, say });
   load(lab.setup(Math.random));
+  if (own) bench = own($('#labOwn', root), { board: () => board, onChange: change, say });
   const first = opts.start ? lab.steps.findIndex(s => s.at === opts.start) : 0;
   if (first > 0) goTo(first);
   drawStep(); change();

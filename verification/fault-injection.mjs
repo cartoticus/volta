@@ -7,7 +7,7 @@ import { join } from 'node:path';
 import { spawn } from 'node:child_process';
 
 const ROOT = new URL('..', import.meta.url).pathname;
-const U = 'unit', B = 'browser', G = 'guess-status', C = 'car', CB = 'car-browser', T = 'theory', TB = 'theory-browser', BT = 'build', BB = 'build-browser', R = 'repair', RB = 'repair-browser';
+const U = 'unit', B = 'browser', G = 'guess-status', C = 'car', CB = 'car-browser', T = 'theory', TB = 'theory-browser', BT = 'build', BB = 'build-browser', R = 'repair', RB = 'repair-browser', A = 'ac', AB = 'ac-browser';
 const CASES = [
   ['hints forgotten on reopen', 'js/arc.mjs', 'if (a && Date.now() - a.started < ATTEMPT_LIFE) return a;', '', B, 'skill gate'],
   ['confidence not required', 'js/arc.mjs', "return { error: 'Record your confidence first.' }", '{}', B, 'unfinished or unreadable'],
@@ -156,6 +156,19 @@ const CASES = [
   ['the repair gate board missing', 'js/app.mjs', "gate.workspace === 'repair-bench'", 'false', RB, 'repair gate'],
   ['any beep counted as the bridge', 'js/labs.mjs', "c.measured.has('R1') && bridged(c, 'D1')", "c.measured.has('R1')", R, 'bridge lab'],
   ['a torn pad counted as a clean removal', 'js/labs.mjs', 'c.board.joint.out && !c.board.joint.lifted && !c.board.joint.solder', '(c.board.joint.out || c.board.joint.lifted)', RB, 'spoil one'],
+  ['a wrong key: the RMS value', 'modules/a6-00-what-ac-is.arc-module.json', '"4.2",', '"8.5",', A, 'sampling it'],
+  ['the gate wave drawn at another scale', 'js/ac-figures.mjs', 'GATE_WAVE = { peak: 6, period: 8, volts: 2', 'GATE_WAVE = { peak: 6, period: 8, volts: 5', A, 'sampling it'],
+  ['a wave drawn too tall', 'js/scope.mjs', 'mid - v / volts * CELL', 'mid - 1.1 * v / volts * CELL', A, 'the trace is drawn'],
+  ['a wrong key: a broken ground wire', 'modules/a6-01-hot-neutral-ground.arc-module.json', 'Ground wire: hot touches the case, but the ground wire is broken', 'Ground wire: the heater is off, and hot touches the case', A, 'every line of the gate, solved'],
+  ['a ground wire that carries nothing in a fault', 'js/house.mjs', 'h.ground && add(CASE, 0, WIRE)', 'h.ground && add(CASE, 0, 1e6)', A, 'the case, the broken neutral'],
+  ['a GFCI that sees both hands', 'js/house.mjs', 'Math.abs(f.hot - f.neutral) >= GFCI', 'f.person >= GFCI', A, 'caught by its own device'],
+  ['an AFCI that hears nothing', 'js/house.mjs', 'h.afci && h.arc', 'false', A, 'rules of the three devices'],
+  ['one diode forgotten', 'js/supply.mjs', '- 2 * DROP', '- DROP', A, 'stepped through time'],
+  ['an open diode that changes nothing', 'js/supply.mjs', "s.fault === 'diode' ? b :", '', A, 'told from the others'],
+  ['the AC study-only warning missing', 'js/app.mjs', "m.dag_branch === 'ee.ac' ? AC_DANGER : ''", "''", AB, 'study only'],
+  ['a reset that ignores the fault', 'js/ac-view.mjs', 'const again = settle(h);', 'const again = null;', AB, 'three wires lab'],
+  ['clipped waves accepted', 'js/scope.mjs', 'up <= 4 && up >= 1.5', 'up >= 1.5', A, 'the trace is drawn'],
+  ['any protection counted in the shock step', 'js/labs.mjs', "h.event === 'across' && !h.tripped", "!h.tripped", AB, 'what trips lab'],
   ['prefixes ignored', 'js/numeric.mjs', 'm: 1e-3', 'm: 1', U, 'numbers are tidied'],
 ];
 const run = (dir, suite, name) => new Promise(done => {

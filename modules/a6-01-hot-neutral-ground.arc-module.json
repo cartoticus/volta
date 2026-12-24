@@ -1,0 +1,238 @@
+{
+  "id": "volta.ac.hot-neutral-ground",
+  "version": "1.0.0",
+  "domain": "VOLTA AC Basics",
+  "dag_branch": "ee.ac",
+  "profile": "CONCEPT",
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "agent",
+    "generator_id": "claude-volta-ac/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "osha-3075",
+      "osha-1910-399",
+      "kuphaldt-dc",
+      "hyperphysics-house"
+    ]
+  },
+  "prerequisites": [
+    "volta.ac.what-ac-is",
+    "volta.ee.safety"
+  ],
+  "content": {
+    "title": "Hot, Neutral and Ground",
+    "prequestion": {
+      "prompt": "Before reading: a home's neutral wires and ground wires are kept apart along the way. Where are they joined together?",
+      "options": [
+        "Behind every outlet",
+        "At the main panel",
+        "Nowhere",
+        "Not sure"
+      ],
+      "answer": 1,
+      "why": "They meet at the home's main electrical equipment, where they are also joined to the earth. That one joint is what gives a stray current a short, easy way back to its source.",
+      "why_not": [
+        "Joining them again farther along would put everyday current on metal that people touch. They meet in one place only.",
+        null,
+        "If they never met, a stray current would have no good way back to its source, and nothing would switch it off.",
+        null
+      ]
+    },
+    "reading_markdown": "## Three wires, three jobs\n\nAn ordinary 120 V outlet in the United States has three wires. Two of them do the work. The third waits for trouble.\n\n- **Hot** brings the voltage. It is at about 120 V compared with the earth.\n- **Neutral** is the way back. It is joined to the earth at the main panel, so it normally stays near 0 V.\n- **Ground**, or the **equipment grounding conductor**, joins the metal case of an appliance back to that same point in the main panel. It is not part of the working circuit.\n\n![fig:three-wires]\n\nIn US wiring, hot is often black or red, neutral is white or gray, and ground is green, green with yellow stripes, or bare. **A color is never proof.** Someone may have connected the wires wrongly.\n\n## When all is well\n\nHot, appliance and neutral make one loop, so **hot and neutral carry the same current**. The ground wire carries **none** worth measuring.\n\nThis surprises people: the neutral wire is near 0 V, yet it carries just as much current as the hot wire. \"Near 0 V\" describes a sound, connected neutral. It does not make it a wire to touch.\n\n## When the neutral breaks\n\nWith a broken neutral there is no loop, so no current flows and the appliance stops. It looks as if the power is off. But the hot wire is still at 120 V, and the voltage reaches **through the appliance** to the loose end of the neutral wire. **A dead appliance does not mean dead wires.**\n\nThe same goes for switches. A switch belongs in the **hot** wire, so that switching off takes the voltage away from the appliance. A switch in the neutral would stop the current and leave the appliance live.\n\n## When hot touches the case\n\nSuppose a hot wire works loose inside and touches the metal case.\n\n**With a sound ground wire,** the current has a path of almost no resistance: hot wire, case, ground wire, main panel. Hundreds of amps flow, and the breaker trips at once. The ground wire carries a huge current, but only for an instant.\n\n![fig:case-grounded]\n\n**With no ground wire,** there is no such path. No extra current flows, the breaker stays on, and the appliance may run as usual. But its whole case is now at about 120 V, waiting for someone to complete the path to earth.\n\n![fig:case-ungrounded]\n\nThat is why nobody should cut the round pin off a plug. The appliance would work just as well, and the protection would be gone without a sign.\n\nSome tools have only two pins on purpose. They are **double-insulated**: there is no metal to touch that a loose wire could make live.\n\n**It is not the earth that trips the breaker.** Soil is a poor conductor. The breaker trips because the ground **wire** leads back to the source through the main panel.\n\n## Worked example\n\nA 600 W toaster on 120 V takes 600 ÷ 120 = 5 A.\n\n- **Working normally:** hot 5 A, neutral 5 A, ground 0 A.\n- **Lever up, so it is off:** all three carry 0 A.\n- **Hot touches the case, ground wire sound:** suppose the path out and back has 0.5 Ω in all. Then 120 ÷ 0.5 = 240 A flows in the hot wire and the ground wire, until the breaker opens.\n- **Hot touches the case, ground wire broken, toaster on:** hot 5 A, neutral 5 A, ground 0 A. The currents are the same as on a normal day. Only the case has changed: it is at 120 V.\n\nTo know what a wire carries, trace the loop. Current flows only where there is a complete path back to the source."
+  },
+  "gate": {
+    "type": "CLASSIFY",
+    "scoring_class": "B",
+    "expected_duration_s": 600,
+    "pass_threshold": {
+      "min_correct": 11,
+      "item_count": 12
+    },
+    "prompt": "A heater with a metal case is plugged into a 120 V outlet. When it is on, it takes 10 A. Each line names one wire and one situation. All wires are sound unless the line says otherwise, and nobody is touching anything. How much current is in that wire, in the moment before any breaker opens? You need 11 of 12.",
+    "validation_payload": {
+      "accuracy_metric": "bucket_assignment",
+      "buckets": {
+        "About 10 A": [
+          "Hot wire: the heater is on",
+          "Neutral wire: the heater is on",
+          "Hot wire: the heater is on, and the ground wire is broken",
+          "Neutral wire: the heater is on, the ground wire is broken, and hot touches the case"
+        ],
+        "None": [
+          "Ground wire: the heater is on",
+          "Neutral wire: the heater is switched off",
+          "Hot wire: the heater is switched on, but the neutral wire is broken",
+          "Ground wire: hot touches the case, but the ground wire is broken"
+        ],
+        "Far more than 10 A": [
+          "Ground wire: the heater is off, and hot touches the case",
+          "Hot wire: the heater is off, and hot touches the case",
+          "Hot wire: hot touches neutral inside the plug",
+          "Neutral wire: hot touches neutral inside the plug"
+        ]
+      },
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "A keyboard-operated list with a labelled choice for each line; scored the same way.",
+    "revisit": "Which complete path each current takes, and what is left in that path to limit it",
+    "hints": [
+      "For each line, trace a path from the panel out along the hot wire and back again. If there is no complete path through the wire you were asked about, that settles it.",
+      "If there is a path, ask whether the heater is in it. The heater is the only thing here that keeps the current small."
+    ]
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "GENERATIVE",
+    "prompt": "Draw the three wires between a panel and an appliance with a metal case. Pick one break and one accidental contact. For each, write the current in all three wires and the voltage on the case. This is a drawing exercise: do not open anything to check it.",
+    "calibration_question": "Which of your faults would nobody notice, and why is that the dangerous one?",
+    "accessible_equivalent": "Describe the two faults aloud, wire by wire."
+  },
+  "drills": [
+    {
+      "id": "volta.ac.hot-neutral-ground.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 90,
+      "pass_threshold": {
+        "min_correct": 3,
+        "item_count": 3
+      },
+      "prompt": "Complete each statement about a sound 120 V circuit that is working normally.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "the same current"
+          ],
+          [
+            "no current"
+          ],
+          [
+            "hot wire"
+          ]
+        ],
+        "slot_labels": [
+          "Compared with the hot wire, the neutral wire carries",
+          "The ground wire carries",
+          "A switch belongs in the"
+        ],
+        "slot_options": [
+          [
+            "the same current",
+            "half the current",
+            "no current"
+          ],
+          [
+            "the same current",
+            "half the current",
+            "no current"
+          ],
+          [
+            "hot wire",
+            "neutral wire",
+            "ground wire"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+      "explanation": "Hot and neutral are one loop, so they carry the same current. The ground wire is only for faults. A switch in the hot wire takes the voltage away from the appliance."
+    },
+    {
+      "id": "volta.ac.hot-neutral-ground.d7.set",
+      "type": "CONSTRUCT_SET",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 150,
+      "pass_threshold": {
+        "ratio": 1
+      },
+      "prompt": "An old metal lamp has no ground wire, and a loose hot wire touches its metal body. Nobody is touching it. Select the three true statements.",
+      "validation_payload": {
+        "accuracy_metric": "set_f1",
+        "correct_set": [
+          "The body is at about 120 V",
+          "The lamp may still light as usual",
+          "The breaker stays on"
+        ],
+        "distractors": [
+          "The breaker trips at once",
+          "The body is safe until the lamp goes out",
+          "The neutral wire carries hundreds of amps",
+          "The body is near 0 V",
+          "A large current flows into the earth"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A labelled checkbox list; scored the same way.",
+      "explanation": "There is no low-resistance path back to the panel, so no extra current flows and nothing trips. The lamp works, and its body sits at 120 V."
+    },
+    {
+      "id": "volta.ac.hot-neutral-ground.d30.recall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 7
+      },
+      "prompt": "Without notes: explain what the hot, neutral and ground wires do, what each carries normally, and what happens when hot touches a metal case with and without a ground wire.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "hot",
+          "neutral",
+          "same",
+          "case",
+          "breaker",
+          "panel",
+          "none"
+        ],
+        "keyword_synonyms": {
+          "hot": [
+            "live"
+          ],
+          "neutral": [
+            "way back",
+            "return"
+          ],
+          "same": [
+            "equal"
+          ],
+          "case": [
+            "metal",
+            "body",
+            "chassis"
+          ],
+          "breaker": [
+            "trips",
+            "trip"
+          ],
+          "panel": [
+            "source"
+          ],
+          "none": [
+            "nothing",
+            "no current",
+            "0 a",
+            "zero"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A spoken answer turned into text by the device; scored the same way.",
+      "explanation": "Hot brings the voltage and neutral is the way back, so both carry the same current. The ground wire joins the metal case to the main panel and normally carries none. If hot touches the case, the ground wire carries a huge current and the breaker trips. Without it, the case stays live and nothing trips."
+    }
+  ]
+}

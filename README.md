@@ -2,10 +2,10 @@
 
 A free course in electrical basics that asks you to prove each step. Live at **https://cartoticus.github.io/volta/**
 
-Eight beginner modules go from "what is voltage?" to finding a fault with a meter. Eight automotive modules follow, from car power and grounds to finding a car fault. Five more teach building circuits, from how a breadboard connects to building a transistor switch from its diagram. Four more teach soldering and repair on battery-powered boards. An optional college theory track adds ten more, on paper only, for learners with first-year college math. The main path never needs it. It runs in the browser, works offline after one visit, needs no account and no kit, and keeps your progress on your own device.
+Eight beginner modules go from "what is voltage?" to finding a fault with a meter. Eight automotive modules follow, from car power and grounds to finding a car fault. Five more teach building circuits, from how a breadboard connects to building a transistor switch from its diagram. Four more teach soldering and repair on battery-powered boards. Four explain household AC, for study only. An optional college theory track adds ten more, on paper only, for learners with first-year college math. The main path never needs it. It runs in the browser, works offline after one visit, needs no account and no kit, and keeps your progress on your own device.
 
 - **Learn:** short lessons. Each starts with one guess, explains it, and ends in a gate you have to get right. A status page shows where you stand in each module.
-- **Labs:** one for each lesson. Wire a circuit on screen, measure it, and get told when it is right. One has a soldering iron. Each has optional steps with real parts, on a 9 V battery or with no power at all. There is also a free-build board.
+- **Labs:** one for each lesson. Wire a circuit on screen, measure it, and get told when it is right. One has a soldering iron. The household AC labs are on the screen only. The others have optional steps with real parts, on a 9 V battery or with no power at all. There is also a free-build board.
 - **How to use a multimeter:** 14 settings, what each is commonly used for, and a lab station for each. The AC settings are on screen only.
 - **Choose your path:** compares the main path with the college theory track, with a short math check before you add it.
 - **Bench:** a simulated multimeter on a faulty circuit, a car bench (tail lamp, radiator fan with a relay, temperature sensor), an Ohm's law drill, and a resistor color decoder.
@@ -24,9 +24,9 @@ VOLTA runs on the [ARC](https://github.com/cartoticus/arc) learning engine v4.4.
 | Path | What it is |
 |---|---|
 | `arc/` | The ARC release: engine, scheduler, module schema, checksums and the tool that checks them. Never edit these |
-| `modules/` | The 35 modules, one JSON file each, and their index. `e1-` files are the basics, `a2-` files are automotive, `b4-` files are building circuits, `r5-` files are soldering and repair, `t3-` files are the optional theory track |
+| `modules/` | The 39 modules, one JSON file each, and their index. `e1-` files are the basics, `a2-` files are automotive, `b4-` files are building circuits, `r5-` files are soldering and repair, `a6-` files are AC basics, `t3-` files are the optional theory track |
 | `data/` | Glossary, the multimeter guide, the OSHA and governance section, and tools and materials |
-| `js/` | App, engine adapter, circuit solver, car circuits (`car-circuits.mjs`), tools, and the labs (`labs.mjs`, `board.mjs`, `lab-view.mjs`, `meter-view.mjs`), the breadboard (`breadboard.mjs`, `bread-art.mjs`, `bread-view.mjs`), the soldering bench (`solder.mjs`, `solder-art.mjs`, `solder-view.mjs`), the board in the repair gate (`repair-board.mjs`), the track choice (`tracks.mjs`) and drawings (`figures.mjs`, `theory-figures.mjs`, `build-figures.mjs`, `repair-figures.mjs`) |
+| `js/` | App, engine adapter, circuit solver, car circuits (`car-circuits.mjs`), tools, and the labs (`labs.mjs`, `board.mjs`, `lab-view.mjs`, `meter-view.mjs`), the breadboard (`breadboard.mjs`, `bread-art.mjs`, `bread-view.mjs`), the soldering bench (`solder.mjs`, `solder-art.mjs`, `solder-view.mjs`), the board in the repair gate (`repair-board.mjs`), the AC benches (`scope.mjs`, `house.mjs`, `supply.mjs`, `ac-view.mjs`), the track choice (`tracks.mjs`) and drawings (`figures.mjs`, `theory-figures.mjs`, `build-figures.mjs`, `repair-figures.mjs`, `ac-figures.mjs`) |
 | `docs/` | Source registry and build reports |
 | `verification/` | Tests |
 
@@ -38,7 +38,7 @@ No build step. Serve the folder with any static server.
 npm run test:arc                           # the arc/ files match the ARC release
 npm run test:unit                          # that check, schema, ARC rules, live scoring, content
 npm run test:browser                       # real page: every module, phone widths, offline (needs Playwright)
-node verification/fault-injection.mjs      # breaks 148 things and expects a test to notice each one
+node verification/fault-injection.mjs      # breaks 161 things and expects a test to notice each one
 ```
 
 To move to a new ARC version, copy the same files from its tag into `arc/`, then run the tests.
