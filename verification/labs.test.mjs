@@ -140,8 +140,8 @@ for (const lab of LABS.filter(l => l.steps.length)) test(`lab can be finished, a
   }
 });
 test('fill and drain: the capacitor has to charge through R1, whichever way round it is', () => {
-  const lab = labById('fill-and-drain'), after = (seconds, on, ...wires) => { const b = lab.setup(seeded(3)); wire(b, 'BAT1.a S1.a', ...wires); b.closed = true; put(b, 'volts', `${on}.a`, `${on}.b`); for (let i = 0; i < seconds * 10; i++) advance(b, 0.1); return lab.steps[on === 'C1' ? 1 : 2].test(context(b)); };
-  assert.ok(after(8, 'C1', 'S1.b R1.b', 'R1.a C1.a', 'C1.b BAT1.b')); assert.ok(after(8, 'C1', 'S1.b C1.a', 'C1.b R1.a', 'R1.b BAT1.b'), 'R1 on the minus side'); assert.ok(after(30, 'R1', 'S1.b R1.b', 'R1.a C1.a', 'C1.b BAT1.b'));
+  const lab = labById('fill-and-drain'), after = (seconds, on, ...wires) => { const b = lab.setup(seeded(3)); wire(b, ...(wires[0].startsWith('BAT1.a') ? [] : ['BAT1.a S1.a']), ...wires); b.closed = true; put(b, 'volts', `${on}.a`, `${on}.b`); for (let i = 0; i < seconds * 10; i++) advance(b, 0.1); return lab.steps[on === 'C1' ? 1 : 2].test(context(b)); };
+  assert.ok(after(8, 'C1', 'S1.b R1.b', 'R1.a C1.a', 'C1.b BAT1.b')); assert.ok(after(8, 'C1', 'S1.b C1.a', 'C1.b R1.a', 'R1.b BAT1.b'), 'R1 on the minus side'); assert.ok(after(8, 'C1', 'BAT1.a R1.a', 'R1.b S1.a', 'S1.b C1.a', 'C1.b BAT1.b'), 'the switch in between'); assert.ok(after(30, 'R1', 'S1.b R1.b', 'R1.a C1.a', 'C1.b BAT1.b'));
   assert.ok(!after(8, 'C1', 'S1.b C1.a', 'C1.b BAT1.b'), 'no resistor'); assert.ok(!after(8, 'C1', 'S1.b R2.a', 'R2.b C1.a', 'C1.b BAT1.b'), 'the wrong resistor'); assert.ok(!after(8, 'R1', 'S1.b C1.a', 'C1.b BAT1.b'), 'a loose R1 reads zero');
 });
 test('inside the breadboard: the repair counts with the resistor either way round', () => {

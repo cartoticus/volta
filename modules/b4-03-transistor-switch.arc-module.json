@@ -65,7 +65,7 @@
           "X is joined to battery minus",
           "X is joined to nothing, and a 10 kΩ resistor is added from base to emitter",
           "X is joined to battery plus, and a wire joins the base to the emitter",
-          "X is joined to battery plus, and R1 has come loose at one end",
+          "X is joined to battery plus, and R2 has come loose at one end",
           "X is joined to battery plus, and the emitter's wire has come loose",
           "X is joined to battery minus, and R2 is replaced by a wire"
         ],
@@ -162,11 +162,11 @@
       "pass_threshold": {
         "ratio": 1
       },
-      "prompt": "A 5 V signal drives an NPN transistor that switches a 60 mA load on a 12 V supply. The base resistor is 1 kΩ. Select the three true statements.",
+      "prompt": "A 5 V signal drives an NPN transistor that switches a 60 mA load on a 12 V supply. The base resistor is 820 Ω. Select the three true statements.",
       "validation_payload": {
         "accuracy_metric": "set_f1",
         "correct_set": [
-          "The base current is about 4.3 mA",
+          "The base current is about 5.2 mA",
           "With the signal on, only a few tenths of a volt or less is left between collector and emitter",
           "With the signal off, about 12 V sits between collector and emitter"
         ],
@@ -182,7 +182,7 @@
         }
       },
       "accessible_equivalent": "A labelled checkbox list; scored the same way.",
-      "explanation": "(5 − 0.7) V ÷ 1 kΩ = 4.3 mA, about 1/14 of the load current, so the transistor is fully on. The load's current comes from the 12 V supply, and the load sets it. When off, the transistor is an open switch with the supply voltage across it."
+      "explanation": "(5 − 0.7) V ÷ 820 Ω = 5.2 mA, about 1/11 of the load current, so the transistor is fully on. The load's current comes from the 12 V supply, and the load sets it. When off, the transistor is an open switch with the supply voltage across it."
     },
     {
       "id": "volta.build.transistor-switch.d30.recall",

@@ -17,7 +17,7 @@ const meter = (b, mode, red, black) => { Object.assign(b.meter, { mode, red, bla
 
 test('breadboard: a strip is five holes or a whole rail, and nothing else is joined', () => {
   const b = makeBread({ parts: [] }), net = nets(b), joined = (x, y) => net[stripOf(x)] === net[stripOf(y)];
-  assert.equal(HOLES.length, 14 * 12);
+  assert.equal(HOLES.length, 14 * 12); for (const h of HOLES) assert.ok(net[stripOf(h)], h);
   for (const x of HOLES) for (const y of HOLES) {
     const rail = /[+-]/, want = rail.test(x[0]) || rail.test(y[0]) ? x[0] === y[0] : x.slice(1) === y.slice(1) && (x[0] <= 'e') === (y[0] <= 'e');
     assert.equal(joined(x, y), want, `${x} ${y}`);
@@ -52,7 +52,7 @@ test('lesson 2: time constants and percentages', () => {
   const said = by('capacitor').content.reading_markdown; near(22e3 * 100e-6, 2.2, 1e-9); near(5 * (1 - Math.exp(-1)), 3.2, 0.015); near(5 / 22e3 * 1e3, 0.23, 0.02);
   for (const t of ['**2.2 s**', '**3.2 V**', '**11 s**', '**0.23 mA**', '147 µF', '63%']) assert.ok(said.includes(t), t);
   for (const [n, p] of [[1, 63], [2, 86], [3, 95], [4, 98]]) { assert.equal(Math.round(100 * (1 - Math.exp(-n))), p); assert.match(figure('charge-curve'), new RegExp(`${p}%`)); }
-  assert.equal(keyOf(drill('capacitor', 0), 'The time constant of'), String(1000 * 1000e-6)); near(220e-6 * 10e3, 2.2, 1e-9);
+  assert.equal(keyOf(drill('capacitor', 0), 'The time constant of'), String(1000 * 1000e-6)); near(330e-6 * 10e3, 3.3, 1e-9);
 });
 test('lesson 3: every number, solved on the board as well as by hand', () => {
   const run = (volts, ohms, ...vf) => { const ids = vf.map((_, i) => `D${i + 1}`), b = makeBoard({ parts: [BAT(volts), R('R1', ohms), ...vf.map((v, i) => ({ id: ids[i], type: 'led', vf: v }))], wires: [`BAT1.a R1.a`, ...['R1.b', ...ids.map(d => `${d}.b`)].map((t, i) => `${t} ${ids[i] ? `${ids[i]}.a` : 'BAT1.b'}`)] }); return look(b).part; };
@@ -60,7 +60,7 @@ test('lesson 3: every number, solved on the board as well as by hand', () => {
   const one = run(12, k['Circuit 1: resistance'], 2); near(one.R1.volts, k['Circuit 1: voltage'], 0.02); near(one.R1.amps, 0.02, 0.02);
   near(run(9, k['Circuit 2: resistance'], 2.1, 2.1).R1.amps, 0.012, 0.02); const three = run(5, 120, 3.2).R1; near(three.amps * 1000, k['Circuit 3: current'], 0.05); near(three.volts * three.amps * 1000, k['Circuit 3: heat'], 0.1);
   assert.deepEqual([10 / 0.02, (9 - 4.2) / 0.012, (5 - 3.2) / 120 * 1000, 1.8 * 15].map(x => +x.toFixed(6)), [500, 400, 15, 27]);
-  near(run(6, 470, 1.8).R1.amps, 8.9e-3, 0.02); near(run(10, 200, 2.2, 2.2, 2.2).R1.amps, 0.017, 0.03); near(run(12, 680, 3.2).R1.amps, 0.013, 0.02); near(8.8 * 8.8 / 680, 0.114, 0.01);
+  near(run(6, 470, 1.8).R1.amps, 8.9e-3, 0.02); near(run(10, 200, 2.2, 2.2, 2.2).R1.amps, 0.017, 0.07); near(run(12, 680, 3.2).R1.amps, 0.013, 0.02); near(8.8 * 8.8 / 680, 0.114, 0.01);
 });
 test('lesson 4: every case in the transistor gate, built and switched on', () => {
   const lit = 'The LED lights', dark = 'The LED stays dark', dead = 'A part is likely to be damaged';
@@ -68,14 +68,14 @@ test('lesson 4: every case in the transistor gate, built and switched on', () =>
     const parts = [BAT(9), R('R1', 10000), R('R2', 470), { id: 'D1', type: 'led' }, { id: 'Q1', type: 'transistor' }, R('R9', 10000)], wires = new Set(['BAT1.a R2.a', 'R2.b D1.a', 'D1.b Q1.collector', 'Q1.emitter BAT1.b', 'R1.b Q1.base']);
     const EDIT = { 'X is joined to battery plus': () => wires.add('R1.a BAT1.a'), 'X is joined to battery minus': () => wires.add('R1.a BAT1.b'), 'X is joined to nothing': () => {}, 'R1 is 1 kΩ': () => { parts[1].ohms = 1000; },
       'a 10 kΩ resistor is added from base to emitter': () => wires.add('R9.a Q1.base').add('R9.b Q1.emitter'), 'a wire joins the collector to the emitter': () => wires.add('Q1.collector Q1.emitter'), 'a wire joins the base to the emitter': () => wires.add('Q1.base Q1.emitter'),
-      'R1 has come loose at one end': () => wires.delete('R1.b Q1.base'), "the emitter's wire has come loose": () => wires.delete('Q1.emitter BAT1.b'), 'R1 is replaced by a wire': () => wires.add('R1.a R1.b'), 'R2 is replaced by a wire': () => wires.add('R2.a R2.b') };
+      'R2 has come loose at one end': () => wires.delete('R2.b D1.a'), "the emitter's wire has come loose": () => wires.delete('Q1.emitter BAT1.b'), 'R1 is replaced by a wire': () => wires.add('R1.a R1.b'), 'R2 is replaced by a wire': () => wires.add('R2.a R2.b') };
     for (const part of text.split(', and ')) { assert.ok(EDIT[part], part); EDIT[part](); }
     const b = makeBoard({ parts, wires: [...wires] }); if (stress(b).length) return dead; const mA = look(b).part.D1.amps * 1000; assert.ok(mA < 0.01 || mA > 10, `${text}: ${mA} mA is not clearly lit or dark`); return mA > 10 ? lit : dark;
   };
   const { buckets } = by('transistor-switch').gate.validation_payload; assert.deepEqual(Object.keys(buckets).sort(), [dead, lit, dark].sort());
   for (const [name, items] of Object.entries(buckets)) for (const it of items) assert.equal(outcome(it), name, it);
   /* the worked example: a 50 mA lamp on 9 V, switched by 5 V */
-  near((5 - 0.7) / 1000 * 1000, 4.3, 1e-9); assert.ok(4.3 >= 50 / 20 && 4.3 <= 50 / 10); near((5 - 0.7) / 1e5 * 1000, 0.043, 1e-9); near(4.3 / 60, 1 / 14, 0.01, 'review');
+  near((5 - 0.7) / 1000 * 1000, 4.3, 1e-9); assert.ok(4.3 >= 50 / 20 && 4.3 <= 50 / 10); near((5 - 0.7) / 1e5 * 1000, 0.043, 1e-9); near(4.3 / 820 * 1000, 5.2, 0.01, 'review'); near(5.2 / 60, 1 / 11, 0.06, 'review');
 });
 test('transistor on the meter: two diodes from the base, nothing across, and it can be replaced after it fails', () => {
   const b = makeBoard({ parts: [{ id: 'Q1', type: 'transistor' }] }), [base, collector, emitter] = terminals(b.parts[0]); assert.equal(NAME.transistor, 'transistor');

@@ -30,8 +30,8 @@ const ohmsRead = (c, id) => (c.board.meter.mode === 'ohms' && c.across(id) && c.
 const reads = (c, mode, id) => (c.board.meter.mode === mode && (!id || c.across(id)) && c.view.meter.kind === 'value' ? c.view.meter.value : NaN);
 /** Are the probes on these two places, either way round? A place is a terminal or a breadboard strip. */
 const between = (c, a, b) => { const { net } = c.view, { red, black } = c.board.meter; return !!red && !!black && new Set([net[red], net[black]]).size === 2 && [net[a], net[b]].every(n => n === net[red] || n === net[black]); };
-/** Does C1 charge through R1 alone? One end of R1 is on C1, the other on the battery or the switch, and R2 is out of the way. */
-const throughR1 = c => { const { net, part } = c.view, on = (t, list) => list.some(x => net[x] === net[t]), ends = ['R1.a', 'R1.b'].filter(t => !on(t, ['C1.a', 'C1.b'])); return ends.length === 1 && on(ends[0], ['BAT1.a', 'BAT1.b', 'S1.a', 'S1.b']) && Math.abs(part.R2.amps) < 1e-6; };
+/** Does C1 charge through R1 and nothing else? Asked of the same board with C1 empty, so the order of the parts does not matter. */
+const throughR1 = c => near(Math.abs(look({ ...c.board, charge: { C1: 0 }, meter: { ...c.board.meter, red: null, black: null } }).part.C1.amps), V / ohms(c.board, 'R1'), 0.01);
 /** The breadboard holes the probes are in, and whether they are in one row on continuity: on the same half, or on both sides of the gap. */
 const probes = c => [c.board.bread.probe.red || ' ', c.board.bread.probe.black || ' '];
 const rowProbes = (c, sameHalf) => { const [r, k] = probes(c), row = /^[a-j]/; return c.board.meter.mode === 'cont' && row.test(r) && row.test(k) && r !== k && r.slice(1) === k.slice(1) && (r[0] <= 'e' === k[0] <= 'e') === sameHalf; };
@@ -263,7 +263,7 @@ export const LABS = [
       { kind: 'answer', text: 'You want 9 mA. What resistance does that take?', unit: 'Ω', tol: 0.02, want: () => 5 / 0.009, hint: 'Divide the resistor\'s voltage by the current in amps. 9 mA is 0.009 A.', work: () => '5 V ÷ 0.009 A = 556 Ω. The next larger one here is R2, 560 Ω.' },
       { kind: 'do', text: 'Build it with the next larger resistor: battery, switch, R2, D1, D2. Close the switch.', hint: 'One path. Both LEDs point from battery plus toward battery minus, so each anode faces plus.', test: c => ['D1', 'D2', 'R2'].every(id => near(c.view.part[id].amps * (id === 'R2' ? Math.sign(c.view.part.R2.amps) : 1), 8.9e-3, 0.05)) },
       { kind: 'do', text: 'Measure the voltage across R2.', hint: 'Meter on volts, with a probe on each side of R2. Expect about 5 V.', test: c => near(volts(c, 'R2'), 5, 0.04) && c.view.part.D1.amps > 0.008 && c.view.part.D2.amps > 0.008 },
-      { kind: 'do', text: 'Now take D2 out of the path, so that D1 and R2 have the battery to themselves. Measure the current.', hint: 'Open the switch, remove the wires on D2, and put the meter, on mA, where D2 was. Then close the switch.', test: c => near(mA(c), 12.4, 0.04) && c.view.part.D1.amps > 0.011 && Math.abs(c.view.part.D2.amps) < 1e-6 },
+      { kind: 'do', text: 'Open the switch and take the probes off. Then take D2 out of the path, so that D1 and R2 have the battery to themselves, and measure the current.', hint: 'Remove the wires on D2, and put the meter, on mA, where D2 was. Then close the switch.', test: c => near(mA(c), 12.4, 0.04) && c.view.part.D1.amps > 0.011 && Math.abs(c.view.part.D2.amps) < 1e-6 },
       { kind: 'choice', text: 'The current went up. Why?', options: () => ['D1 has less resistance on its own', 'The battery gives more voltage to one LED', 'More voltage is left for R2'], want: () => 'More voltage is left for R2', hint: 'Work out the voltage left for R2 again, with only one LED taking its share.' },
     ],
     learned: 'Each LED takes its forward voltage first, and the resistor gets the rest. That remainder, divided by the resistance, is the current. So a resistor that suits two LEDs gives a single one more current.',
