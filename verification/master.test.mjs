@@ -9,11 +9,11 @@ import { figure } from '../js/figures.mjs';
 import { LABS, labById } from '../js/labs.mjs';
 import { prepare } from '../js/arc.mjs';
 import { tidyNumber } from '../js/numeric.mjs';
-import { MASTER_DANGER } from '../js/ui.mjs';
+import { masterDanger } from '../js/ui.mjs';
 import { scoreAccuracy } from '../arc/engine/arc-core.mjs';
 
 const json = p => JSON.parse(readFileSync(new URL('../' + p, import.meta.url)));
-const index = json('modules/index.json').modules, lessons = index.filter(m => m.id.startsWith('volta.master.')).map(e => json('modules/' + e.file));
+const index = json('modules/index.json').modules, lessons = index.filter(m => m.id.startsWith('volta.master.') && !m.instead_of).map(e => json('modules/' + e.file));
 const by = slug => lessons.find(m => m.id === 'volta.master.' + slug), read = slug => by(slug).content.reading_markdown, key = slug => by(slug).gate.validation_payload.accept.map(a => a[0]);
 const R3 = Math.sqrt(3), up = (list, x) => list.find(s => s >= x - 1e-9), half = x => 10000 + (x - 10000) / 2;
 const STANDARD = [15, 20, 25, 30, 35, 40, 45, 50, 60, 70, 80, 90, 100, 110, 125, 150, 175, 200, 225, 250, 300, 350, 400, 450, 500, 600, 700, 800, 1000, 1200, 1600, 2000];
@@ -130,7 +130,7 @@ test('breaker and wire model: every pair for every load, against the rule writte
 });
 /* Wayne's rule, 2026-12-22: master electrician topics are theory, with a prominent warning and no hands-on project. */
 test('21 lessons, study only: the warning, no real-parts lab, no review claimed, sources for each, and every gate picture also in words', () => {
-  assert.equal(lessons.length, 21); for (const re of [/can kill|that kill/, /2026 National Electrical Code/, /not a project to try/, /licensed electricians/, /24 V DC or below/]) assert.match(MASTER_DANGER, re);
+  assert.equal(lessons.length, 21); for (const re of [/can kill|that kill/, /2023 National Electrical Code/, /not a project to try/, /licensed electricians/, /24 V DC or below/]) assert.match(masterDanger('2023'), re);
   const mine = LABS.filter(l => l.module?.startsWith('volta.master.')); assert.equal(mine.length, 4); for (const l of mine) { assert.equal(l.theory, true, l.id); assert.equal(l.real, undefined, l.id); }
   const reg = json('docs/sources-registry.json');
   for (const m of lessons) {

@@ -7,7 +7,7 @@ import { join } from 'node:path';
 import { spawn } from 'node:child_process';
 
 const ROOT = new URL('..', import.meta.url).pathname;
-const U = 'unit', B = 'browser', G = 'guess-status', C = 'car', CB = 'car-browser', T = 'theory', TB = 'theory-browser', BT = 'build', BB = 'build-browser', R = 'repair', RB = 'repair-browser', A = 'ac', AB = 'ac-browser', M = 'master', MB = 'master-browser';
+const U = 'unit', B = 'browser', G = 'guess-status', C = 'car', CB = 'car-browser', T = 'theory', TB = 'theory-browser', BT = 'build', BB = 'build-browser', R = 'repair', RB = 'repair-browser', A = 'ac', AB = 'ac-browser', M = 'master', MB = 'master-browser', E = 'editions', EB = 'editions-browser';
 const CASES = [
   ['hints forgotten on reopen', 'js/arc.mjs', 'if (a && Date.now() - a.started < ATTEMPT_LIFE) return a;', '', B, 'skill gate'],
   ['confidence not required', 'js/arc.mjs', "return { error: 'Record your confidence first.' }", '{}', B, 'unfinished or unreadable'],
@@ -174,7 +174,7 @@ const CASES = [
   ['a hidden lab opens from a saved link', 'js/app.mjs', 'if (hidden && arc.held(hidden))', 'if (false)', MB, 'hide until reviewed'],
   ['a reviewed lesson stays hidden', 'js/arc.mjs', "=== 'ee.master' && !m.provenance.reviewed_by", "=== 'ee.master'", MB, 'comes back by itself'],
   ['the switch forgets', 'js/focus.mjs', 'state.hideUnreviewed = on; save();', 'state.hideUnreviewed = on;', MB, 'hide until reviewed'],
-  ['the master electrician warning missing', 'js/app.mjs', "isMaster(m) ? MASTER_DANGER : ''", "''", MB, 'study-only warning'],
+  ['the master electrician warning missing', 'js/app.mjs', "isMaster(m) ? masterDanger(arc.edition()) : ''", "''", MB, 'study-only warning'],
   ['a master electrician lab not marked as theory', 'js/labs.mjs', "time: 9, bench: 'path', theory: true", "time: 9, bench: 'path'", M, '21 lessons'],
   ['a wrong gate answer', 'modules/m6-08-house-load.arc-module.json', '"17600"', '"17900"', M, 'house load'],
   ['a wrong example', 'modules/m6-18-conduit-fill.arc-module.json', '**0.1732 in²**', '**0.1832 in²**', M, 'conduit and box fill'],
@@ -184,6 +184,19 @@ const CASES = [
   ['the round-up rule gone', 'js/master.mjs', 'BREAKERS.find(b => b >= WIRES[i][1])', 'BREAKERS.at(-1)', M, 'breaker and wire model'],
   ['the neutral answer shown early', 'js/labs.mjs', 'lamp: true, ask: true', 'lamp: true', MB, 'open neutral lab'],
   ['square inches not read', 'js/numeric.mjs', "sq(?:uare|", "sx(?:uare|", M, 'read with their units'],
+  ['both editions listed at once', 'js/arc.mjs', 'concealed(m) || !inEdition(m)', 'concealed(m)', EB, 'edition switch'],
+  ['a pass in the other edition does not open the next lesson', 'js/arc.mjs', '!same.some(m => REVIEWABLE', '!same.filter(inEdition).some(m => REVIEWABLE', E, 'progress: a pass counts'],
+  ['a prerequisite named from the other edition', 'js/arc.mjs', '(same.find(inEdition) || same[0]).id', 'same[0].id', E, 'progress: a pass counts'],
+  ['the 2023 wording not put in', 'js/arc.mjs', "edition() === '2023' && editions.wording[m.id]", 'false', E, '2023 wording'],
+  ['the edition forgotten', 'js/arc.mjs', 'state.edition = e; save(); dress();', 'state.edition = e; dress();', EB, 'edition switch'],
+  ['the course fails without the list of changes', 'js/arc.mjs', ".catch(() => ({ changes: [], wording: {} }))", '', E, 'cannot be loaded'],
+  ['changes alone taken for the lesson', 'js/app.mjs', '!whole && changesOnly()', 'false', EB, 'changes only'],
+  ['other lessons listed among the changes', 'js/app.mjs', 'only ? master.filter(m => arc.changesFor(m).length) : shown()', 'shown()', EB, 'changes only'],
+  ['the wrong edition in the warning', 'js/app.mjs', 'masterDanger(arc.edition())', "masterDanger('2026')", EB, 'edition switch'],
+  ['a wrong 2023 gate answer', 'modules/m6-08-house-load-2023.arc-module.json', '"22640"', '"22840"', E, 'house load, 2023'],
+  ['the lighting margin counted twice in 2023', 'modules/m6-09-commercial-load-2023.arc-module.json', '"104.6"', '"111.2"', E, 'shop load, 2023'],
+  ['a swapped sentence that is no longer in the lesson', 'data/editions.json', 'These are the main rules in the 2026 edition.', 'These are main rules in the 2026 edition.', E, '2023 wording'],
+  ['a wave with no matching DC setting', 'js/scope.mjs', '<= 0.25;', '<= 0.15;', A, 'every wave it can pick'],
   ['prefixes ignored', 'js/numeric.mjs', 'm: 1e-3', 'm: 1', U, 'numbers are tidied'],
 ];
 const run = (dir, suite, name) => new Promise(done => {

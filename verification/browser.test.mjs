@@ -357,7 +357,7 @@ test('every lesson says it was reviewed by AI only and links to its sources, lou
     assert.match(await notice.textContent(), /AI only/, m.id);
     assert.equal(await notice.evaluate(e => !!(e.compareDocumentPosition(document.querySelector('#sheetBody .read')) & 4)), true, 'before the lesson');
     assert.equal(await page.locator('.ai-notice.bad').count(), safety ? 1 : 0);
-    assert.deepEqual(await page.locator(`${safety ? '.ai-notice' : '.sources'} a`).evaluateAll(a => a.map(x => x.getAttribute('href'))), reading[m.id].links.map(l => l.url), m.id);
+    assert.deepEqual(await page.locator(`${safety ? '.ai-notice' : '.read.sources'} a`).evaluateAll(a => a.map(x => x.getAttribute('href'))), reading[m.id].links.map(l => l.url), m.id);
     await page.keyboard.press('Escape');
   }
   await openMod(page, mods[0].id); await page.click('#toLesson');

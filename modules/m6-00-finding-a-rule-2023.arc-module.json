@@ -1,0 +1,247 @@
+{
+ "id": "volta.master.code-2023",
+ "version": "1.0.0",
+ "domain": "VOLTA Master Electrician Theory",
+ "dag_branch": "ee.master",
+ "profile": "CONCEPT",
+ "invalidation_policy": "REVIEW",
+ "provenance": {
+  "authored_by": "agent",
+  "generator_id": "claude-volta-master/4.4.0",
+  "reviewed_by": null,
+  "reviewed_at": null,
+  "sources": [
+   "ecm-2026",
+   "iaei-2026",
+   "nfpa-free"
+  ]
+ },
+ "prerequisites": [
+  "volta.ac.protection"
+ ],
+ "content": {
+  "title": "Finding a Rule in the Code (2023)",
+  "prequestion": {
+   "prompt": "Before reading: a rule in Chapter 2 of the code and a rule for swimming pools in Chapter 6 disagree. Which one applies at a pool?",
+   "options": [
+    "The Chapter 2 rule, because it comes first",
+    "The Chapter 6 rule",
+    "Whichever is stricter",
+    "Not sure"
+   ],
+   "answer": 1,
+   "why": "The first four chapters are general. The chapters after them cover particular places and equipment, and they can add to or change the general rules.",
+   "why_not": [
+    "Coming first means it is general. It holds everywhere until a later chapter says something different for a particular case.",
+    null,
+    "Often the special rule is stricter, but that is not the test. Some special rules relax a general one.",
+    null
+   ]
+  },
+  "reading_markdown": "## One book, and a date\n\nThe **National Electrical Code** (NEC, also called NFPA 70) is a set of rules for installing wiring safely. It becomes law only where a state or city adopts it, often with changes. A new edition comes out every three years, and places move to it at different times.\n\n**This version of the lesson uses the 2023 edition.** Some places have moved on to 2026, as Texas did on September 1, 2026. Others still use 2023 or older. On an exam or a job, the edition your area has adopted is the one that counts.\n\n## The outline\n\nChapters hold articles, and articles hold sections. In **250.50**, the article is 250. The first digit tells you the chapter.\n\n- **Chapter 1: General.** Definitions, and the working space around equipment.\n- **Chapter 2: Wiring and protection.** Branch circuits, feeders, services, the way to calculate loads, breakers and fuses, grounding.\n- **Chapter 3: Wiring methods and materials.** Wire, cable, conduit and boxes.\n- **Chapter 4: Equipment for general use.** Cords, switches, panelboards, lights, motors, transformers.\n- **Chapter 5: Specific places.** Gas stations, hospitals, theaters, farms.\n- **Chapter 6: Specific equipment.** Signs, pools, solar panels, car chargers.\n- **Chapter 7: Specific conditions and systems.** Emergency power, and low-power wiring such as alarms and data.\n- **Chapter 8:** communications wiring that comes in from outside.\n- **Chapter 9:** tables, such as the inside area of conduit.\n\n**Chapters 1 to 4 apply everywhere. Chapters 5 to 7 add to them or change them** for special cases.\n\n## Three questions that find a rule\n\n- **What is it about?** A wire, a device, a place, or a whole system?\n- **Is the place or the equipment special?** If so, look in Chapters 5 to 7 as well as in the general chapter.\n- **What word would the index use?** The code says **luminaire** for a light fixture and **receptacle** for a socket. The definitions in Article 100 settle what a word means.\n\n## If you move on to 2026\n\nA few subjects have a different place in the next edition, so check the date on any study guide:\n\n- **Load calculations** are in **Article 220** in 2023. The 2026 edition puts them in Article 120.\n- **Energy management systems** are in Article 750. They move to Article 130.\n- **Branch circuits, feeders and services over 1,000 V** are in Article 235. They move to Articles 265 to 270.\n- **The table of burial depths** is in section **300.5**. It moves to 300.7.\n\nSo learn to search by subject. Do not rely on numbers alone.\n\n## Worked example\n\nRosa asks: how far apart may the supports be on a run of PVC conduit in a marina?\n\n- The subject is **conduit**, a wiring method. That is **Chapter 3**, in the article for PVC conduit.\n- But a **marina** is a special place, so she also checks **Chapter 5**, which has an article for marinas.\n- If the marina article says nothing about supports, the Chapter 3 rule stands. If it does, the special rule wins."
+ },
+ "gate": {
+  "type": "CLASSIFY",
+  "scoring_class": "B",
+  "expected_duration_s": 600,
+  "pass_threshold": {
+   "min_correct": 11,
+   "item_count": 12
+  },
+  "prompt": "Using the 2023 edition: in which part of the code would you start looking for each answer? You need 11 of 12.",
+  "validation_payload": {
+   "accuracy_metric": "bucket_assignment",
+   "buckets": {
+    "Chapter 1: General": [
+     "How much clear space to keep in front of electrical equipment",
+     "What the code means by the word \"luminaire\""
+    ],
+    "Chapter 2: Wiring and protection": [
+     "Which kitchen outlets need ground-fault protection",
+     "Where the main shut-off of a building may be placed",
+     "How many volt-amperes to count for lighting when sizing a house's supply"
+    ],
+    "Chapter 3: Wiring methods and materials": [
+     "How many amps a 4 AWG copper wire may carry",
+     "How deep to bury a cable under a lawn",
+     "How often to fasten a run of thin-wall steel tubing"
+    ],
+    "Chapter 4: Equipment for general use": [
+     "How to protect an ordinary motor from overheating under load",
+     "What a flexible cord may not be used for"
+    ],
+    "Chapters 5 to 7: Special cases": [
+     "What changes for wiring where gasoline vapor collects",
+     "How quickly exit lights must have backup power in a theater"
+    ]
+   },
+   "normalisation": {
+    "strip_diacritics": false
+   }
+  },
+  "accessible_equivalent": "The same items as a labelled list with a menu for each; scored the same way.",
+  "revisit": "What each of the first four chapters is about, what makes a case special, and where load calculations are",
+  "hints": [
+   "Ask whether the question is about a wire, a rule for a circuit, a piece of equipment, or a special place.",
+   "Working out how much a building needs is part of planning its circuits and its service."
+  ]
+ },
+ "analog_synthesis": {
+  "taxonomy_type": "GENERATIVE",
+  "prompt": "Write down six questions about the wiring of a building you know. Beside each, write the chapter where you would start, and the word you would look up in the index.",
+  "calibration_question": "For which question were you least sure, and what about it could belong to two chapters?",
+  "accessible_equivalent": "Say the six questions aloud, with the chapter and the index word for each."
+ },
+ "drills": [
+  {
+   "id": "volta.master.code-2023.d1.cloze",
+   "type": "CLOZE",
+   "scoring_class": "B",
+   "interval_tier": "RECOGNITION",
+   "expected_duration_s": 90,
+   "pass_threshold": {
+    "min_correct": 3,
+    "item_count": 3
+   },
+   "prompt": "Match each chapter to its subject.",
+   "validation_payload": {
+    "accuracy_metric": "correct_slot_ratio",
+    "accept": [
+     [
+      "wiring and protection"
+     ],
+     [
+      "wiring methods and materials"
+     ],
+     [
+      "equipment for general use"
+     ]
+    ],
+    "slot_labels": [
+     "Chapter 2",
+     "Chapter 3",
+     "Chapter 4"
+    ],
+    "slot_options": [
+     [
+      "equipment for general use",
+      "wiring and protection",
+      "wiring methods and materials"
+     ],
+     [
+      "equipment for general use",
+      "wiring and protection",
+      "wiring methods and materials"
+     ],
+     [
+      "equipment for general use",
+      "wiring and protection",
+      "wiring methods and materials"
+     ]
+    ],
+    "normalisation": {
+     "strip_diacritics": false
+    }
+   },
+   "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+   "explanation": "Chapter 2 covers circuits and their protection, Chapter 3 the wires and conduit themselves, and Chapter 4 the equipment they feed."
+  },
+  {
+   "id": "volta.master.code-2023.d7.set",
+   "type": "CONSTRUCT_SET",
+   "scoring_class": "B",
+   "interval_tier": "APPLICATION",
+   "expected_duration_s": 180,
+   "pass_threshold": {
+    "ratio": 1
+   },
+   "prompt": "Select the three true statements about the 2023 code.",
+   "validation_payload": {
+    "accuracy_metric": "set_f1",
+    "correct_set": [
+     "Load calculations are in Article 220",
+     "A rule in Chapter 6 can change a rule in Chapter 2",
+     "It is law only where a state or city adopts it"
+    ],
+    "distractors": [
+     "Every state moved to it on the day it was published",
+     "Chapter 3 lists the rules for hospitals",
+     "Section 430.32 is in Chapter 3",
+     "A special rule applies only if it is stricter",
+     "Load calculations are in Article 120"
+    ],
+    "normalisation": {
+     "strip_diacritics": false
+    }
+   },
+   "accessible_equivalent": "A labelled checkbox list; scored the same way.",
+   "explanation": "Load calculations are in Article 220 in this edition, and move to Article 120 in 2026. Chapters 5 to 7 can add to or change the general chapters, in either direction. The first digit of a section number is its chapter."
+  },
+  {
+   "id": "volta.master.code-2023.d30.recall",
+   "type": "FREE_RECALL",
+   "scoring_class": "C",
+   "interval_tier": "GENERATIVE",
+   "expected_duration_s": 180,
+   "pass_threshold": {
+    "min_correct": 5,
+    "item_count": 7
+   },
+   "prompt": "Without notes: explain how the code is arranged, how a general rule and a special rule work together, and why the edition matters.",
+   "validation_payload": {
+    "accuracy_metric": "keyword_density",
+    "required_keywords": [
+     "chapter",
+     "general",
+     "special",
+     "article",
+     "change",
+     "edition",
+     "adopt"
+    ],
+    "keyword_synonyms": {
+     "chapter": [
+      "chapters"
+     ],
+     "general": [
+      "everywhere",
+      "first four"
+     ],
+     "special": [
+      "specific",
+      "particular"
+     ],
+     "article": [
+      "articles",
+      "section",
+      "sections"
+     ],
+     "change": [
+      "changes",
+      "changed",
+      "modify",
+      "add"
+     ],
+     "edition": [
+      "editions",
+      "2026",
+      "2023",
+      "year"
+     ],
+     "adopt": [
+      "adopted",
+      "adopts",
+      "state",
+      "city",
+      "law"
+     ]
+    },
+    "normalisation": {
+     "strip_diacritics": false
+    }
+   },
+   "accessible_equivalent": "A spoken answer turned into text by the device; scored the same way.",
+   "explanation": "Chapters hold articles, and articles hold sections. Chapters 1 to 4 are general and apply everywhere. Chapters 5 to 7 cover special places, equipment and conditions, and can add to or change the general rules. The edition matters because a state or city adopts one by law, and subjects move between editions."
+  }
+ ]
+}

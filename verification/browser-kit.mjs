@@ -10,7 +10,9 @@ const { chromium } = createRequire(import.meta.url)('playwright');
 export const ROOT = new URL('..', import.meta.url).pathname;
 const TYPE = { '.html': 'text/html', '.mjs': 'text/javascript', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.webmanifest': 'application/manifest+json' };
 const index = JSON.parse(readFileSync(join(ROOT, 'modules/index.json')));
-export const mods = index.modules.map(e => JSON.parse(readFileSync(join(ROOT, 'modules', e.file))));
+const lessonsOf = list => list.map(e => JSON.parse(readFileSync(join(ROOT, 'modules', e.file))));
+/** The lessons a new learner sees, by the 2026 code; and the three that are listed only for the 2023 code. */
+export const mods = lessonsOf(index.modules.filter(e => !e.instead_of)), mods2023 = lessonsOf(index.modules.filter(e => e.instead_of));
 export const HOUR = 36e5, DAY = 24 * HOUR, T0 = Date.parse('2027-01-04T15:00:00Z');
 let server, browser, base;
 before(async () => {

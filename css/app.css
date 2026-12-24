@@ -244,3 +244,7 @@ svg .hs-person circle,svg .hs-person path{fill:none;stroke:#ffd34d;stroke-width:
 .ac-caps{margin-top:12px} .ac-caps p{margin:0 0 6px} .ac-caps .seg button{font-size:14px;padding:6px 2px} .ac-at{margin:12px 0 8px} .ac-ripple{min-height:1.6em}
 /* Master electrician theory benches. */
 svg .mv-hot{fill:#c0392b;stroke:#ff5a46;stroke-width:3} .mv-seen{min-height:3em} .hs-svg+.hs-words+.slot{margin-top:0}
+/* the 2023 and 2026 code */
+#editionCard .seg{max-width:420px;margin:12px 0} #editionCard .check{margin:0 0 8px} .path .seg{max-width:420px;margin:0 0 14px}
+.changes{border:1px solid var(--line);border-radius:9px;padding:0 16px;margin:0 0 18px} .changes summary{cursor:pointer;padding:13px 0;font-weight:600} .changes[open]{padding-bottom:6px}
+.change{border-top:1px solid var(--line);padding:14px 0} .change h4{margin:0 0 8px} .change dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px;margin:0 0 8px} .change dt{font-size:13px;font-weight:600;color:var(--muted)} .change dd{margin:2px 0 0} .change .now{border-left:3px solid var(--copper);padding-left:10px} .change p{margin:0}

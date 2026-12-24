@@ -25,6 +25,8 @@ export function readable(s) {
 }
 export const LOAD = 10;                         // ohms, in both of the resistors that are compared
 export const heatAC = s => rmsOf(s.peak) ** 2 / LOAD, heatDC = s => s.dc ** 2 / LOAD;
+/** Is the DC supply at the half volt nearest the RMS voltage of the wave? */
+export const matched = s => Math.abs(s.dc - rmsOf(s.peak)) <= 0.25;
 export function turnKnob(s, knob, by) {
   const list = knob === 'volts' ? VOLTS : TIMES, i = list.indexOf(s[knob]) + by;
   if (i < 0 || i >= list.length) return 'That knob is at its end.';
