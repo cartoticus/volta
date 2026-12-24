@@ -18,6 +18,9 @@ export const REPAIR_DANGER = '<p class="danger repair-danger"><b>Small battery-p
 /* On every AC basics lesson. */
 export const AC_DANGER = '<p class="danger ac-danger"><b>Dangerous voltage. Study only.</b> These lessons explain household electricity, which can kill. They never ask you to open, test or repair an outlet, a switch, a panel or anything that plugs into the wall, even with the breaker off. That is work for licensed electricians and other qualified workers. Hands-on practice in VOLTA stays at 24 V DC or below.</p>';
 
+/* On every master electrician theory lesson. */
+export const MASTER_DANGER = '<p class="danger master-danger"><b>Dangerous voltage. Study only.</b> These lessons cover master electrician exam topics, at voltages that kill. They are not instructions for a job, not a project to try, and not a license. The rules follow the 2026 National Electrical Code, told in our own words, and your area may use another edition or its own changes. Check the code itself, and leave the work to licensed electricians. Hands-on practice in VOLTA stays at 24 V DC or below.</p>';
+
 /* On every college theory lesson. The AC lessons add the second one: their math also describes mains power. */
 export const PAPER_ONLY = '<div class="note theory-note"><b>Pencil and paper only.</b> The circuits in this track are for working out, not for building. The supplies in the examples stay at 24 V or below.</div>';
 export const GRID_DANGER = '<p class="danger theory-danger"><b>Dangerous voltage. Study only.</b> The same math describes household and power-line electricity, which can kill. Never try it on real AC wiring. That is work for licensed electricians and other qualified workers.</p>';

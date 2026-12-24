@@ -1,0 +1,241 @@
+{
+  "id": "volta.master.branch-circuits",
+  "version": "1.0.0",
+  "domain": "VOLTA Master Electrician Theory",
+  "dag_branch": "ee.master",
+  "profile": "CONCEPT",
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "agent",
+    "generator_id": "claude-volta-master/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "study-210",
+      "ecm-2026-ch2",
+      "mn-faq",
+      "hud-806"
+    ]
+  },
+  "prerequisites": [
+    "volta.master.overcurrent",
+    "volta.master.plans"
+  ],
+  "content": {
+    "title": "Branch Circuits and Required Outlets",
+    "prequestion": {
+      "prompt": "Before reading: why does the code say that a wall receptacle must never be more than 6 feet away, measured along the wall?",
+      "options": [
+        "Because lamps usually have 6-foot cords",
+        "Because longer runs drop too much voltage",
+        "Because breakers trip on long cords",
+        "Not sure"
+      ],
+      "answer": 0,
+      "why": "If every spot along a wall is within reach of an ordinary cord, nobody needs an extension cord. Extension cords get walked on, overloaded and forgotten, and they start fires.",
+      "why_not": [
+        null,
+        "Six feet of cord drops almost no voltage. The spacing is about reach.",
+        "The length of a cord does not trip a breaker. The rule is there so that extension cords are not needed.",
+        null
+      ]
+    },
+    "reading_markdown": "## Three questions for any room\n\nA **branch circuit** is the wiring from the last breaker to the outlets. For a room in a new house, ask three things:\n\n- **Is there an outlet everywhere one is needed?**\n- **Is it on the right circuit?**\n- **Does it have the right protection?**\n\nThese are the main rules in the 2026 edition. There are exceptions, and local changes.\n\n## Outlets: within reach of a cord\n\n- **Walls in living spaces:** no spot along the wall, at floor level, may be more than **6 ft** from a receptacle. So receptacles can be up to 12 ft apart. Any wall **2 ft** or wider counts.\n- **Kitchen counters along a wall:** no spot more than **24 in.** from a receptacle, for counters 12 in. or wider.\n- **Bathrooms:** one within **3 ft** of the edge of each basin.\n- **Hallways:** at least one, if the hall is **10 ft** or longer.\n- **Outdoors:** one at the front and one at the back. **Garages:** one for each car space.\n\nNew in 2026: no receptacle may be placed on a cabinet or island within 24 in. **below** a countertop. Children have pulled down hot pans by a hanging cord.\n\n## Circuits: some rooms get their own\n\n- **Kitchen and dining areas:** at least **two** 20 A small-appliance circuits.\n- **Laundry:** one 20 A circuit.\n- **Bathrooms:** one 20 A circuit for the bathroom receptacles.\n- **Garage:** one 20 A circuit.\n\nLights in other rooms may not share these.\n\n## Protection: water and sparks\n\n- **GFCI** protects people from shock, so it goes where there is **water, earth or concrete**: bathrooms, kitchens, laundries, garages, basements, outdoors, and near any sink.\n- **AFCI** prevents fires from sparks, so it goes where people **live and sleep**: bedrooms, living rooms, halls, kitchens, laundries and similar rooms.\n- Kitchens and laundries need **both**.\n\n## Worked example\n\nInes checks a plan. A living room wall is 20 ft long with no doors. It has receptacles 5 ft from each end, on a 15 A circuit with an AFCI breaker.\n\n- **Outlets:** the ends are 5 ft from a receptacle. The two are 10 ft apart, so the middle is 5 ft from each. Everything is within 6 ft.\n- **Circuit:** a living room may be on 15 A. It is not one of the special ones.\n- **Protection:** AFCI is needed and is there. There is no water or bare earth, so no GFCI.\n\n**Nothing is missing.** If the wall were 26 ft long with the same two spots at the ends, the middle would be 8 ft away, and it would need a third."
+  },
+  "gate": {
+    "type": "CLASSIFY",
+    "scoring_class": "B",
+    "expected_duration_s": 720,
+    "pass_threshold": {
+      "min_correct": 11,
+      "item_count": 12
+    },
+    "prompt": "Each line is one detail from the plan of a new house, under the 2026 edition. Take everything that is not mentioned as right. What is missing or wrong? You need 11 of 12.",
+    "validation_payload": {
+      "accuracy_metric": "bucket_assignment",
+      "buckets": {
+        "An outlet is missing or too far": [
+          "A 14 ft bedroom wall has one receptacle, 2 ft from its left end",
+          "A hall 12 ft long has a light and two switches",
+          "A 7 ft kitchen counter has one receptacle, at its left end"
+        ],
+        "It is on the wrong circuit": [
+          "All the kitchen counter receptacles share one 20 A circuit",
+          "The receptacle by the bathroom basin shares a circuit with the hall lights",
+          "The receptacle for the washing machine is on a bedroom circuit"
+        ],
+        "Protection is missing": [
+          "The kitchen counter circuits have AFCI breakers and ordinary receptacles",
+          "A bedroom circuit has an ordinary breaker and ordinary receptacles",
+          "The back porch has an ordinary receptacle on an ordinary breaker"
+        ],
+        "Nothing is missing": [
+          "A 5 ft bedroom wall between two doors has one receptacle in the middle",
+          "A basin has a GFCI receptacle 2 ft away, on a 20 A bathroom circuit",
+          "A 4 ft kitchen counter has one receptacle in the middle, with AFCI and GFCI protection"
+        ]
+      },
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "The same items as a labelled list with a menu for each; scored the same way.",
+    "revisit": "The three questions for any room, how to measure reach along a wall or a counter, and what each kind of protection is for",
+    "hints": [
+      "For distances, find the spot that is farthest from any receptacle.",
+      "An AFCI breaker does nothing about shock, and a GFCI does nothing about sparks."
+    ]
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "GENERATIVE",
+    "prompt": "Walk through your kitchen, or picture one. On paper, draw the counters and mark every receptacle. Only look, and do not open anything. Mark any spot that is more than 24 in. from one.",
+    "calibration_question": "Would your drawing pass the rules for a new house? Which of the three questions was hardest to answer by looking?",
+    "accessible_equivalent": "Describe the kitchen aloud, one counter at a time, and say how far the farthest spot is from a receptacle."
+  },
+  "drills": [
+    {
+      "id": "volta.master.branch-circuits.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 90,
+      "pass_threshold": {
+        "min_correct": 3,
+        "item_count": 3
+      },
+      "prompt": "Complete each statement.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "6"
+          ],
+          [
+            "2"
+          ],
+          [
+            "AFCI"
+          ]
+        ],
+        "slot_labels": [
+          "Farthest a spot along a living room wall may be from a receptacle, in feet",
+          "Fewest small-appliance circuits for a kitchen",
+          "Protection that belongs in a bedroom"
+        ],
+        "slot_units": [
+          "ft",
+          "1",
+          null
+        ],
+        "slot_options": [
+          null,
+          null,
+          [
+            "AFCI",
+            "GFCI",
+            "neither"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+      "explanation": "Six feet, so that an ordinary cord reaches. A kitchen needs at least two 20 A small-appliance circuits. Bedrooms need AFCI protection against sparks."
+    },
+    {
+      "id": "volta.master.branch-circuits.d7.set",
+      "type": "CONSTRUCT_SET",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "ratio": 1
+      },
+      "prompt": "Select the three true statements about a new house.",
+      "validation_payload": {
+        "accuracy_metric": "set_f1",
+        "correct_set": [
+          "Kitchen counter receptacles need both AFCI and GFCI protection",
+          "Two receptacles on one unbroken wall may be 12 ft apart",
+          "The laundry needs a 20 A circuit of its own"
+        ],
+        "distractors": [
+          "A hall of any length needs a receptacle",
+          "Bathroom receptacles may share the bedroom circuit",
+          "A receptacle just below the edge of an island counter is a good place for it",
+          "GFCI protection is there to prevent fires",
+          "One small-appliance circuit is enough for a small kitchen"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A labelled checkbox list; scored the same way.",
+      "explanation": "Kitchens have both water and hidden wiring, so they need both. Twelve feet apart leaves every spot within six. Halls need a receptacle from 10 ft. Since 2026, receptacles may not be within 24 in. below a countertop."
+    },
+    {
+      "id": "volta.master.branch-circuits.d30.recall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 7
+      },
+      "prompt": "Without notes: explain how you would check the plan of a room in a new house: the outlets, the circuits and the protection.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "6",
+          "20",
+          "receptacle",
+          "circuit",
+          "gfci",
+          "afci",
+          "water"
+        ],
+        "keyword_synonyms": {
+          "6": [
+            "six",
+            "12",
+            "twelve"
+          ],
+          "20": [
+            "twenty",
+            "own"
+          ],
+          "receptacle": [
+            "receptacles",
+            "outlet",
+            "outlets"
+          ],
+          "circuit": [
+            "circuits"
+          ],
+          "gfci": [
+            "ground-fault",
+            "shock"
+          ],
+          "afci": [
+            "arc-fault",
+            "sparks",
+            "spark"
+          ],
+          "water": [
+            "wet",
+            "bathroom",
+            "kitchen",
+            "outdoors"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A spoken answer turned into text by the device; scored the same way.",
+      "explanation": "First check reach: no spot along a wall more than 6 ft from a receptacle, and 24 in. on kitchen counters. Then the circuits: kitchens need two 20 A circuits, and the laundry, bathroom and garage each need one. Then protection: GFCI near water, earth and concrete, against shock, and AFCI in rooms where people live and sleep, against sparks."
+    }
+  ]
+}

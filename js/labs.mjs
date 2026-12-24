@@ -9,7 +9,8 @@
    use is said when the step is done.
    bench puts something else in place of a circuit: 'solder' is one solder joint (solder.mjs, board.joint), 'scope' an
    oscilloscope (scope.mjs, board.scope), 'house' one 120 V circuit (house.mjs, board.house) and 'supply' a power
-   supply (supply.mjs, board.supply). volts on such a board is the highest voltage in it.
+   supply (supply.mjs, board.supply). 'split', 'path', 'three' and 'match' are the master electrician theory models
+   (master.mjs, on the board under the same names). volts on such a board is the highest voltage in it.
    bread: true puts the parts on a breadboard (breadboard.mjs), and diagram is a figure to build from.
    ctx is {board, view, across(partId), measured}.
 
@@ -21,6 +22,7 @@ import { NO_PAD, SOUND, makeJoint, verdict } from './solder.mjs';
 import { makeScope, readable, rmsOf } from './scope.mjs';
 import { SUPPLY, flows, makeHouse } from './house.mjs';
 import { FAULTS, makeSupply, rippleOf, run } from './supply.mjs';
+import { FAULT, LEG, SYSTEMS, dayOf, makeMatch, makePath, makeSplit, makeThree, needOf, smallest, splitFlows, voltsBetween } from './master.mjs';
 import { JOINED, compare, makeBread } from './breadboard.mjs';
 
 const V = 9;
@@ -48,6 +50,13 @@ const freshJoint = () => ({ ...makeBoard({ parts: [] }), joint: makeJoint() });
 const scopeBoard = rand => ({ ...makeBoard({ parts: [] }), scope: makeScope(...pick([[4, 5], [6, 8], [8, 4], [12, 10], [16, 20], [6, 20], [12, 5]], rand)) });
 const houseBoard = over => ({ ...makeBoard({ parts: [] }), volts: SUPPLY, house: { ...makeHouse(), ...over } });
 const supplyBoard = over => ({ ...makeBoard({ parts: [] }), volts: SUPPLY, supply: makeSupply(over) });
+/* The master electrician models. volts is the highest voltage in the picture. */
+const threeBoard = (system, high) => ({ ...makeBoard({ parts: [] }), volts: Math.max(...['AB', 'BC', 'AC'].map(p => voltsBetween(makeThree(system), p[0], p[1]))), three: makeThree(system, high) });
+const matchBoard = (cont, other, over) => ({ ...makeBoard({ parts: [] }), volts: 2 * LEG, match: makeMatch(cont, other, over) });
+const splitBoard = over => ({ ...makeBoard({ parts: [] }), volts: 2 * LEG, split: makeSplit(over) });
+const pathBoard = over => ({ ...makeBoard({ parts: [] }), volts: FAULT.volts, path: makePath(over) });
+const systemNames = Object.values(SYSTEMS).map(s => s.name);
+const between3 = (c, neutral) => { const { one, two } = c.board.three; return !!one && !!two && [one, two].includes('N') === neutral; };
 const tripBy = (c, what, when) => !!c.board.house.tripped?.by.some(b => b.what === what && (!when || b.when === when));
 const failed = list => ({ kind: 'choice', options: () => Object.values(FAULTS), want: b => FAULTS[b.supply.fault], board: rand => supplyBoard({ farads: 2200e-6, fault: pick(list, rand) }) });
 /** Does the meter beep across a part that should not? */
@@ -464,6 +473,58 @@ export const LABS = [
       { ...failed(['diode', 'regulator']), text: 'Another one, also with 2200 µF. Its fault is different. Which part has failed?', hint: 'Compare B, C and D. If C has humps, count them: a healthy bridge gives two for every cycle at B.' },
     ],
     learned: 'Each stage does one job: the transformer makes the voltage smaller, the diodes make it one-sided, the capacitor fills the gaps and the regulator holds it steady. A failed part leaves its mark on the wave right after it.',
+  },
+  /* Master electrician theory: on the screen only, at voltages nobody practices on. */
+  {
+    id: 'which-system', module: 'volta.master.three-phase', title: 'Which system is it?', time: 8, bench: 'three', theory: true,
+    goal: 'Tell four three-phase systems apart by the voltages between their wires.',
+    steps: [
+      { kind: 'do', text: 'The marks on this supply have been lost. Find the voltage between two lines.', board: () => threeBoard('wye208'), hint: 'Choose A for one test point and B for the other.', test: c => between3(c, false) },
+      { kind: 'do', text: 'Now find the voltage from a line to the neutral.', hint: 'Keep one line, and choose N for the other test point.', test: c => between3(c, true) },
+      { kind: 'choice', text: 'Which system is it?', options: () => systemNames, want: c => SYSTEMS[c.three.system].name, hint: 'The name gives the voltage between lines first, then the voltage from line to neutral.', use: '208 ÷ 1.732 = 120. In a wye, the voltage between lines is 1.732 times the voltage to the neutral.' },
+      { kind: 'choice', text: 'Here is another supply. Look at as many voltages as you need. Which system is it?', board: () => threeBoard('wye480'), options: () => systemNames, want: c => SYSTEMS[c.three.system].name, hint: 'Look at two lines, then at a line and N.', use: 'Same shape, higher voltage. 480 ÷ 1.732 = 277. Lights in large buildings often use it.' },
+      { kind: 'do', text: 'In this one, two lines are fine for 120 V loads and the third would destroy them. Leave the test points on N and that line.', board: rand => threeBoard('high240', pick(['A', 'B', 'C'], rand)), hint: 'Look from N to each line in turn. One is not 120 V.', test: c => { const t = c.board.three; return [t.one, t.two].includes('N') && voltsBetween(t) > 200; }, use: 'That is the high leg, at 208 V to the neutral. It has to be marked orange, so that nobody connects a 120 V load to it.' },
+      { kind: 'choice', text: 'And the last one. Which system is it?', board: () => threeBoard('delta480'), options: () => systemNames, want: c => SYSTEMS[c.three.system].name, hint: 'Is there a neutral at all?', use: 'A delta has no middle point, so there is nothing for a neutral to come from.' },
+    ],
+    learned: 'Two readings name most systems: line to line, and line to neutral. If the three lines do not read the same to the neutral, one of them is a high leg.',
+  },
+  {
+    id: 'load-breaker-wire', module: 'volta.master.overcurrent', title: 'Load, breaker, wire', time: 9, bench: 'match', theory: true,
+    goal: 'Choose a breaker and a wire for a load, then see what goes wrong when one of them does not fit.',
+    steps: [
+      { kind: 'answer', text: 'This load has a part that never stops. What is the smallest rating the circuit needs?', board: rand => matchBoard(pick([24, 32, 40], rand), pick([6, 10, 14], rand)), unit: 'A', tol: 0.01, want: b => needOf(b.match), work: b => `${b.match.cont} × 1.25 + ${b.match.other} = ${num(needOf(b.match))} A`, hint: 'A quarter extra for the part that never stops. Then add the rest as it is.' },
+      { kind: 'do', text: 'Choose the smallest breaker and the smallest wire that suit it, and run it for a day.', hint: 'The breaker is the next standard size at or above your answer. The wire has to carry your answer as well.', test: c => { const m = c.board.match, s = smallest(m); return m.ran && m.breaker === s.breaker && m.wire === s.wire; }, use: 'Load, then breaker, then wire: each can stand at least as much as the one before, apart from the small step up to a standard size.' },
+      { kind: 'do', text: 'A different circuit: 10 AWG wire on a 30 A breaker. New equipment has raised the load to 38 A, and the breaker keeps tripping. Do what a careless person would do: leave the wire, fit a 50 A breaker, and run it for a day.', board: () => matchBoard(0, 38, { wire: 0, breaker: 30 }), hint: 'Set the breaker to 50 A, leave 10 AWG, and press Run it for a day.', test: c => { const m = c.board.match; return m.ran && m.wire === 0 && m.breaker === 50 && dayOf(m) === 'hot'; }, use: 'The tripping stops, and that is the trap. The breaker can no longer protect the wire.' },
+      { kind: 'do', text: 'Put it right for the same load. Choose the smallest breaker and wire that suit it, and run it.', hint: 'Nothing here is continuous. Find the next breaker size above 38 A, and a wire that can carry at least 38 A.', test: c => { const m = c.board.match, s = smallest(m); return m.ran && m.breaker === s.breaker && m.wire === s.wire; } },
+      { kind: 'choice', text: 'A breaker trips every evening. What comes first?', options: () => ['Fit the next size up', 'Find out why', 'Swap it for a fuse of the same size'], want: () => 'Find out why', hint: 'What is the breaker telling you?', use: 'It may be too much load, a fault or a worn breaker. Each one has a different cure, and it is a job for an electrician.' },
+    ],
+    learned: 'A breaker that trips is protecting a wire. Making the breaker larger without making the wire larger takes that protection away.',
+  },
+  {
+    id: 'open-neutral', module: 'volta.master.service', title: 'When the service neutral fails', time: 8, bench: 'split', theory: true,
+    goal: 'See what the neutral of a 120/240 V service does, and what happens to a house when it breaks.',
+    steps: [
+      { kind: 'answer', text: 'The toaster and the lamp are on. How much current does the neutral carry?', board: () => splitBoard({ toaster: true, lamp: true, ask: true }), unit: 'A', tol: 0.02, want: b => splitFlows(b.split).neutral, work: b => { const f = splitFlows(b.split); return `${f.a.toFixed(1)} − ${f.b.toFixed(1)} = ${f.neutral.toFixed(1)} A`; }, hint: 'The currents in the two legs are opposite, so the neutral carries only the difference.' },
+      { kind: 'do', text: 'Now break the service neutral, with the toaster and the lamp still on.', board: () => splitBoard({ toaster: true, lamp: true }), hint: 'Press Service neutral.', test: c => { const s = c.board.split; return !s.neutral && s.toaster && s.lamp && !s.heater; }, use: 'The lamp now gets almost twice its voltage, and the toaster hardly any. A real lamp or television would be destroyed. No breaker trips.' },
+      { kind: 'choice', text: 'Why did the lamp get most of the voltage?', options: () => ['It is on the stronger leg', 'It shares 240 V with the toaster, and it has the higher resistance', 'The lamp draws more current than the toaster'], want: () => 'It shares 240 V with the toaster, and it has the higher resistance', hint: 'With no neutral, what is the only path from leg A to leg B?' },
+      { kind: 'do', text: 'The neutral is still broken. Turn on a load that brings the lamp back close to 120 V.', hint: 'What would make the two sides nearly equal?', test: c => { const s = c.board.split, f = splitFlows(s); return !s.neutral && s.lamp && s.toaster && Math.abs(f.volts.B - LEG) < 8; }, use: 'With equal loads the fault hides. It comes back as soon as something is switched off. That is why it is so hard to spot.' },
+      { kind: 'choice', text: 'In a house, some lights get brighter and others get dimmer whenever a large appliance starts. What does that suggest?', options: () => ['Old lamps', 'A breaker that is too small', 'A loose or broken service neutral'], want: () => 'A loose or broken service neutral', hint: 'Which of these could push one side up while the other goes down?', use: 'It is an emergency. People should call the utility or an electrician at once, and not try to find it themselves.' },
+    ],
+    learned: 'The neutral holds each side of a service at 120 V. Without it, the two sides share 240 V according to their loads, and no breaker notices.',
+  },
+  {
+    id: 'fault-path', module: 'volta.master.bonding', title: 'The way back for a fault', time: 9, bench: 'path', theory: true,
+    goal: 'Find out which parts of the grounding system make a breaker trip, and which do not.',
+    steps: [
+      { kind: 'do', text: 'Everything is wired correctly. Let the hot wire touch the machine\'s case.', board: () => pathBoard(), hint: 'Press Hot wire.', test: c => { const p = c.board.path; return p.touch && p.tripped && p.ground && p.jumper; }, use: 'Hundreds of amps rushed back along the ground wire, across the jumper and through the neutral. The breaker opened at once.' },
+      { kind: 'do', text: 'Here the ground wire is broken, and nobody knows. Let the hot wire touch the case.', board: rand => pathBoard({ ground: false, rodOhms: pick([25, 35, 45], rand) }), hint: 'Press Hot wire. Leave the ground wire broken.', test: c => { const p = c.board.path; return p.touch && !p.ground && !p.rod && !p.tripped; }, use: 'No current flows, so the breaker has no reason to open. The case is live, and nothing shows it.' },
+      { kind: 'do', text: 'Someone says that a ground rod at the machine will cure it. Drive one, and see.', hint: 'Press Rod at the machine.', test: c => { const p = c.board.path; return p.touch && !p.ground && p.rod && !p.tripped; }, use: 'The case is still at a deadly voltage, and the breaker is still on.' },
+      { kind: 'answer', text: `The rod and the utility's own connection to the earth are in one loop. The utility's is ${FAULT.far} Ω. How much current flows? Leave out the wires.`, unit: 'A', tol: 0.04, want: b => FAULT.volts / (b.path.rodOhms + FAULT.far), work: b => `120 ÷ (${b.path.rodOhms} + ${FAULT.far}) = ${num(FAULT.volts / (b.path.rodOhms + FAULT.far))} A`, hint: 'The rod\'s resistance is in the drawing. Add the utility\'s, then use Ohm\'s law.' },
+      { kind: 'do', text: 'That is nowhere near enough for a 20 A breaker. Now make the breaker clear the fault.', hint: 'Which wire was broken?', test: c => { const p = c.board.path; return p.touch && p.ground && p.jumper && p.tripped; }, use: 'With the ground wire whole, the rod makes no difference to the breaker.' },
+      { kind: 'do', text: 'In this building the main bonding jumper was never fitted. Let the hot wire touch the case.', board: () => pathBoard({ jumper: false }), hint: 'Press Hot wire.', test: c => { const p = c.board.path; return p.touch && p.ground && !p.jumper && !p.tripped; }, use: 'This is worse. The ground wire carries the voltage to the case of the service, and to every other grounded case in the building.' },
+      { kind: 'choice', text: 'Which two parts does a breaker need in order to clear a fault to a metal case?', options: () => ['The ground rod and the ground wire', 'The ground wire and the main bonding jumper', 'The ground rod and the main bonding jumper'], want: () => 'The ground wire and the main bonding jumper', hint: 'Which one made no difference?' },
+    ],
+    learned: 'Fault current has to get back to the transformer. The ground wire and the main bonding jumper give it an easy way. A ground rod does not.',
   },
   {
     id: 'every-setting', module: null, guide: true, tracks: ['electrical', 'automotive'], title: 'Every setting on the meter', time: 20,

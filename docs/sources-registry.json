@@ -1,5 +1,5 @@
 {
-  "registry_version": "1.6.0",
+  "registry_version": "1.7.0",
   "last_reviewed": "2026-12-24",
   "note": "Every id in a module's provenance.sources must appear here. Lessons are original writing; these were used for facts and cross-checking. 'reading' is what each lesson shows the learner: where to check it, and what the links do not cover.",
   "sources": [
@@ -569,6 +569,302 @@
       "publisher": "ASME",
       "url": "https://www.asme.org/topics-resources/content/how-to-switch-mode-power-supplies-work%2C-block-by-block",
       "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "ecm-2026",
+      "title": "Global code-wide changes in the 2026 NEC",
+      "publisher": "EC&M",
+      "url": "https://www.ecmweb.com/national-electrical-code/code-basics/article/55387143/global-code-wide-changes-and-overview",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "ecm-dwelling-2026",
+      "title": "Changes to dwelling unit calculations in the 2026 NEC",
+      "publisher": "EC&M",
+      "url": "https://www.ecmweb.com/national-electrical-code/article/55371139/changes-to-dwelling-unit-calculations-in-the-2026-nec",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "ecm-top25",
+      "title": "Top 25 changes to the 2026 NEC",
+      "publisher": "EC&M",
+      "url": "https://ecmweb.com/national-electrical-code/article/55330438/top-25-changes-to-the-2026-national-electrical-code",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "ecm-2026-ch2",
+      "title": "Key revisions to Chapter 2 of the 2026 NEC",
+      "publisher": "EC&M",
+      "url": "https://www.ecmweb.com/national-electrical-code/code-basics/article/55400217/key-revisions-to-chapter-2-of-the-2026-nec",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "ecm-open-neutral",
+      "title": "Open service neutrals",
+      "publisher": "EC&M",
+      "url": "https://www.ecmweb.com/content/article/20892591/open-service-neutrals",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "ecm-services-ground",
+      "title": "Requirements for grounding of services",
+      "publisher": "EC&M",
+      "url": "https://ecmweb.com/national-electrical-code/code-basics/article/55312094/nec-requirements-for-grounding-of-services",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "ecm-raceway",
+      "title": "Choosing the right raceway",
+      "publisher": "EC&M",
+      "url": "https://www.ecmweb.com/national-electrical-code/code-basics/article/20896212/choosing-the-right-raceway",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "ecm-cables",
+      "title": "A test of cable knowledge",
+      "publisher": "EC&M",
+      "url": "https://www.ecmweb.com/national-electrical-code/code-basics/article/20903334/lets-test-your-cable-kn",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "ecm-590",
+      "title": "The apprentice's guide to Article 590",
+      "publisher": "EC&M",
+      "url": "https://ecmweb.com/national-electrical-code/article/55038490/the-apprentices-guide-to-article-590",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "ecmag-90-130",
+      "title": "Key changes to Articles 90 to 130 of the 2026 NEC",
+      "publisher": "Electrical Contractor magazine",
+      "url": "https://www.ecmag.com/magazine/articles/article-detail/building-the-foundation--key-changes-to-articles-90-130-of-the-2026-nec",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "ecmag-ch2",
+      "title": "Changes to Chapter 2 in the 2026 NEC",
+      "publisher": "Electrical Contractor magazine",
+      "url": "https://www.ecmag.com/magazine/articles/article-detail/modernizing-the-codes-structure--a-closer-look-at-the-changes-to-chapter-2-in-the-2026-nec",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "ecmag-feeders",
+      "title": "Feeders and Article 215",
+      "publisher": "Electrical Contractor magazine",
+      "url": "https://www.ecmag.com/magazine/articles/article-detail/feeders-and-article-215--a-review-of-definitions-and-sizing-requirements",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "nfpa-free",
+      "title": "Free online access to codes and standards",
+      "publisher": "National Fire Protection Association",
+      "url": "https://www.nfpa.org/for-professionals/codes-and-standards/list-of-codes-and-standards/free-access",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "mn-faq",
+      "title": "2026 NEC questions and answers",
+      "publisher": "Minnesota Department of Labor and Industry",
+      "url": "https://www.dli.mn.gov/sites/default/files/pdf/NECFAQ26.pdf",
+      "tier": "A",
+      "license": "State government publication. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "osha-1910-303",
+      "title": "29 CFR 1910.303, General requirements",
+      "publisher": "US Occupational Safety and Health Administration",
+      "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.303",
+      "tier": "A",
+      "license": "Public domain (US government work)"
+    },
+    {
+      "id": "osha-1910-304",
+      "title": "29 CFR 1910.304, Wiring design and protection",
+      "publisher": "US Occupational Safety and Health Administration",
+      "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.304",
+      "tier": "A",
+      "license": "Public domain (US government work)"
+    },
+    {
+      "id": "osha-1910-305",
+      "title": "29 CFR 1910.305, Wiring methods, components and equipment",
+      "publisher": "US Occupational Safety and Health Administration",
+      "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.305",
+      "tier": "A",
+      "license": "Public domain (US government work)"
+    },
+    {
+      "id": "osha-1926-404",
+      "title": "29 CFR 1926.404, Wiring design and protection on building sites",
+      "publisher": "US Occupational Safety and Health Administration",
+      "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1926/1926.404",
+      "tier": "A",
+      "license": "Public domain (US government work)"
+    },
+    {
+      "id": "osha-1926-405",
+      "title": "29 CFR 1926.405, Wiring methods on building sites",
+      "publisher": "US Occupational Safety and Health Administration",
+      "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1926/1926.405",
+      "tier": "A",
+      "license": "Public domain (US government work)"
+    },
+    {
+      "id": "hud-806",
+      "title": "24 CFR 3280.806, Receptacle outlets in manufactured homes",
+      "publisher": "US Department of Housing and Urban Development",
+      "url": "https://www.law.cornell.edu/cfr/text/24/3280.806",
+      "tier": "A",
+      "license": "Public domain (US government work)"
+    },
+    {
+      "id": "ufc-engineering",
+      "title": "UFC 3-501-01, Electrical Engineering (2024)",
+      "publisher": "US Department of Defense",
+      "url": "https://www.wbdg.org/FFC/DOD/UFC/ufc_3_501_01_2024.pdf",
+      "tier": "A",
+      "license": "Public domain (US government work)"
+    },
+    {
+      "id": "ufc-interior",
+      "title": "UFC 3-520-01, Interior Electrical Systems (2025)",
+      "publisher": "US Department of Defense",
+      "url": "https://www.wbdg.org/FFC/DOD/UFC/ufc_3_520_01_2025.pdf",
+      "tier": "A",
+      "license": "Public domain (US government work)"
+    },
+    {
+      "id": "fm-5424-3",
+      "title": "FM 5-424, Theater of Operations Electrical Systems, Chapter 3 (1997)",
+      "publisher": "US Army",
+      "url": "https://www.globalsecurity.org/military/library/policy/army/fm/5-424/chap3.htm",
+      "tier": "A",
+      "license": "Public domain (US government work)"
+    },
+    {
+      "id": "fm-5424-5",
+      "title": "FM 5-424, Theater of Operations Electrical Systems, Chapter 5 (1997)",
+      "publisher": "US Army",
+      "url": "https://www.globalsecurity.org/military/library/policy/army/fm/5-424/chap5.htm",
+      "tier": "A",
+      "license": "Public domain (US government work)"
+    },
+    {
+      "id": "navy-ce-basic",
+      "title": "Construction Electrician Basic, Chapters 1 to 3 (NAVEDTRA 14026)",
+      "publisher": "US Navy",
+      "url": "https://media.defense.gov/2014/Jun/20/2002655885/-1/-1/1/140620-N-ZZ182-6530.pdf",
+      "tier": "A",
+      "license": "Public domain (US government work)"
+    },
+    {
+      "id": "doe-es4",
+      "title": "DOE Fundamentals Handbook: Electrical Science, Volume 4 (DOE-HDBK-1011/4-92)",
+      "publisher": "US Department of Energy",
+      "url": "https://everyspec.com/DOE/DOE-HDBK/DOE_HDBK_1011v4_3393/",
+      "tier": "A",
+      "license": "US Department of Energy handbook (1992, archived). Approved for public release. Facts only; nothing copied"
+    },
+    {
+      "id": "kuphaldt-3ph",
+      "title": "Three-phase Y and Delta Configurations",
+      "publisher": "Tony R. Kuphaldt, LibreTexts",
+      "url": "https://workforce.libretexts.org/Bookshelves/Electronics_Technology/Electric_Circuits_II_-_Alternating_Current_(Kuphaldt)/07%3A_Polyphase_AC_Circuits/7.05%3A_Three-phase_Y_and_Delta_Configurations",
+      "tier": "B",
+      "license": "Open license, shown on the page. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "flinn-impedance",
+      "title": "Percent impedance, Single-Phase Transformers",
+      "publisher": "Chad Flinn, BCcampus",
+      "url": "https://pressbooks.bccampus.ca/singlephasetransformers/chapter/percent-impedance/",
+      "tier": "B",
+      "license": "CC BY 4.0"
+    },
+    {
+      "id": "msha-short",
+      "title": "Short-circuit calculations",
+      "publisher": "US Mine Safety and Health Administration",
+      "url": "https://arlweb.msha.gov/techsupp/acc/shortcircuit/ShortCircuitCalculations.pdf",
+      "tier": "A",
+      "license": "Public domain (US government work)"
+    },
+    {
+      "id": "iaei-ampacity",
+      "title": "The fourth conductor: termination limits and derating",
+      "publisher": "IAEI Magazine",
+      "url": "https://iaeimagazine.org/electrical-fundamentals/the-fourth-conductor-where-the-termination-limit-stops-governing-and-derating-takes-over/",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "box-article",
+      "title": "Basic box fill in the 2023 NEC",
+      "publisher": "The Daily Reporter",
+      "url": "https://dailyreporter.com/2025/04/11/all-for-one-and-one-for-all-basic-box-fill-in-the-2023-nec/",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "study-120",
+      "title": "Optional method calculations (exam study site, not the code)",
+      "publisher": "Open Exam Prep",
+      "url": "https://open-exam-prep.com/study-guides/mn-electrician/ch06-load-calculations/optional-method-calculations",
+      "tier": "C",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "study-120c",
+      "title": "Commercial lighting and receptacle loads (exam study site, not the code)",
+      "publisher": "Open Exam Prep",
+      "url": "https://open-exam-prep.com/study-guides/mn-electrician/ch06-load-calculations/commercial-lighting-receptacle-loads",
+      "tier": "C",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "study-210",
+      "title": "Dwelling receptacle and lighting placement (exam study site, not the code)",
+      "publisher": "Open Exam Prep",
+      "url": "https://open-exam-prep.com/study-guides/mn-electrician/ch05-branch-circuits-outlets/dwelling-receptacle-lighting-placement",
+      "tier": "C",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "study-250",
+      "title": "Grounding electrode system (exam study site, not the code)",
+      "publisher": "Open Exam Prep",
+      "url": "https://open-exam-prep.com/study-guides/mn-electrician/ch09-system-grounding/grounding-electrode-system",
+      "tier": "C",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "study-fill",
+      "title": "Conduit and tubing fill (exam study site, not the code)",
+      "publisher": "Open Exam Prep",
+      "url": "https://open-exam-prep.com/study-guides/mn-electrician/ch12-raceways-cables/conduit-tubing-fill",
+      "tier": "C",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "study-burial",
+      "title": "Underground burial and cover (exam study site, not the code)",
+      "publisher": "Open Exam Prep",
+      "url": "https://open-exam-prep.com/study-guides/mn-electrician/ch11-wiring-methods-general/underground-burial-cover",
+      "tier": "C",
       "license": "Copyrighted. Linked and used to check facts; nothing copied"
     }
   ],
@@ -1594,6 +1890,483 @@
         }
       ],
       "not_covered": "The regulator's fault and its need for a couple of volts to spare are general knowledge, not taken from these links. The adapters in the examples are made up for practice."
+    },
+    "volta.master.code": {
+      "links": [
+        {
+          "source": "ecm-2026",
+          "title": "Global code-wide changes in the 2026 NEC, EC&M",
+          "url": "https://www.ecmweb.com/national-electrical-code/code-basics/article/55387143/global-code-wide-changes-and-overview",
+          "covers": "what moved in the 2026 edition"
+        },
+        {
+          "source": "ecmag-90-130",
+          "title": "Key changes to Articles 90 to 130 of the 2026 NEC, Electrical Contractor magazine",
+          "url": "https://www.ecmag.com/magazine/articles/article-detail/building-the-foundation--key-changes-to-articles-90-130-of-the-2026-nec",
+          "covers": "Articles 90 to 130 in 2026"
+        },
+        {
+          "source": "nfpa-free",
+          "title": "Free online access to codes and standards, National Fire Protection Association",
+          "url": "https://www.nfpa.org/for-professionals/codes-and-standards/list-of-codes-and-standards/free-access",
+          "covers": "where the publisher offers its codes to read online"
+        }
+      ],
+      "not_covered": "The chapter outline is described in our own words. The code itself is sold by its publisher and is not copied here."
+    },
+    "volta.master.plans": {
+      "links": [
+        {
+          "source": "ufc-engineering",
+          "title": "UFC 3-501-01, Electrical Engineering (2024), US Department of Defense",
+          "url": "https://www.wbdg.org/FFC/DOD/UFC/ufc_3_501_01_2024.pdf",
+          "covers": "what a set of electrical drawings has to show"
+        },
+        {
+          "source": "navy-ce-basic",
+          "title": "Construction Electrician Basic, Chapters 1 to 3 (NAVEDTRA 14026), US Navy",
+          "url": "https://media.defense.gov/2014/Jun/20/2002655885/-1/-1/1/140620-N-ZZ182-6530.pdf",
+          "covers": "reading electrical drawings and symbols"
+        },
+        {
+          "source": "fm-5424-3",
+          "title": "FM 5-424, Theater of Operations Electrical Systems, Chapter 3 (1997), US Army",
+          "url": "https://www.globalsecurity.org/military/library/policy/army/fm/5-424/chap3.htm",
+          "covers": "grouping outlets into circuits"
+        }
+      ],
+      "not_covered": "Symbols differ between offices. The legend on the drawing always wins."
+    },
+    "volta.master.three-phase": {
+      "links": [
+        {
+          "source": "kuphaldt-3ph",
+          "title": "Three-phase Y and Delta Configurations, Tony R. Kuphaldt, LibreTexts",
+          "url": "https://workforce.libretexts.org/Bookshelves/Electronics_Technology/Electric_Circuits_II_-_Alternating_Current_(Kuphaldt)/07%3A_Polyphase_AC_Circuits/7.05%3A_Three-phase_Y_and_Delta_Configurations",
+          "covers": "wye and delta, and the 1.732 between line and phase"
+        },
+        {
+          "source": "doe-es3",
+          "title": "DOE Fundamentals Handbook: Electrical Science, Volume 3 (DOE-HDBK-1011/3-92), US Department of Energy",
+          "url": "https://everyspec.com/DOE/DOE-HDBK/DOE_HDBK_1011v3_3495/",
+          "covers": "three-phase circuits and power"
+        }
+      ],
+      "not_covered": "The high-leg system and the color orange come from general practice and the code, not from these links."
+    },
+    "volta.master.ampacity": {
+      "links": [
+        {
+          "source": "iaei-ampacity",
+          "title": "The fourth conductor: termination limits and derating, IAEI Magazine",
+          "url": "https://iaeimagazine.org/electrical-fundamentals/the-fourth-conductor-where-the-termination-limit-stops-governing-and-derating-takes-over/",
+          "covers": "the two limits, and the factors, checked against the 2026 edition"
+        },
+        {
+          "source": "ufc-interior",
+          "title": "UFC 3-520-01, Interior Electrical Systems (2025), US Department of Defense",
+          "url": "https://www.wbdg.org/FFC/DOD/UFC/ufc_3_520_01_2025.pdf",
+          "covers": "sizing wire for the temperature around it"
+        }
+      ],
+      "not_covered": "The code's ampacity table is not copied here. Each question gives the values it needs."
+    },
+    "volta.master.overcurrent": {
+      "links": [
+        {
+          "source": "iaei-ampacity",
+          "title": "The fourth conductor: termination limits and derating, IAEI Magazine",
+          "url": "https://iaeimagazine.org/electrical-fundamentals/the-fourth-conductor-where-the-termination-limit-stops-governing-and-derating-takes-over/",
+          "covers": "matching the breaker to the ampacity, and the next standard size"
+        },
+        {
+          "source": "ecmag-feeders",
+          "title": "Feeders and Article 215, Electrical Contractor magazine",
+          "url": "https://www.ecmag.com/magazine/articles/article-detail/feeders-and-article-215--a-review-of-definitions-and-sizing-requirements",
+          "covers": "the 125% rule for continuous loads"
+        },
+        {
+          "source": "osha-1910-304",
+          "title": "29 CFR 1910.304, Wiring design and protection, US Occupational Safety and Health Administration",
+          "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.304",
+          "covers": "why wires need protection, and where it goes"
+        }
+      ],
+      "not_covered": "Motors, welders and some other equipment have rules of their own, which are not in this lesson."
+    },
+    "volta.master.branch-circuits": {
+      "links": [
+        {
+          "source": "study-210",
+          "title": "Dwelling receptacle and lighting placement (exam study site, not the code), Open Exam Prep",
+          "url": "https://open-exam-prep.com/study-guides/mn-electrician/ch05-branch-circuits-outlets/dwelling-receptacle-lighting-placement",
+          "covers": "the 2026 rules for circuits and outlets in homes, on a study site"
+        },
+        {
+          "source": "ecm-2026-ch2",
+          "title": "Key revisions to Chapter 2 of the 2026 NEC, EC&M",
+          "url": "https://www.ecmweb.com/national-electrical-code/code-basics/article/55400217/key-revisions-to-chapter-2-of-the-2026-nec",
+          "covers": "what changed for outlets in 2026"
+        },
+        {
+          "source": "mn-faq",
+          "title": "2026 NEC questions and answers, Minnesota Department of Labor and Industry",
+          "url": "https://www.dli.mn.gov/sites/default/files/pdf/NECFAQ26.pdf",
+          "covers": "the 2026 rule on outlets below countertops"
+        },
+        {
+          "source": "hud-806",
+          "title": "24 CFR 3280.806, Receptacle outlets in manufactured homes, US Department of Housing and Urban Development",
+          "url": "https://www.law.cornell.edu/cfr/text/24/3280.806",
+          "covers": "a federal rule that uses the same spacing, for manufactured homes"
+        }
+      ],
+      "not_covered": "The code has many exceptions that are not in this lesson. The study site is not the code."
+    },
+    "volta.master.voltage-drop": {
+      "links": [
+        {
+          "source": "ufc-engineering",
+          "title": "UFC 3-501-01, Electrical Engineering (2024), US Department of Defense",
+          "url": "https://www.wbdg.org/FFC/DOD/UFC/ufc_3_501_01_2024.pdf",
+          "covers": "the 3% and 5% limits used in federal buildings"
+        },
+        {
+          "source": "fm-5424-3",
+          "title": "FM 5-424, Theater of Operations Electrical Systems, Chapter 3 (1997), US Army",
+          "url": "https://www.globalsecurity.org/military/library/policy/army/fm/5-424/chap3.htm",
+          "covers": "voltage drop on feeders and branch circuits"
+        }
+      ],
+      "not_covered": "The resistances are common published values for copper at 75 °C. Large wires on AC also have reactance, which this lesson leaves out."
+    },
+    "volta.master.service": {
+      "links": [
+        {
+          "source": "ecmag-ch2",
+          "title": "Changes to Chapter 2 in the 2026 NEC, Electrical Contractor magazine",
+          "url": "https://www.ecmag.com/magazine/articles/article-detail/modernizing-the-codes-structure--a-closer-look-at-the-changes-to-chapter-2-in-the-2026-nec",
+          "covers": "where a home's main switch must be in 2026"
+        },
+        {
+          "source": "mn-faq",
+          "title": "2026 NEC questions and answers, Minnesota Department of Labor and Industry",
+          "url": "https://www.dli.mn.gov/sites/default/files/pdf/NECFAQ26.pdf",
+          "covers": "the outdoor switch and its label, in answers from a state office"
+        },
+        {
+          "source": "osha-1910-303",
+          "title": "29 CFR 1910.303, General requirements, US Occupational Safety and Health Administration",
+          "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.303",
+          "covers": "marking of switches, and space around equipment"
+        },
+        {
+          "source": "ecm-services-ground",
+          "title": "Requirements for grounding of services, EC&M",
+          "url": "https://ecmweb.com/national-electrical-code/code-basics/article/55312094/nec-requirements-for-grounding-of-services",
+          "covers": "the main bonding jumper"
+        }
+      ],
+      "not_covered": "Utilities have their own rules for the meter and the wires before it. Those are not in the code."
+    },
+    "volta.master.house-load": {
+      "links": [
+        {
+          "source": "ecm-dwelling-2026",
+          "title": "Changes to dwelling unit calculations in the 2026 NEC, EC&M",
+          "url": "https://www.ecmweb.com/national-electrical-code/article/55371139/changes-to-dwelling-unit-calculations-in-the-2026-nec",
+          "covers": "how house calculations changed in 2026"
+        },
+        {
+          "source": "study-120",
+          "title": "Optional method calculations (exam study site, not the code), Open Exam Prep",
+          "url": "https://open-exam-prep.com/study-guides/mn-electrician/ch06-load-calculations/optional-method-calculations",
+          "covers": "the optional method in the 2026 edition, on a study site"
+        },
+        {
+          "source": "ecmag-90-130",
+          "title": "Key changes to Articles 90 to 130 of the 2026 NEC, Electrical Contractor magazine",
+          "url": "https://www.ecmag.com/magazine/articles/article-detail/building-the-foundation--key-changes-to-articles-90-130-of-the-2026-nec",
+          "covers": "the move to Article 120"
+        }
+      ],
+      "not_covered": "The study site is not the code. Some smaller rules, such as those for heating, are left out. The other method, called standard, is not in this lesson."
+    },
+    "volta.master.commercial-load": {
+      "links": [
+        {
+          "source": "study-120c",
+          "title": "Commercial lighting and receptacle loads (exam study site, not the code), Open Exam Prep",
+          "url": "https://open-exam-prep.com/study-guides/mn-electrician/ch06-load-calculations/commercial-lighting-receptacle-loads",
+          "covers": "lighting and receptacle loads in the 2026 edition, on a study site"
+        },
+        {
+          "source": "ecmag-90-130",
+          "title": "Key changes to Articles 90 to 130 of the 2026 NEC, Electrical Contractor magazine",
+          "url": "https://www.ecmag.com/magazine/articles/article-detail/building-the-foundation--key-changes-to-articles-90-130-of-the-2026-nec",
+          "covers": "the move to Article 120"
+        },
+        {
+          "source": "ecmag-feeders",
+          "title": "Feeders and Article 215, Electrical Contractor magazine",
+          "url": "https://www.ecmag.com/magazine/articles/article-detail/feeders-and-article-215--a-review-of-definitions-and-sizing-requirements",
+          "covers": "sizing for continuous loads"
+        }
+      ],
+      "not_covered": "Lighting values for each type of building are in the code's table. The questions give the value they need. The study site is not the code."
+    },
+    "volta.master.feeder": {
+      "links": [
+        {
+          "source": "ecmag-feeders",
+          "title": "Feeders and Article 215, Electrical Contractor magazine",
+          "url": "https://www.ecmag.com/magazine/articles/article-detail/feeders-and-article-215--a-review-of-definitions-and-sizing-requirements",
+          "covers": "definitions and sizing of feeders"
+        },
+        {
+          "source": "fm-5424-3",
+          "title": "FM 5-424, Theater of Operations Electrical Systems, Chapter 3 (1997), US Army",
+          "url": "https://www.globalsecurity.org/military/library/policy/army/fm/5-424/chap3.htm",
+          "covers": "balancing the load between hot wires"
+        },
+        {
+          "source": "ecm-services-ground",
+          "title": "Requirements for grounding of services, EC&M",
+          "url": "https://ecmweb.com/national-electrical-code/code-basics/article/55312094/nec-requirements-for-grounding-of-services",
+          "covers": "keeping neutral and ground apart after the service"
+        }
+      ],
+      "not_covered": "The sizes of ground wires come from a table in the code. The question gives the lines it needs."
+    },
+    "volta.master.transformer": {
+      "links": [
+        {
+          "source": "doe-es4",
+          "title": "DOE Fundamentals Handbook: Electrical Science, Volume 4 (DOE-HDBK-1011/4-92), US Department of Energy",
+          "url": "https://everyspec.com/DOE/DOE-HDBK/DOE_HDBK_1011v4_3393/",
+          "covers": "transformer theory and ratings"
+        },
+        {
+          "source": "flinn-impedance",
+          "title": "Percent impedance, Single-Phase Transformers, Chad Flinn, BCcampus",
+          "url": "https://pressbooks.bccampus.ca/singlephasetransformers/chapter/percent-impedance/",
+          "covers": "full current from the kVA on the label"
+        },
+        {
+          "source": "kuphaldt-3ph",
+          "title": "Three-phase Y and Delta Configurations, Tony R. Kuphaldt, LibreTexts",
+          "url": "https://workforce.libretexts.org/Bookshelves/Electronics_Technology/Electric_Circuits_II_-_Alternating_Current_(Kuphaldt)/07%3A_Polyphase_AC_Circuits/7.05%3A_Three-phase_Y_and_Delta_Configurations",
+          "covers": "the voltage across one winding in a wye and in a delta"
+        }
+      ],
+      "not_covered": "The rules for the breakers on each side are in Article 450 of the code. This lesson stops at the currents."
+    },
+    "volta.master.fault-current": {
+      "links": [
+        {
+          "source": "flinn-impedance",
+          "title": "Percent impedance, Single-Phase Transformers, Chad Flinn, BCcampus",
+          "url": "https://pressbooks.bccampus.ca/singlephasetransformers/chapter/percent-impedance/",
+          "covers": "percent impedance and what it means"
+        },
+        {
+          "source": "msha-short",
+          "title": "Short-circuit calculations, US Mine Safety and Health Administration",
+          "url": "https://arlweb.msha.gov/techsupp/acc/shortcircuit/ShortCircuitCalculations.pdf",
+          "covers": "short-circuit calculations"
+        },
+        {
+          "source": "osha-1910-303",
+          "title": "29 CFR 1910.303, General requirements, US Occupational Safety and Health Administration",
+          "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.303",
+          "covers": "why equipment must be able to interrupt the current"
+        }
+      ],
+      "not_covered": "This is the simple method, with an unlimited supply and no motors. Motors add to the real figure. Real studies are done by engineers."
+    },
+    "volta.master.temporary": {
+      "links": [
+        {
+          "source": "osha-1926-404",
+          "title": "29 CFR 1926.404, Wiring design and protection on building sites, US Occupational Safety and Health Administration",
+          "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1926/1926.404",
+          "covers": "ground-fault protection on building sites"
+        },
+        {
+          "source": "osha-1926-405",
+          "title": "29 CFR 1926.405, Wiring methods on building sites, US Occupational Safety and Health Administration",
+          "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1926/1926.405",
+          "covers": "temporary wiring, cords and lamps"
+        },
+        {
+          "source": "ecm-590",
+          "title": "The apprentice's guide to Article 590, EC&M",
+          "url": "https://ecmweb.com/national-electrical-code/article/55038490/the-apprentices-guide-to-article-590",
+          "covers": "the code's article on temporary installations"
+        }
+      ],
+      "not_covered": "Work on temporary supplies belongs to qualified people. This lesson is about seeing a problem and reporting it."
+    },
+    "volta.master.panelboards": {
+      "links": [
+        {
+          "source": "osha-1910-303",
+          "title": "29 CFR 1910.303, General requirements, US Occupational Safety and Health Administration",
+          "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.303",
+          "covers": "the table of clear depths, and the width, height and door rules"
+        },
+        {
+          "source": "ecm-top25",
+          "title": "Top 25 changes to the 2026 NEC, EC&M",
+          "url": "https://ecmweb.com/national-electrical-code/article/55330438/top-25-changes-to-the-2026-national-electrical-code",
+          "covers": "what changed for equipment in 2026"
+        }
+      ],
+      "not_covered": "Large equipment and equipment over 1,000 V have further rules that are not in this lesson."
+    },
+    "volta.master.electrodes": {
+      "links": [
+        {
+          "source": "osha-1910-304",
+          "title": "29 CFR 1910.304, Wiring design and protection, US Occupational Safety and Health Administration",
+          "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.304",
+          "covers": "grounding electrodes and their connections"
+        },
+        {
+          "source": "study-250",
+          "title": "Grounding electrode system (exam study site, not the code), Open Exam Prep",
+          "url": "https://open-exam-prep.com/study-guides/mn-electrician/ch09-system-grounding/grounding-electrode-system",
+          "covers": "the list of electrodes in the 2026 edition, on a study site"
+        },
+        {
+          "source": "ecm-services-ground",
+          "title": "Requirements for grounding of services, EC&M",
+          "url": "https://ecmweb.com/national-electrical-code/code-basics/article/55312094/nec-requirements-for-grounding-of-services",
+          "covers": "connecting the service to its electrodes"
+        }
+      ],
+      "not_covered": "The sizes of the connecting wires come from tables in the code and are not in this lesson. The study site is not the code."
+    },
+    "volta.master.bonding": {
+      "links": [
+        {
+          "source": "ecm-services-ground",
+          "title": "Requirements for grounding of services, EC&M",
+          "url": "https://ecmweb.com/national-electrical-code/code-basics/article/55312094/nec-requirements-for-grounding-of-services",
+          "covers": "the main bonding jumper, and why it is at the service"
+        },
+        {
+          "source": "ecm-open-neutral",
+          "title": "Open service neutrals, EC&M",
+          "url": "https://www.ecmweb.com/content/article/20892591/open-service-neutrals",
+          "covers": "what happens when a service neutral fails"
+        },
+        {
+          "source": "osha-1910-304",
+          "title": "29 CFR 1910.304, Wiring design and protection, US Occupational Safety and Health Administration",
+          "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.304",
+          "covers": "the fault path must be complete and able to carry the current"
+        }
+      ],
+      "not_covered": "Special systems, such as hospital and ungrounded ones, have rules of their own."
+    },
+    "volta.master.raceways": {
+      "links": [
+        {
+          "source": "ecm-raceway",
+          "title": "Choosing the right raceway, EC&M",
+          "url": "https://www.ecmweb.com/national-electrical-code/code-basics/article/20896212/choosing-the-right-raceway",
+          "covers": "choosing the right raceway"
+        },
+        {
+          "source": "osha-1910-305",
+          "title": "29 CFR 1910.305, Wiring methods, components and equipment, US Occupational Safety and Health Administration",
+          "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.305",
+          "covers": "wiring methods and their uses at work"
+        },
+        {
+          "source": "ufc-interior",
+          "title": "UFC 3-520-01, Interior Electrical Systems (2025), US Department of Defense",
+          "url": "https://www.wbdg.org/FFC/DOD/UFC/ufc_3_520_01_2025.pdf",
+          "covers": "where federal buildings use each kind"
+        },
+        {
+          "source": "fm-5424-5",
+          "title": "FM 5-424, Theater of Operations Electrical Systems, Chapter 5 (1997), US Army",
+          "url": "https://www.globalsecurity.org/military/library/policy/army/fm/5-424/chap5.htm",
+          "covers": "working with each kind of conduit"
+        }
+      ],
+      "not_covered": "More than one kind is often allowed. The code has an article for each, with its full list of uses."
+    },
+    "volta.master.conduit-fill": {
+      "links": [
+        {
+          "source": "study-fill",
+          "title": "Conduit and tubing fill (exam study site, not the code), Open Exam Prep",
+          "url": "https://open-exam-prep.com/study-guides/mn-electrician/ch12-raceways-cables/conduit-tubing-fill",
+          "covers": "the fill limits and how to use them, on a study site"
+        },
+        {
+          "source": "fm-5424-5",
+          "title": "FM 5-424, Theater of Operations Electrical Systems, Chapter 5 (1997), US Army",
+          "url": "https://www.globalsecurity.org/military/library/policy/army/fm/5-424/chap5.htm",
+          "covers": "conduit fill, with an older table"
+        },
+        {
+          "source": "osha-1910-305",
+          "title": "29 CFR 1910.305, Wiring methods, components and equipment, US Occupational Safety and Health Administration",
+          "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.305",
+          "covers": "wiring in conduit at work"
+        }
+      ],
+      "not_covered": "Areas of wires and conduits come from tables in Chapter 9 of the code. The questions give the values they need. The study site is not the code."
+    },
+    "volta.master.box-fill": {
+      "links": [
+        {
+          "source": "box-article",
+          "title": "Basic box fill in the 2023 NEC, The Daily Reporter",
+          "url": "https://dailyreporter.com/2025/04/11/all-for-one-and-one-for-all-basic-box-fill-in-the-2023-nec/",
+          "covers": "counting each item in a box, step by step (2023 edition, same method)"
+        },
+        {
+          "source": "osha-1910-305",
+          "title": "29 CFR 1910.305, Wiring methods, components and equipment, US Occupational Safety and Health Administration",
+          "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.305",
+          "covers": "boxes must be large enough and covered"
+        },
+        {
+          "source": "study-fill",
+          "title": "Conduit and tubing fill (exam study site, not the code), Open Exam Prep",
+          "url": "https://open-exam-prep.com/study-guides/mn-electrician/ch12-raceways-cables/conduit-tubing-fill",
+          "covers": "fill limits in conduit, for comparison"
+        }
+      ],
+      "not_covered": "The volume for each wire size comes from a table in the code. The lesson gives the values it needs. Larger wires follow another rule."
+    },
+    "volta.master.cables": {
+      "links": [
+        {
+          "source": "ecm-cables",
+          "title": "A test of cable knowledge, EC&M",
+          "url": "https://www.ecmweb.com/national-electrical-code/code-basics/article/20903334/lets-test-your-cable-kn",
+          "covers": "cable types and where they may be used"
+        },
+        {
+          "source": "study-burial",
+          "title": "Underground burial and cover (exam study site, not the code), Open Exam Prep",
+          "url": "https://open-exam-prep.com/study-guides/mn-electrician/ch11-wiring-methods-general/underground-burial-cover",
+          "covers": "cover underground, on a study site"
+        },
+        {
+          "source": "osha-1910-305",
+          "title": "29 CFR 1910.305, Wiring methods, components and equipment, US Occupational Safety and Health Administration",
+          "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.305",
+          "covers": "cables and flexible cords at work"
+        }
+      ],
+      "not_covered": "The full table of burial depths is in section 300.7 of the 2026 edition. The study site is not the code."
     }
   }
 }

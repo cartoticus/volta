@@ -1,7 +1,7 @@
 /* VOLTA: screens. The learning rules live in arc.mjs and the ARC engine in arc/; this file asks them
    which phase a module is in, draws that phase, and reports what the learner did. */
 import * as arc from './arc.mjs';
-import { $, $$, esc, markdown, toast, announce, plural, duration, DANGER, CAR_DANGER, PAPER_ONLY, GRID_DANGER, REPAIR_DANGER, AC_DANGER } from './ui.mjs';
+import { $, $$, esc, markdown, toast, announce, plural, duration, DANGER, CAR_DANGER, PAPER_ONLY, GRID_DANGER, REPAIR_DANGER, AC_DANGER, MASTER_DANGER } from './ui.mjs';
 import { mountTools } from './tools.mjs';
 import { mountBench, mountCarBench, mountRepairBench } from './bench.mjs';
 import { GATE_CIRCUIT } from './circuit.mjs';
@@ -14,13 +14,13 @@ import { mountLab, labCards, resetLabs } from './lab-view.mjs';
 import { mountMeter } from './meter-view.mjs';
 import { mountKit } from './kit-view.mjs';
 import { bandSVG, figure } from './figures.mjs';
-import { FOCUS, focus, setFocus, inFocus, termInFocus, isTheory, theoryOn } from './focus.mjs';
+import { FOCUS, focus, setFocus, inFocus, termInFocus, isTheory, theoryOn, isMaster, hidingUnreviewed, setHiding } from './focus.mjs';
 import { mountTracks } from './tracks.mjs';
 import { VERSION, CHANGES } from './version.mjs';
 
 const main = $('#main'), overlay = $('#overlay');
 /** The learner's path: everything but the optional track, unless they added it. */
-const onPath = () => arc.modules.filter(m => !isTheory(m) || theoryOn());
+const onPath = () => arc.modules.filter(m => (!isTheory(m) || theoryOn()) && !arc.held(m));
 const shown = () => onPath().filter(m => inFocus(m));
 const title = id => arc.byId(id).content.title;
 const getJSON = async url => { const r = await fetch(url); if (!r.ok) throw new Error(`${r.status} ${url}`); return r.json(); };
@@ -97,12 +97,12 @@ function today() {
   if (mid) return { h: 'Pick up where you left off', p: `${title(mid.id)} is part-way through.`, id: mid.id, cta: 'Resume' };
   const next = shown().find(m => arc.phase(m.id) === 'LOCKED' && !arc.missingPrereqs(m.id).length);
   if (next) {
-    const first = !arc.meters().passed, core = shown().filter(m => !isTheory(m));
+    const first = !arc.meters().passed, core = shown().filter(m => !isTheory(m) && !isMaster(m));
     const other = !isTheory(next) && shown().find(m => isTheory(m) && arc.phase(m.id) === 'LOCKED' && !arc.missingPrereqs(m.id).length);
     return { other, h: first ? 'Start with one loop and one battery' : `Next: ${title(next.id)}`,
       p: first ? `${core.length} modules take you from "what is voltage?" to ${core.some(isCar) ? 'finding a fault in a car' : 'Ohm\'s law and safe habits'}. Each one ends in a gate: a task you have to get right. No kit is needed.` : next.summary, id: next.id, cta: first ? 'Start the first module' : 'Start' };
   }
-  const wait = arc.modules.filter(m => arc.phase(m.id) === 'CONSOLIDATION_PENDING').map(m => arc.waitMs(m.id));
+  const wait = arc.modules.filter(m => !arc.held(m) && arc.phase(m.id) === 'CONSOLIDATION_PENDING').map(m => arc.waitMs(m.id));
   if (wait.length) return { h: 'Good work. Now let it settle', p: `Your next review opens in ${duration(Math.min(...wait))}. Until then, every lesson is open to read and the bench has fresh faults.`, view: 'bench', cta: 'Go to the bench' };
   return { h: 'You are caught up', p: 'Reviews come back on their own schedule. The bench is a good place to stay sharp.', view: 'bench', cta: 'Go to the bench' };
 }
@@ -129,6 +129,7 @@ function modulesView() {
     ${inFocus(GUIDE) ? `<article class="mod rules-card"><div><h3>How to use a multimeter</h3><p>Every setting on the dial: what it measures, what it is commonly used for, and how to connect it.</p></div><button class="btn quiet" data-meter>Open the guide</button></article>` : ''}
     <article class="mod rules-card"><div><h3>Tools and materials</h3><p>What common tools and materials are for, how to choose them, and how to use them safely.</p></div><button class="btn quiet" id="toKit">See tools and materials</button></article>
     ${inFocus(TRACK) ? `<article class="mod rules-card"><div><h3>College theory</h3><p>${theoryOn() ? 'This optional track is on your path. Its lessons are at the end of this page.' : 'An optional track of ten pencil-and-paper lessons, from Kirchhoff\'s laws to AC power.'}</p></div><button class="btn quiet" data-tracks>Choose your path</button></article>` : ''}
+    ${inFocus(TRACK) && waiting().length ? `<article class="mod rules-card" id="masterCard"><div><h3>Master electrician theory</h3><p>${hidingUnreviewed() ? `${plural(waiting().length, 'lesson')} hidden on this device until an electrician has reviewed them.` : `${plural(waiting().length, 'lesson')} not yet reviewed by an electrician. You can hide them on this device until they are.`}</p></div><button class="btn quiet" id="masterHide">${hidingUnreviewed() ? 'Show them' : 'Hide until reviewed'}</button></article>` : ''}
     ${units.map(u => `<section class="unit"><div class="unit-head"><h2>${esc(u)}</h2>${pct(arc.topicCompletion(shown().filter(m => m.unit === u)), u)}</div>${shown().filter(m => m.unit === u).map(m => {
       const s = status(m.id);
       return `<article class="mod"><div><h3>${esc(m.content.title)}</h3><p>${esc(m.summary)}</p><p class="st${s.wait ? ' wait' : ''}">${esc(s.text)}</p>${pct(arc.completion(m.id), m.content.title)}</div>
@@ -137,6 +138,7 @@ function modulesView() {
   $$('[data-status]').forEach(b => { b.onclick = () => openStatus(b.dataset.status); });
   $$('[data-read]').forEach(b => { b.onclick = () => openReader(b.dataset.read); });
   openLabs(); openMeter(); openTracks();
+  if ($('#masterHide')) $('#masterHide').onclick = () => { flipHiding(); modulesView(); $('#masterHide').focus({ preventScroll: true }); };
   $('#toRules').onclick = () => show('rules');
   $('#toKit').onclick = () => show('kit');
 }
@@ -144,18 +146,24 @@ function modulesView() {
 /* The optional track goes with the electrical field. */
 const TRACK = { tracks: ['electrical'] };
 const openTracks = () => $$('[data-tracks]').forEach(b => { b.onclick = () => show('tracks'); });
+/** The master electrician lessons that nobody qualified has signed off. */
+const waiting = () => arc.modules.filter(arc.unreviewed);
+function flipHiding() {
+  const on = !hidingUnreviewed(); setHiding(on);
+  toast(on ? 'Hidden on this device until reviewed' : 'Master electrician lessons are showing');
+}
 function tracksView() {
   const theory = arc.modules.filter(isTheory), first = theory[0];
-  mountTracks(main, { main: arc.modules.filter(m => !isTheory(m)), theory, opensAfter: first ? first.prerequisites.map(title).join(' and ') : 'the basics',
+  mountTracks(main, { main: arc.modules.filter(m => !isTheory(m) && !isMaster(m)), theory, master: arc.modules.filter(isMaster), waiting: waiting().length, onHide: () => { flipHiding(); tracksView(); $('#masterHide').focus({ preventScroll: true }); }, opensAfter: first ? first.prerequisites.map(title).join(' and ') : 'the basics',
     onRead: openReader, onChange: on => { tracksView(); toast(on ? 'College theory is on your path' : 'College theory is off your path'); } });
 }
 
 /* A lab is listed wherever its lesson is. */
-const labsShown = () => LABS.filter(l => inFocus(arc.byId(l.module) || l));
+const labsShown = () => LABS.filter(l => { const m = arc.byId(l.module); return inFocus(m || l) && !(m && arc.held(m)); });
 const openLabs = () => $$('[data-lab]').forEach(b => { b.onclick = () => show('labs/' + b.dataset.lab); });
 function benchView() {
   mountTools(main, () => meter); loadMeter();
-  $('.view-head', main).insertAdjacentHTML('afterend', `${inFocus(GUIDE) ? `<article class="mod rules-card"><div><h3>How to use a multimeter</h3><p>Every setting on the dial: what it measures, what it is commonly used for, and how to connect it.</p></div><button class="btn quiet" data-meter>Open the guide</button></article>` : ''}<section class="section labs"><h2>Labs</h2><p class="muted">One lab for each lesson outside the car lessons and college theory, and two for the multimeter. Do each step yourself and get told when it is right. The household AC labs are on the screen only. All are open now.</p>${labCards(labsShown())}</section><h2 class="block-h">Quick tools</h2>`);
+  $('.view-head', main).insertAdjacentHTML('afterend', `${inFocus(GUIDE) ? `<article class="mod rules-card"><div><h3>How to use a multimeter</h3><p>Every setting on the dial: what it measures, what it is commonly used for, and how to connect it.</p></div><button class="btn quiet" data-meter>Open the guide</button></article>` : ''}<section class="section labs"><h2>Labs</h2><p class="muted">One lab for each lesson up to household AC, apart from the car lessons, and two for the multimeter.${labsShown().some(l => l.module?.startsWith('volta.master.')) ? ' Four more go with master electrician theory.' : ''} Do each step yourself and get told when it is right. Labs above 24 V are on the screen only. All are open now.</p>${labCards(labsShown())}</section><h2 class="block-h">Quick tools</h2>`);
   openLabs(); openMeter();
 }
 /* The multimeter guide goes with the multimeter lesson's fields. */
@@ -173,6 +181,8 @@ async function meterView() {
 }
 const meterSources = id => (meter ? `<ul>${meter.settings.filter(s => s.lab === id).map(s => `<li>${esc(s.name)}: ${s.src.map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.t)}</a>`).join(' and ')}</li>`).join('')}</ul>` : '<p>The source list could not be loaded. Reload the page when you are online.</p>');
 async function labView() {
+  const hidden = arc.byId(labById(labId).module);
+  if (hidden && arc.held(hidden)) { show('bench'); return; }      // a saved link to a lab whose lesson is hidden
   if ($('.lab', main)?.dataset.labOpen === labId) return;      // closing a lesson must not clear the board
   if (!meter) main.innerHTML = `<div class="view-head"><h1>${esc(labById(labId).title)}</h1><p>Loading…</p></div>`;
   if (!await loadMeter()) return;
@@ -268,7 +278,7 @@ function reviewNotice(m) {
   if (m.dag_branch === SAFETY) return `<div class="note bad ai-notice"><h3>Warning: reviewed by AI only</h3><p>No electrician, engineer or other qualified person has checked this safety lesson. It may contain mistakes, and a mistake about electricity can injure or kill.</p><p>Do not rely on it alone. Check it against the sources below, and ask a qualified person before doing electrical work.</p>${sourceList(m)}<p>For the workplace rules, see <b>OSHA and governance</b> on the Modules page.</p></div>`;
   return '<div class="note ai-notice"><b>Reviewed by AI only.</b> No qualified person has checked this lesson yet, so it may contain mistakes. The sources are listed at the end.</div>';
 }
-const lesson = m => `${isCar(m) ? CAR_DANGER : ''}${m.dag_branch === 'ee.repair' ? REPAIR_DANGER : ''}${m.dag_branch === 'ee.ac' ? AC_DANGER : ''}${m.dag_branch === 'ee.theory.ac' ? GRID_DANGER : ''}${isTheory(m) ? PAPER_ONLY : ''}${reviewNotice(m)}<div class="read">${markdown(m.content.reading_markdown)}</div>${m.dag_branch === SAFETY && !m.provenance.reviewed_by ? '' : `<div class="read sources"><h3>Sources</h3>${sourceList(m)}</div>`}`;
+const lesson = m => `${isCar(m) ? CAR_DANGER : ''}${m.dag_branch === 'ee.repair' ? REPAIR_DANGER : ''}${m.dag_branch === 'ee.ac' ? AC_DANGER : ''}${isMaster(m) ? MASTER_DANGER : ''}${m.dag_branch === 'ee.theory.ac' ? GRID_DANGER : ''}${isTheory(m) ? PAPER_ONLY : ''}${reviewNotice(m)}<div class="read">${markdown(m.content.reading_markdown)}</div>${m.dag_branch === SAFETY && !m.provenance.reviewed_by ? '' : `<div class="read sources"><h3>Sources</h3>${sourceList(m)}</div>`}`;
 
 /* ================= overlay ================= */
 let open = null, back = null;           // open: {id, reader, draft, confidence, result, started, order}

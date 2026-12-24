@@ -1,0 +1,254 @@
+{
+  "id": "volta.master.transformer",
+  "version": "1.0.0",
+  "domain": "VOLTA Master Electrician Theory",
+  "dag_branch": "ee.master",
+  "profile": "SKILL",
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "agent",
+    "generator_id": "claude-volta-master/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "doe-es4",
+      "flinn-impedance",
+      "kuphaldt-3ph"
+    ]
+  },
+  "prerequisites": [
+    "volta.master.three-phase",
+    "volta.ac.power-supplies"
+  ],
+  "content": {
+    "title": "Transformer Size and Current",
+    "prequestion": {
+      "prompt": "Before reading: a transformer steps 480 V down to 240 V. Which side carries the larger current?",
+      "options": [
+        "The 480 V side",
+        "The 240 V side",
+        "Both the same",
+        "Not sure"
+      ],
+      "answer": 1,
+      "why": "Nearly all the power that goes in comes out. With half the voltage, the same power needs twice the current.",
+      "why_not": [
+        "The higher voltage needs less current for the same power, so this side carries the smaller one.",
+        null,
+        "The power is nearly the same on both sides, and the voltages differ, so the currents must differ too.",
+        null
+      ]
+    },
+    "reading_markdown": "## Rated in kVA, not in watts\n\nA transformer gets hot because of its **voltage** and its **current**, whatever the power factor of the load. So it is rated in **kilovolt-amperes, kVA**. What goes in nearly equals what comes out, so one kVA figure describes both sides.\n\n## Current on each side\n\n- **Single-phase:** I = kVA × 1000 ÷ V\n- **Three-phase:** I = kVA × 1000 ÷ (1.732 × line voltage)\n\nUse the voltage of the side you are asking about. The side with the lower voltage carries the larger current, and needs the thicker wires.\n\n## Choosing a size\n\nCommon three-phase sizes are **15, 30, 45, 75, 112.5, 150, 225, 300 and 500 kVA**. Find the kVA of the load, then take the next size up. **Loading** is the share in use: load ÷ rating.\n\nA very lightly loaded transformer is not free. Its iron core uses some power all day, load or no load.\n\n## Which voltage goes with the turns?\n\nThe **turns ratio** compares **one winding with its partner**, so it uses **phase** voltages, not line voltages. This matters in the most common type in shops and offices: a **delta** primary and a **wye** secondary.\n\n- In a delta, the winding has the full **line** voltage across it.\n- In a wye, the winding has the **line to neutral** voltage.\n\nThe wye side also creates a **new neutral**. That makes the secondary a **separately derived system**: its neutral has no connection with the utility's. So it needs its own bonding jumper and its own connection to a grounding electrode, just as a service does.\n\n![fig:delta-wye]\n\n## Worked example\n\nA machine shop takes **100 A** at **240 V** three-phase, from a **480 V** supply. Both sides of the transformer are delta.\n\n- Load: 1.732 × 240 × 100 ÷ 1000 = **41.6 kVA**\n- Next size up: **45 kVA**, loaded to 41.6 ÷ 45 = **92%**\n- Full current at 480 V: 45,000 ÷ (1.732 × 480) = **54 A**\n- Full current at 240 V: 45,000 ÷ (1.732 × 240) = **108 A**\n- Turns ratio: 480 ÷ 240 = **2**. Both windings have line voltage across them.\n\nThe current doubles as the voltage halves, as it should."
+  },
+  "gate": {
+    "type": "CLOZE",
+    "scoring_class": "B",
+    "expected_duration_s": 900,
+    "pass_threshold": {
+      "min_correct": 6,
+      "item_count": 6
+    },
+    "prompt": "A 480 V three-phase supply feeds a transformer with a delta primary and a 208Y/120 V secondary. The load draws 160 A at 208 V. Sizes to choose from: 45, 75 and 112.5 kVA. Round to the nearest whole number unless the question says otherwise.",
+    "validation_payload": {
+      "accuracy_metric": "correct_slot_ratio",
+      "accept": [
+        [
+          "57.6"
+        ],
+        [
+          "75"
+        ],
+        [
+          "90",
+          "90.2"
+        ],
+        [
+          "208",
+          "208.2"
+        ],
+        [
+          "4"
+        ],
+        [
+          "77",
+          "76.8",
+          "76.9"
+        ]
+      ],
+      "slot_labels": [
+        "Load, in kVA, to one decimal place",
+        "Smallest transformer that fits, in kVA",
+        "Its full current on the 480 V side, in A",
+        "Its full current on the 208 V side, in A",
+        "Turns on the primary for each turn on the secondary",
+        "Loading, in percent"
+      ],
+      "slot_units": [
+        "kVA",
+        "kVA",
+        "A",
+        "A",
+        "1",
+        "%"
+      ],
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+    "revisit": "Which voltage belongs in the current formula, and which belongs in the turns ratio",
+    "hints": [
+      "The full current goes by the rating of the transformer, not by the load.",
+      "For the turns, ask what voltage one winding has across it on each side."
+    ]
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "GENERATIVE",
+    "prompt": "On paper, choose a load in amps at 208 V, then find the transformer, both full currents and the loading. Sketch the delta and the wye, and mark the voltage across one winding of each.",
+    "calibration_question": "What tells you quickly that you have mixed up the two sides?",
+    "accessible_equivalent": "Work through your example aloud, and say which voltage you use at each step."
+  },
+  "drills": [
+    {
+      "id": "volta.master.transformer.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 90,
+      "pass_threshold": {
+        "min_correct": 3,
+        "item_count": 3
+      },
+      "prompt": "Complete each statement.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "100"
+          ],
+          [
+            "45"
+          ],
+          [
+            "the lower voltage"
+          ]
+        ],
+        "slot_labels": [
+          "A single-phase 24 kVA transformer. Full current at 240 V, in A",
+          "Three-phase load of 40 kVA. Next common size, in kVA",
+          "Side with the larger current"
+        ],
+        "slot_units": [
+          "A",
+          "kVA",
+          null
+        ],
+        "slot_options": [
+          null,
+          null,
+          [
+            "the lower voltage",
+            "the higher voltage"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+      "explanation": "24,000 ÷ 240 = 100 A. The common size above 40 kVA is 45 kVA. For the same kVA, less voltage means more current."
+    },
+    {
+      "id": "volta.master.transformer.d7.set",
+      "type": "CONSTRUCT_SET",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "ratio": 1
+      },
+      "prompt": "Select the three true statements about transformers.",
+      "validation_payload": {
+        "accuracy_metric": "set_f1",
+        "correct_set": [
+          "The rating in kVA describes both sides",
+          "The turns ratio compares the voltages of the windings",
+          "A wye secondary makes a new neutral that needs its own grounding"
+        ],
+        "distractors": [
+          "The high voltage side carries more current",
+          "A transformer makes more power than it takes",
+          "A 75 kVA transformer always draws its full current",
+          "The turns ratio always uses line voltages",
+          "An unloaded transformer uses no power at all"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A labelled checkbox list; scored the same way.",
+      "explanation": "The same kVA passes through both sides. A wye winding has the voltage from line to neutral across it. The core uses some power even with no load."
+    },
+    {
+      "id": "volta.master.transformer.d30.recall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 7
+      },
+      "prompt": "Without notes: explain how you would choose a three-phase transformer for a load, find the current on each side, and find the turns ratio of a delta-wye one.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "kva",
+          "1.732",
+          "size",
+          "current",
+          "lower",
+          "winding",
+          "neutral"
+        ],
+        "keyword_synonyms": {
+          "kva": [
+            "volt-amperes",
+            "va"
+          ],
+          "1.732": [
+            "1.73",
+            "root three"
+          ],
+          "size": [
+            "sizes",
+            "standard"
+          ],
+          "current": [
+            "amps"
+          ],
+          "lower": [
+            "less voltage",
+            "higher current",
+            "larger current"
+          ],
+          "winding": [
+            "windings",
+            "turns",
+            "phase"
+          ],
+          "neutral": [
+            "grounding",
+            "separately derived"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A spoken answer turned into text by the device; scored the same way.",
+      "explanation": "Find the load in kVA from 1.732 times line voltage times current, and take the next size up. The full current on each side is the kVA divided by 1.732 times that side's line voltage, so the lower voltage has more current. The turns ratio uses winding voltages: line voltage in a delta, line to neutral in a wye. The new neutral needs its own grounding."
+    }
+  ]
+}

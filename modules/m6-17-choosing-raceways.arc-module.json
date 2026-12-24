@@ -1,0 +1,248 @@
+{
+  "id": "volta.master.raceways",
+  "version": "1.0.0",
+  "domain": "VOLTA Master Electrician Theory",
+  "dag_branch": "ee.master",
+  "profile": "CONCEPT",
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "agent",
+    "generator_id": "claude-volta-master/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "ecm-raceway",
+      "osha-1910-305",
+      "ufc-interior",
+      "fm-5424-5"
+    ]
+  },
+  "prerequisites": [
+    "volta.master.code"
+  ],
+  "content": {
+    "title": "Choosing a Raceway",
+    "prequestion": {
+      "prompt": "Before reading: why not run every wire in heavy steel pipe, the strongest kind there is?",
+      "options": [
+        "It is not allowed indoors",
+        "It costs far more in money and work",
+        "It overheats the wires",
+        "Not sure"
+      ],
+      "answer": 1,
+      "why": "Heavy steel is allowed almost everywhere. But it is heavy, slow to cut and thread, and expensive. So lighter kinds are used wherever nothing will hit them.",
+      "why_not": [
+        "It is allowed almost anywhere. People avoid it because of weight, time and price.",
+        null,
+        "Steel gets rid of heat quite well. The reasons are weight, time and price.",
+        null
+      ]
+    },
+    "reading_markdown": "## What a raceway does\n\nA **raceway** is a closed channel that holds and protects wires. **Conduit** is the pipe-shaped kind. It also lets wires be replaced later without opening walls. Choosing one is a matter of asking what could go wrong in that place.\n\n- **Could something hit it?**\n- **Is it wet, or are there chemicals?**\n- **Does something move or shake?**\n- **How many cables are there, and do they change often?**\n\n## The common kinds\n\nEvery kind keeps wires from harm. They differ in strength and weight, and in how they stand up to water and movement.\n\n- **RMC, rigid metal conduit:** thick steel with threaded ends. The **strongest**. Allowed almost anywhere, including where trucks could hit it and where there may be explosive gas. Heavy and slow to install.\n- **IMC, intermediate metal conduit:** a little thinner and lighter than RMC, with nearly the same uses.\n- **EMT, electrical metallic tubing:** thin steel with no threads, joined by fittings. **Light, quick and cheap.** The usual choice indoors, in offices and shops. It is not for places with severe damage.\n- **PVC conduit:** plastic. It does **not rust**, so it suits wet soil and salt or chemical air. It grows and shrinks a lot with temperature, sunlight weakens the ordinary kind, and it gives **no ground path**, so a separate ground wire goes in.\n- **FMC, flexible metal conduit:** a steel spiral for short, **dry** connections that have to bend.\n- **LFMC and LFNC, liquidtight flexible conduit:** flexible, with a watertight cover. For the last few feet to something that **shakes and gets wet**.\n- **Cable tray:** an open rack, not a raceway at all. It carries **many cables**, and more can be laid in later.\n\n![fig:raceways]\n\n## Bends\n\nWires have to be pulled through. Between two pull points, all the bends together may be **no more than 360°**, which is four right angles. More than that, and the wires may be damaged as they are pulled.\n\n## Worked example\n\nA pump stands in a dry room with a smooth concrete floor. A conduit runs along the wall at 8 ft, where nothing can reach it, then drops to the pump, which shakes a little. What fits?\n\n- **The run on the wall:** dry, high and out of reach, so **EMT** is strong enough, and quick.\n- **The last 2 ft to the pump:** it shakes, so it has to be **flexible**. The room is dry, so **FMC** will do.\n- If the pump were washed down every day, the last part would be **liquidtight**."
+  },
+  "gate": {
+    "type": "CLASSIFY",
+    "scoring_class": "B",
+    "expected_duration_s": 600,
+    "pass_threshold": {
+      "min_correct": 11,
+      "item_count": 12
+    },
+    "prompt": "Choose the best fit for each place. You need 11 of 12.",
+    "validation_payload": {
+      "accuracy_metric": "bucket_assignment",
+      "buckets": {
+        "Rigid metal conduit (RMC)": [
+          "Up a loading dock wall, where trucks back in",
+          "In a room where explosive gas may collect",
+          "Up a parking garage column, at bumper height"
+        ],
+        "Electrical metallic tubing (EMT)": [
+          "Above the ceiling tiles of a dry office",
+          "High along the wall of a dry store room"
+        ],
+        "PVC conduit": [
+          "Under a garden, through wet soil that eats steel",
+          "Buried beside a dock, in salty sand"
+        ],
+        "Liquidtight flexible conduit": [
+          "The last 3 ft to an air conditioner on a roof",
+          "The last 2 ft to a motor that shakes and is hosed down",
+          "A short link to a machine that slides, near spraying oil"
+        ],
+        "Cable tray": [
+          "Eighty cables that cross a factory, with more added every year",
+          "Large cables along a power plant, which must be easy to reach"
+        ]
+      },
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "The same items as a labelled list with a menu for each; scored the same way.",
+    "revisit": "The four questions to ask about a place, and what each kind of conduit is best at",
+    "hints": [
+      "Ask first whether anything moves. Then ask whether something could hit it.",
+      "If neither, ask whether it is wet, or whether there are a great many cables."
+    ]
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "GENERATIVE",
+    "prompt": "Look around a public building, a shop or a parking garage. List five places where you can see conduit or cable tray. For each, name the kind, and say what it is protected from. Only look.",
+    "calibration_question": "Did you see one that you would have done another way? What might the installer have known that you do not?",
+    "accessible_equivalent": "Describe the five places aloud, with the kind of conduit and the reason for it."
+  },
+  "drills": [
+    {
+      "id": "volta.master.raceways.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 90,
+      "pass_threshold": {
+        "min_correct": 3,
+        "item_count": 3
+      },
+      "prompt": "Match each kind to its strength.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "light and quick indoors"
+          ],
+          [
+            "does not rust"
+          ],
+          [
+            "takes the hardest knocks"
+          ]
+        ],
+        "slot_labels": [
+          "EMT",
+          "PVC",
+          "RMC"
+        ],
+        "slot_options": [
+          [
+            "does not rust",
+            "light and quick indoors",
+            "takes the hardest knocks"
+          ],
+          [
+            "does not rust",
+            "light and quick indoors",
+            "takes the hardest knocks"
+          ],
+          [
+            "does not rust",
+            "light and quick indoors",
+            "takes the hardest knocks"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+      "explanation": "EMT is thin steel for dry, protected places. PVC suits wet soil and salt. RMC is the strongest."
+    },
+    {
+      "id": "volta.master.raceways.d7.set",
+      "type": "CONSTRUCT_SET",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "ratio": 1
+      },
+      "prompt": "Select the three true statements about raceways.",
+      "validation_payload": {
+        "accuracy_metric": "set_f1",
+        "correct_set": [
+          "PVC conduit needs a separate ground wire inside",
+          "All bends between two pull points may add up to 360 degrees at most",
+          "Cable tray suits places where cables are added often"
+        ],
+        "distractors": [
+          "EMT is the strongest kind",
+          "Flexible metal conduit is watertight",
+          "PVC barely changes length with temperature",
+          "RMC may not be used outdoors",
+          "Conduit makes wires carry more current"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A labelled checkbox list; scored the same way.",
+      "explanation": "Plastic does not conduct, so PVC needs a ground wire. More than four right angles can damage wires as they are pulled. Plain flexible metal conduit is for dry places."
+    },
+    {
+      "id": "volta.master.raceways.d30.recall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 7
+      },
+      "prompt": "Without notes: explain how you would choose a raceway for a place, and name four kinds with the reason for each.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "rigid",
+          "emt",
+          "pvc",
+          "flexible",
+          "damage",
+          "wet",
+          "moves"
+        ],
+        "keyword_synonyms": {
+          "rigid": [
+            "rmc",
+            "strongest",
+            "strong"
+          ],
+          "emt": [
+            "tubing",
+            "light"
+          ],
+          "pvc": [
+            "plastic"
+          ],
+          "flexible": [
+            "liquidtight",
+            "fmc",
+            "lfmc"
+          ],
+          "damage": [
+            "hit",
+            "knocks",
+            "trucks"
+          ],
+          "wet": [
+            "rust",
+            "corrosion",
+            "chemicals",
+            "soil"
+          ],
+          "moves": [
+            "shakes",
+            "vibration",
+            "shake",
+            "move",
+            "vibrates"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A spoken answer turned into text by the device; scored the same way.",
+      "explanation": "Ask whether something could hit it, whether it is wet or corrosive, whether something moves or shakes, and how many cables there are. Rigid metal conduit is the strongest. EMT is light and quick for dry indoor places. PVC does not rust. Liquidtight flexible conduit suits the last few feet to something that shakes and gets wet. Cable tray carries many cables."
+    }
+  ]
+}

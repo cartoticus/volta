@@ -97,8 +97,12 @@ const REVIEWABLE = ['PHASE_4_SPACED_QUEUE', 'MASTERED', 'NEEDS_RECALIBRATION'];
 export const PASSED = ['PHASE_3_SYNTHESIS', 'CONSOLIDATION_PENDING', ...REVIEWABLE];
 export const missingPrereqs = id => byId(id).prerequisites.filter(p => !REVIEWABLE.includes(phase(p)));
 
+/** The learner can hide master electrician lessons that no qualified person has reviewed. A hidden lesson keeps its
+    progress and its dates, and is simply not asked for. Signing it off in provenance.reviewed_by brings it back. */
+export const unreviewed = m => m.dag_branch === 'ee.master' && !m.provenance.reviewed_by;
+export const held = m => state.hideUnreviewed === true && unreviewed(m);
 export function due(now = Date.now()) {
-  return modules.filter(m => ['PHASE_4_SPACED_QUEUE', 'MASTERED'].includes(phase(m.id)))
+  return modules.filter(m => !held(m) && ['PHASE_4_SPACED_QUEUE', 'MASTERED'].includes(phase(m.id)))
     .map(m => ({ id: m.id, late: now - (state.cards[m.id] ? Date.parse(state.cards[m.id].due) : now) }))
     .filter(x => x.late >= 0).sort((a, b) => b.late - a.late);
 }

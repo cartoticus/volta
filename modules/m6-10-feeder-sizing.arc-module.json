@@ -1,0 +1,267 @@
+{
+  "id": "volta.master.feeder",
+  "version": "1.0.0",
+  "domain": "VOLTA Master Electrician Theory",
+  "dag_branch": "ee.master",
+  "profile": "SKILL",
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "agent",
+    "generator_id": "claude-volta-master/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "ecmag-feeders",
+      "fm-5424-3",
+      "ecm-services-ground"
+    ]
+  },
+  "prerequisites": [
+    "volta.master.house-load",
+    "volta.master.overcurrent"
+  ],
+  "content": {
+    "title": "Sizing a Feeder",
+    "prequestion": {
+      "prompt": "Before reading: one hot wire of a 120/240 V feeder carries 30 A and the other carries 30 A, all to 120 V loads. How much does the neutral carry?",
+      "options": [
+        "60 A",
+        "30 A",
+        "About 0 A",
+        "Not sure"
+      ],
+      "answer": 2,
+      "why": "The two hot wires push in opposite directions at every moment. Equal currents cancel in the neutral. It carries only the difference.",
+      "why_not": [
+        "They would add up if both pushed the same way at the same moment. They are opposite, so they cancel.",
+        "The neutral carries the difference between the two. Here there is none.",
+        null,
+        null
+      ]
+    },
+    "reading_markdown": "## Four wires with different jobs\n\nA **feeder** runs from the service, or another panel, to a panel farther on. In a 120/240 V building it has:\n\n- **two hot wires**, sized for the busier one\n- **a neutral**, sized for the largest **difference** it could carry\n- **a ground wire**, sized by the **breaker**, not by the load\n\nThe neutral and the ground wire stay **apart** all the way, and in the second panel.\n\n## The hot wires\n\nA 240 V load draws from **both** hot wires. A 120 V load draws from **one** hot wire and the neutral. So add up each hot wire, called a **leg**, separately:\n\n**leg = amps of the 240 V loads + amps of the 120 V loads on that leg**\n\nGood design spreads the 120 V loads evenly. The **busier leg** decides the size.\n\nThen apply the rule for overcurrent protection: **125% of the continuous part + 100% of the rest**. Choose the next standard breaker, then a wire whose ampacity covers it.\n\n## The neutral\n\nThe 240 V loads never use the neutral. The two legs of 120 V loads cancel each other. The worst case is when one leg's loads are on and the other's are off. So:\n\n**neutral = the larger of the two 120 V sums**\n\nIt is often much smaller than the hot wires, and it is allowed to be. It may not be smaller than the ground wire.\n\n## The ground wire\n\nThis wire carries nothing in normal use. In a fault it must carry enough current to trip the breaker fast. So its size comes from a table that goes by the **breaker's rating**. If the hot wires are made larger to cut voltage drop, the ground wire grows with them.\n\n## Worked example\n\nA garage panel is fed at 120/240 V. It has **30 A** of 240 V loads, **20 A** of 120 V loads on leg A and **12 A** on leg B. Of the current on leg A, **16 A** is continuous.\n\n- Leg A: 30 + 20 = **50 A**. Leg B: 30 + 12 = **42 A**. Leg A is busier.\n- For sizing: 16 × 1.25 + 34 = **54 A**\n- Breaker: **60 A**\n- Wire: with 8 AWG at 50 A and 6 AWG at 65 A, choose **6 AWG**.\n- Neutral: the larger 120 V sum is **20 A**.\n- Ground wire: the table gives **10 AWG** copper for a breaker of up to 60 A.\n\nThe feeder has **four** wires: two hot, a neutral and a ground."
+  },
+  "gate": {
+    "type": "CLOZE",
+    "scoring_class": "B",
+    "expected_duration_s": 900,
+    "pass_threshold": {
+      "min_correct": 6,
+      "item_count": 6
+    },
+    "prompt": "A feeder at 120/240 V supplies a workshop panel. The 240 V loads draw 56 A. The 120 V loads draw 48 A on leg A and 40 A on leg B. Of the current on leg A, 60 A is continuous. Copper wires to choose from: 3 AWG at 100 A, 2 AWG at 115 A, 1 AWG at 130 A. Copper ground wire: 8 AWG for a breaker up to 100 A, 6 AWG up to 200 A.",
+    "validation_payload": {
+      "accuracy_metric": "correct_slot_ratio",
+      "accept": [
+        [
+          "104"
+        ],
+        [
+          "119"
+        ],
+        [
+          "125"
+        ],
+        [
+          "1 AWG"
+        ],
+        [
+          "48"
+        ],
+        [
+          "6 AWG"
+        ]
+      ],
+      "slot_labels": [
+        "Current on the busier leg, in A",
+        "Current to use for sizing, in A",
+        "Smallest standard breaker, in A",
+        "Smallest wire for the hot conductors",
+        "Most current the neutral could carry, in A",
+        "Smallest copper ground wire"
+      ],
+      "slot_units": [
+        "A",
+        "A",
+        "A",
+        null,
+        "A",
+        null
+      ],
+      "slot_options": [
+        null,
+        null,
+        null,
+        [
+          "3 AWG",
+          "2 AWG",
+          "1 AWG"
+        ],
+        null,
+        [
+          "8 AWG",
+          "6 AWG"
+        ]
+      ],
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+    "revisit": "What sets the size of each wire in a feeder: the hot wires, the neutral and the ground wire",
+    "hints": [
+      "The 240 V loads count on both legs, and not at all on the neutral.",
+      "The wire has to cover the sizing current, not only the load."
+    ]
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "GENERATIVE",
+    "prompt": "On paper, plan a feeder for a workshop you would like. List its loads, put each on leg A, leg B or both, then size the breaker, the hot wires and the neutral.",
+    "calibration_question": "How well balanced were your legs on the first try? What did moving one load do to the neutral?",
+    "accessible_equivalent": "Describe the loads on each leg aloud, then say what each of the four wires must carry."
+  },
+  "drills": [
+    {
+      "id": "volta.master.feeder.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 90,
+      "pass_threshold": {
+        "min_correct": 3,
+        "item_count": 3
+      },
+      "prompt": "Match each wire to what sets its size.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "busier leg"
+          ],
+          [
+            "largest 120 V sum"
+          ],
+          [
+            "rating of the breaker"
+          ]
+        ],
+        "slot_labels": [
+          "Hot wires",
+          "Neutral",
+          "Ground wire"
+        ],
+        "slot_options": [
+          [
+            "rating of the breaker",
+            "largest 120 V sum",
+            "busier leg"
+          ],
+          [
+            "rating of the breaker",
+            "largest 120 V sum",
+            "busier leg"
+          ],
+          [
+            "rating of the breaker",
+            "largest 120 V sum",
+            "busier leg"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+      "explanation": "The hot wires carry the busier leg. The neutral carries at most the larger 120 V sum. The ground wire goes by the breaker."
+    },
+    {
+      "id": "volta.master.feeder.d7.set",
+      "type": "CONSTRUCT_SET",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "ratio": 1
+      },
+      "prompt": "Select the three true statements about feeders.",
+      "validation_payload": {
+        "accuracy_metric": "set_f1",
+        "correct_set": [
+          "A 240 V load puts no current on the neutral",
+          "The ground wire goes by the size of the breaker",
+          "The neutral may be smaller than the hot wires"
+        ],
+        "distractors": [
+          "The neutral carries the sum of both legs",
+          "The less busy leg decides the size",
+          "The neutral and the ground are joined in the second panel",
+          "The ground wire carries the return current in normal use",
+          "A 240 V load counts on one leg only"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A labelled checkbox list; scored the same way.",
+      "explanation": "A 240 V load uses both hot wires and nothing else. The neutral carries the difference between legs. It stays apart from the ground wire after the service."
+    },
+    {
+      "id": "volta.master.feeder.d30.recall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 7
+      },
+      "prompt": "Without notes: explain how you would size each wire of a 120/240 V feeder.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "120",
+          "240",
+          "leg",
+          "busier",
+          "continuous",
+          "neutral",
+          "ground"
+        ],
+        "keyword_synonyms": {
+          "120": [
+            "one leg"
+          ],
+          "240": [
+            "both"
+          ],
+          "leg": [
+            "legs",
+            "each hot"
+          ],
+          "busier": [
+            "larger",
+            "highest",
+            "most"
+          ],
+          "continuous": [
+            "125%",
+            "125"
+          ],
+          "neutral": [
+            "difference",
+            "unbalanced"
+          ],
+          "ground": [
+            "grounding",
+            "breaker"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A spoken answer turned into text by the device; scored the same way.",
+      "explanation": "Add up each leg: the 240 V loads count on both, the 120 V loads on their own. The busier leg, with its continuous part at 125%, sets the breaker and the hot wires. The neutral must carry the larger 120 V sum. The ground wire goes by the rating of the breaker."
+    }
+  ]
+}

@@ -1,0 +1,237 @@
+{
+  "id": "volta.master.panelboards",
+  "version": "1.0.0",
+  "domain": "VOLTA Master Electrician Theory",
+  "dag_branch": "ee.master",
+  "profile": "CONCEPT",
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "agent",
+    "generator_id": "claude-volta-master/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "osha-1910-303",
+      "ecm-top25"
+    ]
+  },
+  "prerequisites": [
+    "volta.master.service"
+  ],
+  "content": {
+    "title": "Panels and Their Working Space",
+    "prequestion": {
+      "prompt": "Before reading: why must a panel's door open wide, even if the breakers can be reached with it half open?",
+      "options": [
+        "So that the label can be read",
+        "So that a person can step back or get out in a hurry",
+        "So that the panel stays cool",
+        "Not sure"
+      ],
+      "answer": 1,
+      "why": "If something arcs, a person has less than a second to move. A half-open door or a box on the floor turns a burn into something worse.",
+      "why_not": [
+        "A label can be read at an angle. The rule is about getting away.",
+        null,
+        "The door has little to do with cooling. The rule is about people.",
+        null
+      ]
+    },
+    "reading_markdown": "## Space to work, and to get away\n\nA **panelboard** holds the breakers for its circuits. The space in front of it is a safety device. It lets a person work without backing into something grounded, and get away from an arc.\n\nThe rules are for equipment that may be worked on **while it is live**. The preferred way is always with the power **off**.\n\n## Depth: it depends on what is behind you\n\nMeasure from the front of the panel. First find the **voltage to ground**: 120 V for a 120/240 V or 208Y/120 V panel, and 277 V for a 480Y/277 V panel. Then ask what a person would be facing on the **other side**:\n\n- **Condition 1:** nothing live and nothing grounded, such as a wall of wood and plasterboard\n- **Condition 2:** something **grounded**. Concrete, brick and tile **count as grounded**.\n- **Condition 3:** other **live parts**, such as a second panel face to face\n\n![fig:working-space]\n\n- **Up to 150 V to ground:** 3 ft in every condition\n- **151 to 600 V to ground:** 3 ft, then **3½ ft**, then **4 ft**\n\n## Width, door and height\n\n- **Width:** at least **30 in.**, or the width of the equipment if that is more. The panel does not have to be in the middle of it.\n- **Door:** must open to at least **90°**.\n- **Height:** clear from the floor to **6½ ft**, or the top of the equipment if that is higher.\n\n## The space above\n\nThe area straight above the panel, as wide and as deep as it, is kept for electrical work: up to **6 ft** above it, or to the ceiling if that is lower. No pipes, ducts or other foreign things there.\n\nNeither space is for **storage**. That is the rule people break most.\n\n## Worked example\n\nA **208Y/120 V** panel, 20 in. wide, hangs in a store room. The opposite wall is concrete, **37 in.** away. Shelves on the left leave **31 in.** of clear width. A sprinkler pipe crosses **7 ft** above the top of the panel.\n\n- **Depth:** 120 V to ground needs 36 in., even facing concrete. 37 in. is enough.\n- **Width:** 30 in. is needed, and there are 31 in.\n- **Above:** the pipe is more than 6 ft above the panel, so it is out of the reserved space.\n\n**Nothing is wrong.** If the panel were 480Y/277 V, that concrete wall would have to be 42 in. away, and the depth would fail."
+  },
+  "gate": {
+    "type": "CLASSIFY",
+    "scoring_class": "B",
+    "expected_duration_s": 720,
+    "pass_threshold": {
+      "min_correct": 11,
+      "item_count": 12
+    },
+    "prompt": "Each line describes one panel. Take everything that is not mentioned as right. What is wrong? You need 11 of 12.",
+    "validation_payload": {
+      "accuracy_metric": "bucket_assignment",
+      "buckets": {
+        "Not deep enough": [
+          "120/240 V panel, 32 in. from a brick wall",
+          "480Y/277 V panel, 38 in. from a concrete wall",
+          "Two 480Y/277 V panels face each other, 44 in. apart"
+        ],
+        "Not wide enough, or door blocked": [
+          "16 in. panel, with 26 in. clear between two shelves",
+          "36 in. panel, with 32 in. clear in front of it",
+          "The panel door hits a pillar when it is 70° open"
+        ],
+        "Something in the space above": [
+          "A water pipe crosses 2 ft above the panel",
+          "An air duct runs along the wall, 3 ft above the panel",
+          "A drain passes through the ceiling space, 1 ft above the panel"
+        ],
+        "Nothing is wrong": [
+          "120/240 V panel, 40 in. deep, 34 in. wide, and the door opens fully",
+          "480Y/277 V panel, 38 in. from a plasterboard wall on wood studs",
+          "28 in. panel at one end of a clear space 30 in. wide"
+        ]
+      },
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "The same items as a labelled list with a menu for each; scored the same way.",
+    "revisit": "How the voltage to ground and the wall behind you set the depth, and the three other sizes to check",
+    "hints": [
+      "Find the voltage to ground first. Then ask whether the opposite wall is grounded.",
+      "The panel may sit at one side of its clear width."
+    ]
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "GENERATIVE",
+    "prompt": "Find a panel you may look at, such as the one at home. With its door closed, look at the space in front and above, and estimate the sizes. Draw it from above and from the side. Do not take off any cover.",
+    "calibration_question": "What was in the way, and how long would it take to clear it in an emergency?",
+    "accessible_equivalent": "Describe the space around the panel aloud: in front, to the sides and above."
+  },
+  "drills": [
+    {
+      "id": "volta.master.panelboards.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 90,
+      "pass_threshold": {
+        "min_correct": 3,
+        "item_count": 3
+      },
+      "prompt": "Complete each statement.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "3"
+          ],
+          [
+            "30"
+          ],
+          [
+            "grounded"
+          ]
+        ],
+        "slot_labels": [
+          "Clear depth for a 120/240 V panel, in feet",
+          "Smallest clear width, in inches",
+          "A concrete wall counts as"
+        ],
+        "slot_units": [
+          "ft",
+          "in",
+          null
+        ],
+        "slot_options": [
+          null,
+          null,
+          [
+            "grounded",
+            "insulated",
+            "live"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+      "explanation": "At up to 150 V to ground the depth is 3 ft in every condition. Width is at least 30 in. Concrete, brick and tile count as grounded."
+    },
+    {
+      "id": "volta.master.panelboards.d7.set",
+      "type": "CONSTRUCT_SET",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "ratio": 1
+      },
+      "prompt": "Select the three true statements about the space around a panel.",
+      "validation_payload": {
+        "accuracy_metric": "set_f1",
+        "correct_set": [
+          "Brick opposite a panel counts as a grounded surface",
+          "The door must open to at least 90 degrees",
+          "The space in front is not for storage, even for a day"
+        ],
+        "distractors": [
+          "A panel must sit in the middle of its clear width",
+          "A 480Y/277 V panel has 480 V to ground",
+          "The clear depth is measured from the wall behind the panel",
+          "A water pipe right above a panel is fine if it does not leak",
+          "A wider panel needs less clear width"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A labelled checkbox list; scored the same way.",
+      "explanation": "Voltage to ground in a 480Y/277 V system is 277 V. Depth is measured from the front. The space above is kept free of pipes and ducts, up to 6 ft."
+    },
+    {
+      "id": "volta.master.panelboards.d30.recall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 7
+      },
+      "prompt": "Without notes: explain how you would check the space around a panel, and why the rules exist.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "depth",
+          "ground",
+          "voltage",
+          "width",
+          "door",
+          "above",
+          "escape"
+        ],
+        "keyword_synonyms": {
+          "depth": [
+            "deep",
+            "3 ft",
+            "three feet"
+          ],
+          "ground": [
+            "grounded",
+            "to ground"
+          ],
+          "voltage": [
+            "volts"
+          ],
+          "width": [
+            "wide",
+            "30"
+          ],
+          "door": [
+            "90"
+          ],
+          "above": [
+            "pipe",
+            "pipes",
+            "ducts",
+            "duct"
+          ],
+          "escape": [
+            "get away",
+            "get out",
+            "arc",
+            "step back"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A spoken answer turned into text by the device; scored the same way.",
+      "explanation": "Find the voltage to ground and what is on the opposite side: nothing, something grounded, or live parts. That gives the depth, from 3 to 4 ft. The width is at least 30 in. or the width of the panel, and the door opens 90 degrees. The space above holds no pipes or ducts. All this lets a person work safely, and get away from an arc."
+    }
+  ]
+}

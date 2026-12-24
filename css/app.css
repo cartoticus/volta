@@ -242,3 +242,5 @@ svg .hs-hot,svg .hs-neutral,svg .hs-ground{fill:none;stroke-linecap:round;stroke
 svg .hs-block{fill:#1d3a30;stroke:#8fa79c;stroke-width:1.5} svg .hs-load{fill:none;stroke:#cfe3d9;stroke-width:2} svg .hs-load.on{fill:#7a4b1c} svg .hs-num{font:600 13px var(--mono);fill:#cfe3d9} svg .hs-num.big{fill:#ffd34d;font-weight:700} svg .hs-leak{fill:none;stroke:#ffd34d;stroke-width:2.6;stroke-dasharray:5 4} svg .hs-spark{fill:#ffd34d}
 svg .hs-person circle,svg .hs-person path{fill:none;stroke:#ffd34d;stroke-width:3;stroke-linecap:round}
 .ac-caps{margin-top:12px} .ac-caps p{margin:0 0 6px} .ac-caps .seg button{font-size:14px;padding:6px 2px} .ac-at{margin:12px 0 8px} .ac-ripple{min-height:1.6em}
+/* Master electrician theory benches. */
+svg .mv-hot{fill:#c0392b;stroke:#ff5a46;stroke-width:3} .mv-seen{min-height:3em} .hs-svg+.hs-words+.slot{margin-top:0}

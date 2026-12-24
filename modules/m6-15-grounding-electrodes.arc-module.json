@@ -1,0 +1,234 @@
+{
+  "id": "volta.master.electrodes",
+  "version": "1.0.0",
+  "domain": "VOLTA Master Electrician Theory",
+  "dag_branch": "ee.master",
+  "profile": "CONCEPT",
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "agent",
+    "generator_id": "claude-volta-master/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "osha-1910-304",
+      "study-250",
+      "ecm-services-ground"
+    ]
+  },
+  "prerequisites": [
+    "volta.master.service"
+  ],
+  "content": {
+    "title": "Grounding Electrodes",
+    "prequestion": {
+      "prompt": "Before reading: a tool with a live case stands on the ground beside a ground rod. Will the rod make the breaker trip?",
+      "options": [
+        "Yes, that is what the rod is for",
+        "No, the earth lets too little current through",
+        "Only if the soil is dry",
+        "Not sure"
+      ],
+      "answer": 1,
+      "why": "Soil resists current. A rod may have 25 Ω or more to the earth, so 120 V pushes only about 5 A through it. A 20 A breaker does not notice that.",
+      "why_not": [
+        "Many people believe this. But 5 A through the soil will not trip a 20 A breaker. The ground wire does that job.",
+        null,
+        "Dry soil lets through even less.",
+        null
+      ]
+    },
+    "reading_markdown": "## What the earth is for\n\nA building's electrical system is joined to the earth for two reasons: **lightning and surges** need a way to spread into the ground, and the system's voltage to the earth has to stay **steady**.\n\nThe earth is **not** there to trip breakers. Soil has far too much resistance. The next lesson covers the wire that does that job.\n\n## What counts as an electrode\n\nA **grounding electrode** is a conducting thing with good, lasting contact with the earth. These count, if they are at the building:\n\n- **A metal water pipe** in contact with the earth for **10 ft** or more. Pipes get replaced with plastic, so it must always have a **second electrode** to back it up.\n- **The steel in the concrete footing:** at least **20 ft** of bar or copper wire, in concrete that touches the earth. Builders call it a **Ufer ground**. It is one of the best.\n- **A steel support that stands in the earth**, with **10 ft** or more of it in contact with the soil\n- **A ground ring:** at least 20 ft of bare 2 AWG copper around the building, 30 in. deep\n- **A rod or a pipe:** at least **8 ft** in contact with the earth. If one rod has more than **25 Ω**, a second is added, at least **6 ft** away.\n\n**Whatever is there must be used.** All the electrodes present are joined into one **grounding electrode system**. You do not choose your favorite.\n\n## What must not be used\n\n- **A gas pipe that runs underground**\n- **Aluminum**, which corrodes in soil\n- **The steel of a swimming pool**\n\n## Bonded, but not electrodes\n\nSome metal in a building has no good contact with the earth, yet could become live in a fault. It is **bonded**, which means joined to the grounding system so that it stays at the same voltage. That does **not** make it an electrode. Examples are water pipes and gas pipes **inside** the building.\n\n![fig:electrodes]\n\n## Worked example\n\nA new barn has a concrete footing with 60 ft of steel bar in contact with the soil. A plastic water pipe comes in. An old aluminum pole stands beside the wall. Which electrodes does the barn have?\n\n- **The footing steel** counts, and it must be used.\n- **The plastic pipe** does not conduct, so it is nothing at all here.\n- **The aluminum pole** may not be used.\n- If copper water pipes run inside the barn, they are **bonded**. They are not electrodes, because the pipe in the soil is plastic."
+  },
+  "gate": {
+    "type": "CLASSIFY",
+    "scoring_class": "B",
+    "expected_duration_s": 600,
+    "pass_threshold": {
+      "min_correct": 11,
+      "item_count": 12
+    },
+    "prompt": "Sort each item at a building. You need 11 of 12.",
+    "validation_payload": {
+      "accuracy_metric": "bucket_assignment",
+      "buckets": {
+        "Electrode: connect it to the system": [
+          "A copper water pipe that runs 30 ft through the soil",
+          "40 ft of steel bar in a footing poured on bare soil",
+          "A steel rod driven 8 ft into the soil",
+          "A bare 2 AWG copper loop, buried 30 in. deep around the house"
+        ],
+        "Not an electrode, but bond it": [
+          "Copper water pipes indoors, fed by a plastic pipe",
+          "Steel gas pipes inside the house",
+          "The metal case of the main panel",
+          "A steel beam that rests on wood posts and could become live"
+        ],
+        "Neither: leave it out": [
+          "An aluminum rod in the garden",
+          "A steel rod cut down to 4 ft",
+          "Steel bars in a footing, wrapped off from the soil by plastic sheet",
+          "A plastic water pipe that runs 50 ft through the soil"
+        ]
+      },
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "The same items as a labelled list with a menu for each; scored the same way.",
+    "revisit": "What makes something an electrode, what rules it out, and what is only joined to the system",
+    "hints": [
+      "Ask two things: does it conduct, and does enough of it touch the earth for years?",
+      "Metal inside a building can become live, even if it never touches the earth."
+    ]
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "GENERATIVE",
+    "prompt": "On paper, draw a house with its footing, its pipes and its service. Mark every electrode it has, what is only bonded, and the wire that joins them. You may look at a real house, but do not dig or loosen anything.",
+    "calibration_question": "What in your drawing would change if the water company replaced its pipe with plastic?",
+    "accessible_equivalent": "Describe the house aloud, and say for each metal part whether it is an electrode, bonded or neither."
+  },
+  "drills": [
+    {
+      "id": "volta.master.electrodes.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 90,
+      "pass_threshold": {
+        "min_correct": 3,
+        "item_count": 3
+      },
+      "prompt": "Complete each statement.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "8"
+          ],
+          [
+            "10"
+          ],
+          [
+            "never"
+          ]
+        ],
+        "slot_labels": [
+          "Shortest length of a driven rod in the soil, in feet",
+          "Least length of water pipe in the soil to count, in feet",
+          "A buried gas pipe may be used as an electrode"
+        ],
+        "slot_units": [
+          "ft",
+          "ft",
+          null
+        ],
+        "slot_options": [
+          null,
+          null,
+          [
+            "always",
+            "never",
+            "if it is steel"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+      "explanation": "A rod needs 8 ft in the earth and a water pipe 10 ft. Underground gas pipe is never used as an electrode."
+    },
+    {
+      "id": "volta.master.electrodes.d7.set",
+      "type": "CONSTRUCT_SET",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "ratio": 1
+      },
+      "prompt": "Select the three true statements about electrodes.",
+      "validation_payload": {
+        "accuracy_metric": "set_f1",
+        "correct_set": [
+          "A metal water pipe electrode needs a second electrode",
+          "All the electrodes that are present are joined together",
+          "The steel in a footing that touches the earth is an electrode"
+        ],
+        "distractors": [
+          "The earth is what makes a breaker trip",
+          "Aluminum rods are the best choice",
+          "One electrode is chosen and the others are left out",
+          "Gas pipes inside a house must be kept apart from the grounding system",
+          "A second rod should stand right beside the first"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A labelled checkbox list; scored the same way.",
+      "explanation": "Water pipes get replaced with plastic, so they need a backup. Every electrode that is present is used. Soil has too much resistance to trip a breaker. A second rod goes at least 6 ft away."
+    },
+    {
+      "id": "volta.master.electrodes.d30.recall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 7
+      },
+      "prompt": "Without notes: explain what a grounding electrode is for, name some that count, and explain why the earth cannot trip a breaker.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "lightning",
+          "rod",
+          "water pipe",
+          "footing",
+          "resistance",
+          "current",
+          "bonded"
+        ],
+        "keyword_synonyms": {
+          "lightning": [
+            "surge",
+            "surges"
+          ],
+          "rod": [
+            "rods"
+          ],
+          "water pipe": [
+            "pipe",
+            "pipes"
+          ],
+          "footing": [
+            "concrete",
+            "ufer",
+            "rebar"
+          ],
+          "resistance": [
+            "resists",
+            "ohms"
+          ],
+          "current": [
+            "amps"
+          ],
+          "bonded": [
+            "joined",
+            "bonding",
+            "bond",
+            "together"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A spoken answer turned into text by the device; scored the same way.",
+      "explanation": "An electrode joins the electrical system to the earth, for lightning and surges and to keep its voltage steady. A water pipe in the soil, the steel in a concrete footing, a ground ring and a rod all count, and all that are present are joined together. Soil has so much resistance that only a few amps flow, too little to trip a breaker."
+    }
+  ]
+}

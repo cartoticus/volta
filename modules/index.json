@@ -1,8 +1,8 @@
 {
-  "corpus_version": "1.5.0",
+  "corpus_version": "1.6.0",
   "spec_version": "4.4.0",
   "domain": "ee",
-  "generated_for": "VOLTA 0.11.0",
+  "generated_for": "VOLTA 0.12.0",
   "modules": [
     {
       "file": "e1-00-voltage-current-resistance.arc-module.json",
@@ -456,6 +456,329 @@
         "volta.ac.what-ac-is",
         "volta.build.diodes-leds",
         "volta.build.capacitor"
+      ],
+      "tracks": [
+        "electrical"
+      ]
+    },
+    {
+      "file": "m6-00-finding-a-rule.arc-module.json",
+      "id": "volta.master.code",
+      "title": "Finding a Rule in the Code",
+      "unit": "Electrician theory: code and plans",
+      "summary": "Know which part of the electrical code answers a question, before you open the book.",
+      "profile": "CONCEPT",
+      "dag_branch": "ee.master",
+      "prerequisites": [
+        "volta.ac.protection"
+      ],
+      "tracks": [
+        "electrical"
+      ]
+    },
+    {
+      "file": "m6-01-building-plans.arc-module.json",
+      "id": "volta.master.plans",
+      "title": "Reading Building Electrical Plans",
+      "unit": "Electrician theory: code and plans",
+      "summary": "Follow a circuit from a symbol on the floor plan to its breaker in the panel schedule.",
+      "profile": "CONCEPT",
+      "dag_branch": "ee.master",
+      "prerequisites": [
+        "volta.master.code"
+      ],
+      "tracks": [
+        "electrical"
+      ]
+    },
+    {
+      "file": "m6-02-three-phase.arc-module.json",
+      "id": "volta.master.three-phase",
+      "title": "Three-Phase Wye and Delta",
+      "unit": "Electrician theory: code and plans",
+      "summary": "Work out line and phase voltage, current and power in three-phase systems.",
+      "profile": "SKILL",
+      "dag_branch": "ee.master",
+      "prerequisites": [
+        "volta.ac.what-ac-is",
+        "volta.ee.ohms-law"
+      ],
+      "tracks": [
+        "electrical"
+      ]
+    },
+    {
+      "file": "m6-03-conductor-ampacity.arc-module.json",
+      "id": "volta.master.ampacity",
+      "title": "Conductor Ampacity",
+      "unit": "Electrician theory: wires and protection",
+      "summary": "Correct a wire's rating for heat and for crowding, and find which limit wins.",
+      "profile": "SKILL",
+      "dag_branch": "ee.master",
+      "prerequisites": [
+        "volta.master.code"
+      ],
+      "tracks": [
+        "electrical"
+      ]
+    },
+    {
+      "file": "m6-04-overcurrent-protection.arc-module.json",
+      "id": "volta.master.overcurrent",
+      "title": "Overcurrent Protection",
+      "unit": "Electrician theory: wires and protection",
+      "summary": "Pick a breaker or fuse that protects the wire and still carries the load.",
+      "profile": "SKILL",
+      "dag_branch": "ee.master",
+      "prerequisites": [
+        "volta.master.ampacity"
+      ],
+      "tracks": [
+        "electrical"
+      ]
+    },
+    {
+      "file": "m6-05-branch-circuits.arc-module.json",
+      "id": "volta.master.branch-circuits",
+      "title": "Branch Circuits and Required Outlets",
+      "unit": "Electrician theory: wires and protection",
+      "summary": "Check a plan for a new house, and find the outlet, circuit or protection it lacks.",
+      "profile": "CONCEPT",
+      "dag_branch": "ee.master",
+      "prerequisites": [
+        "volta.master.overcurrent",
+        "volta.master.plans"
+      ],
+      "tracks": [
+        "electrical"
+      ]
+    },
+    {
+      "file": "m6-06-voltage-drop.arc-module.json",
+      "id": "volta.master.voltage-drop",
+      "title": "Voltage Drop on AC Runs",
+      "unit": "Electrician theory: wires and protection",
+      "summary": "Work out how much voltage a long run loses, and pick a larger wire when it is too much.",
+      "profile": "SKILL",
+      "dag_branch": "ee.master",
+      "prerequisites": [
+        "volta.master.ampacity"
+      ],
+      "tracks": [
+        "electrical"
+      ]
+    },
+    {
+      "file": "m6-07-electrical-service.arc-module.json",
+      "id": "volta.master.service",
+      "title": "The Electrical Service",
+      "unit": "Electrician theory: services and loads",
+      "summary": "Follow the power from the utility to the panel, and know what each part is called.",
+      "profile": "CONCEPT",
+      "dag_branch": "ee.master",
+      "prerequisites": [
+        "volta.ac.hot-neutral-ground",
+        "volta.master.code"
+      ],
+      "tracks": [
+        "electrical"
+      ]
+    },
+    {
+      "file": "m6-08-house-load.arc-module.json",
+      "id": "volta.master.house-load",
+      "title": "Load Calculation for a House",
+      "unit": "Electrician theory: services and loads",
+      "summary": "Add up a house by the optional method, and choose the size of its service.",
+      "profile": "SKILL",
+      "dag_branch": "ee.master",
+      "prerequisites": [
+        "volta.master.service"
+      ],
+      "tracks": [
+        "electrical"
+      ]
+    },
+    {
+      "file": "m6-09-commercial-load.arc-module.json",
+      "id": "volta.master.commercial-load",
+      "title": "Load Calculation for a Shop",
+      "unit": "Electrician theory: services and loads",
+      "summary": "Add up a small commercial building, then size its breaker for long-running loads.",
+      "profile": "SKILL",
+      "dag_branch": "ee.master",
+      "prerequisites": [
+        "volta.master.house-load",
+        "volta.master.three-phase"
+      ],
+      "tracks": [
+        "electrical"
+      ]
+    },
+    {
+      "file": "m6-10-feeder-sizing.arc-module.json",
+      "id": "volta.master.feeder",
+      "title": "Sizing a Feeder",
+      "unit": "Electrician theory: services and loads",
+      "summary": "Work out the hot wires, the neutral, the ground wire and the breaker for a second panel.",
+      "profile": "SKILL",
+      "dag_branch": "ee.master",
+      "prerequisites": [
+        "volta.master.house-load",
+        "volta.master.overcurrent"
+      ],
+      "tracks": [
+        "electrical"
+      ]
+    },
+    {
+      "file": "m6-11-transformers.arc-module.json",
+      "id": "volta.master.transformer",
+      "title": "Transformer Size and Current",
+      "unit": "Electrician theory: services and loads",
+      "summary": "Choose the kVA of a transformer and find the current on each side.",
+      "profile": "SKILL",
+      "dag_branch": "ee.master",
+      "prerequisites": [
+        "volta.master.three-phase",
+        "volta.ac.power-supplies"
+      ],
+      "tracks": [
+        "electrical"
+      ]
+    },
+    {
+      "file": "m6-12-fault-current.arc-module.json",
+      "id": "volta.master.fault-current",
+      "title": "Available Fault Current",
+      "unit": "Electrician theory: services and loads",
+      "summary": "Estimate the current of a short circuit, and check that the breaker can interrupt it.",
+      "profile": "SKILL",
+      "dag_branch": "ee.master",
+      "prerequisites": [
+        "volta.master.service",
+        "volta.master.transformer"
+      ],
+      "tracks": [
+        "electrical"
+      ]
+    },
+    {
+      "file": "m6-13-temporary-power.arc-module.json",
+      "id": "volta.master.temporary",
+      "title": "Temporary Power on a Building Site",
+      "unit": "Electrician theory: services and loads",
+      "summary": "Spot what is wrong with cords, lamps and panels on a building site.",
+      "profile": "CONCEPT",
+      "dag_branch": "ee.master",
+      "prerequisites": [
+        "volta.master.service",
+        "volta.ac.protection"
+      ],
+      "tracks": [
+        "electrical"
+      ]
+    },
+    {
+      "file": "m6-14-panel-space.arc-module.json",
+      "id": "volta.master.panelboards",
+      "title": "Panels and Their Working Space",
+      "unit": "Electrician theory: services and loads",
+      "summary": "Check the clear space around a panel, so that someone can work and get away.",
+      "profile": "CONCEPT",
+      "dag_branch": "ee.master",
+      "prerequisites": [
+        "volta.master.service"
+      ],
+      "tracks": [
+        "electrical"
+      ]
+    },
+    {
+      "file": "m6-15-grounding-electrodes.arc-module.json",
+      "id": "volta.master.electrodes",
+      "title": "Grounding Electrodes",
+      "unit": "Electrician theory: grounding",
+      "summary": "Know what connects a building to the earth, and what must never be used for it.",
+      "profile": "CONCEPT",
+      "dag_branch": "ee.master",
+      "prerequisites": [
+        "volta.master.service"
+      ],
+      "tracks": [
+        "electrical"
+      ]
+    },
+    {
+      "file": "m6-16-bonding.arc-module.json",
+      "id": "volta.master.bonding",
+      "title": "Bonding and the Fault Path",
+      "unit": "Electrician theory: grounding",
+      "summary": "Predict whether a breaker trips when a hot wire touches metal.",
+      "profile": "CONCEPT",
+      "dag_branch": "ee.master",
+      "prerequisites": [
+        "volta.master.electrodes"
+      ],
+      "tracks": [
+        "electrical"
+      ]
+    },
+    {
+      "file": "m6-17-choosing-raceways.arc-module.json",
+      "id": "volta.master.raceways",
+      "title": "Choosing a Raceway",
+      "unit": "Electrician theory: raceways, boxes and cables",
+      "summary": "Pick the kind of conduit that suits a place: strong, light, flexible or rustproof.",
+      "profile": "CONCEPT",
+      "dag_branch": "ee.master",
+      "prerequisites": [
+        "volta.master.code"
+      ],
+      "tracks": [
+        "electrical"
+      ]
+    },
+    {
+      "file": "m6-18-conduit-fill.arc-module.json",
+      "id": "volta.master.conduit-fill",
+      "title": "Conduit Fill",
+      "unit": "Electrician theory: raceways, boxes and cables",
+      "summary": "Add up the wires and find the smallest conduit they may share.",
+      "profile": "SKILL",
+      "dag_branch": "ee.master",
+      "prerequisites": [
+        "volta.master.raceways"
+      ],
+      "tracks": [
+        "electrical"
+      ]
+    },
+    {
+      "file": "m6-19-box-fill.arc-module.json",
+      "id": "volta.master.box-fill",
+      "title": "Box Fill",
+      "unit": "Electrician theory: raceways, boxes and cables",
+      "summary": "Count the volume that wires and devices need, and choose a box that is large enough.",
+      "profile": "SKILL",
+      "dag_branch": "ee.master",
+      "prerequisites": [
+        "volta.master.code"
+      ],
+      "tracks": [
+        "electrical"
+      ]
+    },
+    {
+      "file": "m6-20-cables-and-burial.arc-module.json",
+      "id": "volta.master.cables",
+      "title": "Cable Types and Burial Depth",
+      "unit": "Electrician theory: raceways, boxes and cables",
+      "summary": "Read the letters on a wire or cable, and know what must cover it underground.",
+      "profile": "CONCEPT",
+      "dag_branch": "ee.master",
+      "prerequisites": [
+        "volta.master.raceways"
       ],
       "tracks": [
         "electrical"

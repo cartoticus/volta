@@ -1,0 +1,282 @@
+{
+  "id": "volta.master.fault-current",
+  "version": "1.0.0",
+  "domain": "VOLTA Master Electrician Theory",
+  "dag_branch": "ee.master",
+  "profile": "SKILL",
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "agent",
+    "generator_id": "claude-volta-master/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "flinn-impedance",
+      "msha-short",
+      "osha-1910-303"
+    ]
+  },
+  "prerequisites": [
+    "volta.master.service",
+    "volta.master.transformer"
+  ],
+  "content": {
+    "title": "Available Fault Current",
+    "prequestion": {
+      "prompt": "Before reading: a dead short happens right at a 20 A breaker. About how much current flows before it opens?",
+      "options": [
+        "Just over 20 A",
+        "About 100 A",
+        "Thousands of amps",
+        "Not sure"
+      ],
+      "answer": 2,
+      "why": "The rating on the handle has no effect on a short circuit. Only the transformer and the wires hold the current back, and close to a transformer they hold back very little.",
+      "why_not": [
+        "The breaker opens because of high current. It does not hold the current down to its rating.",
+        "It takes far more than that. With almost no resistance in the way, the transformer sets the figure.",
+        null,
+        null
+      ]
+    },
+    "reading_markdown": "## Two numbers on a breaker\n\nThe number on the handle, such as **20 A**, is what the breaker carries all day. On the label is a second, much larger one: the **interrupting rating**, such as **10 kA**. It is the largest current the breaker can **stop** without bursting.\n\nIf a fault can deliver more than that, the breaker may explode instead of opening. So the rule is short:\n\n**interrupting rating ≥ available fault current**, at the place where the breaker is installed.\n\n## What limits the current?\n\nIn a **bolted fault**, two wires touch with almost no resistance between them. Then only the supply holds the current back. Near a building, that is mostly the **transformer**.\n\nEvery transformer has a **percent impedance**, written **%Z**, on its label. It is found by shorting the output and raising the input slowly until full current flows. If that takes 4% of the normal voltage, then the full voltage would push **100 ÷ 4 = 25 times** as much.\n\n**fault current = full current × 100 ÷ %Z**\n\nA **lower** %Z means a **higher** fault current. A **larger** transformer means a higher one as well.\n\n## Distance helps\n\nWire has impedance too. Each foot between the transformer and the fault lowers the current. That is why panels far from the service can use breakers with smaller interrupting ratings. A larger transformer put in later raises the figure everywhere. So the code wants the available fault current **marked on service equipment** outside homes, with the date.\n\n![fig:fault-distance]\n\n## Why it matters to a person\n\nThe same current feeds an **arc flash**: a blast of heat and molten metal that can kill at arm's length. It is one more reason why only qualified people work on this equipment, and with the power off.\n\n## Worked example\n\nA single-phase transformer: **37.5 kVA**, **240 V**, **%Z of 2.5**. What is the fault current at its terminals?\n\n- Full current: 37,500 ÷ 240 = **156 A**\n- Multiplier: 100 ÷ 2.5 = **40**\n- Fault current: 156 × 40 = **about 6,250 A**\n- A breaker rated **10 kA** can stop it. One rated 5 kA cannot."
+  },
+  "gate": {
+    "type": "CLOZE",
+    "scoring_class": "B",
+    "expected_duration_s": 900,
+    "pass_threshold": {
+      "min_correct": 6,
+      "item_count": 6
+    },
+    "prompt": "A three-phase transformer: 112.5 kVA, 208 V secondary, %Z of 3.0. Assume an unlimited supply and no motors. Give amps to three figures.",
+    "validation_payload": {
+      "accuracy_metric": "correct_slot_ratio",
+      "accept": [
+        [
+          "312",
+          "312.3",
+          "313"
+        ],
+        [
+          "10400",
+          "10409",
+          "10410",
+          "10420",
+          "10433"
+        ],
+        [
+          "14 kA"
+        ],
+        [
+          "31200",
+          "31227",
+          "31230",
+          "31250",
+          "31300"
+        ],
+        [
+          "42 kA"
+        ],
+        [
+          "lower"
+        ]
+      ],
+      "slot_labels": [
+        "Full current on the 208 V side, in A",
+        "Fault current at its terminals, in A",
+        "Smallest interrupting rating that is enough",
+        "It is replaced by one of 225 kVA with a %Z of 2.0. Fault current now, in A",
+        "Smallest interrupting rating that is enough now",
+        "Compared with the terminals, the fault current at a panel 200 ft away is"
+      ],
+      "slot_units": [
+        "A",
+        "A",
+        null,
+        "A",
+        null,
+        null
+      ],
+      "slot_options": [
+        null,
+        null,
+        [
+          "10 kA",
+          "14 kA",
+          "22 kA"
+        ],
+        null,
+        [
+          "22 kA",
+          "42 kA",
+          "65 kA"
+        ],
+        [
+          "lower",
+          "the same",
+          "higher"
+        ]
+      ],
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+    "revisit": "What the second rating on a breaker means, and how the percent impedance gives the fault current",
+    "hints": [
+      "Three-phase full current needs the 1.732.",
+      "A rating has to be at least as large as the fault current. Close is not enough."
+    ]
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "GENERATIVE",
+    "prompt": "On paper, take one transformer and work out its fault current for a %Z of 1.5, 3 and 6. Then do it for one of twice the size. Put the six answers in a small table.",
+    "calibration_question": "Which change made the largest difference? What would it mean for the breakers already installed?",
+    "accessible_equivalent": "Say the six results aloud, and explain the pattern."
+  },
+  "drills": [
+    {
+      "id": "volta.master.fault-current.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 90,
+      "pass_threshold": {
+        "min_correct": 3,
+        "item_count": 3
+      },
+      "prompt": "Complete each statement.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "25"
+          ],
+          [
+            "10000"
+          ],
+          [
+            "higher"
+          ]
+        ],
+        "slot_labels": [
+          "A %Z of 4 means the fault current is how many times full current?",
+          "Full current 200 A and %Z of 2. Fault current, in A",
+          "A lower %Z makes the fault current"
+        ],
+        "slot_units": [
+          "1",
+          "A",
+          null
+        ],
+        "slot_options": [
+          null,
+          null,
+          [
+            "higher",
+            "lower",
+            "no different"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+      "explanation": "100 ÷ 4 = 25. 200 × 50 = 10,000 A. Less impedance holds back less current."
+    },
+    {
+      "id": "volta.master.fault-current.d7.set",
+      "type": "CONSTRUCT_SET",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "ratio": 1
+      },
+      "prompt": "Select the three true statements about fault current.",
+      "validation_payload": {
+        "accuracy_metric": "set_f1",
+        "correct_set": [
+          "The interrupting rating must be at least the available fault current",
+          "Fault current falls with distance from the transformer",
+          "A larger transformer raises the fault current downstream"
+        ],
+        "distractors": [
+          "A 20 A breaker limits a fault to 20 A",
+          "A higher %Z gives a higher fault current",
+          "The number on the handle is the interrupting rating",
+          "A breaker that is too weak simply opens more slowly",
+          "Fault current depends mostly on the load"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A labelled checkbox list; scored the same way.",
+      "explanation": "The supply sets the fault current, not the load or the handle rating. A breaker asked to stop more than its interrupting rating can burst."
+    },
+    {
+      "id": "volta.master.fault-current.d30.recall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 7
+      },
+      "prompt": "Without notes: explain what available fault current is, how to estimate it from a transformer's label, and why a breaker's interrupting rating matters.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "short",
+          "impedance",
+          "full",
+          "transformer",
+          "interrupting",
+          "explode",
+          "distance"
+        ],
+        "keyword_synonyms": {
+          "short": [
+            "fault",
+            "bolted"
+          ],
+          "impedance": [
+            "%z",
+            "percent"
+          ],
+          "full": [
+            "rated current",
+            "full current"
+          ],
+          "transformer": [
+            "transformers"
+          ],
+          "interrupting": [
+            "interrupt",
+            "stop"
+          ],
+          "explode": [
+            "burst",
+            "bursts",
+            "explodes",
+            "fail"
+          ],
+          "distance": [
+            "farther",
+            "wire",
+            "away"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A spoken answer turned into text by the device; scored the same way.",
+      "explanation": "Available fault current is what a short circuit would draw at a given place. At a transformer it is about the full current times 100 divided by the percent impedance. It falls with distance along the wire. A breaker must have an interrupting rating at least that large, or it can burst instead of opening."
+    }
+  ]
+}

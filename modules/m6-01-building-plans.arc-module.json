@@ -1,0 +1,273 @@
+{
+  "id": "volta.master.plans",
+  "version": "1.0.0",
+  "domain": "VOLTA Master Electrician Theory",
+  "dag_branch": "ee.master",
+  "profile": "CONCEPT",
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "agent",
+    "generator_id": "claude-volta-master/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "ufc-engineering",
+      "navy-ce-basic",
+      "fm-5424-3"
+    ]
+  },
+  "prerequisites": [
+    "volta.master.code"
+  ],
+  "content": {
+    "title": "Reading Building Electrical Plans",
+    "prequestion": {
+      "prompt": "Before reading: a floor plan shows a curved line with an arrowhead, running from an outlet toward the edge of the room, marked LP-7. What does the arrow tell you?",
+      "options": [
+        "The outlet is the seventh one in the room",
+        "The circuit runs from there to space 7 in panel LP",
+        "The wire must be exactly 7 feet long",
+        "Not sure"
+      ],
+      "answer": 1,
+      "why": "The arrow is called a home run. It means: from here, this circuit goes back to its panel. The label names the panel and the breaker space.",
+      "why_not": [
+        "Outlets are seldom numbered on plans. The label belongs to the arrow, so it names where the circuit goes.",
+        null,
+        "Lengths are measured from the drawing with its scale. The label names a panel and a breaker.",
+        null
+      ]
+    },
+    "reading_markdown": "## Four drawings, one story\n\nA set of electrical plans splits the building into views. Each one answers a different question.\n\n- **Floor plan:** where is each outlet, light and switch, and which circuit is it on?\n- **Panel schedule:** a table for each panel. What does each breaker feed, how big is the breaker, and how much load is on it?\n- **One-line diagram:** how does power get from the utility to each panel? A single line stands for all the wires of a circuit.\n- **Legend and notes:** what do the symbols mean here? Offices draw them differently, so look here first.\n\n## The home run\n\nDrawing every wire back to the panel would bury the plan in lines. So the plan joins the outlets of one circuit with curved lines, and one of them gets an **arrow**. That arrow is the **home run**. Its label gives the panel and the space: **LP-7** is panel LP, space 7.\n\nSmall slashes across a line often show the number of wires in it. With no slashes, many legends mean one hot, one neutral and one ground.\n\n## Symbols you meet everywhere\n\n![fig:plan-example]\n\n- A circle with two short lines: a **duplex receptacle**. Letters beside it add detail, such as **GFCI**, or **WP** for weatherproof.\n- **S:** a switch that works alone. **S3:** a **three-way switch**, one of a pair that control the same light from two places.\n- A rectangle with a cross, or a circle: a **light**. A small letter beside a switch and a light ties them together.\n\n## The panel schedule\n\nSpaces are numbered down both sides, odd on the left and even on the right. Each line gives a description, the breaker's amps, its **poles** (how many hot wires it opens), and the load in **volt-amperes, VA**. For the outlets in offices and shops, designers usually count **180 VA for each receptacle**, where nothing better is known.\n\nThe plan and the schedule are drawn by people, and they can disagree. Checking one against the other is part of reading them.\n\n## Worked example\n\nIn the drawing above, Leo wants to know what loses power when breaker 1 of panel LP trips.\n\n- On the plan, he finds the arrow marked **LP-1**. It joins **two receptacles** in the lobby.\n- On the schedule, space 1 says **Lobby receptacles, 20 A, 1 pole, 360 VA**.\n- Two receptacles at 180 VA make 360 VA, so the plan and the schedule **agree**.\n- The lobby light is on **LP-3**, so it stays lit."
+  },
+  "gate": {
+    "type": "CLOZE",
+    "scoring_class": "B",
+    "expected_duration_s": 600,
+    "pass_threshold": {
+      "min_correct": 5,
+      "item_count": 6
+    },
+    "prompt": "Use the plan and the panel schedule. Each receptacle counts as 180 VA. You need 5 of 6.",
+    "diagram": "gate-plan",
+    "validation_payload": {
+      "accuracy_metric": "correct_slot_ratio",
+      "accept": [
+        [
+          "5"
+        ],
+        [
+          "20"
+        ],
+        [
+          "3"
+        ],
+        [
+          "540"
+        ],
+        [
+          "LA-6"
+        ],
+        [
+          "One of two switches for the same light"
+        ]
+      ],
+      "slot_labels": [
+        "Which space in panel LA feeds the lights in the workroom?",
+        "What is the rating of that breaker, in A?",
+        "How many receptacles are on LA-4?",
+        "What load should the schedule show for LA-4, in VA?",
+        "Which space has a description that does not match the plan?",
+        "What does the mark beside the workroom door mean?"
+      ],
+      "slot_units": [
+        "1",
+        "A",
+        "1",
+        "VA",
+        null,
+        null
+      ],
+      "slot_options": [
+        null,
+        null,
+        null,
+        null,
+        [
+          "LA-2",
+          "LA-3",
+          "LA-4",
+          "LA-5",
+          "LA-6"
+        ],
+        [
+          "A switch with three settings",
+          "One of two switches for the same light",
+          "A switch for three separate lights",
+          "The third switch in the building"
+        ]
+      ],
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+    "revisit": "What a home run arrow names, and how a line in the panel schedule should agree with the plan",
+    "hints": [
+      "Start at the arrows. Each label names a panel and a space.",
+      "Go down the schedule one line at a time, and find the arrow for each. One of them feeds something else."
+    ]
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "GENERATIVE",
+    "prompt": "On paper, sketch the floor plan of two rooms with five receptacles and two lights. Give each circuit a home run, and write the panel schedule to match.",
+    "calibration_question": "If someone had only your drawing, could they tell which breaker shuts off each light? What was missing at first?",
+    "accessible_equivalent": "Describe the two rooms and their circuits aloud, then say each line of the panel schedule."
+  },
+  "drills": [
+    {
+      "id": "volta.master.plans.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 90,
+      "pass_threshold": {
+        "min_correct": 3,
+        "item_count": 3
+      },
+      "prompt": "Match each drawing to the question it answers.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "where things are"
+          ],
+          [
+            "what each breaker feeds"
+          ],
+          [
+            "how power reaches each panel"
+          ]
+        ],
+        "slot_labels": [
+          "Floor plan",
+          "Panel schedule",
+          "One-line diagram"
+        ],
+        "slot_options": [
+          [
+            "how power reaches each panel",
+            "what each breaker feeds",
+            "where things are"
+          ],
+          [
+            "how power reaches each panel",
+            "what each breaker feeds",
+            "where things are"
+          ],
+          [
+            "how power reaches each panel",
+            "what each breaker feeds",
+            "where things are"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+      "explanation": "The floor plan gives places, the panel schedule lists breakers and their loads, and the one-line diagram shows how the panels are fed."
+    },
+    {
+      "id": "volta.master.plans.d7.set",
+      "type": "CONSTRUCT_SET",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "ratio": 1
+      },
+      "prompt": "Select the three true statements about electrical plans.",
+      "validation_payload": {
+        "accuracy_metric": "set_f1",
+        "correct_set": [
+          "An arrow marked LP-9 means the circuit goes to space 9 of panel LP",
+          "The legend decides what a symbol means on that drawing",
+          "S3 marks a switch that works together with another one"
+        ],
+        "distractors": [
+          "A one-line diagram shows the exact path of every wire",
+          "A two-pole breaker opens the neutral and one hot wire",
+          "The plan and the schedule can never disagree",
+          "S3 means a switch rated for 3 A",
+          "A home run is the shortest wire in the room"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A labelled checkbox list; scored the same way.",
+      "explanation": "A home run label names a panel and a space. Symbols vary, so the legend rules. Three-way switches come in pairs. A two-pole breaker opens two hot wires."
+    },
+    {
+      "id": "volta.master.plans.d30.recall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 7
+      },
+      "prompt": "Without notes: explain how you would find the breaker for a light on a floor plan, and how you would check that the schedule is right.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "plan",
+          "home run",
+          "panel",
+          "space",
+          "schedule",
+          "load",
+          "legend"
+        ],
+        "keyword_synonyms": {
+          "plan": [
+            "plans",
+            "drawing"
+          ],
+          "home run": [
+            "arrow",
+            "label"
+          ],
+          "panel": [
+            "panelboard"
+          ],
+          "space": [
+            "number",
+            "numbered",
+            "breaker"
+          ],
+          "schedule": [
+            "table",
+            "list"
+          ],
+          "load": [
+            "va",
+            "volt-amperes",
+            "watts"
+          ],
+          "legend": [
+            "symbols",
+            "symbol"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A spoken answer turned into text by the device; scored the same way.",
+      "explanation": "Find the light on the plan, using the legend for its symbol. Follow its circuit to the home run arrow, whose label names the panel and the space. Find that space in the panel schedule, and check that the description, the breaker and the load agree with what the plan shows."
+    }
+  ]
+}

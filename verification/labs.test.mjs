@@ -7,6 +7,7 @@ import { makeBoard, look, stress, advance, replacePart, findWire, partOf, hot, g
 import { act } from '../js/solder.mjs';
 import { LABS, labById, context } from '../js/labs.mjs';
 import { EVENTS, runEvent, settle } from '../js/house.mjs';
+import { settlePath, smallest } from '../js/master.mjs';
 import { turnKnob } from '../js/scope.mjs';
 import { decodeBands } from '../js/circuit.mjs';
 import { tidyNumber } from '../js/numeric.mjs';
@@ -95,6 +96,7 @@ const solder = (b, does) => does.split(' ').forEach(d => act(b.joint, d));
 /** The household bench: flips, a reset, and an event with the protection that is fitted. */
 const set = (b, change) => { Object.assign(b.house, change); settle(b.house); };
 const event = (b, id, fit = {}) => { Object.assign(b.house, fit); assert.ok(EVENTS[id]); runEvent(b.house, id); };
+const path = (b, change) => { Object.assign(b.path, change); settlePath(b.path); };
 /* One move per "do" step, as the step text describes it. */
 const MOVES = {
   'light-a-lamp': [b => { wire(b, 'BAT1.a S1.a', 'S1.b L1.a', 'L1.b BAT1.b'); b.closed = true; }, b => put(b, 'volts', 'L1.a', 'L1.b'), b => { b.closed = false; put(b, 'volts', 'S1.a', 'S1.b'); }],
@@ -120,6 +122,10 @@ const MOVES = {
   'three-wires': [b => set(b, { on: true }), b => set(b, { neutral: false }), b => set(b, { neutral: true, touch: true }), b => set(b, { ground: false, tripped: null }), b => set(b, { person: 'case' })],
   'what-trips': [b => event(b, 'overload'), b => event(b, 'solid'), b => event(b, 'earth'), b => event(b, 'earth', { gfci: true }), b => event(b, 'arc'), b => event(b, 'arc', { afci: true }), b => event(b, 'across')],
   'inside-an-adapter': [b => b.supply.seen.push('B', 'C', 'D'), b => { b.supply.farads = 4700e-6; }],
+  'which-system': [b => Object.assign(b.three, { one: 'A', two: 'B' }), b => Object.assign(b.three, { two: 'N' }), b => Object.assign(b.three, { one: b.three.high, two: 'N' })],
+  'load-breaker-wire': [b => Object.assign(b.match, smallest(b.match), { ran: true }), b => Object.assign(b.match, { breaker: 50, ran: true }), b => Object.assign(b.match, smallest(b.match), { ran: true })],
+  'open-neutral': [b => { b.split.neutral = false; }, b => { b.split.heater = true; }],
+  'fault-path': [b => path(b, { touch: true }), b => path(b, { touch: true }), b => path(b, { rod: true }), b => path(b, { ground: true }), b => path(b, { touch: true })],
   'every-setting': [b => dial(b, 'volts', 'V', 'BAT1.a', 'BAT1.b'), b => dial(b, 'mv', 'V', 'F1.a', 'F1.b'), b => dial(b, 'ohms', 'V', 'R1.a', 'R1.b'),
     (b, look4) => ['F1', 'F2'].forEach(id => { dial(b, 'cont', 'V', `${id}.a`, `${id}.b`); look4(); }), b => dial(b, 'diode', 'V', 'D1.a', 'D1.b'), b => dial(b, 'diode', 'V', 'D1.b', 'D1.a'),
     b => { wire(b, 'C1.a R1.a', 'C1.b R1.b'); for (let i = 0; i < 20; i++) advance(b, 0.1); cut(b, 'C1.a R1.a'); dial(b, 'cap', 'V', 'C1.a', 'C1.b'); }, b => dial(b, 'temp', 'V', 'TC1.a', 'TC1.b'),
@@ -145,7 +151,7 @@ for (const lab of LABS.filter(l => l.steps.length)) test(`lab can be finished, a
         assert.equal(s.test(context(board, measured)), true, where);
       } else if (s.kind === 'answer') {
         const want = s.want(board); assert.ok(want > 0, where);
-        const shown = s.work(board).match(/([\d.]+) (?:V|mA|mW|Ω|kΩ|ms|Hz)(?!.*[\d.]+ (?:V|mA|mW|Ω|kΩ|ms|Hz))/);
+        const shown = s.work(board).match(/([\d.]+) (?:V|A|mA|mW|Ω|kΩ|ms|Hz)(?!.*[\d.]+ (?:V|A|mA|mW|Ω|kΩ|ms|Hz))/);
         assert.ok(shown || lab.id === 'odd-one-out', where);
         close(Number(tidyNumber(String(want), s.unit).text), want, s.tol);
       } else { assert.ok(s.options(board).includes(s.want(board)), where); assert.equal(new Set(s.options(board)).size, s.options(board).length); }
@@ -183,7 +189,7 @@ test('find and fix: every fault shows on the meter and is cured only by replacin
 /* Wayne's rule, 2026-12-22: hands-on practice stays at 24 V DC or below. A lab above that may only
    be theory on the screen: no real-parts section, and a prominent voltage warning. */
 test('every basics and circuit-building lesson has one lab, and no lab goes over 24 V DC unless it is theory with no real parts', () => {
-  assert.deepEqual(LABS.map(l => l.module).filter(Boolean).sort(), index.modules.map(m => m.id).filter(id => /^volta\.(ee|build|repair|ac)\./.test(id)).sort());
+  assert.deepEqual(LABS.map(l => l.module).filter(id => id && !id.startsWith('volta.master.')).sort(), index.modules.map(m => m.id).filter(id => /^volta\.(ee|build|repair|ac)\./.test(id)).sort());
   for (const l of LABS) {
     const most = Math.max(0, ...[l.setup, ...l.steps.map(s => s.board).filter(Boolean)].flatMap(f => { const b = f(seeded(5)); return [b.volts || 0, b.scope?.peak || 0, ...b.parts.map(p => p.volts || 0)]; }));
     if (l.theory) { assert.ok(most > 24, `${l.id} is marked as theory`); assert.equal(l.real, undefined, `${l.id} must not have real-parts steps`); } else assert.ok(most <= 24, l.id);

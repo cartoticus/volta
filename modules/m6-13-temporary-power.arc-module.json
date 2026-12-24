@@ -1,0 +1,248 @@
+{
+  "id": "volta.master.temporary",
+  "version": "1.0.0",
+  "domain": "VOLTA Master Electrician Theory",
+  "dag_branch": "ee.master",
+  "profile": "CONCEPT",
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "agent",
+    "generator_id": "claude-volta-master/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "osha-1926-404",
+      "osha-1926-405",
+      "ecm-590"
+    ]
+  },
+  "prerequisites": [
+    "volta.master.service",
+    "volta.ac.protection"
+  ],
+  "content": {
+    "title": "Temporary Power on a Building Site",
+    "prequestion": {
+      "prompt": "Before reading: power on a building site lasts only a few months. Are the safety rules for it lighter than for a finished building?",
+      "options": [
+        "Yes, much lighter",
+        "Lighter for some wiring methods, stricter on shock",
+        "The same in every way",
+        "Not sure"
+      ],
+      "answer": 1,
+      "why": "Cables may be run in simpler ways, because they come out again. But mud, rain, metal and worn cords make shock more likely, so protection against shock is stricter.",
+      "why_not": [
+        "Some methods are simpler. But people have died on wet sites with worn cords, so shock protection gets more attention.",
+        null,
+        "Some simpler methods are allowed, as they will be removed. The rules on shock are tougher.",
+        null
+      ]
+    },
+    "reading_markdown": "## Wet, rough and always changing\n\nA building site has mud, metal, rain and people in a hurry. Its wiring is dragged, driven over and moved every week. So the rules allow simpler methods, but give more attention to **shock**. Two sets of rules apply in the US: Article 590 of the code, and OSHA's rules for construction.\n\n## Ground-fault protection\n\nEvery **125 V, 15, 20 or 30 A** receptacle that workers use, and that is not part of the finished wiring, needs protection. There are two ways:\n\n- a **GFCI**, which is the usual one\n- under OSHA, a written **assured equipment grounding program**, with regular tests of every cord and tool by a named person\n\nThe protection has to cover the **cord and the tool**. A GFCI at the source does that.\n\n## Cords\n\n- **Three-wire**, and of a type made for **hard use**\n- Not **fastened with staples**, hung from nails, or strung on wire\n- **Protected** from doors, sharp corners and traffic\n- No splices on small cords. A cut cord goes out of service.\n- Not run through walls or ceilings, or used **in place of permanent wiring**\n\n## Lamps\n\n- Bulbs need a **guard**, or must sit deep in the fixture.\n- Lights are not hung **by their cord**, unless they are made for it.\n- In a wet metal tank, or another cramped conductive place, portable lamps run on **12 V or less**.\n\n## Panels\n\n- Every opening closed, every cover in place, so that nobody can touch a live part\n- In a wet place, a box made for wet places\n- Nothing stored in front of it\n\nWhen the job ends, or that part of it does, the temporary wiring **comes out**. For holiday lights, the code sets a limit of 90 days.\n\n## Worked example\n\nSam walks a site. A yellow three-wire cord, marked for hard use, runs from a GFCI box, along a wall and out of the way, to a saw. At one place it goes under a steel door that opens and shuts all day.\n\n- **Ground-fault protection:** yes, at the source, so the cord and the saw are covered.\n- **Type of cord:** right.\n- **The door:** it will crush the cord. This is a cord that is **not protected**.\n\nSam does not fix the supply. Sam unplugs the saw, reports the cord, and asks for another route."
+  },
+  "gate": {
+    "type": "CLASSIFY",
+    "scoring_class": "B",
+    "expected_duration_s": 600,
+    "pass_threshold": {
+      "min_correct": 11,
+      "item_count": 12
+    },
+    "prompt": "Each line describes one thing on a building site. Take everything that is not mentioned as right. You need 11 of 12.",
+    "validation_payload": {
+      "accuracy_metric": "bucket_assignment",
+      "buckets": {
+        "Acceptable": [
+          "A three-wire hard-use cord hangs from padded hooks, out of the way, on a GFCI outlet",
+          "A string of lights has a plastic cage around every bulb",
+          "A rainproof panel is closed and has clear ground in front of it"
+        ],
+        "Lacks ground-fault protection": [
+          "A drill is plugged into an ordinary 20 A site receptacle, and there is no testing program",
+          "A generator feeds a site box with plain receptacles and plain breakers",
+          "A 30 A, 125 V site receptacle has no GFCI because \"only the small ones need it\""
+        ],
+        "Cord is misused or unprotected": [
+          "A cord is stapled along a stud to feed a heater all winter",
+          "A cord crosses the truck road with nothing over it",
+          "A small cord has been cut and joined with tape"
+        ],
+        "Lamp or panel is unsafe": [
+          "Bare bulbs hang at head height in a stairwell",
+          "A breaker has been taken out of a panel, and the hole is open",
+          "Welders use a 120 V hand lamp inside a damp steel tank"
+        ]
+      },
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "The same items as a labelled list with a menu for each; scored the same way.",
+    "revisit": "What protects people from shock on a site, how cords are ruined, and what makes a lamp or a panel dangerous",
+    "hints": [
+      "Look for what is actually described. Do not assume a fault that is not there.",
+      "For receptacles, ask what would cut the power if a person became the path."
+    ]
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "GENERATIVE",
+    "prompt": "Draw a small building site from above: a supply, two places of work and a road for trucks. Plan how the cords and lights will run, and write down what protects each one.",
+    "calibration_question": "Which part of your plan would fail first in the rain? What would you ask the electrician to change?",
+    "accessible_equivalent": "Describe the site aloud, and say how each cord is protected from damage and from shock."
+  },
+  "drills": [
+    {
+      "id": "volta.master.temporary.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 90,
+      "pass_threshold": {
+        "min_correct": 3,
+        "item_count": 3
+      },
+      "prompt": "Match each hazard to its answer.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "GFCI at the source"
+          ],
+          [
+            "guard"
+          ],
+          [
+            "12 V or less"
+          ]
+        ],
+        "slot_labels": [
+          "Worn tool in the rain",
+          "Bare bulb at head height",
+          "Hand lamp in a wet steel tank"
+        ],
+        "slot_options": [
+          [
+            "12 V or less",
+            "GFCI at the source",
+            "guard"
+          ],
+          [
+            "12 V or less",
+            "GFCI at the source",
+            "guard"
+          ],
+          [
+            "12 V or less",
+            "GFCI at the source",
+            "guard"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+      "explanation": "A GFCI cuts the power when current leaks through a person. A guard keeps a bulb from breaking. In a wet steel tank, only very low voltage is safe enough."
+    },
+    {
+      "id": "volta.master.temporary.d7.set",
+      "type": "CONSTRUCT_SET",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "ratio": 1
+      },
+      "prompt": "Select the three true statements about temporary power.",
+      "validation_payload": {
+        "accuracy_metric": "set_f1",
+        "correct_set": [
+          "Extension cords on a site need three wires",
+          "A GFCI at the source also covers the cord",
+          "Temporary wiring is removed when the work is done"
+        ],
+        "distractors": [
+          "Temporary wiring needs no shock protection",
+          "A cut cord may be taped and used again",
+          "Staples are the best way to hold a cord",
+          "Bulbs may be bare if they are LED",
+          "A cord may stand in for permanent wiring if it is thick"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A labelled checkbox list; scored the same way.",
+      "explanation": "Site rules are stricter about shock. Cords need a ground wire, and a small one that is cut goes out of service. Staples cut into cords. Bulbs need a guard whatever their type."
+    },
+    {
+      "id": "volta.master.temporary.d30.recall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 7
+      },
+      "prompt": "Without notes: explain what you would look for when you check cords, lamps, panels and outlets on a building site.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "gfci",
+          "three-wire",
+          "damage",
+          "guard",
+          "opening",
+          "wet",
+          "removed"
+        ],
+        "keyword_synonyms": {
+          "gfci": [
+            "ground-fault",
+            "ground fault"
+          ],
+          "three-wire": [
+            "three wires",
+            "ground wire",
+            "hard use",
+            "hard-use"
+          ],
+          "damage": [
+            "cut",
+            "crushed",
+            "doors",
+            "traffic",
+            "staples"
+          ],
+          "guard": [
+            "cage",
+            "guards"
+          ],
+          "opening": [
+            "openings",
+            "cover",
+            "covers",
+            "closed"
+          ],
+          "wet": [
+            "rain",
+            "rainproof",
+            "weather"
+          ],
+          "removed": [
+            "remove",
+            "comes out",
+            "permanent"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A spoken answer turned into text by the device; scored the same way.",
+      "explanation": "Site outlets need GFCI protection or a testing program. Cords have three wires, are made for hard use, and are kept from doors, traffic and staples. Lamps have a guard. Panels have no openings, suit wet places, and have clear space. Temporary wiring does not replace permanent wiring, and is removed when the work is done."
+    }
+  ]
+}

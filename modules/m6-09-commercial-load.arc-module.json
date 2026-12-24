@@ -1,0 +1,265 @@
+{
+  "id": "volta.master.commercial-load",
+  "version": "1.0.0",
+  "domain": "VOLTA Master Electrician Theory",
+  "dag_branch": "ee.master",
+  "profile": "SKILL",
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "agent",
+    "generator_id": "claude-volta-master/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "study-120c",
+      "ecmag-90-130",
+      "ecmag-feeders"
+    ]
+  },
+  "prerequisites": [
+    "volta.master.house-load",
+    "volta.master.three-phase"
+  ],
+  "content": {
+    "title": "Load Calculation for a Shop",
+    "prequestion": {
+      "prompt": "Before reading: why does a shop's lighting get extra room in the size of its breaker, when a home's lighting does not?",
+      "options": [
+        "Shop lights waste more power",
+        "Shop lights stay on for many hours",
+        "Shops pay more for power",
+        "Not sure"
+      ],
+      "answer": 1,
+      "why": "A load that runs for three hours or more warms a breaker steadily. Shop lights are on all day, so their breaker needs a margin. Lights at home come and go.",
+      "why_not": [
+        "Waste is not the point. Even very efficient lights warm a breaker if they never go off.",
+        null,
+        "The price of power has no part in the size of a breaker.",
+        null
+      ]
+    },
+    "reading_markdown": "## A shop is not a large house\n\nIn a house, much of the load comes and goes. In a shop or an office, the lights are on all day, and there are rows of receptacles. So the rules are different, and the supply is often **three-phase**.\n\n## Three parts\n\n**Lighting.** Multiply the floor area by a value for the **type of building**. The code has a table for it, based on energy rules. For a retail shop, the value used here is **1.9 VA for each square foot**. If the lights in the plan add up to more, use the larger number.\n\n**Receptacles.** Count **180 VA** for each one. Many are empty at any moment, so a demand factor applies:\n\n- the first **10,000 VA** at **100%**\n- the rest at **50%**\n\n**Everything else.** Water heaters, ovens, air conditioning and signs go in at their label values.\n\n## From load to amps\n\nAdd the parts. For a balanced three-phase supply:\n\n**I = VA ÷ (1.732 × line voltage)**\n\nAt 208 V, that means dividing by about 360.\n\n## Then size for the long-running part\n\nThe load calculation tells you **how much is used**. Choosing a breaker and wires is a **second step**, and that is where the margin goes in:\n\n**125% of the continuous load + 100% of the rest**\n\nShop lighting is continuous. Receptacles usually are not. The 2026 edition makes clear that the extra quarter belongs to this second step. It is not part of the load itself, and older books often mixed the two.\n\n## Worked example\n\nA shop of **3,000 ft²** on **208Y/120 V** three-phase. **60** receptacles. Other equipment, none of it continuous: **8,000 VA**.\n\n**The load**\n\n- Lighting: 3,000 × 1.9 = **5,700 VA**\n- Receptacles: 60 × 180 = 10,800 VA. After the demand factor: 10,000 + 50% of 800 = **10,400 VA**\n- Total: 5,700 + 10,400 + 8,000 = **24,100 VA**\n- Current: 24,100 ÷ 360 = **67 A**\n\n**The breaker**\n\n- Lighting at 125%: 5,700 × 1.25 = 7,125 VA\n- Total for sizing: 7,125 + 10,400 + 8,000 = **25,525 VA**\n- 25,525 ÷ 360 = **71 A**, so the next standard size is **80 A**."
+  },
+  "gate": {
+    "type": "CLOZE",
+    "scoring_class": "B",
+    "expected_duration_s": 900,
+    "pass_threshold": {
+      "min_correct": 7,
+      "item_count": 7
+    },
+    "prompt": "A shop of 5,000 ft² on 208Y/120 V three-phase, balanced. Lighting counts as 1.9 VA for each square foot and is on all day. 80 receptacles. Other equipment, none of it continuous: 15,000 VA. Round amps to the nearest whole number.",
+    "validation_payload": {
+      "accuracy_metric": "correct_slot_ratio",
+      "accept": [
+        [
+          "9500"
+        ],
+        [
+          "14400"
+        ],
+        [
+          "12200"
+        ],
+        [
+          "36700"
+        ],
+        [
+          "102",
+          "101.9",
+          "101.87"
+        ],
+        [
+          "108",
+          "108.5",
+          "108.46",
+          "109"
+        ],
+        [
+          "110"
+        ]
+      ],
+      "slot_labels": [
+        "Lighting, in VA",
+        "Receptacles before any demand factor, in VA",
+        "Receptacles after the demand factor, in VA",
+        "Total load, in VA",
+        "Current for that load, in A",
+        "Current to use for sizing the breaker, in A",
+        "Smallest standard breaker, in A"
+      ],
+      "slot_units": [
+        "VA",
+        "VA",
+        "VA",
+        "VA",
+        "A",
+        "A",
+        "A"
+      ],
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+    "revisit": "Which parts of a shop's load are reduced, which part is continuous, and where the extra quarter goes",
+    "hints": [
+      "Only the receptacles have a demand factor here.",
+      "For the breaker, go back to the volt-amperes. Raise the lighting only, then divide again."
+    ]
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "GENERATIVE",
+    "prompt": "Picture a small shop you know. On paper, estimate its floor area, count its receptacles as well as you remember, and list its equipment. Work out the load, then the breaker.",
+    "calibration_question": "Which part was the largest? How far would the answer change if you had missed twenty receptacles?",
+    "accessible_equivalent": "Say both steps aloud, first the load and then the breaker, with round numbers."
+  },
+  "drills": [
+    {
+      "id": "volta.master.commercial-load.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 90,
+      "pass_threshold": {
+        "min_correct": 3,
+        "item_count": 3
+      },
+      "prompt": "Complete each statement.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "18000"
+          ],
+          [
+            "14000"
+          ],
+          [
+            "lighting that is on all day"
+          ]
+        ],
+        "slot_labels": [
+          "100 receptacles before the demand factor, in VA",
+          "The same receptacles after the demand factor, in VA",
+          "The extra quarter applies to"
+        ],
+        "slot_units": [
+          "VA",
+          "VA",
+          null
+        ],
+        "slot_options": [
+          null,
+          null,
+          [
+            "lighting that is on all day",
+            "every load",
+            "receptacles only"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+      "explanation": "100 × 180 = 18,000 VA. 10,000 + 50% of 8,000 = 14,000 VA. The extra quarter is for continuous loads."
+    },
+    {
+      "id": "volta.master.commercial-load.d7.set",
+      "type": "CONSTRUCT_SET",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "ratio": 1
+      },
+      "prompt": "Select the three true statements about sizing for a shop.",
+      "validation_payload": {
+        "accuracy_metric": "set_f1",
+        "correct_set": [
+          "The first 10,000 VA of receptacles count in full",
+          "Lighting is found from the floor area and the type of building",
+          "The extra quarter is added when choosing the breaker, not in the load itself"
+        ],
+        "distractors": [
+          "Every receptacle counts as 1,500 VA",
+          "A shop uses 2 VA for each square foot, like a house",
+          "Three-phase current is VA divided by twice the voltage",
+          "All loads are raised by a quarter",
+          "Receptacles are left out if they are empty"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A labelled checkbox list; scored the same way.",
+      "explanation": "A receptacle counts as 180 VA. Above 10,000 VA they count at half. Lighting has a value for each type of building. For three-phase, divide by 1.732 times the line voltage."
+    },
+    {
+      "id": "volta.master.commercial-load.d30.recall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 7
+      },
+      "prompt": "Without notes: explain how you would find the load of a small shop, and what changes when you go on to choose its breaker.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "area",
+          "lighting",
+          "receptacles",
+          "half",
+          "equipment",
+          "1.732",
+          "continuous"
+        ],
+        "keyword_synonyms": {
+          "area": [
+            "square foot",
+            "square feet",
+            "floor"
+          ],
+          "lighting": [
+            "lights"
+          ],
+          "receptacles": [
+            "receptacle",
+            "180"
+          ],
+          "half": [
+            "50%",
+            "50",
+            "demand"
+          ],
+          "equipment": [
+            "appliances",
+            "nameplate",
+            "label"
+          ],
+          "1.732": [
+            "1.73",
+            "three-phase",
+            "360"
+          ],
+          "continuous": [
+            "125%",
+            "125",
+            "quarter",
+            "all day"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A spoken answer turned into text by the device; scored the same way.",
+      "explanation": "Lighting is the floor area times the value for that type of building. Receptacles are 180 VA each, in full up to 10,000 VA and at half above that. Add the equipment at its label values. Divide by 1.732 times the voltage for three-phase. For the breaker, count the continuous load at 125% first, then choose the next standard size."
+    }
+  ]
+}

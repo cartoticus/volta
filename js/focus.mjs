@@ -17,6 +17,12 @@ export const isTheory = m => m.dag_branch.startsWith('ee.theory');
 export const theoryOn = () => state.theory === true;
 export function setTheory(on) { state.theory = on; save(); }
 
+/* The master electrician lessons are listed unless the learner hides the ones still waiting for a qualified reviewer.
+   The switch is saved on this device only, like everything else here. Which lessons it holds back is arc.held(). */
+export const isMaster = m => m.dag_branch === 'ee.master';
+export const hidingUnreviewed = () => state.hideUnreviewed === true;
+export function setHiding(on) { state.hideUnreviewed = on; save(); }
+
 /* The glossary file is written elsewhere and replaced whole, so automotive terms are picked here,
    by topic, with a few terms picked out of topics that are mostly about something else. */
 const TOPICS = new Set(['Automotive electrical', 'Electricity basics', 'Circuits and analysis', 'Components',

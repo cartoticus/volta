@@ -1,0 +1,253 @@
+{
+  "id": "volta.master.three-phase",
+  "version": "1.0.0",
+  "domain": "VOLTA Master Electrician Theory",
+  "dag_branch": "ee.master",
+  "profile": "SKILL",
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "agent",
+    "generator_id": "claude-volta-master/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "kuphaldt-3ph",
+      "doe-es3"
+    ]
+  },
+  "prerequisites": [
+    "volta.ac.what-ac-is",
+    "volta.ee.ohms-law"
+  ],
+  "content": {
+    "title": "Three-Phase Wye and Delta",
+    "prequestion": {
+      "prompt": "Before reading: three wires each measure 120 V to the neutral. What does a meter read between two of those wires, if they come from a three-phase supply?",
+      "options": [
+        "240 V",
+        "208 V",
+        "120 V",
+        "Not sure"
+      ],
+      "answer": 1,
+      "why": "The three voltages peak at different times, a third of a cycle apart. The difference between two of them is 1.732 times one of them, not twice.",
+      "why_not": [
+        "Twice would be right if the two wires peaked at opposite moments, as in a house. In a three-phase supply they are a third of a cycle apart.",
+        null,
+        "It would be 120 V only between a wire and the neutral. Two wires that peak at different times have more between them.",
+        null
+      ]
+    },
+    "reading_markdown": "## Three waves, a third of a cycle apart\n\nLarge buildings are fed with **three-phase** power: three hot wires, each with its own sine wave, each a third of a cycle behind the last. When the loads are equal, power flows smoothly and the currents cancel in the neutral.\n\nOne number runs through everything: **√3, which is 1.732.** It is what you get when two equal waves a third of a cycle apart are subtracted.\n\n## Two ways to join three windings\n\n![fig:wye-delta]\n\n**Wye (Y):** one end of each winding meets at a common point, the neutral.\n\n- Line voltage = **1.732 ×** phase voltage\n- Line current = phase current\n\n**Delta (Δ):** the windings form a closed triangle, end to end.\n\n- Line voltage = phase voltage\n- Line current = **1.732 ×** phase current\n\n**Line** means measured on the wires that go out. **Phase** means measured on one winding, or on one part of the load. To remember which one gets the 1.732: in a wye there are **two** windings between two lines, so the **voltage** grows. In a delta **two** windings feed each line, so the **current** grows.\n\n## Names of systems\n\n- **208Y/120 V:** wye, 208 V line to line and 120 V line to neutral. Offices and shops.\n- **480Y/277 V:** wye, for larger buildings. Lights often run at 277 V.\n- **240 V delta with a high leg:** one winding has a neutral at its middle. Two lines read 120 V to neutral, but the third reads **208 V**. That line must be marked **orange**, because a 120 V load connected to it would be destroyed.\n\n## Power\n\nFor a balanced load, wye or delta, using **line** values:\n\n- **Apparent power = 1.732 × V × I**, in volt-amperes (VA)\n- **Real power = that × power factor**, in watts\n\nTurn it around to find the current: **I = VA ÷ (1.732 × V)**. In a 208 V system, 1.732 × 208 is about 360.\n\n## Worked example\n\nA balanced heater bank on a **208Y/120 V** supply draws **50 A** in each line, at a power factor of 1.\n\n- Voltage from line to neutral: 208 ÷ 1.732 = **120 V**\n- Apparent power: 1.732 × 208 × 50 = **18.0 kVA**\n- Real power: 18.0 × 1 = **18.0 kW**\n\nIf the heaters are joined in **delta**, each one has the full 208 V across it, and carries 50 ÷ 1.732 = **28.9 A**."
+  },
+  "gate": {
+    "type": "CLOZE",
+    "scoring_class": "B",
+    "expected_duration_s": 900,
+    "pass_threshold": {
+      "min_correct": 6,
+      "item_count": 6
+    },
+    "prompt": "A 480Y/277 V wye supply feeds a balanced three-phase load that is connected in delta. Each line carries 40 A, at a power factor of 0.8. Round to three figures.",
+    "validation_payload": {
+      "accuracy_metric": "correct_slot_ratio",
+      "accept": [
+        [
+          "480"
+        ],
+        [
+          "23.1"
+        ],
+        [
+          "40"
+        ],
+        [
+          "33.3",
+          "33.2",
+          "33.25",
+          "33.26"
+        ],
+        [
+          "26.6"
+        ],
+        [
+          "92.3",
+          "92.2",
+          "92.4"
+        ]
+      ],
+      "slot_labels": [
+        "Voltage across each part of the load, in V",
+        "Current through each part of the load, in A",
+        "Current in each winding of the wye supply, in A",
+        "Apparent power, in kVA",
+        "Real power, in kW",
+        "The same load is moved to a 208 V supply and rebuilt to take the same kVA. Current in each line, in A"
+      ],
+      "slot_units": [
+        "V",
+        "A",
+        "A",
+        "kVA",
+        "kW",
+        "A"
+      ],
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+    "revisit": "Which of voltage and current gets the 1.732 in a wye and in a delta, and the power formula with line values",
+    "hints": [
+      "The supply is a wye and the load is a delta. Treat each on its own, starting from the line values.",
+      "For the last one, the volt-amperes stay the same and the voltage changes."
+    ]
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "GENERATIVE",
+    "prompt": "Draw a wye and a delta from memory. On each, mark one line voltage, one phase voltage, one line current and one phase current. Then choose a voltage and a line current, and fill in all the numbers.",
+    "calibration_question": "Which one did you have to think about longest, and what helped you decide where the 1.732 goes?",
+    "accessible_equivalent": "Say the four rules aloud, and work out one example of each connection in words."
+  },
+  "drills": [
+    {
+      "id": "volta.master.three-phase.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 90,
+      "pass_threshold": {
+        "min_correct": 3,
+        "item_count": 3
+      },
+      "prompt": "Complete each statement.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "480"
+          ],
+          [
+            "1.732",
+            "1.73"
+          ],
+          [
+            "orange"
+          ]
+        ],
+        "slot_labels": [
+          "A wye has 277 V from line to neutral. Voltage from line to line, in V",
+          "In a delta, line current is phase current times",
+          "The high leg is marked with the color"
+        ],
+        "slot_units": [
+          "V",
+          "1",
+          null
+        ],
+        "slot_options": [
+          null,
+          null,
+          [
+            "orange",
+            "white",
+            "green"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+      "explanation": "277 × 1.732 = 480 V. In a delta two windings feed each line, so the line current is 1.732 times larger. The high leg is orange."
+    },
+    {
+      "id": "volta.master.three-phase.d7.set",
+      "type": "CONSTRUCT_SET",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "ratio": 1
+      },
+      "prompt": "Select the three true statements.",
+      "validation_payload": {
+        "accuracy_metric": "set_f1",
+        "correct_set": [
+          "In a wye, line current equals phase current",
+          "In a delta, line voltage equals phase voltage",
+          "A balanced wye load puts no current on the neutral"
+        ],
+        "distractors": [
+          "Line voltage in a wye is twice the phase voltage",
+          "A 480Y/277 V system has 240 V from line to neutral",
+          "The power formula needs a different factor for delta",
+          "Every line of a high-leg delta reads 120 V to neutral",
+          "The three waves peak at the same moment"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A labelled checkbox list; scored the same way.",
+      "explanation": "Wye: the current is the same and the voltage grows by 1.732. Delta: the voltage is the same and the current grows. With line values, one power formula fits both. In a balanced wye with linear loads the three currents cancel in the neutral."
+    },
+    {
+      "id": "volta.master.three-phase.d30.recall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 7
+      },
+      "prompt": "Without notes: explain wye and delta connections, where the 1.732 goes in each, and how to find the power of a balanced load.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "wye",
+          "delta",
+          "line",
+          "phase",
+          "voltage",
+          "current",
+          "1.732"
+        ],
+        "keyword_synonyms": {
+          "wye": [
+            "y",
+            "star"
+          ],
+          "delta": [
+            "triangle"
+          ],
+          "line": [
+            "lines"
+          ],
+          "phase": [
+            "winding",
+            "windings"
+          ],
+          "voltage": [
+            "volts"
+          ],
+          "current": [
+            "amps"
+          ],
+          "1.732": [
+            "1.73",
+            "square root of three",
+            "root three",
+            "root 3"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A spoken answer turned into text by the device; scored the same way.",
+      "explanation": "In a wye the windings meet at a neutral. Line voltage is 1.732 times phase voltage, and the current is the same. In a delta the windings form a triangle. The voltage is the same, and line current is 1.732 times phase current. Apparent power is 1.732 times line voltage times line current, and real power is that times the power factor."
+    }
+  ]
+}

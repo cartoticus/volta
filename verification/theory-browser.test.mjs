@@ -42,7 +42,7 @@ test('left alone, the theory track is never needed: a learner who only presses t
   const page = await openPage({ theory: false }), state = () => saved(page); let steps = 0;
   const passed = async () => Object.values((await state()).fsm).filter(f => /PHASE_3|CONSOL|PHASE_4|MASTERED/.test(f.state)).length;
   while (await passed() < main.length) {
-    assert.ok(++steps < 400, `stuck after ${await passed()} lessons`);
+    assert.ok(++steps < 900, `stuck after ${await passed()} lessons`);
     const cta = await page.locator('#todayGo').textContent();
     if (/bench/.test(cta)) { await page.clock.fastForward(12 * HOUR); await page.click('[data-view=progress]'); await page.click('[data-view=home]'); continue; }
     await page.click('#todayGo'); const name = await page.locator('#sheetTitle').textContent(), m = mods.find(x => x.content.title === name); assert.ok(main.includes(m), `${name} is on the main path`);
