@@ -7,12 +7,14 @@
    A lab can also be a row of stations: a step with board(rand) puts its own board on the bench,
    which stays until the next step that has one. at names a station so a link can open it, and
    use is said when the step is done.
+   bread: true puts the parts on a breadboard (breadboard.mjs), and diagram is a figure to build from.
    ctx is {board, view, across(partId), measured}.
 
    Voltage rule: hands-on work stays at 24 V DC or below. Anything above that is theory: true,
    which shows the voltage warning, and has no real section. */
 import { makeBoard, look, glow, partOf } from './board.mjs';
 import { encodeOhms, formatOhms } from './circuit.mjs';
+import { JOINED, compare, makeBread } from './breadboard.mjs';
 
 const V = 9;
 const pick = (list, rand) => list[Math.floor(rand() * list.length)];
@@ -26,6 +28,14 @@ const mA = c => (c.board.meter.mode === 'amps' && c.view.meter.kind === 'value' 
 const ohmsRead = (c, id) => (c.board.meter.mode === 'ohms' && c.across(id) && c.view.meter.kind === 'value' ? c.view.meter.value : NaN);
 /** The number showing, if the dial is on mode and (when id is given) the probes are across that part. */
 const reads = (c, mode, id) => (c.board.meter.mode === mode && (!id || c.across(id)) && c.view.meter.kind === 'value' ? c.view.meter.value : NaN);
+/** Are the probes on these two places, either way round? A place is a terminal or a breadboard strip. */
+const between = (c, a, b) => { const { net } = c.view, { red, black } = c.board.meter; return !!red && !!black && new Set([net[red], net[black]]).size === 2 && [net[a], net[b]].every(n => n === net[red] || n === net[black]); };
+/** Does C1 charge through R1 and nothing else? Asked of the same board with C1 empty, so the order of the parts does not matter. */
+const throughR1 = c => near(Math.abs(look({ ...c.board, charge: { C1: 0 }, meter: { ...c.board.meter, red: null, black: null } }).part.C1.amps), V / ohms(c.board, 'R1'), 0.01);
+/** The breadboard holes the probes are in, and whether they are in one row on continuity: on the same half, or on both sides of the gap. */
+const probes = c => [c.board.bread.probe.red || ' ', c.board.bread.probe.black || ' '];
+const rowProbes = (c, sameHalf) => { const [r, k] = probes(c), row = /^[a-j]/; return c.board.meter.mode === 'cont' && row.test(r) && row.test(k) && r !== k && r.slice(1) === k.slice(1) && (r[0] <= 'e' === k[0] <= 'e') === sameHalf; };
+const LAB_JOINTS = [['+', 'S2', 'R2'], ['S2', 'R1'], ['R1', 'Q1.base'], ['R2', 'D1.a'], ['D1.b', 'Q1.collector'], ['Q1.emitter', '-']];
 /** A loop with the load's return wire missing, for the meter to bridge. */
 const gap = load => makeBoard({ parts: [battery, sw, load], wires: ['BAT1.a S1.a', `S1.b ${load.id}.a`] });
 const mainsBoard = closed => makeBoard({ parts: [{ id: 'OUT1', type: 'outlet', volts: 120 }, sw, { id: 'L1', type: 'lamp', ohms: 240, watts: 60 }], closed, wires: ['OUT1.a S1.a', 'S1.b L1.a', 'L1.b OUT1.b'] });
@@ -204,6 +214,96 @@ export const LABS = [
     real: { need: ['9 V battery and clip', '470 Ω and 1 kΩ resistors, LED, switch', 'A 100 kΩ resistor and a jumper wire you have cut inside its insulation, as faults', 'Breadboard and multimeter'],
       steps: ['Build battery, switch, 1 kΩ, 470 Ω and LED in one loop. Measure and write down the healthy voltage across each part.', 'With the battery disconnected, have someone swap in one of the faulty parts while you look away.', 'Find it with the meter, fix it, and measure again.'],
       note: 'Hide only faults that stop or reduce the current. Do not hide a short across the battery.' },
+  },
+  {
+    id: 'inside-the-breadboard', module: 'volta.build.breadboard', title: 'Inside the breadboard', time: 8, bread: true, modes: ['cont', 'volts', 'amps', 'ohms'],
+    goal: 'Use the meter to find out which holes are joined, then find and fix a wiring mistake.',
+    steps: [
+      { kind: 'do', text: 'The meter is on continuity. Put the two probes in two different holes of the same row, both on the same side of the center gap. Look for the beep.', board: () => makeBread({ parts: [] }),
+        hint: 'Pick up the red probe and tap a5, then tap d5 for the black one. Any two holes from a to e in one row will do.', test: c => rowProbes(c, true) && c.view.meter.beep === true, use: 'One metal strip joins the five holes on each side of a row.' },
+      { kind: 'do', text: 'Stay in one row, but put one probe on each side of the center gap.', hint: 'Try e5 and f5. OL means there is no path between them.', test: c => rowProbes(c, false) && c.view.meter.kind === 'open', use: 'The two halves of a row are separate.' },
+      { kind: 'do', text: 'Now test the + rail. Put the probes in two of its holes, at least ten rows apart.', hint: 'Try +1 and +14.',
+        test: c => { const [r, k] = probes(c); return c.board.meter.mode === 'cont' && r[0] === '+' && k[0] === '+' && Math.abs(r.slice(1) - k.slice(1)) >= 10; }, use: 'A rail is joined along its whole length on this board. Some long boards split it halfway.' },
+      { kind: 'choice', text: 'Here is a new board. The battery pack is on, and the LED should be lit, but it is dark. Follow the path from the + rail. What is wrong?',
+        board: rand => { const r = pick([3, 4], rand); return makeBread({ parts: [R('R1', 470), { id: 'D1', type: 'led' }], closed: true, legs: { 'R1.a': `c${r}`, 'R1.b': `c${r + 4}`, 'D1.a': `d${r + 4}`, 'D1.b': `e${r + 4}` }, jumpers: [`+1 a${r}`, `a${r + 4} -10`] }); },
+        options: () => ['A jumper goes to the wrong rail', 'Both legs of D1 are in the same row', 'D1 is in backward', 'R1 is on both sides of the gap'], want: () => 'Both legs of D1 are in the same row', hint: 'Name the strip that each leg is in. A part whose legs share a strip has no voltage across it.' },
+      { kind: 'do', text: 'Fix it so that the LED lights. Turn the pack off while you work, then on again.', hint: 'Under "On the board", take out D1 and the jumper to the − rail. Put D1\'s anode back in the row where R1 ends and its cathode in an empty row. Then run a jumper from that new row to the − rail.',
+        test: c => c.board.closed && c.view.part.D1.amps > 0.01 && Math.abs(Math.abs(c.view.part.R1.amps) - c.view.part.D1.amps) < 1e-4 },
+    ],
+    learned: 'Half a row is one strip, the gap separates the halves, and a rail is one long strip. A part works only when it bridges two strips. When a circuit is dark, name the strips along the path and the mistake shows itself.',
+    real: { need: ['Breadboard and jumper wires', 'Multimeter', '9 V battery and clip', 'LED and a 470 Ω resistor'],
+      steps: ['With no battery, push a short jumper wire into each of two holes and touch the probes to the bare ends. Test one row, both sides of the gap, and both ends of each rail.', 'Note whether your board\'s rails are split halfway.', 'Build the working LED circuit. Connect the battery last.'],
+      note: 'Do not push meter probes into the holes. They are thicker than a part\'s leg and can spread the strips.' },
+  },
+  {
+    id: 'fill-and-drain', module: 'volta.build.capacitor', title: 'Fill and drain a capacitor', time: 8, modes: ['volts', 'amps', 'ohms'],
+    goal: 'Predict how fast a capacitor charges, watch it happen, and drain it safely.',
+    setup: rand => { const [r, f] = pick([[10000, 470e-6], [22000, 220e-6], [15000, 330e-6]], rand); return makeBoard({ parts: [battery, sw, R('R1', r), { id: 'C1', type: 'capacitor', farads: f }, R('R2', 1000)] }); },
+    steps: [
+      { kind: 'answer', text: 'Predict first. C1 will charge through R1. What is the time constant?', unit: 's', tol: 0.03, want: b => ohms(b, 'R1') * partOf(b, 'C1').farads, hint: 'Multiply ohms by farads. 100 µF is 0.0001 F.',
+        work: b => `${formatOhms(ohms(b, 'R1'))} × ${num(partOf(b, 'C1').farads * 1e6)} µF = ${num(ohms(b, 'R1') * partOf(b, 'C1').farads)} s` },
+      { kind: 'do', text: 'Build one loop: battery, switch, R1, C1. Put the meter across C1 on volts. Close the switch and watch it pass 5.7 V, which is 63% of 9 V.', hint: 'C1\'s + side faces battery plus. Leave R2 out for now. If you wait one time constant, you should be close to 5.7 V.', test: c => c.board.closed && throughR1(c) && volts(c, 'C1') > 5.65 },
+      { kind: 'do', text: 'Leave the switch closed and move the meter to R1. Wait until R1 has less than 0.3 V.', hint: 'Both probes on R1. As C1 fills, less voltage is left for R1, so less current flows. It takes a few time constants.', test: c => c.board.closed && throughR1(c) && volts(c, 'R1') < 0.3 && c.board.charge.C1 > 8.5,
+        use: 'Almost no voltage across R1 means almost no current. The capacitor is full.' },
+      { kind: 'do', text: 'Open the switch and measure C1 again. Is it empty?', hint: 'Both probes on C1, with the switch open.', test: c => !c.board.closed && volts(c, 'C1') > 7, use: 'The supply is off, and the voltage is still there. That is why you measure before you touch.' },
+      { kind: 'do', text: 'Drain it. Wire R2 across C1 and watch the voltage fall below 0.5 V.', hint: 'One wire from each side of R2 to each side of C1. Keep the switch open and the meter on C1.', test: c => !c.board.closed && volts(c, 'C1') < 0.5 && c.across('R2') },
+      { kind: 'choice', text: 'It drained much faster than it charged. Why?', options: () => ['Draining is always faster', 'R2 is much smaller than R1', 'The switch was open'], want: () => 'R2 is much smaller than R1', hint: 'Work out the time constant again, with R2 in place of R1.' },
+    ],
+    learned: 'The voltage climbed smoothly and never jumped. The resistor and the capacitor together set the pace, and once the capacitor was full the current stopped. It kept its charge with the switch open until a resistor drained it.',
+    real: { need: ['9 V battery and clip', '470 µF capacitor rated 16 V or more', '10 kΩ and 1 kΩ resistors', 'Switch, breadboard, jumper wires', 'Multimeter'],
+      steps: ['Build the loop with the battery disconnected. The capacitor\'s striped side goes to battery minus.', 'Connect the battery, close the switch, and time how long the capacitor takes to reach 63% of your battery\'s voltage.', 'Open the switch, then drain the capacitor through the 1 kΩ resistor until the meter reads almost 0 V.'],
+      note: 'A capacitor in backward can burst, so check the stripe twice. Capacitors are often 20% off their marking, so expect your time to differ. Use only this small part, never one from a camera, power supply or appliance.' },
+  },
+  {
+    id: 'two-leds', module: 'volta.build.diodes-leds', title: 'Two LEDs, one resistor', time: 8, modes: ['volts', 'amps', 'ohms'],
+    goal: 'Work out the resistor for two LEDs in series, build it, and see what changes with one.',
+    setup: () => makeBoard({ parts: [battery, sw, { id: 'D1', type: 'led', vf: 2 }, { id: 'D2', type: 'led', vf: 2 }, R('R1', 330), R('R2', 560), R('R3', 4700)] }),
+    steps: [
+      { kind: 'answer', text: 'D1 and D2 will be in series on the 9 V battery. Each has a forward voltage of 2 V. How much voltage is left for the resistor?', unit: 'V', tol: 0.01, want: () => V - 4, hint: 'In series, the forward voltages add. Take both away from the supply.', work: () => '9 V − 2 V − 2 V = 5 V' },
+      { kind: 'answer', text: 'You want 9 mA. What resistance does that take?', unit: 'Ω', tol: 0.02, want: () => 5 / 0.009, hint: 'Divide the resistor\'s voltage by the current in amps. 9 mA is 0.009 A.', work: () => '5 V ÷ 0.009 A = 556 Ω. The next larger one here is R2, 560 Ω.' },
+      { kind: 'do', text: 'Build it with the next larger resistor: battery, switch, R2, D1, D2. Close the switch.', hint: 'One path. Both LEDs point from battery plus toward battery minus, so each anode faces plus.', test: c => ['D1', 'D2', 'R2'].every(id => near(c.view.part[id].amps * (id === 'R2' ? Math.sign(c.view.part.R2.amps) : 1), 8.9e-3, 0.05)) },
+      { kind: 'do', text: 'Measure the voltage across R2.', hint: 'Meter on volts, with a probe on each side of R2. Expect about 5 V.', test: c => near(volts(c, 'R2'), 5, 0.04) && c.view.part.D1.amps > 0.008 && c.view.part.D2.amps > 0.008 },
+      { kind: 'do', text: 'Open the switch and take the probes off. Then take D2 out of the path, so that D1 and R2 have the battery to themselves, and measure the current.', hint: 'Remove the wires on D2, and put the meter, on mA, where D2 was. Then close the switch.', test: c => near(mA(c), 12.4, 0.04) && c.view.part.D1.amps > 0.011 && Math.abs(c.view.part.D2.amps) < 1e-6 },
+      { kind: 'choice', text: 'The current went up. Why?', options: () => ['D1 has less resistance on its own', 'The battery gives more voltage to one LED', 'More voltage is left for R2'], want: () => 'More voltage is left for R2', hint: 'Work out the voltage left for R2 again, with only one LED taking its share.' },
+    ],
+    learned: 'Each LED takes its forward voltage first, and the resistor gets the rest. That remainder, divided by the resistance, is the current. So a resistor that suits two LEDs gives a single one more current.',
+    real: { need: ['9 V battery and clip', 'Two red LEDs', '560 Ω resistor', 'Switch, breadboard, jumper wires', 'Multimeter'],
+      steps: ['Build the series circuit. Each LED\'s long leg faces battery plus.', 'Measure the voltage across each LED and across the resistor. Together they should match the battery.', 'Take out one LED, close the gap with a jumper wire, and measure again.'],
+      note: 'Never connect an LED to the battery without a resistor. Your LEDs will not be exactly 2 V, so use what you measure.' },
+  },
+  {
+    id: 'transistor-switch', module: 'volta.build.transistor-switch', title: 'Switch an LED with a transistor', time: 10, modes: ['volts', 'amps', 'ohms'],
+    goal: 'Turn an LED on with a small base current, and measure both currents.',
+    setup: () => makeBoard({ parts: [battery, sw, R('R1', 10000), R('R2', 470), { id: 'Q1', type: 'transistor' }, { id: 'D1', type: 'led' }], wires: ['BAT1.a R2.a', 'R2.b D1.a', 'D1.b Q1.collector', 'Q1.emitter BAT1.b', 'BAT1.a S1.a'] }),
+    steps: [
+      { kind: 'do', text: 'The LED\'s path is wired, from battery plus to the collector of Q1. Complete the base\'s path: S1 to R1, and R1 to the base. Then close the switch.', hint: 'Two wires: from the free side of S1 to R1, and from the other side of R1 to Q1\'s base.', test: c => c.board.closed && c.view.part.D1.amps > 0.01 && Math.abs(c.view.part.R1.amps) > 5e-4 },
+      { kind: 'do', text: 'Measure the base current. Take away the wire between R1 and the base, and put the meter in the gap.', hint: 'Open the switch, remove that wire, set the meter to mA, put a probe on each end of the gap, and close the switch.', test: c => mA(c) > 0.5 && near(mA(c), c.view.part.Q1.base * 1000, 0.05) && c.view.part.D1.amps > 0.01 },
+      { kind: 'do', text: 'Put that wire back. Now measure the collector current the same way, between D1 and the collector.', hint: 'The gap goes between D1\'s cathode and the collector. The base\'s path has to be complete.', test: c => mA(c) > 10 && near(mA(c), c.view.part.Q1.amps * 1000, 0.02) },
+      { kind: 'choice', text: 'About how many times larger is the collector current than the base current?', options: () => ['2 times', '18 times', '200 times'], want: () => '18 times', hint: 'Divide your second reading by your first.' },
+      { kind: 'do', text: 'Put the wire back. With the LED lit, measure the voltage from collector to emitter.', hint: 'Meter on volts, red probe on Q1\'s collector, black on its emitter.', test: c => c.view.part.D1.amps > 0.01 && between(c, 'Q1.collector', 'Q1.emitter') && Math.abs(reads(c, 'volts')) < 0.3, use: 'Almost nothing is left across a transistor that is fully on.' },
+      { kind: 'do', text: 'Leave the probes there and open the switch.', hint: 'S1 is in the base\'s path. Without base current, the transistor turns off.', test: c => !c.board.closed && c.view.part.D1.amps < 1e-4 && between(c, 'Q1.collector', 'Q1.emitter') && Math.abs(reads(c, 'volts')) > 6,
+        use: 'The transistor is now an open switch with the supply across it. It reads about 7 V, not 9 V, because the LED keeps its forward voltage even for the meter\'s tiny current.' },
+    ],
+    learned: 'Less than 1 mA in the base turned on about 15 mA for the LED, and that 15 mA came from the battery. The switch never carried it. When the transistor is on, almost no voltage is left across it. When it is off, it holds nearly all of the supply.',
+    real: { need: ['9 V battery and clip', 'A 2N3904 transistor', 'LED', '470 Ω and 10 kΩ resistors', 'Switch, breadboard, jumper wires', 'Multimeter'],
+      steps: ['Look up the leg order for your transistor. On a 2N3904, with the flat side facing you and the legs down, it is emitter, base, collector.', 'Build the circuit with the battery disconnected. Give each leg of the transistor its own row.', 'Take the same four readings: both currents, and the voltage from collector to emitter with the LED on and off.'],
+      note: 'Check that the 10 kΩ resistor is in the base\'s path before you connect the battery. Without it, the transistor can be destroyed at once. If the transistor gets warm, disconnect the battery.' },
+  },
+  {
+    id: 'build-from-diagram', module: 'volta.build.schematic-to-board', title: 'Build it from the diagram', time: 12, bread: true, diagram: 'lab-build', modes: ['cont', 'volts', 'amps', 'ohms'],
+    goal: 'Turn a diagram into a working breadboard: list the joints, place the parts, check, then power up.',
+    setup: () => makeBread({ parts: [{ id: 'S2', type: 'button' }, R('R1', 10000), R('R2', 470), { id: 'D1', type: 'led' }, { id: 'Q1', type: 'transistor' }] }),
+    steps: [
+      { kind: 'choice', text: 'Look at the diagram. How many joints does it have? Count battery plus and battery minus.', options: () => ['4', '5', '6', '7'], want: () => '6', hint: 'Start at battery plus. Every time you pass through a part, you are on a new joint. A transistor has a joint at each leg.' },
+      { kind: 'do', text: 'Place all five parts, and add jumpers until every joint matches the diagram. Leave the battery pack off.', hint: 'Plus and minus are the rails. Give each of the other four joints its own row, and spread the rows out. A leg can go straight into a rail.', test: c => !c.board.closed && compare(c.board, LAB_JOINTS).every(x => x === JOINED) },
+      { kind: 'do', text: 'Check for a short before you power up. With the pack off, test continuity between the + rail and the − rail.', hint: 'Meter on continuity, one probe in any + hole and the other in any − hole. OL is what you want.', test: c => !c.board.closed && between(c, 'plus', 'minus') && c.board.meter.mode === 'cont' && c.view.meter.kind === 'open' },
+      { kind: 'do', text: 'Take the probes off. Then turn the battery pack on and hold S2 down.', hint: 'Tap Clear probes first. The Hold down button is under the board. The LED should light while S2 is held.', test: c => c.board.closed && !c.board.meter.red && !c.board.meter.black && partOf(c.board, 'S2').pressed === true && c.view.part.D1.amps > 0.01 },
+      { kind: 'do', text: 'Let go of S2, and measure the voltage from the collector to the emitter.', hint: 'Meter on volts. Put the red probe in the collector\'s row and the black one in the emitter\'s row or on the − rail.', test: c => c.board.closed && !partOf(c.board, 'S2').pressed && between(c, 'Q1.collector', 'Q1.emitter') && Math.abs(reads(c, 'volts')) > 6 },
+    ],
+    learned: 'You built from joints, not from the shape of the drawing, and you checked for a short before the battery went on. That order works for any circuit, however large.',
+    real: { need: ['9 V battery and clip', 'A push button', 'A 2N3904 transistor', 'LED', '470 Ω and 10 kΩ resistors', 'Breadboard and jumper wires', 'Multimeter'],
+      steps: ['Letter the joints and write your list.', 'Use continuity to find which legs of the button are joined before you press it, and which join when you do.', 'Look up your transistor\'s leg order. Then build with the battery disconnected.', 'Test for a short between the rails, connect the battery, and press the button.'],
+      note: 'If the LED does not light, disconnect the battery before you change anything. Then check the board against your list, joint by joint.' },
   },
   {
     id: 'every-setting', module: null, guide: true, tracks: ['electrical', 'automotive'], title: 'Every setting on the meter', time: 20,

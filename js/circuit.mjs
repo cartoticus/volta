@@ -4,7 +4,7 @@
 const METER_OHMS = 10e6;   // input resistance of a typical digital meter on volts
 const LEAK = 1e-12;        // ties floating nodes to the reference so the matrix is solvable
 
-/** Nodal analysis. parts: {a, b, ohms} | {a, b, amps}; node 0 is the reference. floor: the least resistance a part can have. */
+/** Nodal analysis. parts: {a, b, ohms} | {a, b, amps} | {a, b, gm, c, d}, which passes gm times the voltage from c to d; node 0 is the reference. floor: the least resistance a part can have. */
 export function solve(nodeCount, parts, floor = 1e-3) {
   const n = nodeCount - 1;
   const G = Array.from({ length: n }, () => new Float64Array(n + 1));
@@ -17,6 +17,8 @@ export function solve(nodeCount, parts, floor = 1e-3) {
       if (a >= 0) G[a][a] += g;
       if (b >= 0) G[b][b] += g;
       if (a >= 0 && b >= 0) { G[a][b] -= g; G[b][a] -= g; }
+    } else if (p.gm !== undefined) {
+      for (const [row, sign] of [[a, 1], [b, -1]]) for (const [col, way] of [[p.c - 1, 1], [p.d - 1, -1]]) if (row >= 0 && col >= 0) G[row][col] += sign * way * p.gm;
     } else {                                   // current flows a -> b inside the source
       if (a >= 0) G[a][n] -= p.amps;
       if (b >= 0) G[b][n] += p.amps;
@@ -114,6 +116,8 @@ export function practiceCircuit(rand = Math.random) {
 
 /* ---- resistor color code ---- */
 export const COLORS = ['black', 'brown', 'red', 'orange', 'yellow', 'green', 'blue', 'violet', 'gray', 'white'];
+/** The band colors as drawn on screen. */
+export const BAND = { black: '#1b1b1b', brown: '#7b4a26', red: '#d63a35', orange: '#f0852d', yellow: '#f3cf3a', green: '#3f9d55', blue: '#3b6fd1', violet: '#8c56c9', gray: '#8f9499', white: '#f6f6f2', gold: '#c9a13b', silver: '#c3c8cc' };
 export const TOLERANCE = { brown: 1, red: 2, gold: 5, silver: 10 };
 const MULT = { ...Object.fromEntries(COLORS.map((c, i) => [c, i])), gold: -1, silver: -2 };
 /** 4 bands: digit digit multiplier tolerance. 5 bands: three digits first. */

@@ -1,0 +1,259 @@
+{
+  "id": "volta.build.capacitor",
+  "version": "1.0.0",
+  "domain": "VOLTA Building Circuits",
+  "dag_branch": "ee.build",
+  "profile": "CONCEPT",
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "agent",
+    "generator_id": "claude-volta-building/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "kuphaldt-dc",
+      "neets-02",
+      "neets-07",
+      "murata-cap"
+    ]
+  },
+  "prerequisites": [
+    "volta.ee.series-parallel"
+  ],
+  "content": {
+    "title": "What a Capacitor Does",
+    "prequestion": {
+      "prompt": "Before reading: a capacitor and a resistor are wired in one loop with a 9 V battery. After several minutes, how much current is still flowing?",
+      "options": [
+        "The same as at the start",
+        "Almost none",
+        "More than at the start",
+        "Not sure"
+      ],
+      "answer": 1,
+      "why": "The capacitor fills with charge until its voltage matches the battery. Then nothing pushes any more current around the loop.",
+      "why_not": [
+        "That would be true with only a resistor. The capacitor's voltage builds up and works against the battery.",
+        null,
+        "The current is highest at the very start, when the capacitor is empty. It only falls from there.",
+        null
+      ]
+    },
+    "reading_markdown": "## Two plates and a gap\n\nA **capacitor** is two metal plates with an insulator between them. Current cannot cross the insulator. Instead, charge piles up on one plate and leaves the other, and that stores energy. More charge means more voltage between the plates.\n\nIts size is its **capacitance**, measured in **farads** (F). One farad is huge, so most parts are marked in microfarads (**µF**, millionths) or nanofarads (**nF**, billionths).\n\n## The one rule to remember\n\n**The voltage across a capacitor cannot jump.** To change it, charge has to flow in or out, and that takes time. Everything a capacitor is used for comes from this.\n\n## Charging through a resistor\n\nJoin an empty capacitor to a battery through a resistor. At first the capacitor has 0 V, so the resistor gets the full voltage and the current is at its highest. As the capacitor fills, less voltage is left for the resistor and the current falls. At the end the current is almost zero, and the capacitor holds the full battery voltage.\n\n![fig:charge-curve]\n\nHow long that takes depends on both parts:\n\n**time constant = R × C**\n\nWith ohms and farads, the answer is in seconds. After **one** time constant the capacitor has made **63%** of its change. After about **five**, it is done for practical purposes. A larger resistor or a larger capacitor makes everything slower. Discharging through a resistor follows the same pattern, on the way down.\n\n## Three jobs\n\n**Smoothing.** Connect the capacitor **across** the supply, from plus to minus. When the supply sags, the capacitor gives back charge and holds the voltage up. When it rises, the capacitor takes charge in. Small ones placed right beside a chip do this for very short dips. Engineers call that **decoupling**.\n\n**Passing changes and blocking steady DC.** Put the capacitor **in the path** of a signal. A steady voltage charges it once, and then nothing more flows. A voltage that keeps changing keeps charge moving on both sides, so the change gets through. Quick changes get through more easily than slow ones. This is called **coupling**.\n\n**Timing.** Pair the capacitor with a **resistor**. Its voltage climbs or falls at a known pace, so a circuit that watches for a certain voltage has a clock.\n\n## Its limits\n\nAll three jobs depend on something **changing**. Once a capacitor is full, no steady current gets through it. It also holds far less energy than a battery of the same size, so it can help out only briefly.\n\n## Choosing and handling one\n\n- **Voltage rating.** Choose one rated above the highest voltage in the circuit.\n- **Polarity.** Many large ones have a + and a − side. On the common can-shaped ones a stripe marks the − side. On some small types the stripe marks +, so look for the sign. In backward, they can fail and even burst.\n- **Side by side**, in parallel, capacitances add: 100 µF beside 47 µF is 147 µF.\n- **Stored charge.** A capacitor can stay charged after the power is gone. Drain it through a resistor and measure 0 V before you touch the circuit. Capacitors in cameras, power supplies and plug-in equipment can hold a dangerous charge. Leave those closed.\n\n## Worked example\n\nPriya charges a 100 µF capacitor from a 5 V supply through a 22 kΩ resistor.\n\n- The time constant is 22,000 Ω × 0.0001 F = **2.2 s**.\n- After 2.2 s, the capacitor is at 63% of 5 V, about **3.2 V**.\n- After five of those, **11 s**, it is as good as full.\n- The highest current is at the start: 5 V ÷ 22 kΩ = **0.23 mA**.\n\nShe swaps in a 10 kΩ resistor. The time constant drops to 1 s, so it fills more than twice as fast. The final voltage is still 5 V."
+  },
+  "gate": {
+    "type": "CLASSIFY",
+    "scoring_class": "B",
+    "expected_duration_s": 420,
+    "pass_threshold": {
+      "min_correct": 11,
+      "item_count": 12
+    },
+    "prompt": "Each line describes a job in a real device. Choose what a capacitor would be doing there, or say that a capacitor cannot do that job. Other parts may be helping it. You need 11 of 12.",
+    "validation_payload": {
+      "accuracy_metric": "bucket_assignment",
+      "buckets": {
+        "Smooths a supply": [
+          "Sits across a chip's power pins, so that a sudden gulp of current does not pull its voltage down",
+          "Sits after a rectifier and turns its bumpy output into nearly steady DC",
+          "Sits across a toy's battery terminals and carries it through the split second when a bump makes the battery lose contact"
+        ],
+        "Passes changes, blocks steady DC": [
+          "Sits between a microphone and an amplifier, so the sound gets through but the microphone's steady 2 V does not",
+          "Sits in the wire to a tweeter, so it gets the fast changes in the music but few of the slow ones",
+          "Lets a meter show only the small ripple on a 12 V supply, not the 12 V itself"
+        ],
+        "Sets a time": [
+          "Keeps a cabinet light on for ten seconds after the door closes",
+          "Decides how fast a warning light blinks",
+          "Holds a chip in reset for a moment after the power comes on"
+        ],
+        "Not a job for a capacitor": [
+          "Runs a flashlight all evening in place of its battery",
+          "Sits in series with an LED to hold its current steady all day",
+          "Carries a DC motor's steady current while in series with it"
+        ]
+      },
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "A keyboard-operated list that pairs each item with one category; scored the same way.",
+    "revisit": "Where the capacitor sits in each job, and what steady current it can pass",
+    "hints": [
+      "Ask what the job is really about: holding a voltage up, letting a signal through, or waiting.",
+      "Ask whether the job depends on something changing. If the job needs current that never changes, think about what a full capacitor does."
+    ]
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "GENERATIVE",
+    "prompt": "On paper, plan a timer with one resistor and one capacitor that is as good as finished after about 20 seconds. Choose values, show the time constant, and sketch the capacitor's voltage against time from start to finish.",
+    "calibration_question": "If your timer ran twice as fast as planned, which two different mistakes with the values could explain it?",
+    "accessible_equivalent": "Say the values and the time constant aloud, then describe the voltage at the start, after one time constant, and after five."
+  },
+  "drills": [
+    {
+      "id": "volta.build.capacitor.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 90,
+      "pass_threshold": {
+        "min_correct": 4,
+        "item_count": 4
+      },
+      "prompt": "Complete each statement.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "1"
+          ],
+          [
+            "63%"
+          ],
+          [
+            "almost zero"
+          ],
+          [
+            "jump"
+          ]
+        ],
+        "slot_labels": [
+          "The time constant of 1 kΩ and 1000 µF, in seconds",
+          "After one time constant, a charging capacitor has made this much of its change",
+          "Once a capacitor has charged from a battery, the steady current through it is",
+          "What the voltage across a capacitor cannot do"
+        ],
+        "slot_units": [
+          "s",
+          null,
+          null,
+          null
+        ],
+        "slot_options": [
+          null,
+          [
+            "37%",
+            "50%",
+            "63%",
+            "95%"
+          ],
+          [
+            "almost zero",
+            "at its highest",
+            "half of what it was"
+          ],
+          [
+            "fall",
+            "jump",
+            "rise"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+      "explanation": "1000 Ω × 0.001 F = 1 s. After one time constant 63% of the change is done, and at the end the current has died away. The voltage can rise and fall, but only as fast as charge flows, so it cannot jump."
+    },
+    {
+      "id": "volta.build.capacitor.d7.set",
+      "type": "CONSTRUCT_SET",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 150,
+      "pass_threshold": {
+        "ratio": 1
+      },
+      "prompt": "A 330 µF capacitor charges from a 9 V battery through a 10 kΩ resistor. Select the three true statements.",
+      "validation_payload": {
+        "accuracy_metric": "set_f1",
+        "correct_set": [
+          "The time constant is 3.3 s",
+          "The current is highest at the moment the switch closes",
+          "After a minute, the capacitor has about 9 V across it"
+        ],
+        "distractors": [
+          "The time constant is 33 s",
+          "The capacitor reaches 9 V after one time constant",
+          "After a minute, 0.9 mA is still flowing",
+          "A smaller resistor would make the final voltage higher",
+          "If the battery is disconnected, the capacitor drops to 0 V at once"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A labelled checkbox list; scored the same way.",
+      "explanation": "10,000 × 0.00033 = 3.3 s. It is 63% charged by then and full after about 17 s, when the current has died away. The resistor sets the pace, not the final voltage. The charge stays when the battery goes."
+    },
+    {
+      "id": "volta.build.capacitor.d30.recall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 7
+      },
+      "prompt": "Without notes: explain what a capacitor does, what sets how fast it charges, its three common jobs, and how you handle one safely.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "63",
+          "stores",
+          "resistor",
+          "smooth",
+          "blocks",
+          "timing",
+          "drain"
+        ],
+        "keyword_synonyms": {
+          "63": [
+            "time constant",
+            "five"
+          ],
+          "stores": [
+            "store",
+            "holds",
+            "charge"
+          ],
+          "resistor": [
+            "resistance",
+            "r × c",
+            "rc"
+          ],
+          "smooth": [
+            "smooths",
+            "smoothing",
+            "decoupling",
+            "steadies"
+          ],
+          "blocks": [
+            "block",
+            "coupling",
+            "passes"
+          ],
+          "timing": [
+            "timer",
+            "clock",
+            "time"
+          ],
+          "drain": [
+            "discharge",
+            "drained",
+            "polarity",
+            "rating"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A spoken answer turned into text by the device; scored the same way.",
+      "explanation": "A capacitor stores charge, and its voltage cannot jump. The resistor and the capacitance set the time constant, and after one of them 63% of the change is done. It smooths a supply, blocks steady DC while it passes changes, and does timing with a resistor. Drain it and measure 0 V before you touch the circuit."
+    }
+  ]
+}

@@ -1,7 +1,9 @@
 /* Circuit drawings, built from a few schematic symbols. Every figure has a text description,
    because a lesson has to make sense without the picture. */
 
+import { BAND } from './circuit.mjs';
 import { theoryFigures } from './theory-figures.mjs';
+import { buildFigures } from './build-figures.mjs';
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const wire = d => `<path class="w" d="${d}"/>`;
@@ -23,10 +25,12 @@ export const SYMBOL = {
   thermocouple: '<path class="w" d="M-30 0H-20Q-8 0 0 12M30 0H20Q8 0 0 12"/><circle class="dot" cy="12" r="3.5"/>',
   outlet: '<path class="w" d="M-30 0H-15M15 0H30M-9 0Q-4.5 -9 0 0T9 0"/><circle class="w" r="15"/>',
   transistor: '<circle class="w faint" r="17"/><path class="w" d="M-30 0H-6M-6 -11V11M-6 -5L9 -14V-24M-6 5L9 14V24"/><path class="fill" d="M9 14L1.5 13L5.5 7Z"/>',
+  button: '<path class="w" d="M-30 0H-13M13 0H30M-13 -10H13M0 -10V-19M-6 -19H6"/><circle class="dot" cx="-13" r="2.5"/><circle class="dot" cx="13" r="2.5"/>',
+  buttonIn: '<path class="w" d="M-30 0H-13M13 0H30M-13 -3H13M0 -3V-12M-6 -12H6"/><circle class="dot" cx="-13" r="2.5"/><circle class="dot" cx="13" r="2.5"/>',
 };
 const put = (name, x, y, deg = 0) => turn(x, y, deg, SYMBOL[name]);
 
-export const BAND = { black: '#1b1b1b', brown: '#7b4a26', red: '#d63a35', orange: '#f0852d', yellow: '#f3cf3a', green: '#3f9d55', blue: '#3b6fd1', violet: '#8c56c9', gray: '#8f9499', white: '#f6f6f2', gold: '#c9a13b', silver: '#c3c8cc' };
+export { BAND };
 /** One resistor with its bands, plus the band names as text so color is never the only cue. */
 export function bandSVG(colors, label = '') {
   const x5 = [56, 80, 104, 128, 164], x4 = [60, 88, 116, 160];
@@ -179,6 +183,6 @@ const FIG = {
       + put('resistor', 280, 120, 90) + wire('M262 140L298 100') + text(258, 116, 'sensor', 'lbl', 'end') + text(162, 46, 'signal pin', 'small', 'start') + text(215, 78, 'signal wire', 'small') + text(215, 198, 'ground wire', 'small') + text(76, 86, 'fixed', 'small')),
   },
 };
-Object.assign(FIG, theoryFigures({ SYMBOL, wire, text, turn, spot, earth, svg }));
+Object.assign(FIG, theoryFigures({ SYMBOL, wire, text, turn, spot, earth, svg }), buildFigures({ wire, text, put, spot, svg }));
 export const FIGURE_IDS = Object.keys(FIG);
 export const figure = id => (FIG[id] ? `<figure class="fig">${FIG[id].draw()}<figcaption>${esc(FIG[id].cap)}</figcaption>${FIG[id].list ? `<details><summary>The same diagram in words</summary><ul>${FIG[id].list.map(x => `<li>${esc(x)}</li>`).join('')}</ul></details>` : ''}</figure>` : '');

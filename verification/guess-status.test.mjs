@@ -43,7 +43,7 @@ test('every other route to a lesson asks first: home, status, locked, paused, la
   page = await openPage(); await openStat(page, safety.id); assert.match(await page.locator('.next-step').textContent(), /Locked until Voltage/); await page.click('#reread'); await asks(page, safety.content.prequestion.prompt, safety); await done(page);
   page = await openPage({ state: at(safety, 'LOCKED', T0 - 3 * DAY) }); await openStat(page, safety.id); assert.match(await page.locator('.next-step').textContent(), /paused/); await page.click('#reread'); await asks(page, safety.content.prequestion.prompt, safety);
   await page.locator('.choice').last().click(); await page.click('#toLesson'); assert.ok((await sheet(page)).includes(lead(safety)), 'a paused module can still be read'); await done(page);
-  for (const m of mods.filter(x => x.id.startsWith('volta.ee.'))) {   // the lessons with a lab
+  for (const m of mods.filter(x => /^volta\.(ee|build)\./.test(x.id))) {   // the lessons with a lab
     page = await openPage(); await page.click('[data-view=modules]'); await page.locator('article.mod', { has: page.locator(`[data-read="${m.id}"]`) }).locator('[data-lab]').click(); await page.waitForSelector('#labLesson');
     await page.click('#labLesson'); await asks(page, m.content.prequestion.prompt, m); await done(page);
   }
@@ -84,7 +84,8 @@ const secrets = m => { const v = m.gate.validation_payload; return [...Object.va
 /** Fails the gate in several different ways, one page each, and returns the two screens with the score taken out. */
 async function missOne(page, m, i) {
   const vp = m.gate.validation_payload, root = page.locator('#answer'); await answer(page, m.gate, true);
-  if (vp.buckets) { const names = Object.keys(vp.buckets), items = names.flatMap(b => vp.buckets[b].map(it => [it, b])), n = vp.buckets && m.gate.pass_threshold.item_count - m.gate.pass_threshold.min_correct + 1;
+  if (m.gate.workspace === 'breadboard') await page.click(`#gateBread [data-lift="jumper:${i % 2}"]`);      // one joint comes apart
+  else if (vp.buckets) { const names = Object.keys(vp.buckets), items = names.flatMap(b => vp.buckets[b].map(it => [it, b])), n = vp.buckets && m.gate.pass_threshold.item_count - m.gate.pass_threshold.min_correct + 1;
     for (let k = 0; k < n; k++) { const [it, b] = items[(i * 5 + k) % items.length]; await root.locator('label.item', { has: page.getByText(it, { exact: true }) }).locator('select').selectOption(names.find(x => x !== b)); } }
   else if (vp.accept) { const el = root.locator(`[data-i="${i % vp.accept.length}"]`), o = vp.slot_options?.[i % vp.accept.length]; if (o) await el.selectOption(o.find(x => x !== vp.accept[i % vp.accept.length][0])); else await el.fill('987654'); }
   else await root.locator(`[data-m="${i % (vp.correct.length - 1)},1"]`).click();

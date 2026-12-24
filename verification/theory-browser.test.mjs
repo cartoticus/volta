@@ -38,7 +38,7 @@ test('the voltage warning is on the two AC lessons, and the paper-only note on e
   }
   await done(page);
 });
-test('left alone, the theory track is never needed: a learner who only presses the Home button passes all sixteen main lessons', async () => {
+test('left alone, the theory track is never needed: a learner who only presses the Home button passes every main lesson', async () => {
   const page = await openPage({ theory: false }), state = () => saved(page); let steps = 0;
   const passed = async () => Object.values((await state()).fsm).filter(f => /PHASE_3|CONSOL|PHASE_4|MASTERED/.test(f.state)).length;
   while (await passed() < main.length) {
@@ -51,7 +51,7 @@ test('left alone, the theory track is never needed: a learner who only presses t
     else if (await page.locator('#answer').count()) { const prompt = await page.locator('.ask').textContent(); await answer(page, m.drills.find(d => d.prompt === prompt), true); await page.click('#submit'); await page.waitForSelector('#reread'); }
     await page.click('#closeSheet');
   }
-  const s = await state(); assert.ok(!JSON.stringify([s.fsm, s.log, s.read]).includes('volta.theory')); assert.match(await page.locator('.meters').textContent(), /Gates passed16 of 16/); assert.equal(s.theory, undefined); await done(page);
+  const s = await state(); assert.ok(!JSON.stringify([s.fsm, s.log, s.read]).includes('volta.theory')); assert.match(await page.locator('.meters').textContent(), new RegExp(`Gates passed${main.length} of ${main.length}`)); assert.equal(s.theory, undefined); await done(page);
 });
 for (const width of [300, 320, 360, 390]) test(`theory drawings hold at ${width}px, with no label cut off or on top of another`, async () => {
   const page = await openPage({ width });

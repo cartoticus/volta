@@ -7,6 +7,8 @@ import { mountBench, mountCarBench } from './bench.mjs';
 import { GATE_CIRCUIT } from './circuit.mjs';
 import { CAR_GATE } from './car-circuits.mjs';
 import { LABS, labById, labFor } from './labs.mjs';
+import { mountBread } from './bread-view.mjs';
+import { compare, isPlaced, loose, makeBread } from './breadboard.mjs';
 import { mountLab, labCards, resetLabs } from './lab-view.mjs';
 import { mountMeter } from './meter-view.mjs';
 import { mountKit } from './kit-view.mjs';
@@ -152,7 +154,7 @@ const labsShown = () => LABS.filter(l => inFocus(arc.byId(l.module) || l));
 const openLabs = () => $$('[data-lab]').forEach(b => { b.onclick = () => show('labs/' + b.dataset.lab); });
 function benchView() {
   mountTools(main, () => meter); loadMeter();
-  $('.view-head', main).insertAdjacentHTML('afterend', `${inFocus(GUIDE) ? `<article class="mod rules-card"><div><h3>How to use a multimeter</h3><p>Every setting on the dial: what it measures, what it is commonly used for, and how to connect it.</p></div><button class="btn quiet" data-meter>Open the guide</button></article>` : ''}<section class="section labs"><h2>Labs</h2><p class="muted">One lab for each basics lesson, and two for the multimeter. Wire the circuit yourself, measure it, and get told when it is right. All are open now.</p>${labCards(labsShown())}</section><h2 class="block-h">Quick tools</h2>`);
+  $('.view-head', main).insertAdjacentHTML('afterend', `${inFocus(GUIDE) ? `<article class="mod rules-card"><div><h3>How to use a multimeter</h3><p>Every setting on the dial: what it measures, what it is commonly used for, and how to connect it.</p></div><button class="btn quiet" data-meter>Open the guide</button></article>` : ''}<section class="section labs"><h2>Labs</h2><p class="muted">One lab for each lesson in the basics and in building circuits, and two for the multimeter. Wire the circuit yourself, measure it, and get told when it is right. All are open now.</p>${labCards(labsShown())}</section><h2 class="block-h">Quick tools</h2>`);
   openLabs(); openMeter();
 }
 /* The multimeter guide goes with the multimeter lesson's fields. */
@@ -474,6 +476,16 @@ function widget(root, spec, onChange) {
   }
 }
 
+/** A gate answered by building. The draft holds how each joint of the diagram came out, and stays blank until every part is on the board. */
+function buildOn(root, gate, onChange) {
+  const board = open.board ||= makeBread({ parts: gate.parts });
+  root.innerHTML = '<div class="bench" id="gateBread"></div><p class="lab-say" id="breadSay" role="status"></p>';
+  const say = text => { $('#breadSay', root).textContent = text; };
+  const view = mountBread($('#gateBread', root), { board: () => board, say, onChange: () => { update(); onChange(); } });
+  const update = () => { open.draft = loose(board).every(p => isPlaced(board, p)) ? compare(board, gate.joints) : null; view.paint(); };
+  update();
+}
+
 function drawGate(m) {
   const id = m.id, gate = m.gate, skill = m.profile === 'SKILL', retake = arc.phase(id) === 'NEEDS_RECALIBRATION';
   const a = arc.attempt(id), hints = gate.hints || [], mins = Math.round(gate.expected_duration_s / 60);
@@ -482,7 +494,7 @@ function drawGate(m) {
     <p class="ask">${esc(gate.prompt)}</p>
     ${skill && !retake ? `<div class="note"><b>Skill gate.</b> It clears only with all ${gate.pass_threshold.item_count} right, no hint, and within ${mins} minutes. Closing it does not stop the clock.</div>` : ''}
     ${gate.workspace === 'bands' ? `<div class="band-row">${gate.bands.map(b => `<div class="band-one"><b>Resistor ${esc(b.label)}</b>${bandSVG(b.colors, b.label)}<p>${esc(b.colors.join(', '))}</p></div>`).join('')}</div>` : ''}
-    ${gate.workspace === 'diagram' ? figure(gate.diagram) : ''}
+    ${gate.diagram ? figure(gate.diagram) : ''}
     ${['meter-bench', 'car-bench'].includes(gate.workspace) ? '<div id="gateBench"></div>' : ''}
     <div id="answer"></div>
     ${hints.length ? `<div style="margin-top:20px"><button class="btn quiet" id="hint">${skill && !retake ? 'Show a hint (this attempt then cannot clear)' : 'Show a hint (lowers your score, not your pass)'}</button><div id="hints" aria-live="polite" style="margin-top:12px"></div></div>` : ''}
@@ -493,7 +505,7 @@ function drawGate(m) {
   const showHints = list => { $('#hints').innerHTML = list.map(h => `<div class="note">${esc(h)}</div>`).join(''); $('#hint').disabled = list.length >= hints.length; };
   if (hints.length) { showHints(hints.slice(0, a.hints)); go('#hint', () => showHints(arc.useHint(id))); }
   const ready = () => { $('#why').textContent = ''; };
-  widget($('#answer'), gate, ready);
+  if (gate.workspace === 'breadboard') buildOn($('#answer'), gate, ready); else widget($('#answer'), gate, ready);
   $$('[data-c]', overlay).forEach(b => { b.onclick = () => { open.confidence = +b.dataset.c; $$('[data-c]', overlay).forEach(x => x.setAttribute('aria-pressed', String(x === b))); ready(); }; });
   go('#submit', () => {
     const r = arc.submitGate(id, open.draft, open.confidence);

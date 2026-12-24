@@ -7,11 +7,12 @@ import { join } from 'node:path';
 import { spawn } from 'node:child_process';
 
 const ROOT = new URL('..', import.meta.url).pathname;
-const U = 'unit', B = 'browser', G = 'guess-status', C = 'car', CB = 'car-browser', T = 'theory', TB = 'theory-browser';
+const U = 'unit', B = 'browser', G = 'guess-status', C = 'car', CB = 'car-browser', T = 'theory', TB = 'theory-browser', BT = 'build', BB = 'build-browser';
 const CASES = [
   ['hints forgotten on reopen', 'js/arc.mjs', 'if (a && Date.now() - a.started < ATTEMPT_LIFE) return a;', '', B, 'skill gate'],
   ['confidence not required', 'js/arc.mjs', "return { error: 'Record your confidence first.' }", '{}', B, 'unfinished or unreadable'],
-  ['blanks accepted', 'js/arc.mjs', "if (!raw) return { error: 'Fill in every blank.' };", '', B, 'unfinished or unreadable'],
+  ['blanks accepted', 'js/arc.mjs', "if (!raw) return", "if (false) return", B, 'unfinished or unreadable'],
+  ['breadboard gate scored with parts still in the tray', 'js/app.mjs', 'loose(board).every(p => isPlaced(board, p)) ? compare(board, gate.joints) : null', 'compare(board, gate.joints)', BB, 'build gate'],
   ['unreadable numbers scored', 'js/arc.mjs', 'if (!t.ok) return', 'if (false) return', B, 'unfinished or unreadable'],
   ['retake skips the day-1 wait', 'js/arc.mjs', 'state.cards[id].due = new Date(Date.now() + DAY).toISOString();', ';', B, 'slipped review'],
   ['every lapse counted as recalled', 'js/arc.mjs', "{ type: 'DRILL', q, next", "{ type: 'DRILL', q: 5, next", B, 'slipped review'],
@@ -131,6 +132,19 @@ const CASES = [
   ['a wrong number in a worked example', 'modules/t3-07-transients.arc-module.json', '**6.92 V**', '**5.06 V**', T, 'transients'],
   ['a typographic minus refused', 'js/numeric.mjs', "replace(/^[-−–]\\s*/, '-')", "replace(/^x/, '-')", T, 'however a learner'],
   ['a theory drawing with labels on top of each other', 'js/theory-figures.mjs', "text(165, 242, 'BEHAVES LIKE'", "text(165, 270, 'BEHAVES LIKE'", TB, 'drawings hold at 300px'],
+  ['a rail that is not joined', 'js/breadboard.mjs', "'+': 'plus'", "'+': 'plus' + hole.slice(1)", BT, 'a strip is five holes'],
+  ['the gap ignored', 'js/breadboard.mjs', "(hole[0] <= 'e' ? 'a-e' : 'f-j')", "'a-e'", BT, 'a strip is five holes'],
+  ['an extra joint accepted in the build gate', 'js/breadboard.mjs', '? EXTRA : JOINED', '? JOINED : JOINED', BT, 'takes any right layout'],
+  ['a resistor accepted one way round only', 'js/breadboard.mjs', 'way < 2 ** either.length', 'way < 1', BT, 'takes any right layout'],
+  ['transistor without a gain', 'js/board.mjs', 'forward: 150 / 151', 'forward: 0', BT, 'every case in the transistor gate'],
+  ['transistors never fail', 'js/board.mjs', "(p.type === 'transistor' && (", "(false && (", BT, 'two diodes from the base'],
+  ['a wrong key: transistor switch', 'modules/b4-03-transistor-switch.arc-module.json', 'X is joined to battery plus, and R1 is 1 kΩ', 'X is joined to battery minus, and R1 is 1 kΩ', BT, 'every case in the transistor gate'],
+  ['a wrong key: LED resistor', 'modules/b4-02-diodes-leds.arc-module.json', '"400"', '"750"', BT, 'every number'],
+  ['the mistake missing from the first gate', 'js/build-figures.mjs', "'h11 -14'", "'a11 -14'", BT, 'pictures do what'],
+  ['the repair refused with the resistor turned', 'js/labs.mjs', 'Math.abs(Math.abs(c.view.part.R1.amps) -', 'Math.abs(c.view.part.R1.amps -', 'labs', 'either way round'],
+  ['a capacitor filled without R1', 'js/labs.mjs', 'const throughR1 = c =>', 'const throughR1 = c => true ||', 'labs', 'charge through R1'],
+  ['typed holes ignored', 'js/bread-view.mjs', "box.value = ''; use(h);", "box.value = '';", BB, 'from the keyboard'],
+  ['the breadboard probes measure nothing', 'js/lab-view.mjs', 'h ? stripOf(h) : null', 'null', BB, 'find the strips'],
   ['prefixes ignored', 'js/numeric.mjs', 'm: 1e-3', 'm: 1', U, 'numbers are tidied'],
 ];
 const run = (dir, suite, name) => new Promise(done => {

@@ -1,19 +1,26 @@
 /* The lab board: parts with terminals, wires the learner adds, and a meter whose probes go
    on any terminal. Pure functions, no DOM, so the tests can check labs against hand
    calculation. Terminals are named "R1.a" (left) and "R1.b" (right). For a battery, LED or
-   capacitor, a is the positive side. */
+   capacitor, a is the positive side. A transistor has "Q1.base", "Q1.collector" and "Q1.emitter".
+   A board can also have points: places that parts and wires join, such as the rows of a breadboard. */
 import { solve } from './circuit.mjs';
 
 const VOLT_METER = 10e6, AMP_METER = 1, TEN_AMP_METER = 0.01, BATTERY_R = 0.05, CAP_R = 0.5, DIODE_R = 10, ROOM = 22;
 const FORWARD = { led: 1.8, diode: 0.58 };      // volts before it conducts
-export const LIMIT = { meterFuse: 0.4, supply: 1, led: 0.03, fuse: 0.25, resistorWatts: 0.25 };
+export const LIMIT = { meterFuse: 0.4, supply: 1, led: 0.03, fuse: 0.25, resistorWatts: 0.25, collector: 0.2, base: 0.05 };
+/* An NPN transistor as two junctions (Ebers-Moll, with a straight line for each junction). Each passes most
+   of its current on to the far leg. Off, partly on and fully on all follow from which junctions conduct. */
+const NPN = { be: 0.65, bc: 0.55, ohms: 2, forward: 150 / 151, reverse: 0.5 };
 const LIVE = 0.5;                     // volts between the probes that spoil an ohms reading
 
-export const NAME = { battery: 'battery', switch: 'switch', resistor: 'resistor', lamp: 'lamp', led: 'LED', fuse: 'fuse', capacitor: 'capacitor', diode: 'diode', motor: 'motor', thermocouple: 'thermocouple', outlet: 'wall outlet' };
+export const NAME = { battery: 'battery', switch: 'switch', resistor: 'resistor', lamp: 'lamp', led: 'LED', fuse: 'fuse', capacitor: 'capacitor', diode: 'diode', motor: 'motor', thermocouple: 'thermocouple', outlet: 'wall outlet', transistor: 'transistor', button: 'push button' };
 const SIDES = { battery: ['plus', 'minus'], led: ['anode', 'cathode'], capacitor: ['plus', 'minus'], diode: ['anode', 'cathode'], thermocouple: ['plus', 'minus'], outlet: ['hot', 'neutral'] };
-export const terminals = part => [`${part.id}.a`, `${part.id}.b`];
+const LEGS = { transistor: ['base', 'collector', 'emitter'] };
+export const terminals = part => (LEGS[part.type] || ['a', 'b']).map(side => `${part.id}.${side}`);
 export function terminalName(board, t) {
   const [id, side] = t.split('.'), p = partOf(board, id);
+  if (!p) return board.pointName(t);
+  if (LEGS[p.type]) return `${id} ${side}`;
   return `${id} ${(SIDES[p.type] || ['left', 'right'])[side === 'a' ? 0 : 1]}`;
 }
 export const partOf = (board, id) => board.parts.find(p => p.id === id);
@@ -41,6 +48,7 @@ export const findWire = (board, a, b) => board.wires.findIndex(w => (w.a === a &
 export function nets(board) {
   const up = {};
   for (const p of board.parts) for (const t of terminals(p)) up[t] = t;
+  for (const t of board.points || []) up[t] = t;
   const root = t => (up[t] === t ? t : (up[t] = root(up[t])));
   for (const w of board.wires) if (!w.broken) up[root(w.a)] = root(w.b);
   return Object.fromEntries(Object.keys(up).map(t => [t, root(t)]));
@@ -49,7 +57,7 @@ export function nets(board) {
 const ohmsOf = (board, p) => {
   if (p.fault === 'open') return Infinity;
   if (p.fault === 'short') return 0.01;
-  return { switch: board.closed ? 0.01 : Infinity, fuse: 0.1 }[p.type] ?? p.actual ?? p.ohms;
+  return { switch: board.closed ? 0.01 : Infinity, button: p.pressed ? 0.01 : Infinity, fuse: 0.1 }[p.type] ?? p.actual ?? p.ohms;
 };
 
 /* caps: 'held' keeps each capacitor at its charge now, 'open' is the settled circuit,
@@ -61,9 +69,17 @@ function run(board, { caps = 'held', test = 0, diodes = false } = {}) {
   const battery = sourceOf(board);
   if (battery) ids[net[`${battery.id}.b`]] = 0;
   const node = t => (ids[net[t]] ??= n++);
-  const fixed = [], leds = [], branch = {};
+  const fixed = [], leds = [], npns = [], branch = {};
   const source = (list, a, b, volts, ohms) => list.push({ a, b, ohms }, { a: b, b: a, amps: volts / ohms });
   for (const p of board.parts) {
+    if (p.type === 'transistor') {
+      const [base, collector, emitter] = terminals(p).map(node), q = { id: p.id, base, collector, emitter };
+      branch[p.id] = { a: collector, b: emitter, ohms: Infinity, volts: 0 };
+      if (p.fault || (test && !diodes)) continue;
+      q.be = { a: base, b: emitter, vf: NPN.be, on: false, far: [collector, base, NPN.forward] };
+      q.bc = { a: base, b: collector, vf: NPN.bc, on: false, far: [emitter, base, NPN.reverse] };
+      npns.push(q); continue;
+    }
     const a = node(`${p.id}.a`), b = node(`${p.id}.b`);
     branch[p.id] = { a, b, ohms: Infinity, volts: 0 };
     if (p.type === 'thermocouple') continue;
@@ -74,7 +90,7 @@ function run(board, { caps = 'held', test = 0, diodes = false } = {}) {
       if (p.fault || test || caps === 'open') continue;
       branch[p.id] = { a, b, ohms: CAP_R + (caps === 'held' ? 0 : caps / p.farads), volts: board.charge[p.id] || 0 };
     } else if (p.type in FORWARD) {
-      if (!p.fault && (!test || diodes)) leds.push({ id: p.id, a, b, vf: FORWARD[p.type], on: false });
+      if (!p.fault && (!test || diodes)) leds.push({ id: p.id, a, b, vf: p.vf ? p.vf - DIODE_R * 0.01 : FORWARD[p.type], on: false });
       continue;
     } else branch[p.id] = { a, b, ohms: ohmsOf(board, p), volts: 0 };
     const x = branch[p.id];
@@ -86,15 +102,21 @@ function run(board, { caps = 'held', test = 0, diodes = false } = {}) {
     if (ohms) fixed.push({ a: probes[0], b: probes[1], ohms });
   }
   if (probes && test) fixed.push({ a: probes[1], b: probes[0], amps: test });
+  const junctions = npns.flatMap(q => [q.be, q.bc]);
   let v;
-  for (let pass = 0; pass < 20; pass++) {
+  for (let pass = 0; pass < 60; pass++) {
     const list = fixed.slice();
     for (const d of leds) if (d.on) source(list, d.a, d.b, d.vf, DIODE_R);
+    for (const j of junctions) if (j.on) {
+      const [from, to, share] = j.far;
+      source(list, j.a, j.b, j.vf, NPN.ohms);
+      list.push({ a: from, b: to, gm: share / NPN.ohms, c: j.a, d: j.b }, { a: from, b: to, amps: -share * j.vf / NPN.ohms });
+    }
     v = solve(Math.max(n, 2), list);
     let changed = false;
-    for (const d of leds) {
+    for (const d of [...leds, ...junctions]) {
       const on = v[d.a] - v[d.b] > d.vf;
-      if (on !== d.on) { d.on = on; changed = true; }
+      if (on !== d.on) { d.on = on; changed = true; if (pass > 15) break; }      // one at a time once they start to chase each other
     }
     if (!changed) break;
   }
@@ -103,6 +125,10 @@ function run(board, { caps = 'held', test = 0, diodes = false } = {}) {
   for (const [id, x] of Object.entries(branch)) {
     const volts = v[x.a] - v[x.b];
     part[id] = { volts, amps: x.ohms === Infinity ? 0 : (volts - x.volts) / x.ohms };
+  }
+  for (const q of npns) {
+    const amps = j => (j.on ? (v[j.a] - v[j.b] - j.vf) / NPN.ohms : 0), f = amps(q.be), r = amps(q.bc);
+    Object.assign(part[q.id], { amps: NPN.forward * f - r, base: f * (1 - NPN.forward) + r * (1 - NPN.reverse) });
   }
   return { net, part, probe: probes ? v[probes[0]] - v[probes[1]] : 0, placed: !!probes, level: t => v[ids[net[t]]] };
 }
@@ -190,10 +216,12 @@ const listed = (list, word) => (list.length < 2 ? list.join('') : `${list.slice(
 function explainShort(board) {
   const path = shortPath(board), m = board.meter, supply = sourceOf(board);
   if (!path) return { why: `The parts together drew more than the ${LIMIT.supply} A the pack can give.`, fix: 'Open the switch, or take a part out of the circuit.' };
-  const wires = path.filter(x => x.wire).map(x => `the wire from ${terminalName(board, x.wire.a)} to ${terminalName(board, x.wire.b)}`), parts = path.filter(x => x.part).map(x => x.part);
+  const wires = path.filter(x => x.wire && !x.wire.leg).map(x => (x.wire.jumper ? `the jumper from ${x.wire.jumper.join(' to ').replace('-', '−')}` : `the wire from ${terminalName(board, x.wire.a)} to ${terminalName(board, x.wire.b)}`)), parts = path.filter(x => x.part).map(x => x.part);
   if (path.some(x => x.meter)) return { why: `The red lead was in the 10 A jack, which makes the meter almost a plain wire. The probes then joined ${supply.id} plus to ${supply.id} minus${wires.length || parts.length ? ' through the circuit' : ''}, with nothing to limit the current.`,
     fix: m.mode === 'a10' ? 'Take the probes off. To measure current, open the path and put the meter in the gap, never across the battery.' : 'Take the probes off, and move the red lead to the VΩ jack.' };
   const shut = parts.find(p => p.type === 'switch');
+  if (board.bread) return { why: `Current could run straight from the + side of the battery pack to its − side through ${listed([...parts.filter(p => p !== shut).map(p => p.id), ...(wires.length > 1 ? ['the jumpers marked in red'] : wires)], 'and') || 'one strip'}. Nothing in that path limits the current, so far too much flowed.`,
+    fix: `Turn the battery pack off, then ${wires.length ? `remove ${wires.length > 1 ? 'one of those jumpers' : wires[0]}` : 'move a leg'}. The current has to go through a part such as a resistor.` };
   return { why: `Current could run straight from ${supply.id} plus to ${supply.id} minus through ${listed([...parts.map(p => (p.type === 'switch' ? `${p.id}, which was closed,` : p.id)), ...(wires.length > 1 ? ['the wires marked in red'] : wires)], 'and')}. Nothing in that path limits the current, so far too much flowed.`,
     fix: `${shut ? `Open ${shut.id}, then remove` : 'Remove'} ${wires.length > 1 ? 'one of those wires' : wires[0] || 'a wire'}. The current has to go through a part such as a lamp or a resistor.` };
 }
@@ -210,10 +238,15 @@ export function stress(board) {
       said.push(`The fuse inside the meter blew. ${m.why.why}`);
       continue;
     }
-    const worn = board.parts.find(p => !p.fault && ((p.type === 'fuse' && Math.abs(s.part[p.id].amps) > LIMIT.fuse) || (p.type === 'led' && s.part[p.id].amps > LIMIT.led)));
+    const worn = board.parts.find(p => !p.fault && ((p.type === 'fuse' && Math.abs(s.part[p.id].amps) > LIMIT.fuse) || (p.type === 'led' && s.part[p.id].amps > LIMIT.led)
+      || (p.type === 'transistor' && (s.part[p.id].base > LIMIT.base || s.part[p.id].amps > LIMIT.collector))));
     if (worn) {
       const mA = Math.round(Math.abs(s.part[worn.id].amps) * 1000);
       worn.fault = 'open'; worn.damaged = true;
+      if (worn.type === 'transistor') {
+        said.push(s.part[worn.id].base > LIMIT.base ? `${worn.id} failed: far too much current went into its base. The base needs a resistor in its path. Fix that, then replace it.` : `${worn.id} failed: ${mA} mA through its collector is more than a small transistor can take. The load needs more resistance. Fix that, then replace it.`);
+        continue;
+      }
       said.push(worn.type === 'led' ? `${worn.id} burned out: ${mA} mA is far more than an LED can take. It needs more resistance in its path. Fix that, then replace it.` : `Fuse ${worn.id} blew at ${mA} mA. Find out why before you replace it.`);
       continue;
     }

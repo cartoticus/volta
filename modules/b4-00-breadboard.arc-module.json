@@ -1,0 +1,298 @@
+{
+  "id": "volta.build.breadboard",
+  "version": "1.0.0",
+  "domain": "VOLTA Building Circuits",
+  "dag_branch": "ee.build",
+  "profile": "CONCEPT",
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "agent",
+    "generator_id": "claude-volta-building/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "kuphaldt-dc",
+      "science-buddies-bb",
+      "illinois-bb"
+    ]
+  },
+  "prerequisites": [
+    "volta.ee.components"
+  ],
+  "content": {
+    "title": "How a Breadboard Connects",
+    "prequestion": {
+      "prompt": "Before reading: a resistor is part of a working circuit. You lay a piece of bare wire across it, so that the wire touches both of its legs. How much of the current still goes through the resistor?",
+      "options": [
+        "Almost none",
+        "All of it",
+        "Half of it",
+        "Not sure"
+      ],
+      "answer": 0,
+      "why": "The wire is a far easier path, so nearly all of the current takes it and goes past the resistor. A breadboard has hidden metal that can do this to a part by accident.",
+      "why_not": [
+        null,
+        "It would be all of it if the resistor were the only way through. The wire is an easier way.",
+        "The wire has almost no resistance, so the current does not split evenly. Nearly all of it takes the wire.",
+        null
+      ]
+    },
+    "reading_markdown": "## A board that does the joining for you\n\nA **breadboard** lets you build a circuit without solder. You push the legs of parts into holes, and metal strips hidden under the holes join them. To use one, you need to know which holes are joined. Nothing on the top shows you.\n\n![fig:breadboard]\n\n## The rows\n\nThe numbered rows are for parts. In each row, holes **a to e** sit on one strip, so those five are joined. Holes **f to j** sit on another. The **gap** down the middle separates the two, so e and f in the same row are not joined.\n\nOne row is never joined to the next. Row 5 and row 6 are as separate as two loose wires.\n\n## The rails\n\nThe long lines of holes at the edge are the **rails**, marked **+** and **−**. Each rail is joined along its length, which makes it easy to reach the battery from anywhere. Two things catch people out:\n\n- Many boards have rails on both edges. The left pair and the right pair are **not** joined to each other.\n- On some long boards each rail is split halfway. A break in the printed line is a hint that this is so.\n\nA rail is not joined to any row until you add a **jumper**, a short wire from one hole to another.\n\n## Three rules for placing a part\n\n1. **Each leg gets its own strip.** If both legs share a strip, the strip carries the current past the part.\n2. **To join two legs, put them in the same strip.** They do not have to be neighbors. Any of the five holes will do.\n3. **One leg to a hole.** If a strip is full, use a jumper to carry on in an empty row.\n\n## What goes wrong\n\n- **One row off.** A leg in row 9 instead of row 10 looks almost right, and leaves a gap in the path.\n- **Forgetting the gap.** A part on the left half and a wire on the right half do not meet, even in the same row.\n- **A leg not pushed all the way in.** The circuit flickers or does nothing.\n- **Bare legs touching above the board.** That joins two rows you meant to keep apart.\n\nIf the eye cannot settle it, a meter can. With the battery off, set it to **continuity** and touch two holes using short pieces of wire. A beep means they are joined.\n\n## Keep it small\n\nA breadboard is for trying things out. Keep the current well under 1 A, use solid wire of about 22 gauge, and never put house wiring on one. **Connect the battery last**, after you have checked the board. If you smell or see smoke, or a part gets hot, disconnect the battery first and look for the cause afterward.\n\n## Worked example\n\nAna follows the current across her board, one strip at a time.\n\n![fig:bread-example]\n\n- The jumper takes it from the + rail to hole b2, so all of row 2, a to e, is joined to battery plus.\n- R1 has one leg in d2, on that strip, and the other in d6. The current goes through R1 to row 6.\n- The LED's anode is in c6, also in row 6. Its cathode is in c9, so the current comes out in row 9.\n- The second jumper goes from a9, in row 9, to the − rail.\n\nEvery step starts on the strip where the last one ended, so the path is complete and the LED lights.\n\nThen Ana moves the LED's cathode to c10 by mistake. Row 10 has nothing else in it. The path stops there, and the LED goes dark, although every part is good."
+  },
+  "gate": {
+    "type": "LABEL_DIAGRAM",
+    "scoring_class": "B",
+    "expected_duration_s": 420,
+    "pass_threshold": {
+      "min_correct": 8,
+      "item_count": 8
+    },
+    "workspace": "diagram",
+    "diagram": "gate-bread",
+    "prompt": "This LED should be lit, but it is dark. Every part is good, and every leg is pushed in fully. Look at the board as built, answer the questions about it, then find the mistake.",
+    "validation_payload": {
+      "accuracy_metric": "correct_slot_ratio",
+      "accept": [
+        [
+          "Joined"
+        ],
+        [
+          "Not joined"
+        ],
+        [
+          "Joined"
+        ],
+        [
+          "Not joined"
+        ],
+        [
+          "Joined"
+        ],
+        [
+          "4"
+        ],
+        [
+          "Between D1 and J2"
+        ],
+        [
+          "Move the end of J2 from h11 to a11"
+        ]
+      ],
+      "slot_labels": [
+        "Holes a3 and e3",
+        "Holes e6 and f6",
+        "The top hole and the bottom hole of the + rail",
+        "Holes a4 and a5",
+        "Holes g11 and j11",
+        "How many other holes are joined to c8 by the strip under it",
+        "Where the path from + to − is broken",
+        "The one change that lights the LED"
+      ],
+      "slot_options": [
+        [
+          "Joined",
+          "Not joined"
+        ],
+        [
+          "Joined",
+          "Not joined"
+        ],
+        [
+          "Joined",
+          "Not joined"
+        ],
+        [
+          "Joined",
+          "Not joined"
+        ],
+        [
+          "Joined",
+          "Not joined"
+        ],
+        [
+          "1",
+          "4",
+          "9",
+          "13"
+        ],
+        [
+          "Between J1 and R1",
+          "Between R1 and D1",
+          "Between D1 and J2",
+          "Between J2 and the − rail"
+        ],
+        [
+          "Move the end of J1 from a3 to a8",
+          "Move the end of J2 from h11 to a11",
+          "Turn the LED around",
+          "Move the end of J2 from h11 to h8"
+        ]
+      ],
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "The board is also given as a written list of holes, and the answers are labelled lists that a screen reader announces; scored the same way.",
+    "revisit": "Which holes share a strip, and following the path from strip to strip",
+    "hints": [
+      "Start at the + rail and name the strip you are on after each part. Ask what else is on that strip.",
+      "Check every hole of a strip, not just the nearest one, and check which half of the board each leg is in."
+    ]
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "GENERATIVE",
+    "prompt": "On squared paper, draw a breadboard with ten rows and both halves. Choose two resistors and one LED, and place them so that they form one path from the + rail to the − rail. Then trace the path with a colored pen, strip by strip.",
+    "calibration_question": "At which strip were you least sure that two legs really meet, and how would a meter settle it?",
+    "accessible_equivalent": "Describe the same board in words: name the hole for each leg, then say which strip the current is on after each part."
+  },
+  "drills": [
+    {
+      "id": "volta.build.breadboard.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 90,
+      "pass_threshold": {
+        "min_correct": 4,
+        "item_count": 4
+      },
+      "prompt": "Complete each statement about a breadboard.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "joined"
+          ],
+          [
+            "not joined"
+          ],
+          [
+            "not joined"
+          ],
+          [
+            "not joined"
+          ]
+        ],
+        "slot_labels": [
+          "Holes b7 and d7 are",
+          "Holes d9 and g9 are",
+          "Rows 12 and 13 are",
+          "The left + rail and the right + rail are"
+        ],
+        "slot_options": [
+          [
+            "joined",
+            "not joined"
+          ],
+          [
+            "joined",
+            "not joined"
+          ],
+          [
+            "joined",
+            "not joined"
+          ],
+          [
+            "joined",
+            "not joined"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+      "explanation": "Five holes in half a row are one strip. The gap separates the halves, each row is separate, and rails on opposite edges need a wire between them."
+    },
+    {
+      "id": "volta.build.breadboard.d7.set",
+      "type": "CONSTRUCT_SET",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 150,
+      "pass_threshold": {
+        "ratio": 1
+      },
+      "prompt": "You are placing parts on a breadboard. Select the three placements in which the part can do its job.",
+      "validation_payload": {
+        "accuracy_metric": "set_f1",
+        "correct_set": [
+          "A resistor from a2 to a7",
+          "An LED from e4 to f4",
+          "A resistor from b12 to the − rail"
+        ],
+        "distractors": [
+          "A resistor from a5 to d5",
+          "An LED from g8 to j8",
+          "A resistor from + rail hole 3 to + rail hole 9",
+          "An LED from f10 to i10",
+          "A resistor from c1 to e1"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A labelled checkbox list; scored the same way.",
+      "explanation": "A part works only if its legs are on two different strips. Rows 2 and 7 are different strips, and so are the two sides of the gap. The others have both legs on one strip, so the strip carries the current past the part."
+    },
+    {
+      "id": "volta.build.breadboard.d30.recall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 7
+      },
+      "prompt": "Without notes: explain which holes of a breadboard are joined, how to place a part, and what you check when a circuit on one does not work.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "five",
+          "gap",
+          "rail",
+          "strip",
+          "different",
+          "continuity",
+          "last"
+        ],
+        "keyword_synonyms": {
+          "five": [
+            "a to e",
+            "5"
+          ],
+          "gap": [
+            "middle",
+            "center"
+          ],
+          "rail": [
+            "rails"
+          ],
+          "strip": [
+            "strips",
+            "metal"
+          ],
+          "different": [
+            "separate",
+            "own"
+          ],
+          "continuity": [
+            "meter",
+            "beep"
+          ],
+          "last": [
+            "battery off",
+            "disconnect"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A spoken answer turned into text by the device; scored the same way.",
+      "explanation": "Holes a to e of a row are one strip of five, and f to j are another. The gap in the middle separates them. Each rail is joined along its length. A part needs its legs on different strips. Check for a leg one row off or on the wrong side of the gap, use continuity with the battery off, and connect the battery last."
+    }
+  ]
+}

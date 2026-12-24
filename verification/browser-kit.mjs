@@ -44,10 +44,18 @@ export const phases = (over, dueAt = T0 + 400 * DAY) => ({
   cards: Object.fromEntries(Object.keys(over).filter(id => /PHASE_4|MASTERED/.test(over[id])).map(id => [id, { stability: 5, difficulty: 5, due: new Date(dueAt).toISOString(), state: 'review', reps: 1, lapses: 0, last_review: new Date(dueAt - 5 * DAY).toISOString() }])),
 });
 
+/** Puts parts and jumpers on the on-screen breadboard by tapping: parts {R1: ['b3', 'b7']}, one hole for each leg in order, and jumpers ['+1 a3']. */
+export async function build(page, root, parts, jumpers = []) {
+  const hole = h => page.locator(`${root} [data-h="${h}"]`).click();
+  for (const [id, holes] of Object.entries(parts)) { await page.locator(`${root} .bb-tray .btn`, { hasText: new RegExp(`^${id}\\b`) }).click(); for (const h of holes) await hole(h); }
+  for (const j of jumpers) { await page.locator(`${root} .bb-tray .btn`, { hasText: 'Jumper' }).click(); for (const h of j.split(' ')) await hole(h); }
+}
 /** Answers whatever question is on screen, through its real controls. */
 export async function answer(page, spec, right) {
   const vp = spec.validation_payload, root = page.locator('#answer');
-  if (vp.buckets) {
+  if (spec.workspace === 'breadboard') {
+    if (await page.locator('.bb-tray .btn').count() > 1) await build(page, '#gateBread', { R1: ['b1', 'b5'], R2: ['c1', 'c8'], D1: ['d8', 'd11'], Q1: ['a5', 'a11', 'a13'], S2: ['d5', 'd13'] }, right ? ['+1 a1', 'b13 -13'] : ['+1 a1']);
+  } else if (vp.buckets) {
     const names = Object.keys(vp.buckets);
     for (const [b, items] of Object.entries(vp.buckets)) for (const it of items)
       await root.locator('label.item', { has: page.getByText(it, { exact: true }) }).locator('select').selectOption(right ? b : names.find(n => n !== b));
