@@ -1,11 +1,12 @@
 /* VOLTA: screens. The learning rules live in arc.mjs and the ARC engine in arc/; this file asks them
    which phase a module is in, draws that phase, and reports what the learner did. */
 import * as arc from './arc.mjs';
-import { $, $$, esc, markdown, toast, announce, plural, duration, DANGER, CAR_DANGER, PAPER_ONLY, GRID_DANGER } from './ui.mjs';
+import { $, $$, esc, markdown, toast, announce, plural, duration, DANGER, CAR_DANGER, PAPER_ONLY, GRID_DANGER, REPAIR_DANGER } from './ui.mjs';
 import { mountTools } from './tools.mjs';
-import { mountBench, mountCarBench } from './bench.mjs';
+import { mountBench, mountCarBench, mountRepairBench } from './bench.mjs';
 import { GATE_CIRCUIT } from './circuit.mjs';
 import { CAR_GATE } from './car-circuits.mjs';
+import { REPAIR_GATE } from './repair-board.mjs';
 import { LABS, labById, labFor } from './labs.mjs';
 import { mountBread } from './bread-view.mjs';
 import { compare, isPlaced, loose, makeBread } from './breadboard.mjs';
@@ -267,7 +268,7 @@ function reviewNotice(m) {
   if (m.dag_branch === SAFETY) return `<div class="note bad ai-notice"><h3>Warning: reviewed by AI only</h3><p>No electrician, engineer or other qualified person has checked this safety lesson. It may contain mistakes, and a mistake about electricity can injure or kill.</p><p>Do not rely on it alone. Check it against the sources below, and ask a qualified person before doing electrical work.</p>${sourceList(m)}<p>For the workplace rules, see <b>OSHA and governance</b> on the Modules page.</p></div>`;
   return '<div class="note ai-notice"><b>Reviewed by AI only.</b> No qualified person has checked this lesson yet, so it may contain mistakes. The sources are listed at the end.</div>';
 }
-const lesson = m => `${isCar(m) ? CAR_DANGER : ''}${m.dag_branch === 'ee.theory.ac' ? GRID_DANGER : ''}${isTheory(m) ? PAPER_ONLY : ''}${reviewNotice(m)}<div class="read">${markdown(m.content.reading_markdown)}</div>${m.dag_branch === SAFETY && !m.provenance.reviewed_by ? '' : `<div class="read sources"><h3>Sources</h3>${sourceList(m)}</div>`}`;
+const lesson = m => `${isCar(m) ? CAR_DANGER : ''}${m.dag_branch === 'ee.repair' ? REPAIR_DANGER : ''}${m.dag_branch === 'ee.theory.ac' ? GRID_DANGER : ''}${isTheory(m) ? PAPER_ONLY : ''}${reviewNotice(m)}<div class="read">${markdown(m.content.reading_markdown)}</div>${m.dag_branch === SAFETY && !m.provenance.reviewed_by ? '' : `<div class="read sources"><h3>Sources</h3>${sourceList(m)}</div>`}`;
 
 /* ================= overlay ================= */
 let open = null, back = null;           // open: {id, reader, draft, confidence, result, started, order}
@@ -495,13 +496,14 @@ function drawGate(m) {
     ${skill && !retake ? `<div class="note"><b>Skill gate.</b> It clears only with all ${gate.pass_threshold.item_count} right, no hint, and within ${mins} minutes. Closing it does not stop the clock.</div>` : ''}
     ${gate.workspace === 'bands' ? `<div class="band-row">${gate.bands.map(b => `<div class="band-one"><b>Resistor ${esc(b.label)}</b>${bandSVG(b.colors, b.label)}<p>${esc(b.colors.join(', '))}</p></div>`).join('')}</div>` : ''}
     ${gate.diagram ? figure(gate.diagram) : ''}
-    ${['meter-bench', 'car-bench'].includes(gate.workspace) ? '<div id="gateBench"></div>' : ''}
+    ${['meter-bench', 'car-bench', 'repair-bench'].includes(gate.workspace) ? '<div id="gateBench"></div>' : ''}
     <div id="answer"></div>
     ${hints.length ? `<div style="margin-top:20px"><button class="btn quiet" id="hint">${skill && !retake ? 'Show a hint (this attempt then cannot clear)' : 'Show a hint (lowers your score, not your pass)'}</button><div id="hints" aria-live="polite" style="margin-top:12px"></div></div>` : ''}
     <fieldset class="conf"><legend>How sure are you? Say before you see the result.</legend><div class="row">${[1, 2, 3, 4, 5].map(v => `<button type="button" data-c="${v}" aria-pressed="${open.confidence === v}">${CONF[v]}</button>`).join('')}</div></fieldset>
     <div class="foot"><span class="why" id="why" role="status"></span><button class="btn" id="submit">Submit</button></div>`);
   if (gate.workspace === 'meter-bench') mountBench($('#gateBench'), GATE_CIRCUIT);
   if (gate.workspace === 'car-bench') mountCarBench($('#gateBench'), CAR_GATE);
+  if (gate.workspace === 'repair-bench') mountRepairBench($('#gateBench'), REPAIR_GATE);
   const showHints = list => { $('#hints').innerHTML = list.map(h => `<div class="note">${esc(h)}</div>`).join(''); $('#hint').disabled = list.length >= hints.length; };
   if (hints.length) { showHints(hints.slice(0, a.hints)); go('#hint', () => showHints(arc.useHint(id))); }
   const ready = () => { $('#why').textContent = ''; };

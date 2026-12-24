@@ -8,6 +8,7 @@ import { bumpStreak } from './arc.mjs';
 import { REAL_CARE, context, stationOf } from './labs.mjs';
 import { mountDial } from './meter-view.mjs';
 import { mountBread } from './bread-view.mjs';
+import { mountSolder } from './solder-view.mjs';
 import { holeName, stripOf } from './breadboard.mjs';
 import { NAME, advance, findWire, glow, hot, jackFor, partOf, replacePart, shortPath, stillBlows, stillShort, stress, terminalName, terminals } from './board.mjs';
 
@@ -36,7 +37,8 @@ export function labCards(labs) {
 export function mountLab(root, lab, opts) {
   const measured = new Set(), modes = lab.modes || ['volts', 'amps', 'ohms'], guide = !!lab.guide, ring = modes.every(m => RING.includes(m)) ? RING : modes, live = ring === RING ? RING.filter(m => m === 'off' || modes.includes(m)) : modes, free = !lab.steps.length, done = new Set();
   const onBread = !!lab.bread;      // a breadboard, in place of loose parts and wires
-  let bread, board, at, station = 0, tool, from = null, step = 0, misses = 0, undo = null, ctx, spoken = '', speakTimer;
+  const onIron = !!lab.solder;      // one solder joint, in place of a circuit: no wires and no meter
+  let bread, iron, board, at, station = 0, tool, from = null, step = 0, misses = 0, undo = null, ctx, spoken = '', speakTimer;
   const has = type => board.parts.some(p => p.type === type);
   /** Puts a board on the bench. The meter stays as the learner left it, apart from the probes. */
   function load(next) {
@@ -56,30 +58,30 @@ export function mountLab(root, lab, opts) {
     <div class="lab-grid">
       <section id="labStep" class="lab-step" aria-label="Current step"${free ? ' hidden' : ''}></section>
       <section class="bench" aria-label="Lab board">
-        ${lab.diagram ? figure(lab.diagram) : ''}${onBread ? '<div id="labBread"></div>' : '<svg class="bench-svg" id="labSvg" role="group" aria-label="Parts and terminals"></svg>'}
+        ${lab.diagram ? figure(lab.diagram) : ''}${onBread ? '<div id="labBread"></div>' : onIron ? '<div id="labIron"></div>' : '<svg class="bench-svg" id="labSvg" role="group" aria-label="Parts and terminals"></svg>'}
         <div id="labShort" role="alert"></div>
         <p class="small lab-say" id="labSay" role="status"></p>
-        ${onBread ? '' : `<div class="seg lab-tools" role="group" aria-label="What a tap does">${lab.wiring === false ? '' : '<button type="button" data-tool="wire">Wire</button>'}<button type="button" data-tool="red">Red probe</button><button type="button" data-tool="black">Black probe</button></div>`}
-        <div class="bench-ctl pair">
+        ${onBread || onIron ? '' : `<div class="seg lab-tools" role="group" aria-label="What a tap does">${lab.wiring === false ? '' : '<button type="button" data-tool="wire">Wire</button>'}<button type="button" data-tool="red">Red probe</button><button type="button" data-tool="black">Black probe</button></div>`}
+        <div class="bench-ctl pair"${onIron ? ' hidden' : ''}>
           <button type="button" class="btn quiet" id="labSwitch"></button>
           <button type="button" class="btn quiet" id="labClear">Clear probes</button>
         </div>
         <div class="row" id="labPress"></div>
         <div class="row" id="labFix"></div>
       </section>
-      <section class="bench lab-meter" aria-label="Multimeter">
+      <section class="bench lab-meter" aria-label="Multimeter"${onIron ? ' hidden' : ''}>
         <p class="lab-why" id="labWhy"></p><div class="meter-box" id="labLcd" role="group" aria-label="Meter"></div>
         <p class="small muted lab-turn">Tap the left or right side of the dial to turn it that way. Tap a symbol to see what it is for.${lab.jacks ? ' Tap a jack to move the red lead.' : ring === RING ? ' The dial skips the dim settings, which this lab does not use. The red lead moves to the right jack by itself here. On a real meter you move it.' : ''}</p>
       </section>
-      <section class="bench lab-lists" aria-label="Parts and wires"${onBread ? ' hidden' : ''}>
+      <section class="bench lab-lists" aria-label="Parts and wires"${onBread || onIron ? ' hidden' : ''}>
         <details class="lab-more"><summary>Parts</summary><ul id="labParts"></ul></details>
         <details class="lab-more"${lab.wiring === false ? ' hidden' : ''}><summary>Wires (<span id="labCount"></span>)</summary><ul id="labWires"></ul></details>
       </section>
     </div>
     <div class="row"><button class="btn quiet" id="labAgain">${free ? 'Clear the board' : 'Start over with new values'}</button>${lab.guide ? '<button class="btn quiet" id="labGuide">Read the guide</button>' : ''}${opts.lessonTitle ? `<button class="btn quiet" id="labLesson">Read the lesson: ${esc(opts.lessonTitle)}</button>` : ''}</div>
-    <p class="small muted lab-model">The board is a simplified model. Real parts vary, and a real lamp changes resistance as it heats up.</p>
+    <p class="small muted lab-model">${onIron ? 'The joint is a simplified model. Real heating times depend on the iron, the pad and the part.' : 'The board is a simplified model. Real parts vary, and a real lamp changes resistance as it heats up.'}</p>
     ${lab.real ? `<details class="lab-real"><summary>Do it with real parts (optional)</summary>
-      <div class="note bad"><h3>Before you start</h3><p>${esc(REAL_CARE)}</p><p>${esc(lab.real.note)}</p><p><b>Only AI has reviewed these steps.</b> If you are unsure about any of them, stay with the simulation or ask a qualified person.</p></div>
+      <div class="note bad"><h3>Before you start</h3><p>${esc(lab.real.care || REAL_CARE)}</p><p>${esc(lab.real.note)}</p><p><b>Only AI has reviewed these steps.</b> If you are unsure about any of them, stay with the simulation or ask a qualified person.</p></div>
       <div class="read"><h3>What you need</h3><ul>${lab.real.need.map(x => `<li>${esc(x)}</li>`).join('')}</ul><h3>What to do</h3><ol>${lab.real.steps.map(x => `<li>${esc(x)}</li>`).join('')}</ol></div></details>` : ''}
     ${lab.theory ? '<p class="note"><b>There is no real-parts version of this lab.</b> Work at this voltage is for licensed electricians and other qualified workers.</p>' : ''}
     ${free ? '' : `<div class="read sources"><h3>Sources</h3><p class="small muted">These cover the ideas in this lab. The lab steps and part values are VOLTA's own.</p>${opts.sources}</div>`}
@@ -97,7 +99,7 @@ export function mountLab(root, lab, opts) {
     }
     return `M${x1} ${y1}C${x1 + (x2 - x1) * 0.2} ${y1 + sag} ${x1 + (x2 - x1) * 0.8} ${y2 + sag} ${x2} ${y2}`;
   };
-  const value = p => ({ battery: board.tripped ? 'shut off' : `${p.volts} V`, resistor: p.bands ? 'see bands' : p.hidden ? '? Ω' : formatOhms(p.ohms || 0), lamp: p.watts >= 40 ? `${p.watts} W` : `${p.ohms} Ω`, led: p.vf ? `LED, ${p.vf} V` : 'LED', transistor: 'NPN', button: p.pressed ? 'held down' : 'not pressed', fuse: '250 mA fuse', capacitor: `${Math.round(p.farads * 1e6)} µF`, diode: 'diode', motor: 'motor', thermocouple: 'on heat sink', outlet: `${p.volts} V AC`, switch: board.closed ? 'closed' : 'open' }[p.type]);
+  const value = p => ({ battery: board.tripped ? 'shut off' : `${p.volts} V`, resistor: p.bands ? 'see bands' : p.hidden ? '? Ω' : formatOhms(p.ohms || 0), lamp: p.watts >= 40 ? `${p.watts} W` : `${p.ohms} Ω`, led: p.vf ? `LED, ${p.vf} V` : 'LED', transistor: 'NPN', button: p.pressed ? 'held down' : 'not pressed', fuse: '250 mA fuse', capacitor: `${Math.round(p.farads * 1e6)} µF`, diode: 'diode', motor: 'motor', thermocouple: 'on heat sink', outlet: `${p.volts} V AC`, joint: 'solder joint', switch: board.closed ? 'closed' : 'open' }[p.type]);
   const body = p => {
     if (p.bands) return `<path class="w" d="M-30 0H30"/><rect class="body" x="-27" y="-11" width="54" height="22" rx="7"/>${p.bands.map((c, i) => `<rect x="${[-20, -9, 2, 16][i]}" y="-11" width="6" height="22" fill="${BAND[c]}"/>`).join('')}`;
     if (p.type === 'transistor') return `${SYMBOL.transistor}<path class="w" d="M9 -24V-26H48M9 24V26H48"/>`;
@@ -106,6 +108,7 @@ export function mountLab(root, lab, opts) {
   };
   const toolName = t => (t === 'wire' ? 'Wire' : TOOLS[board.meter.mode]?.[t === 'red' ? 0 : 1] ?? (t === 'red' ? 'Red probe' : 'Black probe'));
   function paint() {
+    if (onIron) { iron.paint(); return; }
     if (onBread) bread.paint(id => glow(board, ctx.view, id)); else { drawBoard(); drawLists(); }
     drawControls(); alarm(); readout();
   }
@@ -116,7 +119,7 @@ export function mountLab(root, lab, opts) {
       const [x, y] = at[p.id];
       return `<g transform="translate(${x} ${y})">${/lamp|led/.test(p.type) ? `<circle class="lamp-glow" data-glow="${p.id}" r="25" opacity="0"/>` : ''}<path class="w" d="M-48 0H-30${p.type === 'transistor' ? '' : 'M30 0H48'}"/>${body(p)}
         ${p.damaged ? '<path class="bad" d="M-12 -12L12 12M12 -12L-12 12"/>' : ''}
-        ${p.type === 'battery' ? '<text x="-24" y="-9" text-anchor="middle">+</text><text x="24" y="-9" text-anchor="middle">−</text>' : /^(capacitor|thermocouple)$/.test(p.type) ? '<text x="-16" y="-9" text-anchor="middle">+</text>' : ''}
+        ${p.type === 'battery' ? '<text x="-24" y="-9" text-anchor="middle">+</text><text x="24" y="-9" text-anchor="middle">−</text>' : /^(capacitor|thermocouple)$/.test(p.type) ? '<text x="-16" y="-9" text-anchor="middle">+</text>' : p.type === 'joint' ? '<text x="-24" y="-9" text-anchor="middle" class="small">pad</text><text x="24" y="-9" text-anchor="middle" class="small">leg</text>' : ''}
         </g>`;
     }).join('')
       + board.wires.map((w, i) => `<g class="lab-wire${path.includes(w) ? ' short-wire' : ''}" data-w="${i}"><path class="lab-hit" d="${wirePath(w)}"/><path d="${wirePath(w)}" stroke="${WIRE[i % WIRE.length]}"/></g>`).join('')
@@ -135,6 +138,7 @@ export function mountLab(root, lab, opts) {
     if (focus) $(`[data-t="${focus}"]`, root)?.focus({ preventScroll: true });
     $$('[data-tool]', root).forEach(b => { b.setAttribute('aria-pressed', String(b.dataset.tool === tool)); b.textContent = toolName(b.dataset.tool); b.hidden = !b.textContent; });
   }
+  const fixWord = p => (p.type === 'joint' ? 'Resolder' : 'Replace');
   const packSwitch = () => (onBread ? `Turn the battery pack ${board.closed ? 'off' : 'on'}` : board.closed ? 'Open switch' : 'Close switch');
   function drawControls() {
     $('#labSwitch', root).textContent = packSwitch();
@@ -142,12 +146,12 @@ export function mountLab(root, lab, opts) {
     $('#labPress', root).innerHTML = board.parts.filter(p => p.type === 'button').map(p => `<button type="button" class="btn quiet" data-press="${p.id}">${p.pressed ? 'Let go of' : 'Hold down'} ${p.id}</button>`).join('');
     $$('[data-press]', root).forEach(b => { b.onclick = () => { const p = partOf(board, b.dataset.press); p.pressed = !p.pressed; say(''); change(); }; });
     if (held) $(`[data-press="${held}"]`, root)?.focus({ preventScroll: true });
-    $('#labFix', root).innerHTML = board.parts.filter(p => p.damaged).map(p => `<button class="btn" data-swap="${p.id}">Replace ${p.id}</button>`).join('');
+    $('#labFix', root).innerHTML = board.parts.filter(p => p.damaged).map(p => `<button class="btn" data-swap="${p.id}">${fixWord(p)} ${p.id}</button>`).join('');
     $$('[data-swap]', root).forEach(b => { b.onclick = () => swap(b.dataset.swap); });
   }
   function drawLists() {
     const swaps = board.parts.filter(p => p.damaged || (lab.repair && step > 0 && p.type !== 'battery'));
-    $('#labParts', root).innerHTML = board.parts.map(p => `<li><span><b>${esc(p.id)}</b>, ${NAME[p.type]}${/^(diode|motor)$/.test(p.type) || (p.type === 'led' && !p.vf) ? '' : `, ${p.bands ? `bands ${esc(p.bands.join(', '))}` : esc(value(p))}`}</span>${swaps.includes(p) && !p.damaged ? `<button class="btn quiet" data-swap="${p.id}">Replace<span class="sr"> ${p.id}</span></button>` : ''}</li>`).join('');
+    $('#labParts', root).innerHTML = board.parts.map(p => `<li><span><b>${esc(p.id)}</b>, ${NAME[p.type]}${/^(diode|motor|joint)$/.test(p.type) || (p.type === 'led' && !p.vf) ? '' : `, ${p.bands ? `bands ${esc(p.bands.join(', '))}` : esc(value(p))}`}</span>${swaps.includes(p) && !p.damaged ? `<button class="btn quiet" data-swap="${p.id}">${fixWord(p)}<span class="sr"> ${p.id}</span></button>` : ''}</li>`).join('');
     $('#labCount', root).textContent = board.wires.length;
     $('#labWires', root).innerHTML = board.wires.map((w, i) => `<li><span>${esc(terminalName(board, w.a))} to ${esc(terminalName(board, w.b))}</span><button class="btn quiet" data-cut="${i}">Remove<span class="sr"> wire ${esc(terminalName(board, w.a))} to ${esc(terminalName(board, w.b))}</span></button></li>`).join('') || '<li>No wires yet.</li>';
     $$('[data-cut]', root).forEach(b => { b.onclick = () => { cut(+b.dataset.cut); $('.lab-more:last-of-type summary', root).focus(); }; });
@@ -211,8 +215,8 @@ export function mountLab(root, lab, opts) {
     $('#labSay', root).append(b);
   }
   function swap(id) {
-    if (board.closed) { say(onBread ? 'Turn the battery pack off before you replace a part.' : 'Open the switch before you replace a part.'); return; }
-    replacePart(board, id); say(`New ${NAME[partOf(board, id).type]} fitted at ${id}.`); change();
+    if (board.closed) { say(onBread ? 'Turn the battery pack off before you replace a part.' : 'Open the switch before you repair anything.'); return; }
+    const p = partOf(board, id); replacePart(board, id); say(p.type === 'joint' ? `${id} heated again, with a little fresh solder.` : `New ${NAME[p.type]} fitted at ${id}.`); change();
   }
   $$('[data-tool]', root).forEach(b => { b.onclick = () => { tool = b.dataset.tool; from = null; say(tool === 'wire' ? 'Tap two terminals to join them. Tap a wire to remove it.' : TOOLS[board.meter.mode] ? `Tap a terminal for the ${toolName(tool).toLowerCase()}.` : `Tap a terminal to place the ${tool} probe.`); paint(); }; });
   function setMode(mode) {
@@ -278,6 +282,7 @@ export function mountLab(root, lab, opts) {
   }
 
   if (onBread) { bread = mountBread($('#labBread', root), { board: () => board, probes: true, onChange: change, say }); $('#labFix', root).after($('.bb-list', root)); }
+  if (onIron) iron = mountSolder($('#labIron', root), { board: () => board, onChange: change, say });
   load(lab.setup(Math.random));
   const first = opts.start ? lab.steps.findIndex(s => s.at === opts.start) : 0;
   if (first > 0) goTo(first);

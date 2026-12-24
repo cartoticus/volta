@@ -1,0 +1,349 @@
+{
+  "id": "volta.repair.solder-joints",
+  "version": "1.0.0",
+  "domain": "VOLTA Soldering and Repair",
+  "dag_branch": "ee.repair",
+  "profile": "CONCEPT",
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "agent",
+    "generator_id": "claude-volta-repair/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "adafruit-solder",
+      "nasa-solder",
+      "ifixit-solder"
+    ]
+  },
+  "prerequisites": [
+    "volta.ee.safety",
+    "volta.ee.components"
+  ],
+  "content": {
+    "title": "Good and Bad Solder Joints",
+    "prequestion": {
+      "prompt": "Before reading: what makes melted solder hold on to a copper pad?",
+      "options": [
+        "The pad itself has to be hot enough to melt solder",
+        "Melted solder sticks to any metal it touches",
+        "You press down hard with the iron",
+        "Not sure"
+      ],
+      "answer": 0,
+      "why": "Solder bonds to metal that is clean and hot. If the pad is cold, the solder cools the moment it lands and just rests there.",
+      "why_not": [
+        null,
+        "It can sit on cold metal and look attached, but it has not bonded. A small knock or a change of temperature can break it loose.",
+        "Pressure does not make the bond, and it can damage the pad. The heat does the work.",
+        null
+      ]
+    },
+    "reading_markdown": "## What a joint is for\n\nA **solder joint** does two jobs. It lets current through, and it holds the part in place. **Solder** is a metal that melts at a lower temperature than copper. When it melts on clean, hot metal, it spreads and bonds to it. That spreading is called **wetting**.\n\n![fig:joint-parts]\n\nOn a circuit board, the leg of a part comes up through a hole. Around the hole is a ring of copper, the **pad**. The solder has to wet **both** the pad and the leg.\n\n## What sound looks like\n\nA sound joint curves like the foot of a hill: flat where it meets the pad, steep where it meets the leg. You can still see the shape of the leg. There is no gap at either end.\n\nShine is a clue, not the test. Joints made with **leaded** solder are usually shiny. **Lead-free** solder often dries dull, and that is normal. Judge the **shape** first. A dull surface matters when it is also rough, grainy or cracked.\n\n## Seven ways it goes wrong\n\n![fig:joint-kinds]\n\n- **Too little solder.** It may work today, but it is weak.\n- **Too much solder.** A ball hides what is under it. It may not have bonded at all.\n- **Not bonded to the pad.** The leg was hot and the pad was not, so the solder gripped only the leg.\n- **Not bonded to the leg.** The pad was hot and the leg was not, or the leg was dirty.\n- **Moved while cooling.** Solder needs a moment to turn solid. If the leg moves then, the metal sets rough and full of cracks.\n- **Solder bridge.** Solder joins two pads that should be separate, so current can take a path nobody planned.\n- **Lifted pad.** Too much heat or force has broken the glue under the copper. More solder does not fix this one.\n\nPeople call many of these a **cold joint**, or a dry joint. The name covers any joint where the metal was not hot enough for the solder to bond. It is more useful to say **what** the solder failed to hold.\n\n## What to do about each\n\n- **Not bonded, or moved:** heat the pad and the leg together until the solder flows again, with a little fresh solder. Then keep still.\n- **Too little:** heat and add some.\n- **Too much, or a bridge:** take solder away.\n- **Lifted pad:** the leg needs a new route, such as a short wire to the next point on the same copper.\n\n## When looking is not enough\n\nA crack can be finer than a hair. If a joint looks fine but you doubt it, take the battery out and use **continuity**. Put one probe on the pad and the other on the leg. Then check that the joint is **not** joined to its neighbor.\n\n## Worked example\n\nLeo looks at three joints on a toy that cuts out when it is shaken.\n\n- **Joint 1** is dull gray, but it slopes evenly from the pad to the leg. Leo knows the toy was made with lead-free solder. The shape is right, so it can stay as it is.\n- **Joint 2** is a neat, shiny bead halfway up the leg. It looks like the best of the three. From the side, Leo sees daylight between the bead and the copper. The solder holds only the leg.\n- **Joint 3** is small. Solder touches one side of the leg, and part of the hole shows. It has too little.\n\nJoint 2 explains the fault. The leg rests on the pad, and a shake breaks the contact. Leo heats the pad and the leg together, adds a little solder, and then does the same for joint 3."
+  },
+  "gate": {
+    "type": "LABEL_DIAGRAM",
+    "scoring_class": "B",
+    "expected_duration_s": 420,
+    "pass_threshold": {
+      "min_correct": 7,
+      "item_count": 8
+    },
+    "workspace": "diagram",
+    "diagram": "gate-joints",
+    "prompt": "The picture shows eight solder joints from the side, cut through the middle. Say what each one is. An answer can be used more than once, or not at all. You need 7 of 8.",
+    "validation_payload": {
+      "accuracy_metric": "correct_slot_ratio",
+      "accept": [
+        [
+          "Not bonded to the leg"
+        ],
+        [
+          "Sound"
+        ],
+        [
+          "Lifted pad"
+        ],
+        [
+          "Too much solder"
+        ],
+        [
+          "Sound"
+        ],
+        [
+          "Solder bridge"
+        ],
+        [
+          "Moved while cooling"
+        ],
+        [
+          "Not bonded to the pad"
+        ]
+      ],
+      "slot_labels": [
+        "Joint A",
+        "Joint B",
+        "Joint C",
+        "Joint D",
+        "Joint E",
+        "Joint F",
+        "Joint G",
+        "Joint H"
+      ],
+      "slot_options": [
+        [
+          "Sound",
+          "Not bonded to the pad",
+          "Not bonded to the leg",
+          "Too little solder",
+          "Too much solder",
+          "Moved while cooling",
+          "Solder bridge",
+          "Lifted pad"
+        ],
+        [
+          "Sound",
+          "Not bonded to the pad",
+          "Not bonded to the leg",
+          "Too little solder",
+          "Too much solder",
+          "Moved while cooling",
+          "Solder bridge",
+          "Lifted pad"
+        ],
+        [
+          "Sound",
+          "Not bonded to the pad",
+          "Not bonded to the leg",
+          "Too little solder",
+          "Too much solder",
+          "Moved while cooling",
+          "Solder bridge",
+          "Lifted pad"
+        ],
+        [
+          "Sound",
+          "Not bonded to the pad",
+          "Not bonded to the leg",
+          "Too little solder",
+          "Too much solder",
+          "Moved while cooling",
+          "Solder bridge",
+          "Lifted pad"
+        ],
+        [
+          "Sound",
+          "Not bonded to the pad",
+          "Not bonded to the leg",
+          "Too little solder",
+          "Too much solder",
+          "Moved while cooling",
+          "Solder bridge",
+          "Lifted pad"
+        ],
+        [
+          "Sound",
+          "Not bonded to the pad",
+          "Not bonded to the leg",
+          "Too little solder",
+          "Too much solder",
+          "Moved while cooling",
+          "Solder bridge",
+          "Lifted pad"
+        ],
+        [
+          "Sound",
+          "Not bonded to the pad",
+          "Not bonded to the leg",
+          "Too little solder",
+          "Too much solder",
+          "Moved while cooling",
+          "Solder bridge",
+          "Lifted pad"
+        ],
+        [
+          "Sound",
+          "Not bonded to the pad",
+          "Not bonded to the leg",
+          "Too little solder",
+          "Too much solder",
+          "Moved while cooling",
+          "Solder bridge",
+          "Lifted pad"
+        ]
+      ],
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "Each joint is also described in words, and the answers are labelled lists that a screen reader announces; scored the same way.",
+    "revisit": "Reading the shape of the solder, at both the pad end and the leg end",
+    "hints": [
+      "Look at each joint twice: once where the solder meets the copper, and once where it meets the leg.",
+      "Color alone does not make a joint bad. Ask whether the surface is even, and whether the copper is flat on the board."
+    ]
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "GENERATIVE",
+    "prompt": "Draw one sound joint and three bad ones from the side, from memory. Beside each bad one, write what the person holding the iron did, or forgot to do.",
+    "calibration_question": "Which two kinds would you be most likely to mix up on a real board, and what would you look at to tell them apart?",
+    "accessible_equivalent": "Describe the same four joints aloud: what the solder touches at the pad, what it touches at the leg, and what caused it."
+  },
+  "drills": [
+    {
+      "id": "volta.repair.solder-joints.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 90,
+      "pass_threshold": {
+        "min_correct": 4,
+        "item_count": 4
+      },
+      "prompt": "Complete each statement about solder joints.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "pad"
+          ],
+          [
+            "normal"
+          ],
+          [
+            "continuity"
+          ],
+          [
+            "bridge"
+          ]
+        ],
+        "slot_labels": [
+          "The solder has to bond to the leg and to the",
+          "Lead-free solder that is dull, but smooth and well shaped, is",
+          "A crack that is too fine to see is found with",
+          "Solder that joins two separate pads is a"
+        ],
+        "slot_options": [
+          [
+            "pad",
+            "board"
+          ],
+          [
+            "normal",
+            "a fault"
+          ],
+          [
+            "continuity",
+            "a brighter iron"
+          ],
+          [
+            "bridge",
+            "fillet"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+      "explanation": "The solder must wet both the pad and the leg. Lead-free solder is often dull. Continuity finds a crack the eye misses. Solder across two separate pads is a bridge."
+    },
+    {
+      "id": "volta.repair.solder-joints.d7.set",
+      "type": "CONSTRUCT_SET",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 150,
+      "pass_threshold": {
+        "ratio": 1
+      },
+      "prompt": "Select the three joints that need more heat and a little fresh solder, and nothing else.",
+      "validation_payload": {
+        "accuracy_metric": "set_f1",
+        "correct_set": [
+          "The solder grips the leg but floats above the copper",
+          "The leg was bumped as the solder set, and the surface is cracked",
+          "The solder touches only one side of the leg, and the hole shows"
+        ],
+        "distractors": [
+          "The copper ring has come off the board",
+          "Solder runs across to the next pad",
+          "The surface is dull but even, and the slope is smooth",
+          "A ball of solder covers the whole leg",
+          "The joint is shiny and curves up from the pad"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A labelled checkbox list; scored the same way.",
+      "explanation": "Heat and a little fresh solder mend joints that did not bond, that moved, or that have too little. A lifted pad needs a new route, and a bridge or a ball needs solder taken away. The other two are already sound."
+    },
+    {
+      "id": "volta.repair.solder-joints.d30.recall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 7
+      },
+      "prompt": "Without notes: describe a sound solder joint, name as many kinds of bad joint as you can, and say how you check one you cannot judge by eye.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "pad",
+          "leg",
+          "curve",
+          "bridge",
+          "crack",
+          "lifted",
+          "continuity"
+        ],
+        "keyword_synonyms": {
+          "pad": [
+            "copper"
+          ],
+          "leg": [
+            "lead",
+            "pin"
+          ],
+          "curve": [
+            "curves",
+            "slope",
+            "slopes",
+            "hill",
+            "concave"
+          ],
+          "bridge": [
+            "bridges",
+            "neighbor",
+            "neighbour"
+          ],
+          "crack": [
+            "cracks",
+            "cracked",
+            "moved",
+            "rough"
+          ],
+          "lifted": [
+            "lift",
+            "lifts",
+            "come away",
+            "came off"
+          ],
+          "continuity": [
+            "meter",
+            "beep"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A spoken answer turned into text by the device; scored the same way.",
+      "explanation": "A sound joint curves smoothly from the pad to the leg and holds both. Bad ones have too little or too much solder, are not bonded to the pad or to the leg, moved and cracked while cooling, form a bridge, or have a lifted pad. Check a doubtful one with continuity, with the battery out."
+    }
+  ]
+}

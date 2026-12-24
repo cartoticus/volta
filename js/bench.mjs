@@ -1,9 +1,10 @@
 /* The simulated bench: a circuit with test points, a supply switch and a meter with two probes.
-   The loop bench and the car bench are the same bench with a different drawing. */
+   The loop bench, the car bench and the repair board are the same bench with a different drawing. */
 import { $, $$, esc, announce } from './ui.mjs';
 import { SYMBOL } from './figures.mjs';
-import { measure, lampLevel } from './circuit.mjs';
+import { formatOhms, measure, lampLevel } from './circuit.mjs';
 import { mountDial } from './meter-view.mjs';
+import { repairGlow, repairMeasure } from './repair-board.mjs';
 import { carMeasure, carWords, loadLevel, relayOn, unplug } from './car-circuits.mjs';
 
 const TP = { 1: [70, 46], 2: [190, 46], 3: [330, 46], 4: [330, 196], 5: [190, 196], 6: [70, 196] };
@@ -57,6 +58,19 @@ const CAR_ART = {
 };
 const carRig = c => ({ ...CAR_ART[c.id](c), words: carWords(c), read: s => carMeasure(s.unplugged ? unplug(c) : c, s), plug: c.id === 'sensor', glow: power => (c.id === 'sensor' ? 0 : loadLevel(c, power)), relay: c.id === 'fan' ? power => relayOn(c, power) : null });
 
+/* The board in the repair gate. A copper track or a solder joint is drawn between two test points, because it is what may have failed. */
+const track = d => `<path class="sj-track" d="${d}"/>`;
+const repairRig = c => ({
+  label: 'Battery light circuit with eight test points', box: '0 0 400 425', above: n => n < 4,
+  points: { 1: [45, 46], 2: [150, 46], 3: [250, 46], 4: [345, 165, 'right'], 5: [345, 245, 'right'], 6: [345, 345, 'right'], 7: [45, 385], 8: [250, 290] },
+  art: `<path class="w" d="M45 46H67.5M127.5 46H150M250 46H345V76M345 136V175M345 235V266M345 314V385H290M100 385H45V245M45 185V46M250 46V138M250 198V290H306"/>${track('M150 46H250')}${track('M100 385H290')}
+    <circle class="lamp-glow" cx="345" cy="106" r="24" opacity="0"/>${at('battery', 45, 215, 90)}${at('fuse', 97.5, 46)}${at('lamp', 345, 106, 90)}${at('joint', 345, 205, 90)}${at('resistor', 250, 168, 90)}${at('transistor', 336, 290)}
+    ${label(28, 206, '+', 'end')}${label(66, 220, `${c.volts} V`, 'start')}${label(97, 76, 'F1')}${label(200, 76, 'T1')}${label(320, 110, 'L1', 'end')}${label(328, 210, 'J1', 'end')}${label(232, 164, 'R1', 'end')}${label(232, 181, formatOhms(c.r1), 'end')}${label(368, 295, 'Q1', 'start')}${label(195, 372, 'T2')}`,
+  words: [`TP1 is battery plus, ${c.volts} V. Fuse F1 is between TP1 and TP2.`, 'Copper track T1 is between TP2 and TP3.', `Resistor R1, ${formatOhms(c.r1)}, is between TP3 and TP8. TP8 is the base of transistor Q1.`, `Lamp L1, ${formatOhms(c.lamp)}, is between TP3 and TP4.`,
+    'Solder joint J1 is between TP4, on the copper pad, and TP5, on the collector leg of Q1.', 'TP6 is the emitter of Q1.', 'Copper track T2 is between TP6 and TP7. TP7 is battery minus.'],
+  read: s => repairMeasure(c, s), glow: power => repairGlow(c, power), say: g => (g < 0.02 ? 'The lamp is dark.' : 'The lamp is lit.'),
+});
+
 /* The dial, clockwise from the top. The bench reads volts and ohms, so it skips the rest. */
 const NAMES = { off: 'Off', dcv: 'DC volts', mv: 'DC mV', ohms: 'Ohms', cont: 'Continuity', diode: 'Diode', cap: 'Capacitance', temp: 'Temperature', ua: 'Microamps', ma: 'Milliamps', a10: 'Amps' };
 const MODE = { off: 'off', dcv: 'volts', ohms: 'ohms' };
@@ -64,6 +78,7 @@ const MODE = { off: 'off', dcv: 'volts', ohms: 'ohms' };
 /** help: a function that returns data/meter.json, for the windows behind the dial's symbols. A gate leaves it out,
     because those windows say how to measure and a gate's hints are counted. */
 export const mountBench = (root, circuit, help) => mount(root, loopRig(circuit), help);
+export const mountRepairBench = (root, circuit, help) => mount(root, repairRig(circuit), help);
 export const mountCarBench = (root, circuit, help) => mount(root, carRig(circuit), help);
 
 /** Draws the bench in root for one circuit. Probing is free; nothing here is scored. */

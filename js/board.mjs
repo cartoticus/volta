@@ -13,8 +13,8 @@ export const LIMIT = { meterFuse: 0.4, supply: 1, led: 0.03, fuse: 0.25, resisto
 const NPN = { be: 0.65, bc: 0.55, ohms: 2, forward: 150 / 151, reverse: 0.5 };
 const LIVE = 0.5;                     // volts between the probes that spoil an ohms reading
 
-export const NAME = { battery: 'battery', switch: 'switch', resistor: 'resistor', lamp: 'lamp', led: 'LED', fuse: 'fuse', capacitor: 'capacitor', diode: 'diode', motor: 'motor', thermocouple: 'thermocouple', outlet: 'wall outlet', transistor: 'transistor', button: 'push button' };
-const SIDES = { battery: ['plus', 'minus'], led: ['anode', 'cathode'], capacitor: ['plus', 'minus'], diode: ['anode', 'cathode'], thermocouple: ['plus', 'minus'], outlet: ['hot', 'neutral'] };
+export const NAME = { battery: 'battery', switch: 'switch', resistor: 'resistor', lamp: 'lamp', led: 'LED', fuse: 'fuse', capacitor: 'capacitor', diode: 'diode', motor: 'motor', thermocouple: 'thermocouple', outlet: 'wall outlet', transistor: 'transistor', button: 'push button', joint: 'solder joint' };
+const SIDES = { battery: ['plus', 'minus'], led: ['anode', 'cathode'], capacitor: ['plus', 'minus'], diode: ['anode', 'cathode'], thermocouple: ['plus', 'minus'], outlet: ['hot', 'neutral'], joint: ['pad', 'leg'] };
 const LEGS = { transistor: ['base', 'collector', 'emitter'] };
 export const terminals = part => (LEGS[part.type] || ['a', 'b']).map(side => `${part.id}.${side}`);
 export function terminalName(board, t) {
@@ -57,7 +57,7 @@ export function nets(board) {
 const ohmsOf = (board, p) => {
   if (p.fault === 'open') return Infinity;
   if (p.fault === 'short') return 0.01;
-  return { switch: board.closed ? 0.01 : Infinity, button: p.pressed ? 0.01 : Infinity, fuse: 0.1 }[p.type] ?? p.actual ?? p.ohms;
+  return { switch: board.closed ? 0.01 : Infinity, button: p.pressed ? 0.01 : Infinity, fuse: 0.1, joint: 0.01 }[p.type] ?? p.actual ?? p.ohms;
 };
 
 /* caps: 'held' keeps each capacitor at its charge now, 'open' is the settled circuit,

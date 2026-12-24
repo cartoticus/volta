@@ -1,0 +1,238 @@
+{
+  "id": "volta.repair.soldering",
+  "version": "1.0.0",
+  "domain": "VOLTA Soldering and Repair",
+  "dag_branch": "ee.repair",
+  "profile": "CONCEPT",
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "agent",
+    "generator_id": "claude-volta-repair/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "ifixit-solder",
+      "adafruit-solder",
+      "illinois-solder-safety",
+      "hse-solder",
+      "jlcpcb-repair"
+    ]
+  },
+  "prerequisites": [
+    "volta.repair.solder-joints"
+  ],
+  "content": {
+    "title": "Soldering and Desoldering",
+    "prequestion": {
+      "prompt": "Before reading: solder made for electronics has a core of flux inside it. What is the flux for?",
+      "options": [
+        "It cools the joint faster",
+        "It glues the part to the board",
+        "It cleans the metal so that the solder can bond",
+        "Not sure"
+      ],
+      "answer": 2,
+      "why": "Hot metal grows a thin skin of oxide, and solder will not bond to it. Flux takes the skin off just as the solder arrives. It also makes most of the smoke, which you should not breathe.",
+      "why_not": [
+        "Flux does nothing to cool the joint. It works while the joint is hot.",
+        "The solder holds the part. Flux only prepares the metal.",
+        null,
+        null
+      ]
+    },
+    "reading_markdown": "## Before the iron is on\n\nA soldering iron works at **300 to 400 °C**. That is far hotter than an oven, and it stays hot for minutes after you switch it off.\n\n- **Take the power away.** Remove the battery. Never solder on anything that is live or plugged in.\n- **Protect your eyes.** Solder can spit, and a cut leg can fly. Wear safety glasses.\n- **Keep out of the smoke.** It comes from the flux. Breathing it again and again can cause asthma that does not go away, with lead-free solder too. Use a fume extractor and keep your head to one side.\n- **Mind the lead.** Many solders contain it. It harms you if it gets from your hands to your mouth, so do not eat or drink where you solder, and wash your hands afterward.\n- **Give the iron a home.** It is either in your hand or in its stand. Keep anything that burns well away.\n\nIf you do burn yourself, hold the burn under cool running water.\n\n## The iron and the solder\n\nUse **rosin-core** solder made for electronics. Never use plumbing solder or acid flux, because the acid eats circuits. Lead-free solder needs a hotter iron than leaded. The maker of the solder gives the temperature.\n\nWipe the tip on a damp sponge, then melt a little solder onto it. This is **tinning**. A tinned tip passes heat well, and a black, dry one hardly passes any.\n\n## Making a joint\n\nThe idea fits in one line: **heat the metal, and let the metal melt the solder.**\n\n1. **Hold the part.** Bend its legs a little so that it cannot move.\n2. **Heat both.** Touch the tip to the pad and the leg at the same time, for a second or two.\n3. **Feed the joint.** Touch the solder to the hot pad and leg, not to the iron. Stop when it has flowed around the leg.\n4. **Solder away first, then the iron.** The other way around, the solder wire freezes into the joint.\n5. **Hold still** for a few seconds, until the solder is solid.\n\nA joint takes a few seconds. **Do not stay on one for ten.** The glue that holds the pad to the board fails with heat. If it is not working, stop, let it cool, clean the tip, and try again.\n\nLast, cut off the extra leg just above the solder. Hold the loose end, so that it cannot fly.\n\n## Taking a part out\n\nTo get a part out, the solder has to go first.\n\n![fig:braid]\n\n- **Braid** (also called wick) is woven copper. Lay it on the joint and press the iron on top for two or three seconds. Lift both away **together**, before the braid freezes to the pad. Use a fresh piece each time.\n- A **solder pump** sucks. Set it, melt the solder with the iron, put the nozzle close, and press the button.\n\nIf old solder will not melt, add a little fresh solder. It sounds backward, but it carries heat into the joint and brings new flux.\n\n**Never pull on a part that is still held.** The solder is stronger than the glue under the pad, so the pad comes off with the leg.\n\n## Fixing what went wrong\n\n- **A bridge:** lay braid across it, or draw a clean, hot tip between the pads.\n- **A joint that did not bond:** heat both sides, and add a little fresh solder.\n- **A lifted pad:** do not glue it. Run a short insulated wire to the next point on the same copper.\n\n## Worked example\n\nMaya is soldering a two-leg LED to a kit. It is the right way around.\n\nThe first leg does not go well. Maya melts solder on the tip and dabs it on, and it sits there as a bead. The flux burned away on the tip, and the pad never got hot. So Maya wipes and tins the tip, holds it against the pad and the leg for two seconds, and feeds in a little new solder. The bead sinks and spreads into a smooth slope.\n\nOn the second leg, Maya heats both sides first. It takes about three seconds in all. Maya keeps the board still, then checks both joints by eye, and checks with the meter that they are not joined to each other. Only then does the battery go in."
+  },
+  "gate": {
+    "type": "ORDER_SEQUENCE",
+    "scoring_class": "B",
+    "expected_duration_s": 360,
+    "pass_threshold": {
+      "min_correct": 36,
+      "item_count": 36
+    },
+    "prompt": "A resistor on a battery-powered board has failed, and you are replacing it. Your glasses are on, and the iron is hot and tinned in its stand. Put the steps in a safe order. Prove the work before the board has power again.",
+    "validation_payload": {
+      "accuracy_metric": "kendall_tau",
+      "correct": [
+        "Take the battery out, and check that the board is dead",
+        "Soak up the old solder with braid, so that the legs come free",
+        "Lift the failed resistor out of the empty holes",
+        "Put the new resistor in, and bend its legs so that it stays put",
+        "Hold the tip against a pad and its leg together",
+        "Feed solder into the joint until it flows around the leg",
+        "Take the solder wire away, and then the iron",
+        "Look at the finished joints, and test them with the meter",
+        "Put the battery back and try the board"
+      ],
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "Move buttons beside each step, labelled for a screen reader; scored the same way.",
+    "revisit": "What has to be true before each step can work, or can be done safely",
+    "hints": [
+      "Split it into three parts: making it safe and clearing the old part, making the new joint, and proving it.",
+      "For each step, ask what would be damaged, or would not work, if the step before it had been skipped."
+    ]
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "GENERATIVE",
+    "prompt": "Write a card to keep beside a soldering iron: four things to do before switching it on, the steps of a joint in five short lines, and two things never to do.",
+    "calibration_question": "Which line on your card would you be most tempted to skip when in a hurry, and what would it cost you?",
+    "accessible_equivalent": "Say the card aloud as three short lists."
+  },
+  "drills": [
+    {
+      "id": "volta.repair.soldering.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 90,
+      "pass_threshold": {
+        "min_correct": 4,
+        "item_count": 4
+      },
+      "prompt": "Complete each statement about soldering.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "heated joint"
+          ],
+          [
+            "solder"
+          ],
+          [
+            "flux"
+          ],
+          [
+            "pad"
+          ]
+        ],
+        "slot_labels": [
+          "Touch the solder to the",
+          "At the end, the first thing to take away is the",
+          "Most of the smoke comes from the",
+          "Heating one joint for ten seconds can lift the"
+        ],
+        "slot_options": [
+          [
+            "heated joint",
+            "tip of the iron"
+          ],
+          [
+            "solder",
+            "iron"
+          ],
+          [
+            "flux",
+            "lead"
+          ],
+          [
+            "pad",
+            "leg"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+      "explanation": "The hot pad and leg melt the solder, so feed the joint. Take the solder away first and then the iron. The smoke is mostly flux. Long heating breaks the glue under the pad."
+    },
+    {
+      "id": "volta.repair.soldering.d7.set",
+      "type": "CONSTRUCT_SET",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 150,
+      "pass_threshold": {
+        "ratio": 1
+      },
+      "prompt": "Select the three habits that protect the board or the person.",
+      "validation_payload": {
+        "accuracy_metric": "set_f1",
+        "correct_set": [
+          "Lifting the braid and the iron away together",
+          "Using a fume extractor with lead-free solder too",
+          "Adding fresh solder to an old joint that will not melt"
+        ],
+        "distractors": [
+          "Pulling hard on a leg to see if it is ready",
+          "Keeping the iron on until a stubborn joint gives in",
+          "Using plumbing flux on a dirty pad",
+          "Blowing on a joint to set it faster",
+          "Leaving the battery in so that you can see if it works"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A labelled checkbox list; scored the same way.",
+      "explanation": "Braid freezes to the pad if it is left behind, flux smoke is harmful with any solder, and fresh solder carries heat and flux. Pulling and long heating lift pads, plumbing flux eats copper, blowing can move or crack the joint, and a board must be dead while you solder."
+    },
+    {
+      "id": "volta.repair.soldering.d30.recall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 7
+      },
+      "prompt": "Without notes: explain how to make a solder joint, how to take a part out, and how you keep yourself and the board safe.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "battery",
+          "both",
+          "still",
+          "braid",
+          "fumes",
+          "wash",
+          "seconds"
+        ],
+        "keyword_synonyms": {
+          "battery": [
+            "power",
+            "unplug",
+            "dead"
+          ],
+          "both": [
+            "pad and the leg",
+            "pad and leg",
+            "together"
+          ],
+          "still": [
+            "not move",
+            "hold still"
+          ],
+          "braid": [
+            "wick",
+            "pump"
+          ],
+          "fumes": [
+            "smoke",
+            "fume",
+            "extractor"
+          ],
+          "wash": [
+            "hands",
+            "lead"
+          ],
+          "seconds": [
+            "ten",
+            "too long",
+            "quick"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A spoken answer turned into text by the device; scored the same way.",
+      "explanation": "Take the battery out first. Heat the pad and the leg together, feed solder into the joint, take the solder away, then the iron, and hold still. It takes a few seconds, never ten. To take a part out, soak up the solder with braid or a pump, and never pull on a held part. Keep out of the fumes, wear glasses, and wash your hands."
+    }
+  ]
+}

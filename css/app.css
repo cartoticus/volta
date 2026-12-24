@@ -225,3 +225,10 @@ svg .bb-jumper path{fill:none;stroke-width:4;stroke-linecap:round} svg .bb-jumpe
 svg .bb-pending{fill:#f0852d;stroke:#23262a;stroke-width:1.5} svg .bb-probe{fill:none;stroke-width:4} svg .bb-probe.red{stroke:#d3261c} svg .bb-probe.black{stroke:#111}
 .bb-list li .btn{flex:none} .bb-tray{display:flex;flex-wrap:wrap;gap:8px} .bb-tray .btn{padding:6px 12px} .bb-tray small{font-weight:400;margin-left:6px} .bb-tray [aria-pressed=true]{background:var(--copper);border-color:var(--copper);color:#1b0f06}
 .bb-ask{margin:12px 0;font-weight:600;min-height:1.6em} .bb-type{display:flex;gap:10px;align-items:end;margin:12px 0} .bb-type label{flex:1;min-width:0;font-size:14px;color:var(--muted)} .bb-type input{margin-top:4px} .bb-list summary{padding:11px 0;min-height:44px;cursor:pointer;font-weight:600}
+/* soldering: joints seen from the side */
+.sj-svg{display:block;width:100%;max-width:380px;height:auto;margin:0 auto} .sj-words{min-height:4.8em;margin:8px 0 12px} .sj-tools{display:grid;grid-template-columns:1fr 1fr;gap:8px} .sj-tools .btn{padding:8px 10px}
+svg .sj-board{fill:#2c6b4a} svg .sj-pad{fill:#d98445} svg .sj-leg{fill:#8d979c} svg .sj-pad.warm,svg .sj-leg.warm{fill:#e0644a} svg .sj-pad.hot,svg .sj-leg.hot{fill:#ff5a36}
+svg .sj-solder{fill:#d5dde1;stroke:#5d686e;stroke-width:1} svg .sj-solder.dull{fill:#a9b2b6} svg .sj-solder.wet{fill:#f5fafc;stroke:#ffb48f} svg .sj-shine{fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round}
+svg .sj-crack{fill:none;stroke:#1d2529;stroke-width:1.6;stroke-linejoin:round} svg .sj-grain{fill:none;stroke:#5d686e;stroke-width:2.4;stroke-linecap:round}
+svg .sj-iron .tip{fill:#e8b04a} svg .sj-iron .rod{fill:#c3c8cc} svg .sj-track{fill:none;stroke:#d98445;stroke-width:7}
+svg .sj-braid{fill:none;stroke:#d98445;stroke-width:9;stroke-dasharray:5 1.5} svg .sj-braid.full{stroke:#c9d2d6}
