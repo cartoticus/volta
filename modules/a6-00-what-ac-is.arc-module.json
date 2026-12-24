@@ -1,0 +1,272 @@
+{
+  "id": "volta.ac.what-ac-is",
+  "version": "1.0.0",
+  "domain": "VOLTA AC Basics",
+  "dag_branch": "ee.ac",
+  "profile": "CONCEPT",
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "agent",
+    "generator_id": "claude-volta-ac/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "kuphaldt-ac",
+      "doe-es3",
+      "fluke-multimeter-safety"
+    ]
+  },
+  "prerequisites": [
+    "volta.ee.ohms-law"
+  ],
+  "content": {
+    "title": "What AC Is",
+    "prequestion": {
+      "prompt": "Before reading: a wall outlet in the United States is called 120 V. What is the highest voltage it reaches?",
+      "options": [
+        "Exactly 120 V",
+        "About 170 V",
+        "About 60 V",
+        "Not sure"
+      ],
+      "answer": 1,
+      "why": "The voltage swings up and down all the time. The 120 V is a kind of average, chosen by how much heat the supply makes. The tops of the swings are about 1.4 times higher.",
+      "why_not": [
+        "The name 120 V describes how much heat the supply makes, not how high it goes. The voltage passes 120 V on its way up to a higher top.",
+        null,
+        "60 is the number of cycles in a second, not a voltage.",
+        null
+      ]
+    },
+    "reading_markdown": "## A voltage that keeps turning around\n\nA battery always pushes the same way. That is **direct current**, or DC. A wall outlet pushes one way, eases off to nothing, pushes the other way, and starts again. That is **alternating current**, or **AC**.\n\nPlot the voltage against time and you get a smooth wave, a **sine wave**.\n\n![fig:wave-parts]\n\n## Four words for one wave\n\n- **Peak:** how far the voltage gets from the middle line.\n- **Peak-to-peak:** from the bottom of the wave to the top. For a sine wave it is twice the peak.\n- **Period:** the time for one full cycle, up, down and back to the start.\n- **Frequency:** how many cycles fit in one second, in **hertz (Hz)**.\n\nPeriod and frequency are two ways to say the same thing: **frequency = 1 ÷ period**. When the period is in milliseconds, divide 1000 by it. Household power in the United States has a period of about 16.7 ms, and 1000 ÷ 16.7 = 60 Hz. The voltage turns around **twice** in every cycle, so 120 times a second.\n\n## RMS: the number people use\n\nThe voltage changes all the time, so which value should we call it by? The useful choice is the **RMS** value: **the DC voltage that would heat a resistor just as much**.\n\nFor a sine wave:\n\n- **RMS = peak × 0.707**\n- **peak = RMS × 1.414**\n\nSo 120 V AC heats a toaster just as much as 120 V DC would, but its peak is 120 × 1.414 = **170 V**.\n\nLabels, ratings and meters all give RMS unless they say otherwise. And with RMS values, Ohm's law and the power formula work for heaters and other plain resistances just as they do on DC.\n\n**A trap:** the wave spends as much time below zero as above it, so its plain average is **zero**. That is why a meter left on DC volts can show about 0 V on a live outlet.\n\n## Reading a wave on a screen\n\nAn **oscilloscope** draws voltage against time on a screen of squares. Two settings say what a square is worth: volts per square going up, and time per square going across. Reading a wave is counting squares and multiplying.\n\n![fig:scope-example]\n\n## Worked example\n\nInes reads the wave above. Each square is 10 V high and 2 ms wide.\n\n- The top is 3 squares above the middle line, so the peak is 3 × 10 = **30 V**.\n- Bottom to top is **60 V**.\n- One full cycle is 5 squares wide, so the period is 5 × 2 = **10 ms**.\n- The frequency is 1000 ÷ 10 = **100 Hz**.\n- The RMS value is 30 × 0.707 = **21.2 V**.\n\n## The slips to avoid\n\n- **Counting from the bottom of the wave for the peak.** That gives twice the peak.\n- **Stopping at the next crossing.** The wave crosses the middle line halfway through its cycle, going the other way. A period ends where the wave crosses in the **same direction** again.\n- **Using 0.707 on other shapes.** It is for sine waves only.\n\n## Why homes use AC\n\nA **transformer** can raise or lower AC voltage with almost no loss, and it needs a changing voltage to work. Power travels long distances at very high voltage and small current, which wastes less heat in the wires, and is brought down again near your home."
+  },
+  "gate": {
+    "type": "CLOZE",
+    "scoring_class": "B",
+    "expected_duration_s": 600,
+    "pass_threshold": {
+      "min_correct": 5,
+      "item_count": 6
+    },
+    "workspace": "diagram",
+    "diagram": "gate-wave",
+    "prompt": "Read the wave on the screen, then work out the rest. The signal is a sine wave. You need 5 of 6.",
+    "validation_payload": {
+      "accuracy_metric": "correct_slot_ratio",
+      "accept": [
+        [
+          "6"
+        ],
+        [
+          "12"
+        ],
+        [
+          "8"
+        ],
+        [
+          "125"
+        ],
+        [
+          "4.2",
+          "4.24",
+          "4.243",
+          "4.242"
+        ],
+        [
+          "2",
+          "1.96",
+          "1.99",
+          "1.997",
+          "1.998",
+          "1.999"
+        ]
+      ],
+      "slot_labels": [
+        "Peak voltage, in V",
+        "Peak-to-peak voltage, in V",
+        "Period, in ms",
+        "Frequency, in Hz",
+        "RMS voltage, in V, to one decimal place",
+        "Power in a 9 Ω resistor on this signal, in W, to one decimal place"
+      ],
+      "slot_units": [
+        "V",
+        "V",
+        "ms",
+        "Hz",
+        "V",
+        "W"
+      ],
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+    "revisit": "What each square is worth, where one full cycle ends, and which value to use for power",
+    "hints": [
+      "Use the middle line for the first reading. For the time, find two places where the wave crosses that line in the same direction.",
+      "Power is voltage squared divided by resistance, but only one of the voltages you have found belongs in it: the one that tells you about heat."
+    ]
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "GENERATIVE",
+    "prompt": "Draw a sine wave on squared paper and choose what a square is worth in volts and in milliseconds. Mark its peak, its period and its RMS value. Then draw a second wave with the same RMS value and twice the frequency.",
+    "calibration_question": "What did you have to change for the second wave, and what stayed the same?",
+    "accessible_equivalent": "Describe both waves aloud with numbers: peak, period, frequency and RMS value."
+  },
+  "drills": [
+    {
+      "id": "volta.ac.what-ac-is.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 90,
+      "pass_threshold": {
+        "min_correct": 3,
+        "item_count": 3
+      },
+      "prompt": "Complete each statement about AC.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "period"
+          ],
+          [
+            "RMS value"
+          ],
+          [
+            "25"
+          ]
+        ],
+        "slot_labels": [
+          "The time for one full cycle is the",
+          "A meter on AC volts normally shows the",
+          "A period of 40 ms is a frequency of, in Hz"
+        ],
+        "slot_units": [
+          null,
+          null,
+          "Hz"
+        ],
+        "slot_options": [
+          [
+            "period",
+            "frequency",
+            "peak"
+          ],
+          [
+            "RMS value",
+            "peak",
+            "peak-to-peak"
+          ],
+          null
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+      "explanation": "The period is the time for one cycle. Meters show RMS values. 1000 ÷ 40 = 25 Hz."
+    },
+    {
+      "id": "volta.ac.what-ac-is.d7.set",
+      "type": "CONSTRUCT_SET",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 150,
+      "pass_threshold": {
+        "ratio": 1
+      },
+      "prompt": "A bench supply gives a sine wave of 24 V RMS at 60 Hz. Select the three true statements.",
+      "validation_payload": {
+        "accuracy_metric": "set_f1",
+        "correct_set": [
+          "Its peak is about 34 V",
+          "One cycle takes about 16.7 ms",
+          "It heats a resistor as much as 24 V DC does"
+        ],
+        "distractors": [
+          "Its peak is 24 V",
+          "Its peak-to-peak voltage is about 34 V",
+          "Its voltage turns around 60 times a second",
+          "A meter on DC volts would show 24 V",
+          "It heats a resistor more than 24 V DC does"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A labelled checkbox list; scored the same way.",
+      "explanation": "The peak is 24 × 1.414 = 34 V, and peak-to-peak is twice that. One cycle is 1000 ÷ 60 = 16.7 ms, with two turnarounds in it. RMS means equal heat to DC. On DC volts, a meter shows about 0 V."
+    },
+    {
+      "id": "volta.ac.what-ac-is.d30.recall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 7
+      },
+      "prompt": "Without notes: explain what AC is, what peak, period, frequency and RMS mean, and why 120 V AC has a peak of about 170 V.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "direction",
+          "peak",
+          "period",
+          "frequency",
+          "RMS",
+          "heat",
+          "1.414"
+        ],
+        "keyword_synonyms": {
+          "direction": [
+            "reverses",
+            "turns around",
+            "alternates",
+            "back and forth",
+            "both ways",
+            "alternating"
+          ],
+          "peak": [
+            "highest",
+            "top",
+            "maximum"
+          ],
+          "period": [
+            "one cycle"
+          ],
+          "frequency": [
+            "hertz",
+            "hz",
+            "cycles per second",
+            "cycles in a second"
+          ],
+          "RMS": [
+            "rms value"
+          ],
+          "heat": [
+            "heats",
+            "heating",
+            "power"
+          ],
+          "1.414": [
+            "1.4",
+            "1.41",
+            "0.707",
+            "0.7",
+            "square root of 2"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A spoken answer turned into text by the device; scored the same way.",
+      "explanation": "AC keeps changing direction. The peak is the highest voltage, the period is the time for one cycle, and the frequency is the number of cycles in a second. RMS is the DC voltage that gives the same heat. For a sine wave the peak is 1.414 times the RMS value, so 120 V has a peak of 170 V."
+    }
+  ]
+}

@@ -11,6 +11,7 @@ const FAMILY = {
   'Ω': /^(?:Ω|Ω|ohms?|r)$/i,
   h: /^(?:h|hrs?|hours?)$/i,
   s: /^(?:s|secs?|seconds?)$/i,
+  Hz: /^(?:hz|hertz|cycles (?:per|a) second)$/i,
   VA: /^(?:va|volt[- ]?amps?)$/i,
   VAR: /^(?:vars?|volt[- ]?amps?[- ]reactive)$/i,
   '°': /^(?:°|deg|degrees?)$/i,
@@ -37,8 +38,8 @@ export function parseUnit(text) {
   if (p in PREFIX) {
     for (const [family, re] of Object.entries(FAMILY)) {
       if (['%', 'h', '°', '1'].includes(family) || !re.test(rest)) continue;
-      // Phone keyboards capitalise. "MA" is milliamps in this course; "M" is mega only for ohms.
-      const sym = p === 'M' && family !== 'Ω' ? 'm' : p;
+      // Phone keyboards capitalise. "MA" is milliamps in this course; "M" is mega only for ohms and hertz.
+      const sym = p === 'M' && !['Ω', 'Hz'].includes(family) ? 'm' : p;
       return { scale: PREFIX[sym], family };
     }
     // "4.7k" and "1M" with the ohms left off, as printed on parts and schematics

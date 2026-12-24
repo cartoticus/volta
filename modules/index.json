@@ -1,8 +1,8 @@
 {
-  "corpus_version": "1.4.0",
+  "corpus_version": "1.5.0",
   "spec_version": "4.4.0",
   "domain": "ee",
-  "generated_for": "VOLTA 0.10.0",
+  "generated_for": "VOLTA 0.11.0",
   "modules": [
     {
       "file": "e1-00-voltage-current-resistance.arc-module.json",
@@ -393,6 +393,69 @@
       "prerequisites": [
         "volta.repair.soldering",
         "volta.repair.testing-parts"
+      ],
+      "tracks": [
+        "electrical"
+      ]
+    },
+    {
+      "file": "a6-00-what-ac-is.arc-module.json",
+      "id": "volta.ac.what-ac-is",
+      "title": "What AC Is",
+      "unit": "AC basics",
+      "summary": "Read the peak, RMS value and frequency of a wave.",
+      "profile": "CONCEPT",
+      "dag_branch": "ee.ac",
+      "prerequisites": [
+        "volta.ee.ohms-law"
+      ],
+      "tracks": [
+        "electrical"
+      ]
+    },
+    {
+      "file": "a6-01-hot-neutral-ground.arc-module.json",
+      "id": "volta.ac.hot-neutral-ground",
+      "title": "Hot, Neutral and Ground",
+      "unit": "AC basics",
+      "summary": "Say what each wire carries normally, and in a fault.",
+      "profile": "CONCEPT",
+      "dag_branch": "ee.ac",
+      "prerequisites": [
+        "volta.ac.what-ac-is",
+        "volta.ee.safety"
+      ],
+      "tracks": [
+        "electrical"
+      ]
+    },
+    {
+      "file": "a6-02-breakers-gfci-afci.arc-module.json",
+      "id": "volta.ac.protection",
+      "title": "Breakers, GFCIs and AFCIs",
+      "unit": "AC basics",
+      "summary": "Match each fault to the device that is made to catch it.",
+      "profile": "CONCEPT",
+      "dag_branch": "ee.ac",
+      "prerequisites": [
+        "volta.ac.hot-neutral-ground"
+      ],
+      "tracks": [
+        "electrical"
+      ]
+    },
+    {
+      "file": "a6-03-power-supplies.arc-module.json",
+      "id": "volta.ac.power-supplies",
+      "title": "Transformers and Power Supplies",
+      "unit": "AC basics",
+      "summary": "Follow wall power through to a low, steady DC voltage.",
+      "profile": "CONCEPT",
+      "dag_branch": "ee.ac",
+      "prerequisites": [
+        "volta.ac.what-ac-is",
+        "volta.build.diodes-leds",
+        "volta.build.capacitor"
       ],
       "tracks": [
         "electrical"

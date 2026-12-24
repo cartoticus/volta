@@ -1,0 +1,244 @@
+{
+  "id": "volta.ac.protection",
+  "version": "1.0.0",
+  "domain": "VOLTA AC Basics",
+  "dag_branch": "ee.ac",
+  "profile": "CONCEPT",
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "agent",
+    "generator_id": "claude-volta-ac/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "osha-3075",
+      "osha-gfci",
+      "cpsc-gfci",
+      "cpsc-afci",
+      "esfi-afci",
+      "rs-breakers"
+    ]
+  },
+  "prerequisites": [
+    "volta.ac.hot-neutral-ground"
+  ],
+  "content": {
+    "title": "Breakers, GFCIs and AFCIs",
+    "prequestion": {
+      "prompt": "Before reading: a circuit with a 15 A breaker is carrying 20 A. What does the breaker do?",
+      "options": [
+        "It trips at once",
+        "It trips after a while, perhaps many minutes",
+        "It never trips, because 20 A is close enough",
+        "Not sure"
+      ],
+      "answer": 1,
+      "why": "A little too much current warms a wire slowly, so the breaker is built to wait. The more the current is over the limit, the sooner it trips.",
+      "why_not": [
+        "It trips at once only when the current is many times its rating. If it tripped at every small excess, a motor starting up would switch it off.",
+        null,
+        "20 A is a third over its rating. The wire would keep getting hotter, so the breaker does act in the end.",
+        null
+      ]
+    },
+    "reading_markdown": "## Three devices, three questions\n\nEach device watches for one thing, and is blind to the rest.\n\n- **Circuit breaker:** is there **too much** current?\n- **GFCI:** does all the current **come back**?\n- **AFCI:** does the current show the pattern of a **spark**?\n\nSo for any fault, do not start with the danger. Start with **what the current does**.\n\n## The breaker: too much current\n\nA breaker protects **wires** from getting hot enough to start a fire. Most home breakers have two parts:\n\n- A **heat** part, for **overloads**. It is slow on purpose. A 15 A breaker may carry 20 A for many minutes before it trips.\n- A **magnetic** part, for **short circuits**. When the current is many times the rating, it trips in a small fraction of a second.\n\nA breaker does not protect people from shock. The current that kills is far too small for it to notice.\n\n## The GFCI: current that goes missing\n\nA **ground-fault circuit interrupter** compares the current going out on the hot wire with the current coming back on the neutral.\n\n![fig:gfci-count]\n\nIf about **5 mA** or more is missing, it has found another way back, perhaps through a person to the earth. The GFCI switches off in as little as **1/40 of a second**. It works even where there is no ground wire, because it only compares hot and neutral.\n\nTwo things a GFCI cannot do:\n\n- **It cannot help someone who touches hot and neutral at once** and nothing else. All the current comes back, so the person looks like one more appliance.\n- **It cannot notice too much current**, unless it is built into a breaker that does that job too.\n\n## The AFCI: sparks\n\nA loose connection, a crushed cord or a nail through a cable can make current jump a gap. That is an **arc**, a small and very hot spark that can set fire to whatever is near it.\n\nAn arc in line with a lamp cannot draw more current than the lamp does. So the breaker sees an ordinary load. All the current comes back, so a GFCI sees nothing either. An **arc-fault circuit interrupter** has electronics that look for the irregular pattern of a dangerous arc, and tell it from the harmless sparks in switches and motors.\n\n## Together\n\nOne circuit can have all three. Some devices combine an AFCI and a GFCI in one, and AFCIs are often built into breakers. GFCIs and AFCIs have a **test button**, and safety agencies say to use it **every month**.\n\n## What none of them catch\n\nNo device trips when nothing is wrong with the current:\n\n- a sound heater standing too close to a curtain\n- a live metal case that nobody has touched yet, with no ground wire\n- a person across hot and neutral\n\n**A device that trips is a message.** If it trips again after a reset, leave it off and call an electrician. A larger breaker is never the cure: it lets the wire overheat.\n\n## Worked example\n\nOmar looks at three faults and asks what the current does.\n\n- **A vacuum cleaner and a heater together take 23 A on a 15 A circuit.** Too much, and all of it comes back. The **breaker**, after a while.\n- **A washing machine leaks 40 mA from its hot wire to a wet floor.** 40 mA is nothing to a breaker, but it does not come back on the neutral. The **GFCI**.\n- **A plug fits loosely and crackles while a 2 A lamp runs.** Not too much, and none is missing, but the current is broken up by sparks. The **AFCI**."
+  },
+  "gate": {
+    "type": "CLASSIFY",
+    "scoring_class": "B",
+    "expected_duration_s": 600,
+    "pass_threshold": {
+      "min_correct": 11,
+      "item_count": 12
+    },
+    "prompt": "One 120 V circuit has all three: a 15 A breaker, a GFCI and an AFCI, each a separate device that does only its own job. Which one is made to catch each of these? You need 11 of 12.",
+    "validation_payload": {
+      "accuracy_metric": "bucket_assignment",
+      "buckets": {
+        "Breaker": [
+          "A jammed motor draws a steady 28 A",
+          "Two bare wires, hot and neutral, are clamped firmly together",
+          "Three hair dryers run at once and take 35 A in all"
+        ],
+        "GFCI": [
+          "A damp drill lets 12 mA run from its hot wire into wet soil",
+          "Someone on a wet floor touches a hot wire, and 30 mA runs through them to earth",
+          "A crack in a pump lets 80 mA escape from hot into the pool water, which is joined to the earth"
+        ],
+        "AFCI": [
+          "A loose screw in an outlet spits sparks while a 4 A load runs, and none of the current is missing",
+          "A cord crushed by a chair leg crackles inside while it feeds a 1 A lamp",
+          "A break in a cable sputters on and off, in line with a 6 A heater"
+        ],
+        "None of them": [
+          "Someone wearing dry rubber boots holds hot in one hand and neutral in the other",
+          "A sound 12 A heater stands against a pile of paper",
+          "The metal body of an old lamp is live, it has no ground wire, and nobody is touching it"
+        ]
+      },
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "A keyboard-operated list with a labelled choice for each line; scored the same way.",
+    "revisit": "What the current does in each fault: too much of it, some of it missing, broken up by sparks, or nothing unusual",
+    "hints": [
+      "Leave aside how dangerous each one sounds. Ask how much current flows, whether all of it comes back on the neutral, and whether it is steady.",
+      "A few milliamps never trip a 15 A breaker. And a device can only act on something that shows in the current right now."
+    ]
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "GENERATIVE",
+    "prompt": "Make a table with three columns: too much current, missing current, sparking current. Think of two everyday faults for each, and one danger that fits none of them. Then say which device catches each. Use your head and paper only, not real wiring.",
+    "calibration_question": "Which fault did you first put in the wrong column, and what did the current do that changed your mind?",
+    "accessible_equivalent": "Say the seven examples aloud, each with what the current does and the device that catches it."
+  },
+  "drills": [
+    {
+      "id": "volta.ac.protection.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 90,
+      "pass_threshold": {
+        "min_correct": 3,
+        "item_count": 3
+      },
+      "prompt": "Match each device to what it watches for.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "too much current"
+          ],
+          [
+            "current that does not come back"
+          ],
+          [
+            "the pattern of a spark"
+          ]
+        ],
+        "slot_labels": [
+          "Circuit breaker",
+          "GFCI",
+          "AFCI"
+        ],
+        "slot_options": [
+          [
+            "too much current",
+            "current that does not come back",
+            "the pattern of a spark"
+          ],
+          [
+            "too much current",
+            "current that does not come back",
+            "the pattern of a spark"
+          ],
+          [
+            "too much current",
+            "current that does not come back",
+            "the pattern of a spark"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+      "explanation": "Breakers watch the amount, GFCIs compare out with back, and AFCIs look for the pattern of an arc."
+    },
+    {
+      "id": "volta.ac.protection.d7.set",
+      "type": "CONSTRUCT_SET",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 150,
+      "pass_threshold": {
+        "ratio": 1
+      },
+      "prompt": "Select the three true statements about protection on a home circuit.",
+      "validation_payload": {
+        "accuracy_metric": "set_f1",
+        "correct_set": [
+          "A GFCI can protect people on a circuit with no ground wire",
+          "A 15 A breaker can carry 20 A for some minutes before it trips",
+          "A spark in line with a small lamp will not trip an ordinary breaker"
+        ],
+        "distractors": [
+          "A GFCI trips whenever a person gets a shock",
+          "An AFCI is there mainly to protect people from shock",
+          "A larger breaker is the cure for one that keeps tripping",
+          "A breaker trips when 30 mA flows through a person",
+          "A GFCI always trips on an overload"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A labelled checkbox list; scored the same way.",
+      "explanation": "A GFCI only compares hot with neutral, so it needs no ground wire, but someone across both wires looks like a load. Breakers are slow on small overloads and blind to small currents. AFCIs are there to prevent fires."
+    },
+    {
+      "id": "volta.ac.protection.d30.recall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 7
+      },
+      "prompt": "Without notes: explain what a breaker, a GFCI and an AFCI each watch for, one fault that each is made to catch, and one danger that none of them catches.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "too much",
+          "compares",
+          "ground",
+          "arc",
+          "fire",
+          "wire",
+          "neutral"
+        ],
+        "keyword_synonyms": {
+          "too much": [
+            "overload",
+            "short circuit",
+            "more current"
+          ],
+          "compares": [
+            "compare",
+            "difference",
+            "missing",
+            "come back",
+            "comes back"
+          ],
+          "ground": [
+            "earth"
+          ],
+          "arc": [
+            "spark",
+            "sparks",
+            "arcing",
+            "arcs"
+          ],
+          "fire": [
+            "fires"
+          ],
+          "wire": [
+            "wires",
+            "wiring"
+          ],
+          "neutral": [
+            "both wires"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A spoken answer turned into text by the device; scored the same way.",
+      "explanation": "A breaker trips on too much current, to keep the wires from overheating. A GFCI compares hot and neutral, and trips when current goes missing, such as through a person to earth. An AFCI trips on the pattern of an arc, which can start a fire. None of them helps someone who touches hot and neutral at once."
+    }
+  ]
+}

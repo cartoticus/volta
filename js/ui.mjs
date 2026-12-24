@@ -15,6 +15,9 @@ export const CAR_DANGER = '<p class="danger car-danger"><b>Dangerous parts you m
 /* On every soldering and repair lesson. */
 export const REPAIR_DANGER = '<p class="danger repair-danger"><b>Small battery-powered boards only.</b> Never open or repair anything that plugs into the wall. Parts inside can hold a dangerous charge long after it is unplugged. Leave lithium battery packs alone, above all a swollen or damaged one. Take the battery out before you solder. An iron burns skin at once and can start a fire, and its fumes can harm your lungs.</p>';
 
+/* On every AC basics lesson. */
+export const AC_DANGER = '<p class="danger ac-danger"><b>Dangerous voltage. Study only.</b> These lessons explain household electricity, which can kill. They never ask you to open, test or repair an outlet, a switch, a panel or anything that plugs into the wall, even with the breaker off. That is work for licensed electricians and other qualified workers. Hands-on practice in VOLTA stays at 24 V DC or below.</p>';
+
 /* On every college theory lesson. The AC lessons add the second one: their math also describes mains power. */
 export const PAPER_ONLY = '<div class="note theory-note"><b>Pencil and paper only.</b> The circuits in this track are for working out, not for building. The supplies in the examples stay at 24 V or below.</div>';
 export const GRID_DANGER = '<p class="danger theory-danger"><b>Dangerous voltage. Study only.</b> The same math describes household and power-line electricity, which can kill. Never try it on real AC wiring. That is work for licensed electricians and other qualified workers.</p>';

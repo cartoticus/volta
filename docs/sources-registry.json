@@ -1,5 +1,5 @@
 {
-  "registry_version": "1.5.0",
+  "registry_version": "1.6.0",
   "last_reviewed": "2026-12-24",
   "note": "Every id in a module's provenance.sources must appear here. Lessons are original writing; these were used for facts and cross-checking. 'reading' is what each lesson shows the learner: where to check it, and what the links do not cover.",
   "sources": [
@@ -480,6 +480,94 @@
       "title": "How to Repair a PCB: Traces, Pads, Solder Joints and Corrosion",
       "publisher": "JLCPCB",
       "url": "https://jlcpcb.com/blog/how-to-repair-pcb",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "osha-1910-399",
+      "title": "29 CFR 1910.399, Definitions applicable to electrical safety",
+      "publisher": "US Occupational Safety and Health Administration",
+      "url": "https://www.law.cornell.edu/cfr/text/29/1910.399",
+      "tier": "A",
+      "license": "Public domain (US government work)"
+    },
+    {
+      "id": "osha-gfci",
+      "title": "Ground-fault circuit interrupters, Construction eTool",
+      "publisher": "US Occupational Safety and Health Administration",
+      "url": "https://www.osha.gov/etools/construction/electrical-incidents/ground-fault-circuit-interrupters",
+      "tier": "A",
+      "license": "Public domain (US government work)"
+    },
+    {
+      "id": "cpsc-gfci",
+      "title": "GFCI fact sheet (publication 99)",
+      "publisher": "US Consumer Product Safety Commission",
+      "url": "https://www.cpsc.gov/s3fs-public/099_0.pdf",
+      "tier": "A",
+      "license": "Public domain (US government work)"
+    },
+    {
+      "id": "cpsc-afci",
+      "title": "AFCI fire technology",
+      "publisher": "US Consumer Product Safety Commission",
+      "url": "https://www.cpsc.gov/s3fs-public/AFCIFireTechnology_0.pdf",
+      "tier": "A",
+      "license": "Public domain (US government work)"
+    },
+    {
+      "id": "esfi-afci",
+      "title": "Arc-fault circuit interrupters",
+      "publisher": "Electrical Safety Foundation International",
+      "url": "https://esfi.org/arc-fault-circuit-interrupter",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "rs-breakers",
+      "title": "An introduction to UL 489 miniature circuit breakers and their trip curves",
+      "publisher": "RS",
+      "url": "https://us.rs-online.com/expert/an-introduction-to-ul-489-current-limiting-miniature-circuit-breakers-and-their-trip-curves",
+      "tier": "C",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "hyperphysics-house",
+      "title": "Household wiring, HyperPhysics",
+      "publisher": "Georgia State University",
+      "url": "https://hyperphysics.gsu.edu/hbase/electric/hsehld.html",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "fluke-multimeter-safety",
+      "title": "Multimeter safety guide",
+      "publisher": "Fluke",
+      "url": "https://fluke.com/en-us/learn/blog/safety/multimeter-guide",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "aac-bridge-faults",
+      "title": "Troubleshooting a diode bridge rectifier",
+      "publisher": "All About Circuits",
+      "url": "https://allaboutcircuits.com/technical-articles/troubleshooting-a-diode-bridge-rectifier",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "instrtools-supply",
+      "title": "Power supply circuit fault analysis",
+      "publisher": "Inst Tools",
+      "url": "https://instrumentationtools.com/power-supply-circuit-fault-analysis",
+      "tier": "C",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "asme-smps",
+      "title": "How switch mode power supplies work, block by block",
+      "publisher": "ASME",
+      "url": "https://www.asme.org/topics-resources/content/how-to-switch-mode-power-supplies-work%2C-block-by-block",
       "tier": "B",
       "license": "Copyrighted. Linked and used to check facts; nothing copied"
     }
@@ -1372,6 +1460,140 @@
         }
       ],
       "not_covered": "Following the voltage along one path is VOLTA's way of teaching it. Boards with chips and several supplies need their own diagram and more tests."
+    },
+    "volta.ac.what-ac-is": {
+      "links": [
+        {
+          "source": "kuphaldt-ac",
+          "title": "Kuphaldt, Basic AC Theory",
+          "url": "https://ibiblio.org/kuphaldt/electricCircuits/AC/AC_1.html",
+          "covers": "sine waves, period, frequency, peak and RMS, and why power systems use AC"
+        },
+        {
+          "source": "doe-es3",
+          "title": "Electrical Science, Volume 3, US Department of Energy",
+          "url": "https://everyspec.com/DOE/DOE-HDBK/DOE_HDBK_1011v3_3495/",
+          "covers": "AC generation and effective values"
+        },
+        {
+          "source": "fluke-multimeter-safety",
+          "title": "Multimeter safety guide, Fluke",
+          "url": "https://fluke.com/en-us/learn/blog/safety/multimeter-guide",
+          "covers": "checking the meter and its setting"
+        }
+      ],
+      "not_covered": "The waves in the examples are made up for practice."
+    },
+    "volta.ac.hot-neutral-ground": {
+      "links": [
+        {
+          "source": "osha-3075",
+          "title": "OSHA 3075, Controlling Electrical Hazards",
+          "url": "https://osha.gov/sites/default/files/publications/osha3075.pdf",
+          "covers": "the neutral and the equipment ground, and wire colors"
+        },
+        {
+          "source": "osha-1910-399",
+          "title": "29 CFR 1910.399, Definitions, OSHA",
+          "url": "https://www.law.cornell.edu/cfr/text/29/1910.399",
+          "covers": "grounded conductor, equipment grounding conductor and bonding"
+        },
+        {
+          "source": "kuphaldt-dc",
+          "title": "Kuphaldt, Safe Circuit Design",
+          "url": "https://www.allaboutcircuits.com/textbook/direct-current/chpt-3/safe-circuit-design",
+          "covers": "a hot wire on a metal case, the third pin and double insulation"
+        },
+        {
+          "source": "hyperphysics-house",
+          "title": "Household wiring, Georgia State University",
+          "url": "https://hyperphysics.gsu.edu/hbase/electric/hsehld.html",
+          "covers": "what each wire does, and the switch in the hot wire"
+        }
+      ],
+      "not_covered": "Bare ground wires, what a broken neutral does, and why soil does not trip a breaker are general knowledge, not taken from these links. The currents in the examples are made up for practice. Wiring rules differ from place to place."
+    },
+    "volta.ac.protection": {
+      "links": [
+        {
+          "source": "osha-3075",
+          "title": "OSHA 3075, Controlling Electrical Hazards",
+          "url": "https://osha.gov/sites/default/files/publications/osha3075.pdf",
+          "covers": "what fuses, breakers and GFCIs are for"
+        },
+        {
+          "source": "osha-gfci",
+          "title": "Ground-fault circuit interrupters, OSHA",
+          "url": "https://www.osha.gov/etools/construction/electrical-incidents/ground-fault-circuit-interrupters",
+          "covers": "5 mA, 1/40 of a second, and what a GFCI cannot do"
+        },
+        {
+          "source": "cpsc-gfci",
+          "title": "GFCI fact sheet, US Consumer Product Safety Commission",
+          "url": "https://www.cpsc.gov/s3fs-public/099_0.pdf",
+          "covers": "testing every month, and use where there is no ground wire"
+        },
+        {
+          "source": "cpsc-afci",
+          "title": "AFCI fire technology, US Consumer Product Safety Commission",
+          "url": "https://www.cpsc.gov/s3fs-public/AFCIFireTechnology_0.pdf",
+          "covers": "arcs that breakers and GFCIs miss, and how an AFCI finds them"
+        },
+        {
+          "source": "esfi-afci",
+          "title": "Arc-fault circuit interrupters, Electrical Safety Foundation International",
+          "url": "https://esfi.org/arc-fault-circuit-interrupter",
+          "covers": "what causes arcs in a home"
+        },
+        {
+          "source": "rs-breakers",
+          "title": "Miniature circuit breakers and their trip curves, RS",
+          "url": "https://us.rs-online.com/expert/an-introduction-to-ul-489-current-limiting-miniature-circuit-breakers-and-their-trip-curves",
+          "covers": "the heat part and the magnetic part, and trip times"
+        }
+      ],
+      "not_covered": "Real devices overlap. Some AFCIs also catch some ground faults and short circuits, and many devices do two jobs. The advice to leave a breaker off when it trips again is general safety advice, not taken from these links."
+    },
+    "volta.ac.power-supplies": {
+      "links": [
+        {
+          "source": "kuphaldt-ac",
+          "title": "Kuphaldt, Transformers",
+          "url": "https://ibiblio.org/kuphaldt/electricCircuits/AC/AC_9.html",
+          "covers": "turns, voltage, current, and why a transformer needs AC"
+        },
+        {
+          "source": "kuphaldt-semi",
+          "title": "Kuphaldt, Diodes and Rectifiers",
+          "url": "https://ibiblio.org/kuphaldt/electricCircuits/Semi/SEMI_3.html",
+          "covers": "the bridge, and its two diode drops"
+        },
+        {
+          "source": "neets-07",
+          "title": "NEETS Module 7: power supplies, US Navy",
+          "url": "https://www.rfcafe.com/references/electrical/neets-modules/NEETS-Module-07-4-11-4-20.htm",
+          "covers": "a capacitor that charges to the peak, and filtering"
+        },
+        {
+          "source": "aac-bridge-faults",
+          "title": "Troubleshooting a diode bridge rectifier, All About Circuits",
+          "url": "https://allaboutcircuits.com/technical-articles/troubleshooting-a-diode-bridge-rectifier",
+          "covers": "the mark that an open diode leaves"
+        },
+        {
+          "source": "instrtools-supply",
+          "title": "Power supply circuit fault analysis, Inst Tools",
+          "url": "https://instrumentationtools.com/power-supply-circuit-fault-analysis",
+          "covers": "an open winding, fuse or capacitor"
+        },
+        {
+          "source": "asme-smps",
+          "title": "How switch mode power supplies work, ASME",
+          "url": "https://www.asme.org/topics-resources/content/how-to-switch-mode-power-supplies-work%2C-block-by-block",
+          "covers": "the stages of a switch-mode supply"
+        }
+      ],
+      "not_covered": "The regulator's fault and its need for a couple of volts to spare are general knowledge, not taken from these links. The adapters in the examples are made up for practice."
     }
   }
 }

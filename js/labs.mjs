@@ -7,7 +7,9 @@
    A lab can also be a row of stations: a step with board(rand) puts its own board on the bench,
    which stays until the next step that has one. at names a station so a link can open it, and
    use is said when the step is done.
-   solder: true shows one solder joint (solder.mjs) in place of a circuit. It is board.joint.
+   bench puts something else in place of a circuit: 'solder' is one solder joint (solder.mjs, board.joint), 'scope' an
+   oscilloscope (scope.mjs, board.scope), 'house' one 120 V circuit (house.mjs, board.house) and 'supply' a power
+   supply (supply.mjs, board.supply). volts on such a board is the highest voltage in it.
    bread: true puts the parts on a breadboard (breadboard.mjs), and diagram is a figure to build from.
    ctx is {board, view, across(partId), measured}.
 
@@ -16,6 +18,9 @@
 import { makeBoard, look, glow, partOf } from './board.mjs';
 import { encodeOhms, formatOhms } from './circuit.mjs';
 import { NO_PAD, SOUND, makeJoint, verdict } from './solder.mjs';
+import { makeScope, readable, rmsOf } from './scope.mjs';
+import { SUPPLY, flows, makeHouse } from './house.mjs';
+import { FAULTS, makeSupply, rippleOf, run } from './supply.mjs';
 import { JOINED, compare, makeBread } from './breadboard.mjs';
 
 const V = 9;
@@ -40,6 +45,11 @@ const rowProbes = (c, sameHalf) => { const [r, k] = probes(c), row = /^[a-j]/; r
 const LAB_JOINTS = [['+', 'S2', 'R2'], ['S2', 'R1'], ['R1', 'Q1.base'], ['R2', 'D1.a'], ['D1.b', 'Q1.collector'], ['Q1.emitter', '-']];
 const J = id => ({ id, type: 'joint' });
 const freshJoint = () => ({ ...makeBoard({ parts: [] }), joint: makeJoint() });
+const scopeBoard = rand => ({ ...makeBoard({ parts: [] }), scope: makeScope(...pick([[4, 5], [6, 8], [8, 4], [12, 10], [16, 20], [6, 20], [12, 5]], rand)) });
+const houseBoard = over => ({ ...makeBoard({ parts: [] }), volts: SUPPLY, house: { ...makeHouse(), ...over } });
+const supplyBoard = over => ({ ...makeBoard({ parts: [] }), volts: SUPPLY, supply: makeSupply(over) });
+const tripBy = (c, what, when) => !!c.board.house.tripped?.by.some(b => b.what === what && (!when || b.when === when));
+const failed = list => ({ kind: 'choice', options: () => Object.values(FAULTS), want: b => FAULTS[b.supply.fault], board: rand => supplyBoard({ farads: 2200e-6, fault: pick(list, rand) }) });
 /** Does the meter beep across a part that should not? */
 const bridged = (c, id) => c.board.meter.mode === 'cont' && c.view.net[`${id}.a`] === c.view.net[`${id}.b`] && [c.board.meter.red, c.board.meter.black].sort().join() === `${id}.a,${id}.b`;
 /** Is one leg of a part free, so that nothing is beside it? */
@@ -334,7 +344,7 @@ export const LABS = [
       note: 'There is no soldering in this one. A beep between neighbors is not always a bridge, because a track on the other side of the board may join them.' },
   },
   {
-    id: 'solder-a-joint', module: 'volta.repair.soldering', title: 'Make it, spoil it, mend it, undo it', time: 10, solder: true,
+    id: 'solder-a-joint', module: 'volta.repair.soldering', title: 'Make it, spoil it, mend it, undo it', time: 10, bench: 'solder',
     goal: 'Make a sound joint, make a bad one on purpose, mend it, then take the part out without harming the pad.',
     steps: [
       { kind: 'do', text: 'Make a sound joint. Each button takes about a second, so there is no rush, but ten seconds of heat in one go is too long.', board: () => freshJoint(),
@@ -392,6 +402,68 @@ export const LABS = [
     real: { need: ['9 V battery and clip', 'A 2N3904 transistor', 'LED', '470 Ω and 10 kΩ resistors', 'Switch, breadboard and jumper wires', 'Multimeter'],
       steps: ['Build the circuit on a breadboard, without the fuse. Measure and write down the healthy voltages.', 'Disconnect the battery. Have someone pull one leg a little way out of its hole while you look away.', 'Find it with the meter, push it back in, and measure again.'],
       note: 'A leg that is not quite in its hole acts just like a cracked joint. Hide only faults that break the path. Never hide one that joins the two sides of the battery.' },
+  },
+  {
+    id: 'read-a-wave', module: 'volta.ac.what-ac-is', title: 'Read a wave', time: 8, bench: 'scope',
+    goal: 'Set up an oscilloscope, read a wave from its squares, and find the DC voltage that heats just as much.',
+    steps: [
+      { kind: 'do', text: 'The wave comes from a signal generator. Turn the two knobs until the wave stays on the screen, fills a good part of it, and shows between one and four full cycles.', board: scopeBoard,
+        hint: 'Fewer volts per square makes the wave taller. Fewer milliseconds per square makes it wider.', test: c => readable(c.board.scope), use: 'Now each square is worth something you can count.' },
+      { kind: 'answer', unit: 'V', tol: 0.06, text: 'What is the peak voltage? Leave the knobs where they are, or change them for a better view.', want: b => b.scope.peak,
+        hint: 'Count squares from the middle line up to the top of the wave. Small marks on the middle line are a fifth of a square. Multiply by the volts per square.', work: b => `${num(b.scope.peak / b.scope.volts)} squares × ${b.scope.volts} V = ${num(b.scope.peak)} V` },
+      { kind: 'answer', unit: 'ms', tol: 0.06, text: 'What is the period? That is the time for one full cycle, in milliseconds.', want: b => b.scope.period,
+        hint: 'Start where the wave crosses the middle going up, and count squares to the next place where it does the same. The crossing halfway between is on the way down.', work: b => `${num(b.scope.period / b.scope.ms)} squares × ${b.scope.ms} ms = ${num(b.scope.period)} ms` },
+      { kind: 'answer', unit: 'Hz', tol: 0.06, text: 'What is the frequency?', want: b => 1000 / b.scope.period, hint: 'Divide 1000 by the period in milliseconds.', work: b => `1000 ÷ ${num(b.scope.period)} ms = ${num(1000 / b.scope.period)} Hz` },
+      { kind: 'answer', unit: 'V', tol: 0.04, text: 'What is its RMS voltage?', want: b => rmsOf(b.scope.peak), hint: 'Multiply the peak by 0.707.', work: b => `${num(b.scope.peak)} V × 0.707 = ${num(rmsOf(b.scope.peak))} V` },
+      { kind: 'do', text: 'Now test that number. Two equal resistors are below the screen, one on the wave and one on DC. Raise the DC supply until both are equally hot.', hint: 'Each press is half a volt. Go up until the words say that both are about equally hot, and pick the setting where the two bars match best.',
+        test: c => { const s = c.board.scope; return Math.abs(s.dc - rmsOf(s.peak)) <= 0.27; }, use: 'The DC voltage is the RMS voltage of the wave, to the nearest half volt. That is what RMS means.' },
+    ],
+    learned: 'Peak and period come straight off the screen. Frequency and RMS follow from them. RMS is the DC voltage that would heat a resistor just as much, which is why it is the number people use for AC.',
+  },
+  {
+    id: 'three-wires', module: 'volta.ac.hot-neutral-ground', title: 'What each wire carries', time: 8, bench: 'house', theory: true,
+    goal: 'Break things in a simulated 120 V circuit, and see what the hot, neutral and ground wires do about it.',
+    steps: [
+      { kind: 'do', text: 'Turn the appliance on, and compare the current in the three wires.', board: () => houseBoard(), hint: 'Press Appliance.', test: c => c.board.house.on && c.view.house.neutral > 1 && !c.board.house.touch },
+      { kind: 'choice', text: 'How does the current in the neutral wire compare with the hot wire?', options: () => ['Much smaller', 'The same', 'None at all'], want: () => 'The same', hint: 'Read the numbers above the two wires.', use: 'It is one loop, so what goes out comes back. The ground wire is not in that loop.' },
+      { kind: 'do', text: 'Leave the appliance on and break the neutral wire.', hint: 'Press Neutral wire.', test: c => c.board.house.on && !c.board.house.neutral && !c.board.house.touch && c.view.house.returnVolts > 100,
+        use: 'The appliance stops, as if the power were off. But the hot voltage now reaches through it to the loose end of the neutral wire. Dead equipment does not mean dead wires.' },
+      { kind: 'do', text: 'Mend the neutral wire. Then let a loose hot wire touch the metal case, with the ground wire whole.', hint: 'Neutral wire: whole. Ground wire: whole. Then press Loose hot wire.', test: c => { const h = c.board.house; return h.touch && h.ground && h.neutral && tripBy(c, 'breaker', 'at once'); },
+        use: 'The ground wire gave the fault an easy way back to the panel. The rush of current tripped the breaker at once.' },
+      { kind: 'do', text: 'Now see the same fault without a ground wire. Break the ground wire, leave the hot wire on the case, and reset the breaker with the appliance on.', hint: 'Ground wire: broken. Then press Reset the breaker.', test: c => { const h = c.board.house; return h.touch && !h.ground && h.on && h.neutral && !h.tripped && !h.person; } },
+      { kind: 'choice', text: 'What would warn someone that this appliance is now dangerous?', options: () => ['The breaker trips', 'The appliance stops', 'Nothing at all'], want: () => 'Nothing at all', hint: 'Look at the breaker, the appliance and the voltage on the case.', use: 'It runs as usual, with its whole case at about 120 V.' },
+      { kind: 'do', text: 'See what would flow through someone who touched that case.', hint: 'Press Person.', test: c => { const h = c.board.house; return h.person === 'case' && h.touch && !h.ground && !h.tripped && c.view.house.person > 0.03; },
+        use: 'About 60 mA, enough to kill. The breaker does not notice, because 60 mA is nothing to a 15 A breaker.' },
+    ],
+    learned: 'Hot and neutral carry the same current all the time the appliance runs. The ground wire carries none until something goes wrong, and then it has to carry a great deal for a moment, so that the breaker trips. When it is missing, everything seems fine.',
+  },
+  {
+    id: 'what-trips', module: 'volta.ac.protection', title: 'What trips, and what does not', time: 8, bench: 'house', theory: true,
+    goal: 'Try seven events on a simulated 120 V circuit with different protection, and find the one that nothing catches.',
+    steps: [
+      { kind: 'do', text: 'Only the 15 A breaker is fitted. Run two heaters at once.', board: () => houseBoard({ protect: true, event: '' }), hint: 'It is under What happens.', test: c => c.board.house.event === 'overload' && tripBy(c, 'breaker', 'after a while'), use: 'About 21 A is too much for the wire, but the wire heats slowly. The breaker waits, and then trips.' },
+      { kind: 'do', text: 'Now let hot touch neutral directly.', hint: 'It is the one that says metal to metal.', test: c => c.board.house.event === 'solid' && tripBy(c, 'breaker', 'at once'), use: 'Hundreds of amps. The breaker has a second, magnetic part that acts at once on currents like this.' },
+      { kind: 'do', text: 'Still with only the breaker, let someone touch hot and earth.', hint: 'Leave GFCI and AFCI on none.', test: c => { const h = c.board.house; return h.event === 'earth' && !h.gfci && !h.tripped; }, use: 'Nothing trips. The breaker sees about 5 A, an ordinary load.' },
+      { kind: 'do', text: 'Fit the protection that stops this, and try the same event again.', hint: 'Which device compares the current going out with the current coming back?', test: c => c.board.house.event === 'earth' && tripBy(c, 'GFCI'), use: '59 mA went out and did not come back on the neutral. The GFCI saw the difference.' },
+      { kind: 'do', text: 'Keep the GFCI, with no AFCI, and let a loose connection spark.', hint: 'GFCI fitted, AFCI none. Then choose the spark.', test: c => { const h = c.board.house; return h.event === 'arc' && h.gfci && !h.afci && !h.tripped; }, use: 'The same current goes out and comes back, and there is not too much of it. Neither device has a reason to act, but the spark can start a fire.' },
+      { kind: 'do', text: 'Fit the protection that stops the sparking, and try it again.', hint: 'One device listens for the pattern that a spark makes in the current.', test: c => c.board.house.event === 'arc' && tripBy(c, 'AFCI') },
+      { kind: 'do', text: 'Now fit all of the protection. One event here still harms someone and trips nothing. Find it.', hint: 'Someone would have to look like an ordinary load, with all of the current coming back on the neutral.', test: c => { const h = c.board.house; return h.gfci && h.afci && h.event === 'across' && !h.tripped; },
+        use: 'All the current that goes out comes back, so no device can tell a person from an appliance.' },
+    ],
+    learned: 'A breaker looks for too much current. A GFCI looks for current that does not come back. An AFCI looks for the pattern of a spark. Someone across hot and neutral shows none of the three, so no protection makes it safe to work on a live circuit.',
+  },
+  {
+    id: 'inside-an-adapter', module: 'volta.ac.power-supplies', title: 'From the wall to steady DC', time: 10, bench: 'supply', theory: true,
+    goal: 'Follow the voltage through a simulated power supply, smooth its ripple, then find two failed parts from their waves.',
+    steps: [
+      { kind: 'do', text: 'This adapter turns 120 V AC into 9 V DC. Look at all four points in turn, from A to D.', board: () => supplyBoard({ swap: true }), hint: 'Press B, then C, then D, and watch how the wave changes. The volts per square change at A.', test: c => ['B', 'C', 'D'].every(p => c.board.supply.seen.includes(p)), use: 'Smaller, then one-sided, then flat.' },
+      { kind: 'answer', unit: 'V', tol: 0.06, text: 'Go back to B. What is the peak voltage there?', want: b => b.supply.volts / b.supply.ratio * Math.SQRT2, hint: 'Count the squares from the middle line up to the top, in fifths of a square, and multiply by the volts per square.', work: b => `120 V ÷ ${b.supply.ratio} = 12 V RMS, and 12 V × 1.414 = ${num(b.supply.volts / b.supply.ratio * Math.SQRT2)} V` },
+      { kind: 'answer', unit: 'Hz', tol: 0.05, text: 'At C, how many times a second does the ripple repeat?', want: b => 2 * b.supply.hz, hint: 'The screen shows 50 ms. Count the humps, and multiply by 20 to get humps per second.', work: () => '6 humps in 50 ms, and 6 × 20 = 120 Hz' },
+      { kind: 'do', text: 'Choose a capacitor that brings the ripple at C under 1 V.', hint: 'A larger capacitor loses less voltage between two humps.', test: c => rippleOf(run(c.board.supply).C) < 1, use: 'A bigger store of charge sags less before the next hump arrives.' },
+      { ...failed(['winding', 'cap']), text: 'This one has a 2200 µF capacitor and does not work properly. Look at each point. Which part has failed?', hint: 'Find the first point where the wave is wrong. The part just before it is the suspect.' },
+      { ...failed(['diode', 'regulator']), text: 'Another one, also with 2200 µF. Its fault is different. Which part has failed?', hint: 'Compare B, C and D. If C has humps, count them: a healthy bridge gives two for every cycle at B.' },
+    ],
+    learned: 'Each stage does one job: the transformer makes the voltage smaller, the diodes make it one-sided, the capacitor fills the gaps and the regulator holds it steady. A failed part leaves its mark on the wave right after it.',
   },
   {
     id: 'every-setting', module: null, guide: true, tracks: ['electrical', 'automotive'], title: 'Every setting on the meter', time: 20,
@@ -492,7 +564,7 @@ export const stationOf = (lab, i) => { while (i > 0 && !lab.steps[i]?.board) i--
 
 /** What a step's test gets to see. measured collects the parts read on ohms or continuity so far. */
 export function context(board, measured = new Set()) {
-  const view = look(board), { red, black } = board.meter;
+  const view = board.house ? { ...look(board), house: flows(board.house) } : look(board), { red, black } = board.meter;
   const across = id => {
     const a = view.net[`${id}.a`], b = view.net[`${id}.b`], r = view.net[red], k = view.net[black];
     return a !== b && ((r === a && k === b) || (r === b && k === a));
