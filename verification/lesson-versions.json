@@ -63,6 +63,26 @@
     "version": "1.0.0",
     "print": "3eb41b2cc01f2dc6"
   },
+  "volta.build.breadboard": {
+    "version": "1.0.0",
+    "print": "066f762166730964"
+  },
+  "volta.build.capacitor": {
+    "version": "1.0.0",
+    "print": "1fe922eee85dc36b"
+  },
+  "volta.build.diodes-leds": {
+    "version": "1.0.0",
+    "print": "b5ad6fc25e82670c"
+  },
+  "volta.build.transistor-switch": {
+    "version": "1.0.0",
+    "print": "817c823d2bc7f2e9"
+  },
+  "volta.build.schematic-to-board": {
+    "version": "1.0.0",
+    "print": "0eea7f040167979e"
+  },
   "volta.theory.kirchhoff": {
     "version": "1.0.0",
     "print": "c4444e05c7c4267b"

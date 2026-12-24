@@ -7,6 +7,7 @@ import { makeBoard, look, stress, advance, replacePart, findWire, partOf, hot, g
 import { LABS, labById, context } from '../js/labs.mjs';
 import { decodeBands } from '../js/circuit.mjs';
 import { tidyNumber } from '../js/numeric.mjs';
+import { stripOf, sync, lift } from '../js/breadboard.mjs';
 
 const index = JSON.parse(readFileSync(new URL('../modules/index.json', import.meta.url)));
 const close = (x, want, tol = 0.01) => assert.ok(Math.abs(x - want) <= Math.abs(want) * tol + 1e-9, `${x} is not ${want}`);
@@ -84,6 +85,9 @@ const cut = (b, w) => { const [a, z] = w.split(' '), i = findWire(b, a, z); asse
 const put = (b, mode, red, black) => Object.assign(b.meter, { mode, red, black });
 const dial = (b, mode, jack, red, black) => Object.assign(b.meter, { mode, jack, red, black });
 const on = (b, id) => put(b, b.meter.mode, `${id}.a`, `${id}.b`);
+/** The breadboard: probes, or a battery pack with parts placed, in holes. */
+const holes = (b, mode, red, black) => { Object.assign(b.bread.probe, { red, black }); put(b, mode, stripOf(red), stripOf(black)); };
+const place = (b, legs, ...jumpers) => { Object.assign(b.bread.legs, legs); b.bread.jumpers.push(...jumpers.map(j => j.split(' '))); sync(b); };
 /* One move per "do" step, as the step text describes it. */
 const MOVES = {
   'light-a-lamp': [b => { wire(b, 'BAT1.a S1.a', 'S1.b L1.a', 'L1.b BAT1.b'); b.closed = true; }, b => put(b, 'volts', 'L1.a', 'L1.b'), b => { b.closed = false; put(b, 'volts', 'S1.a', 'S1.b'); }],
@@ -92,6 +96,14 @@ const MOVES = {
   'light-an-led': [b => { wire(b, 'BAT1.a S1.a', 'S1.b R2.a', 'R2.b D1.a', 'D1.b BAT1.b'); b.closed = true; }, b => put(b, 'volts', 'R2.a', 'R2.b'), b => { cut(b, 'R2.b D1.a'); cut(b, 'D1.b BAT1.b'); wire(b, 'R2.b D1.b', 'D1.a BAT1.b'); }],
   'series-and-parallel': [b => { wire(b, 'BAT1.a S1.a', 'S1.b R1.a', 'R1.b R2.a', 'R2.b BAT1.b'); b.closed = true; put(b, 'volts', 'R2.a', 'R2.b'); }, b => { cut(b, 'R1.b R2.a'); cut(b, 'S1.b R1.a'); wire(b, 'R1.a R2.a', 'R1.b R2.b'); put(b, 'amps', 'S1.b', 'R1.a'); }],
   'odd-one-out': [(b, look4) => ['R1', 'R2', 'R3', 'R4'].forEach(id => { put(b, 'ohms', `${id}.a`, `${id}.b`); look4(); })],
+  'inside-the-breadboard': [b => holes(b, 'cont', 'a5', 'd5'), b => holes(b, 'cont', 'e5', 'f5'), b => holes(b, 'cont', '+1', '+14'), b => { lift(b, 'D1'); b.bread.jumpers.pop(); const from = +b.bread.legs['R1.b'].slice(1); place(b, { 'D1.a': `d${from}`, 'D1.b': `d${from + 3}` }, `a${from + 3} -13`); }],
+  'fill-and-drain': [b => { wire(b, 'BAT1.a S1.a', 'S1.b R1.a', 'R1.b C1.a', 'C1.b BAT1.b'); b.closed = true; put(b, 'volts', 'C1.a', 'C1.b'); for (let i = 0; i < 60; i++) advance(b, 0.1); }, b => { put(b, 'volts', 'R1.a', 'R1.b'); for (let i = 0; i < 250; i++) advance(b, 0.1); },
+    b => { b.closed = false; put(b, 'volts', 'C1.a', 'C1.b'); }, b => { wire(b, 'C1.a R2.a', 'C1.b R2.b'); for (let i = 0; i < 100; i++) advance(b, 0.05); }],
+  'two-leds': [b => { wire(b, 'BAT1.a S1.a', 'S1.b R2.a', 'R2.b D1.a', 'D1.b D2.a', 'D2.b BAT1.b'); b.closed = true; }, b => put(b, 'volts', 'R2.a', 'R2.b'), b => { cut(b, 'D1.b D2.a'); cut(b, 'D2.b BAT1.b'); put(b, 'amps', 'D1.b', 'BAT1.b'); }],
+  'transistor-switch': [b => { wire(b, 'S1.b R1.a', 'R1.b Q1.base'); b.closed = true; }, b => { cut(b, 'R1.b Q1.base'); put(b, 'amps', 'R1.b', 'Q1.base'); }, b => { wire(b, 'R1.b Q1.base'); cut(b, 'D1.b Q1.collector'); put(b, 'amps', 'D1.b', 'Q1.collector'); },
+    b => { wire(b, 'D1.b Q1.collector'); put(b, 'volts', 'Q1.collector', 'Q1.emitter'); }, b => { b.closed = false; }],
+  'build-from-diagram': [b => place(b, { 'S2.a': 'b1', 'S2.b': 'b3', 'R1.a': 'c3', 'R1.b': 'c7', 'R2.a': 'h1', 'R2.b': 'h5', 'D1.a': 'i5', 'D1.b': 'i8', 'Q1.base': 'd7', 'Q1.collector': 'd9', 'Q1.emitter': 'd11' }, '+1 a1', 'e1 f1', 'f8 e9', 'a11 -11'),
+    b => holes(b, 'cont', '+5', '-5'), b => { b.closed = true; partOf(b, 'S2').pressed = true; }, b => { partOf(b, 'S2').pressed = false; holes(b, 'volts', 'a9', 'b11'); }],
   'every-setting': [b => dial(b, 'volts', 'V', 'BAT1.a', 'BAT1.b'), b => dial(b, 'mv', 'V', 'F1.a', 'F1.b'), b => dial(b, 'ohms', 'V', 'R1.a', 'R1.b'),
     (b, look4) => ['F1', 'F2'].forEach(id => { dial(b, 'cont', 'V', `${id}.a`, `${id}.b`); look4(); }), b => dial(b, 'diode', 'V', 'D1.a', 'D1.b'), b => dial(b, 'diode', 'V', 'D1.b', 'D1.a'),
     b => { wire(b, 'C1.a R1.a', 'C1.b R1.b'); for (let i = 0; i < 20; i++) advance(b, 0.1); cut(b, 'C1.a R1.a'); dial(b, 'cap', 'V', 'C1.a', 'C1.b'); }, b => dial(b, 'temp', 'V', 'TC1.a', 'TC1.b'),
@@ -145,8 +157,8 @@ test('find and fix: every fault shows on the meter and is cured only by replacin
 });
 /* Wayne's rule, 2026-12-22: hands-on practice stays at 24 V DC or below. A lab above that may only
    be theory on the screen: no real-parts section, and a prominent voltage warning. */
-test('every basics lesson has one lab, and no lab goes over 24 V DC unless it is theory with no real parts', () => {
-  assert.deepEqual(LABS.map(l => l.module).filter(Boolean).sort(), index.modules.map(m => m.id).filter(id => id.startsWith('volta.ee.')).sort());
+test('every basics and circuit-building lesson has one lab, and no lab goes over 24 V DC unless it is theory with no real parts', () => {
+  assert.deepEqual(LABS.map(l => l.module).filter(Boolean).sort(), index.modules.map(m => m.id).filter(id => /^volta\.(ee|build)\./.test(id)).sort());
   for (const l of LABS) {
     const most = Math.max(0, ...[l.setup, ...l.steps.map(s => s.board).filter(Boolean)].flatMap(f => f(seeded(5)).parts.map(p => p.volts || 0)));
     if (l.theory) { assert.ok(most > 24, `${l.id} is marked as theory`); assert.equal(l.real, undefined, `${l.id} must not have real-parts steps`); } else assert.ok(most <= 24, l.id);

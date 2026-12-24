@@ -7,11 +7,12 @@ import { join } from 'node:path';
 import { spawn } from 'node:child_process';
 
 const ROOT = new URL('..', import.meta.url).pathname;
-const U = 'unit', B = 'browser', G = 'guess-status', C = 'car', CB = 'car-browser', T = 'theory', TB = 'theory-browser';
+const U = 'unit', B = 'browser', G = 'guess-status', C = 'car', CB = 'car-browser', T = 'theory', TB = 'theory-browser', BT = 'build', BB = 'build-browser';
 const CASES = [
   ['hints forgotten on reopen', 'js/arc.mjs', 'if (a && Date.now() - a.started < ATTEMPT_LIFE) return a;', '', B, 'skill gate'],
   ['confidence not required', 'js/arc.mjs', "return { error: 'Record your confidence first.' }", '{}', B, 'unfinished or unreadable'],
-  ['blanks accepted', 'js/arc.mjs', "if (!raw) return { error: 'Fill in every blank.' };", '', B, 'unfinished or unreadable'],
+  ['blanks accepted', 'js/arc.mjs', "if (!raw) return", "if (false) return", B, 'unfinished or unreadable'],
+  ['breadboard gate scored with parts still in the tray', 'js/app.mjs', 'loose(board).every(p => isPlaced(board, p)) ? compare(board, gate.joints) : null', 'compare(board, gate.joints)', BB, 'build gate'],
   ['unreadable numbers scored', 'js/arc.mjs', 'if (!t.ok) return', 'if (false) return', B, 'unfinished or unreadable'],
   ['retake skips the day-1 wait', 'js/arc.mjs', 'state.cards[id].due = new Date(Date.now() + DAY).toISOString();', ';', B, 'slipped review'],
   ['every lapse counted as recalled', 'js/arc.mjs', "{ type: 'DRILL', q, next", "{ type: 'DRILL', q: 5, next", B, 'slipped review'],

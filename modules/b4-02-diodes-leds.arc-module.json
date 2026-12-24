@@ -1,0 +1,261 @@
+{
+  "id": "volta.build.diodes-leds",
+  "version": "1.0.0",
+  "domain": "VOLTA Building Circuits",
+  "dag_branch": "ee.build",
+  "profile": "SKILL",
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "agent",
+    "generator_id": "claude-volta-building/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "kuphaldt-semi",
+      "sparkfun-led"
+    ]
+  },
+  "prerequisites": [
+    "volta.ee.ohms-law",
+    "volta.ee.components"
+  ],
+  "content": {
+    "title": "Diodes and LEDs",
+    "prequestion": {
+      "prompt": "Before reading: an LED and a resistor are in one loop with a battery, and the LED is lit. You want the LED a little dimmer. What do you change?",
+      "options": [
+        "Fit an LED of another color",
+        "Fit a larger resistor",
+        "Move the resistor to the other side of the LED",
+        "Not sure"
+      ],
+      "answer": 1,
+      "why": "The LED keeps nearly the same voltage whatever the current is, so the resistor decides how much current flows. More resistance means less current and less light.",
+      "why_not": [
+        "Another color needs a different voltage, so the light would change, but only by accident. The part that sets the current is the resistor.",
+        null,
+        "It is one loop, so the current is the same everywhere in it. The resistor does the same job on either side.",
+        null
+      ]
+    },
+    "reading_markdown": "## A one-way part with a price\n\nA **diode** lets current through in one direction only. Current goes in at the **anode** and out at the **cathode**. Pushed the right way, a common silicon diode still keeps about **0.6 to 0.7 V** for itself. That is its **forward voltage**. Pushed the wrong way, it blocks.\n\nAn **LED** is a diode that gives off light, and its forward voltage is higher. It depends mostly on the color:\n\n- **Red:** about 1.8 to 2.2 V\n- **Blue and white:** about 3 to 3.4 V\n\nThe exact figure is in the part's data sheet. This lesson always gives it to you.\n\n## Telling the ends apart\n\n![fig:led-legs]\n\nIf the legs have been cut to the same length, look for the flat side, or use the **diode test** on a meter. It shows a reading one way around and OL the other.\n\nAn LED in backward simply stays dark, but many are rated to block only about 5 V. More than that can damage them.\n\n## Why an LED needs a resistor\n\nA resistor's current rises in step with its voltage. An LED's does not. Below its forward voltage almost nothing flows. Just above it, the current shoots up. So an LED cannot limit its own current, and connected straight to a battery it can burn out in an instant.\n\nThe resistor does the limiting. In one loop, the voltages add up to the supply, so the resistor gets **what the LED does not use**:\n\n1. **Voltage left for the resistor** = supply − LED forward voltage\n2. **Resistance** = that voltage ÷ the current you want\n\nUse amps in step 2: 15 mA is 0.015 A. Many small LEDs are made for about 20 mA at most, and are bright enough at much less.\n\n![fig:led-drop]\n\nThe most common mistake is to divide the **whole** supply voltage by the current. That forgets the LED's share.\n\nIf the exact value is not sold, take the **next larger** one. The current then ends up slightly low, which is safe.\n\n## Two LEDs in a row\n\nLEDs in series share one current and one resistor, and their forward voltages **add**. Subtract the total from the supply. If the total comes close to the supply, there is nothing left for the resistor, and the LEDs will be dim or dark.\n\n## Check the resistor's heat\n\nThe resistor turns its share into heat: **power = its voltage × the current**. Common small resistors can take 250 mW. It must be the voltage across the **resistor**, not the supply's.\n\n## Working backward\n\nIf the circuit is already built, turn the steps around. Subtract the LED's voltage, then divide by the resistance to get the current.\n\n## Worked example\n\nSam wants a red LED with a forward voltage of 1.8 V to run at 10 mA from a 6 V battery pack.\n\n- Left for the resistor: 6 − 1.8 = **4.2 V**\n- Resistance: 4.2 V ÷ 0.010 A = **420 Ω**\n- That value is not in Sam's kit, so Sam takes the next larger one, **470 Ω**.\n- Actual current: 4.2 V ÷ 470 Ω = **8.9 mA**\n- Heat in the resistor: 4.2 V × 8.9 mA = **37 mW**, far below 250 mW.\n\nNext, Sam puts three green LEDs of 2.2 V each in series on 12 V, at 15 mA. The LEDs use 6.6 V, which leaves 5.4 V. The resistor is 5.4 V ÷ 0.015 A = **360 Ω**."
+  },
+  "gate": {
+    "type": "CLOZE",
+    "scoring_class": "B",
+    "expected_duration_s": 480,
+    "pass_threshold": {
+      "min_correct": 5,
+      "item_count": 5
+    },
+    "prompt": "Three separate circuits, each one loop. Circuit 1: a 12 V supply, one resistor and one LED with a forward voltage of 2.0 V, to run at 20 mA. Circuit 2: a 9 V battery, one resistor and two LEDs in series, 2.1 V each, to run at 12 mA. Circuit 3: a 5 V supply, a 120 Ω resistor and one LED with a forward voltage of 3.2 V. Give exact values, not the nearest one sold.",
+    "validation_payload": {
+      "accuracy_metric": "correct_slot_ratio",
+      "accept": [
+        [
+          "10"
+        ],
+        [
+          "500"
+        ],
+        [
+          "400"
+        ],
+        [
+          "15"
+        ],
+        [
+          "27"
+        ]
+      ],
+      "slot_labels": [
+        "Circuit 1: voltage across the resistor, in V",
+        "Circuit 1: resistance needed, in Ω",
+        "Circuit 2: resistance needed, in Ω",
+        "Circuit 3: current through the LED, in mA",
+        "Circuit 3: heat in the resistor, in mW"
+      ],
+      "slot_units": [
+        "V",
+        "Ω",
+        "Ω",
+        "mA",
+        "mW"
+      ],
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+    "revisit": "Giving the LED its share of the voltage first, then using only the rest for the resistor",
+    "hints": [
+      "For each circuit, first write down the voltage the resistor gets. Only then divide.",
+      "Check your units. With volts and ohms the current comes out in amps, and volts times milliamps gives milliwatts."
+    ]
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "GENERATIVE",
+    "prompt": "Without looking back, write a short recipe for choosing an LED's resistor that a friend could follow. Then use it on paper for a white LED of 3.1 V on a 9 V battery at 10 mA, and check the resistor's heat.",
+    "calibration_question": "Which step would your friend be most likely to skip, and what would happen to the LED?",
+    "accessible_equivalent": "Say the recipe aloud as numbered steps, then work the same example aloud."
+  },
+  "drills": [
+    {
+      "id": "volta.build.diodes-leds.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 90,
+      "pass_threshold": {
+        "min_correct": 4,
+        "item_count": 4
+      },
+      "prompt": "One LED and one resistor in a loop.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "3"
+          ],
+          [
+            "anode"
+          ],
+          [
+            "larger"
+          ],
+          [
+            "cathode"
+          ]
+        ],
+        "slot_labels": [
+          "Supply 5 V, LED 2 V. Voltage across the resistor",
+          "The leg that faces battery plus is the",
+          "For less current, choose a resistor that is",
+          "The band on a diode marks the"
+        ],
+        "slot_units": [
+          "V",
+          null,
+          null,
+          null
+        ],
+        "slot_options": [
+          null,
+          [
+            "anode",
+            "cathode"
+          ],
+          [
+            "larger",
+            "smaller"
+          ],
+          [
+            "anode",
+            "cathode"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+      "explanation": "5 − 2 = 3 V is left for the resistor. The anode faces plus, the band marks the cathode, and a larger resistor lets less current through."
+    },
+    {
+      "id": "volta.build.diodes-leds.d7.set",
+      "type": "CONSTRUCT_SET",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 150,
+      "pass_threshold": {
+        "ratio": 1
+      },
+      "prompt": "A 12 V supply runs a white LED, forward voltage 3.2 V, through a 680 Ω resistor. Select the three true statements.",
+      "validation_payload": {
+        "accuracy_metric": "set_f1",
+        "correct_set": [
+          "The resistor has 8.8 V across it",
+          "The current is about 13 mA",
+          "A quarter-watt resistor can take the heat"
+        ],
+        "distractors": [
+          "The current is about 18 mA",
+          "The LED has 12 V across it",
+          "The resistor has 3.2 V across it",
+          "With twice the resistance, the current would double",
+          "The LED would be brighter if it were turned around"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A labelled checkbox list; scored the same way.",
+      "explanation": "12 − 3.2 = 8.8 V, and 8.8 ÷ 680 = 12.9 mA. The heat is 8.8 V × 12.9 mA = 114 mW, under 250 mW. 18 mA comes from forgetting the LED's share. Turned around, the LED blocks."
+    },
+    {
+      "id": "volta.build.diodes-leds.d30.recall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 7
+      },
+      "prompt": "Without notes: explain why an LED needs a resistor, how you work out its value, how you find the LED's ends, and what changes with two LEDs in series.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "limit",
+          "forward",
+          "subtract",
+          "divide",
+          "anode",
+          "add",
+          "heat"
+        ],
+        "keyword_synonyms": {
+          "limit": [
+            "limits",
+            "limiting",
+            "burn",
+            "burns"
+          ],
+          "forward": [
+            "forward voltage"
+          ],
+          "subtract": [
+            "minus",
+            "left",
+            "rest"
+          ],
+          "divide": [
+            "divided",
+            "÷",
+            "ohm"
+          ],
+          "anode": [
+            "cathode",
+            "long leg",
+            "flat side"
+          ],
+          "add": [
+            "adds",
+            "total",
+            "sum"
+          ],
+          "heat": [
+            "power",
+            "watt",
+            "mw"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A spoken answer turned into text by the device; scored the same way.",
+      "explanation": "An LED cannot limit its own current. Subtract its forward voltage from the supply, then divide what is left by the current you want. The anode is the long leg and faces plus. In series, forward voltages add. Last, check the heat in the resistor."
+    }
+  ]
+}

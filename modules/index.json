@@ -1,8 +1,8 @@
 {
-  "corpus_version": "1.2.0",
+  "corpus_version": "1.3.0",
   "spec_version": "4.4.0",
   "domain": "ee",
-  "generated_for": "VOLTA 0.8.2",
+  "generated_for": "VOLTA 0.9.0",
   "modules": [
     {
       "file": "e1-00-voltage-current-resistance.arc-module.json",
@@ -256,6 +256,83 @@
       "tracks": [
         "electrical",
         "automotive"
+      ]
+    },
+    {
+      "file": "b4-00-breadboard.arc-module.json",
+      "id": "volta.build.breadboard",
+      "title": "How a Breadboard Connects",
+      "unit": "Building circuits",
+      "summary": "Which holes are joined under the board, and how to spot a wiring mistake.",
+      "profile": "CONCEPT",
+      "dag_branch": "ee.build",
+      "prerequisites": [
+        "volta.ee.components"
+      ],
+      "tracks": [
+        "electrical"
+      ]
+    },
+    {
+      "file": "b4-01-capacitor.arc-module.json",
+      "id": "volta.build.capacitor",
+      "title": "What a Capacitor Does",
+      "unit": "Building circuits",
+      "summary": "Why its voltage cannot jump, how long it takes to charge, and the three jobs it does.",
+      "profile": "CONCEPT",
+      "dag_branch": "ee.build",
+      "prerequisites": [
+        "volta.ee.series-parallel"
+      ],
+      "tracks": [
+        "electrical"
+      ]
+    },
+    {
+      "file": "b4-02-diodes-leds.arc-module.json",
+      "id": "volta.build.diodes-leds",
+      "title": "Diodes and LEDs",
+      "unit": "Building circuits",
+      "summary": "Work out the resistor an LED needs, from the supply, the LED and the current.",
+      "profile": "SKILL",
+      "dag_branch": "ee.build",
+      "prerequisites": [
+        "volta.ee.ohms-law",
+        "volta.ee.components"
+      ],
+      "tracks": [
+        "electrical"
+      ]
+    },
+    {
+      "file": "b4-03-transistor-switch.arc-module.json",
+      "id": "volta.build.transistor-switch",
+      "title": "A Transistor as a Switch",
+      "unit": "Building circuits",
+      "summary": "How a small current turns a large one on and off, and what stops it.",
+      "profile": "CONCEPT",
+      "dag_branch": "ee.build",
+      "prerequisites": [
+        "volta.build.diodes-leds"
+      ],
+      "tracks": [
+        "electrical"
+      ]
+    },
+    {
+      "file": "b4-04-schematic-to-board.arc-module.json",
+      "id": "volta.build.schematic-to-board",
+      "title": "From Schematic to Breadboard",
+      "unit": "Building circuits",
+      "summary": "Turn a diagram into a list of joints, and the list into a working board.",
+      "profile": "CONCEPT",
+      "dag_branch": "ee.build",
+      "prerequisites": [
+        "volta.build.breadboard",
+        "volta.build.transistor-switch"
+      ],
+      "tracks": [
+        "electrical"
       ]
     },
     {

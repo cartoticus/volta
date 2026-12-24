@@ -1,0 +1,248 @@
+{
+  "id": "volta.build.transistor-switch",
+  "version": "1.0.0",
+  "domain": "VOLTA Building Circuits",
+  "dag_branch": "ee.build",
+  "profile": "CONCEPT",
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "agent",
+    "generator_id": "claude-volta-building/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "kuphaldt-semi",
+      "kuphaldt-exp",
+      "sparkfun-transistor",
+      "onsemi-2n3904"
+    ]
+  },
+  "prerequisites": [
+    "volta.build.diodes-leds"
+  ],
+  "content": {
+    "title": "A Transistor as a Switch",
+    "prequestion": {
+      "prompt": "Before reading: a chip's output pin can give only 5 mA, yet through a transistor it turns on a small lamp that uses 100 mA. Where does the lamp's current come from?",
+      "options": [
+        "From the chip's pin, made bigger by the transistor",
+        "From energy stored in the transistor",
+        "From the lamp's own supply",
+        "Not sure"
+      ],
+      "answer": 2,
+      "why": "The transistor works like a valve in the lamp's own loop. The pin only opens the valve. The supply provides the 100 mA.",
+      "why_not": [
+        "A transistor cannot make current. The small current from the pin only controls a larger one that comes from elsewhere.",
+        "A transistor stores nothing useful. It only opens or closes a path.",
+        null,
+        null
+      ]
+    },
+    "reading_markdown": "## A switch with no moving parts\n\nChips and sensors give weak signals. A lamp, a motor or a row of LEDs needs more current than they can supply. A **transistor** fills the gap: a small current turns a large one on and off.\n\nThis lesson uses the **NPN** type. It has three legs:\n\n- **Base:** where the small control current goes in\n- **Collector:** where the large current goes in\n- **Emitter:** where both come out\n\n![fig:transistor-switch]\n\n## Where everything goes\n\nThe **load**, which is the thing you want to switch, goes between the supply's plus and the **collector**. The **emitter** goes to minus. The signal reaches the **base** through a resistor.\n\nThe load's current comes from the supply, not from the signal. The transistor only opens or closes the path.\n\n## Off and on\n\nFrom base to emitter, the transistor looks like a diode. It needs about **0.7 V** there before any base current flows.\n\n- **Off.** The base is at the emitter's voltage, or is connected to nothing. No base current flows, so no collector current flows. The load is off, and nearly the whole supply voltage is across the transistor, from collector to emitter.\n- **Fully on.** Enough base current flows. The path from collector to emitter closes, and only about 0.2 V or less stays across it. The load gets nearly the whole supply.\n\nSo the transistor is off if anything holds the base at the emitter's voltage, even if the signal is on.\n\n## How much base current?\n\nThe collector current can be many times the base current. That number is the **gain**, often 100 or more. But gain varies a lot from part to part, so designers do not count on it. For a switch, they give the base about **1/10 to 1/20** of the load current. That is more than enough, so the transistor is fully on.\n\nA bit more does no harm. The **load** sets the collector current, so extra base current does not make a lamp brighter.\n\nToo little is a problem. The transistor is then only partly on. The load is weak, and the transistor itself heats up.\n\n## The base needs its own resistor\n\nThe base and emitter behave like a diode, and like an LED they cannot limit their own current. Joined straight to a supply, the base can take enough to destroy the transistor. Work out the resistor as you would for an LED:\n\n**base resistor = (signal voltage − 0.7 V) ÷ base current**\n\n## The load still needs its own limit\n\nA transistor that is on is nearly a plain wire. It does not protect the load. An LED in the collector path still needs its own resistor.\n\nA small transistor such as the 2N3904 can carry at most 200 mA. For more, choose a larger one.\n\n## Holding the base down\n\nIf the base is left connected to nothing, stray signals can turn the transistor partly on. A resistor from base to emitter keeps it off. Such a **pull-down** is large, often 10 kΩ or more. When a signal arrives, it takes only a small share of the current, and the transistor still turns on.\n\n## Two more things to know\n\n- **Motors and relays** contain coils. When the current stops, a coil makes a voltage spike that can destroy the transistor. A diode across the coil, with its band toward plus, gives that current a safe path.\n- **Leg order varies.** Two transistors that look the same can have their legs in a different order. Check the data sheet for the exact part number.\n\nA **MOSFET** does the same job, but its gate is worked by voltage and takes almost no steady current. A **PNP** transistor is the mirror image and sits on the plus side of the load.\n\n## Worked example\n\nOmar wants a 5 V signal to switch a lamp that takes 50 mA from a 9 V supply.\n\n- Base current: between 50 ÷ 20 = 2.5 mA and 50 ÷ 10 = 5 mA.\n- With a 1 kΩ base resistor: (5 − 0.7) ÷ 1000 = **4.3 mA**, which is in that range.\n- **Signal at 5 V:** the transistor is fully on. The lamp gets about 8.8 V and lights.\n- **Signal at 0 V:** no base current. The lamp is dark, and about 9 V sits across the transistor.\n\nBy mistake, Omar then fits 100 kΩ. The base gets only 0.043 mA, and the lamp barely glows."
+  },
+  "gate": {
+    "type": "CLASSIFY",
+    "scoring_class": "B",
+    "expected_duration_s": 540,
+    "pass_threshold": {
+      "min_correct": 11,
+      "item_count": 12
+    },
+    "workspace": "diagram",
+    "diagram": "gate-transistor",
+    "prompt": "The diagram shows a healthy circuit on a 9 V battery. Q1 is a small NPN transistor rated for 200 mA. Each line is a separate case, and everything it does not mention is as drawn. Choose what happens. You need 11 of 12.",
+    "validation_payload": {
+      "accuracy_metric": "bucket_assignment",
+      "buckets": {
+        "The LED lights": [
+          "X is joined to battery plus",
+          "X is joined to battery plus, and R1 is 1 kΩ",
+          "X is joined to battery plus, and a 10 kΩ resistor is added from base to emitter",
+          "X is joined to battery minus, and a wire joins the collector to the emitter"
+        ],
+        "The LED stays dark": [
+          "X is joined to battery minus",
+          "X is joined to nothing",
+          "X is joined to battery plus, and a wire joins the base to the emitter",
+          "X is joined to battery plus, and D1 is turned around",
+          "X is joined to battery plus, and the emitter's wire has come loose",
+          "X is joined to battery minus, and R2 is replaced by a wire"
+        ],
+        "A part is likely to be damaged": [
+          "X is joined to battery plus, and R1 is replaced by a wire",
+          "X is joined to battery plus, and R2 is replaced by a wire"
+        ]
+      },
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "The diagram is also given as a written list of connections, and the answers are a keyboard-operated list; scored the same way.",
+    "revisit": "What the base sees in each case, and which part limits the current in each path",
+    "hints": [
+      "Take the two paths one at a time. First ask whether current can flow into the base and out of the emitter.",
+      "Then follow the path through the LED. Ask whether it is complete, and what in it limits the current."
+    ]
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "GENERATIVE",
+    "prompt": "On paper, design a switch for a small 9 V lamp that takes 80 mA, worked by a 3.3 V signal. Draw it, work out the base resistor, and write down the voltage between collector and emitter with the signal on and with it off.",
+    "calibration_question": "Which leg or value were you least sure of, and what would you see if you had it wrong?",
+    "accessible_equivalent": "Describe the circuit leg by leg, then say how you chose the base resistor and what you expect between collector and emitter."
+  },
+  "drills": [
+    {
+      "id": "volta.build.transistor-switch.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 90,
+      "pass_threshold": {
+        "min_correct": 4,
+        "item_count": 4
+      },
+      "prompt": "An NPN transistor switches a lamp. The lamp is between the supply's plus and the transistor.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "collector"
+          ],
+          [
+            "emitter"
+          ],
+          [
+            "0.7 V"
+          ],
+          [
+            "off"
+          ]
+        ],
+        "slot_labels": [
+          "The leg joined to the lamp",
+          "The leg joined to battery minus",
+          "The base and emitter need about this much before the transistor turns on",
+          "With no base current, the lamp is"
+        ],
+        "slot_options": [
+          [
+            "base",
+            "collector",
+            "emitter"
+          ],
+          [
+            "base",
+            "collector",
+            "emitter"
+          ],
+          [
+            "0.2 V",
+            "0.7 V",
+            "9 V"
+          ],
+          [
+            "off",
+            "on"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+      "explanation": "The load goes in the collector path and the emitter goes to minus. About 0.7 V from base to emitter starts it conducting. Without base current it is an open switch."
+    },
+    {
+      "id": "volta.build.transistor-switch.d7.set",
+      "type": "CONSTRUCT_SET",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 150,
+      "pass_threshold": {
+        "ratio": 1
+      },
+      "prompt": "A 5 V signal drives an NPN transistor that switches a 60 mA load on a 12 V supply. The base resistor is 1 kΩ. Select the three true statements.",
+      "validation_payload": {
+        "accuracy_metric": "set_f1",
+        "correct_set": [
+          "The base current is about 4.3 mA",
+          "With the signal on, only a few tenths of a volt or less is left between collector and emitter",
+          "With the signal off, about 12 V sits between collector and emitter"
+        ],
+        "distractors": [
+          "The signal supplies the 60 mA for the load",
+          "Halving the base resistor doubles the load's current",
+          "The load goes between the base and the signal",
+          "Without the base resistor, the transistor simply stays off",
+          "With the signal off, the load has 12 V across it"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A labelled checkbox list; scored the same way.",
+      "explanation": "(5 − 0.7) V ÷ 1 kΩ = 4.3 mA, about 1/14 of the load current, so the transistor is fully on. The load's current comes from the 12 V supply, and the load sets it. When off, the transistor is an open switch with the supply voltage across it."
+    },
+    {
+      "id": "volta.build.transistor-switch.d30.recall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 7
+      },
+      "prompt": "Without notes: explain how an NPN transistor works as a switch. Say what each leg connects to, what turns it on and off, and why the base needs a resistor.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "base",
+          "collector",
+          "emitter",
+          "small",
+          "0.7",
+          "limit",
+          "off"
+        ],
+        "keyword_synonyms": {
+          "base": [
+            "base current"
+          ],
+          "collector": [
+            "load"
+          ],
+          "emitter": [
+            "minus"
+          ],
+          "small": [
+            "little",
+            "smaller",
+            "weak"
+          ],
+          "0.7": [
+            "diode",
+            "volts"
+          ],
+          "limit": [
+            "limits",
+            "too much",
+            "destroy",
+            "damage"
+          ],
+          "off": [
+            "open switch",
+            "no current",
+            "dark"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A spoken answer turned into text by the device; scored the same way.",
+      "explanation": "A small current into the base controls a large one from collector to emitter. The load is in the collector path and the emitter goes to minus. The base needs about 0.7 V, and with no base current the load is off. The base cannot limit its own current, so it needs a resistor."
+    }
+  ]
+}

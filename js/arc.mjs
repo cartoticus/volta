@@ -181,7 +181,7 @@ export function prepare(spec, draft) {
       const response = [];
       for (let i = 0; i < vp.accept.length; i++) {
         const raw = String(draft?.[i] ?? '').trim(), unit = vp.slot_units?.[i];
-        if (!raw) return { error: 'Fill in every blank.' };
+        if (!raw) return { error: spec.workspace === 'breadboard' ? 'Put every part on the board first.' : 'Fill in every blank.' };
         const t = unit ? tidyNumber(raw, unit) : { ok: true, text: raw };
         if (!t.ok) return { error: `"${raw}" does not read as a number. Try a plain number${unit === '1' ? '' : ` in ${unit}`}.` };
         response.push(t.text);

@@ -213,3 +213,15 @@ footer{border-top:1px solid var(--line-2);padding:22px 0 40px;font-size:14px;col
 .path h2{font-size:22px;margin:4px 0 10px} .path p{margin:0 0 12px} .path .btn+p{margin:14px 0 0}
 .math details{margin-bottom:10px} .math summary{cursor:pointer;color:var(--copper-2);padding:10px 0} .mod h4{font-size:18px;margin-bottom:4px}
 .section h3.block-h{font-size:19px;margin:26px 0 0;color:var(--copper-2)}
+
+/* the breadboard */
+.bb-svg{display:block;width:100%;max-width:470px;height:auto;margin:0 auto;touch-action:manipulation}
+svg .bb-board{fill:#e9e6dc;stroke:#b9b4a4} svg .bb-gap{fill:#cfcabb} svg .bb-strip{fill:#8fc3e8;opacity:.75} svg .bb-hole{fill:#3a3a36} svg .bb-plus{stroke:#c8322d;stroke-width:2} svg .bb-minus{stroke:#2b5fc0;stroke-width:2}
+svg .bb-mark{fill:#4c4b45;font-size:11.5px;font-weight:600} svg .bb-mark.plus{fill:#b32823;font-size:16px} svg .bb-mark.minus{fill:#2450a8;font-size:16px} .bb-part,.bb-jumper,svg .bb-tag,svg .bb-pin{pointer-events:none}
+svg .bb-tag{fill:#16150f;font-size:12.5px;font-weight:700;paint-order:stroke;stroke:#e9e6dc;stroke-width:4px;stroke-linejoin:round} svg .bb-pin{fill:#16150f;font-size:11px;font-weight:700;paint-order:stroke;stroke:#e9e6dc;stroke-width:3px}
+svg .bb-leg{fill:none;stroke:#7d8288;stroke-width:2.6;stroke-linecap:round} svg .bb-res{fill:#d9c29a;stroke:#8d7748} svg .bb-black{fill:#23262a;stroke:#6b7077} svg .bb-led{fill:#e2453d;stroke:#8f1f1a} svg .bb-cap{fill:#2c4a86;stroke:#15264a} svg .bb-stripe{fill:#c9d3e6} svg .bb-cap-top{fill:#d9d9d4} svg .bb-cap-top.in{fill:#f0a53a}
+svg .bb-jumper path{fill:none;stroke-width:4;stroke-linecap:round} svg .bb-jumper .under{stroke:#e9e6dc;stroke-width:7} svg .bb-jumper circle{fill:#23262a} svg .bb-jumper.short path:not(.under){stroke:#d3261c;stroke-width:6}
+.bb-hit{fill:transparent;cursor:pointer} .bb-hit:hover{fill:rgba(32,110,190,.22)} .bb-hit:focus-visible{outline:none;stroke:#b04a10;stroke-width:3}
+svg .bb-pending{fill:#f0852d;stroke:#23262a;stroke-width:1.5} svg .bb-probe{fill:none;stroke-width:4} svg .bb-probe.red{stroke:#d3261c} svg .bb-probe.black{stroke:#111}
+.bb-list li .btn{flex:none} .bb-tray{display:flex;flex-wrap:wrap;gap:8px} .bb-tray .btn{padding:6px 12px} .bb-tray small{font-weight:400;margin-left:6px} .bb-tray [aria-pressed=true]{background:var(--copper);border-color:var(--copper);color:#1b0f06}
+.bb-ask{margin:12px 0;font-weight:600;min-height:1.6em} .bb-type{display:flex;gap:10px;align-items:end;margin:12px 0} .bb-type label{flex:1;min-width:0;font-size:14px;color:var(--muted)} .bb-type input{margin-top:4px} .bb-list summary{padding:11px 0;min-height:44px;cursor:pointer;font-weight:600}

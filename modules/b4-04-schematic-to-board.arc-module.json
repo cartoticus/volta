@@ -1,0 +1,326 @@
+{
+  "id": "volta.build.schematic-to-board",
+  "version": "1.0.0",
+  "domain": "VOLTA Building Circuits",
+  "dag_branch": "ee.build",
+  "profile": "CONCEPT",
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "agent",
+    "generator_id": "claude-volta-building/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "science-buddies-bb",
+      "illinois-bb",
+      "kuphaldt-dc"
+    ]
+  },
+  "prerequisites": [
+    "volta.build.breadboard",
+    "volta.build.transistor-switch"
+  ],
+  "content": {
+    "title": "From Schematic to Breadboard",
+    "prequestion": {
+      "prompt": "Before reading: a diagram shows a resistor above an LED. You build it with the resistor below and to the left, but every connection is the same. What happens?",
+      "options": [
+        "It works the same",
+        "It does not work, because the order on the board is wrong",
+        "It works, but the current is lower",
+        "Not sure"
+      ],
+      "answer": 0,
+      "why": "A diagram shows what is joined to what. It does not show where the parts sit. If the joints match, it is the same circuit.",
+      "why_not": [
+        null,
+        "The current follows the connections, not the positions. Only the joints have to match.",
+        "The current depends on the voltage and the resistance. Moving a part on the board changes neither.",
+        null
+      ]
+    },
+    "reading_markdown": "## A diagram is a list of joints\n\nA **schematic** tells you which legs are joined. It does not tell you where to put anything. So do not copy its shape. Copy its **joints**.\n\nA **joint**, which engineers call a **node**, is everything connected by plain wire with no part in between. However long the line is and however many corners it has, it is one joint. A dot where lines meet means they are joined. Lines that cross with no dot are not.\n\n## The method\n\n1. **Letter the joints.** Start at battery plus. Go around the diagram and give each joint a letter. You are on a new joint each time you pass through a part.\n2. **Write the list.** Beside each letter, write every leg that touches it.\n3. **Give each joint a strip.** Plus and minus get the rails. Every other joint gets a half row of its own, with a few empty rows between them.\n4. **Place the parts.** Each part goes from the strip of one joint to the strip of the other. Turn parts that have a direction the right way around as you go.\n5. **Add jumpers** for joints that still have to be brought together, and to reach the rails.\n6. **Check, then connect the battery.**\n\n## Worked example\n\nHere is a push button that lights an LED. Mei letters the joints first.\n\n![fig:build-diagram]\n\nHer list:\n\n- **A:** battery plus, S2\n- **B:** S2, R1\n- **C:** R1, D1 anode\n- **D:** D1 cathode, battery minus\n\nThere are four joints, so she picks four rows: 2, 5, 9 and 12. Each part then goes from one row to another, and two jumpers reach the rails.\n\n![fig:build-board]\n\nThe board looks nothing like the diagram, and it is the same circuit.\n\n## Parts with a direction\n\nResistors and simple jumpers work either way around. These do not:\n\n- **LEDs and diodes:** anode toward plus\n- **Polarized capacitors:** the striped side toward minus\n- **Transistors:** three legs, three different joints. Look up the leg order for the exact part, and give each leg its own row.\n\nA push button often has four legs, joined in pairs inside. Check with a meter which legs are joined before you place it. The one on VOLTA's board has just two.\n\n## Check before the battery\n\n- **Count legs.** For each joint, does its strip hold every leg on your list, and **nothing else**? An extra leg is as wrong as a missing one.\n- **Check for a short.** With the battery disconnected, measure between the two rails. A continuity beep there means plus and minus are joined. Find out why before you go on.\n- **Check directions** once more.\n\nThen connect the battery. If a part gets hot, or nothing works, disconnect it and go back to your list. Compare joint by joint. Do not start moving parts at random."
+  },
+  "gate": {
+    "type": "LABEL_DIAGRAM",
+    "scoring_class": "B",
+    "expected_duration_s": 900,
+    "pass_threshold": {
+      "min_correct": 5,
+      "item_count": 5
+    },
+    "workspace": "breadboard",
+    "diagram": "gate-build",
+    "parts": [
+      {
+        "id": "R1",
+        "type": "resistor",
+        "ohms": 10000
+      },
+      {
+        "id": "R2",
+        "type": "resistor",
+        "ohms": 470
+      },
+      {
+        "id": "D1",
+        "type": "led"
+      },
+      {
+        "id": "Q1",
+        "type": "transistor"
+      },
+      {
+        "id": "S2",
+        "type": "button"
+      }
+    ],
+    "joints": [
+      [
+        "+",
+        "R1",
+        "R2"
+      ],
+      [
+        "R1",
+        "Q1.base",
+        "S2"
+      ],
+      [
+        "R2",
+        "D1.a"
+      ],
+      [
+        "D1.b",
+        "Q1.collector"
+      ],
+      [
+        "Q1.emitter",
+        "S2",
+        "-"
+      ]
+    ],
+    "prompt": "Build this circuit on the breadboard. Place all five parts, and add any jumpers you need. Any layout is right if every joint matches the diagram. The board will not light up here, so check your work against the diagram before you submit.",
+    "validation_payload": {
+      "accuracy_metric": "correct_slot_ratio",
+      "accept": [
+        [
+          "Joined as drawn"
+        ],
+        [
+          "Joined as drawn"
+        ],
+        [
+          "Joined as drawn"
+        ],
+        [
+          "Joined as drawn"
+        ],
+        [
+          "Joined as drawn"
+        ]
+      ],
+      "slot_labels": [
+        "Battery plus with R1 and R2",
+        "R1 with the base of Q1 and S2",
+        "R2 with the anode of D1",
+        "The cathode of D1 with the collector of Q1",
+        "Battery minus with the emitter of Q1 and S2"
+      ],
+      "slot_options": [
+        [
+          "Joined as drawn",
+          "Not all joined",
+          "Joined to something it should not be"
+        ],
+        [
+          "Joined as drawn",
+          "Not all joined",
+          "Joined to something it should not be"
+        ],
+        [
+          "Joined as drawn",
+          "Not all joined",
+          "Joined to something it should not be"
+        ],
+        [
+          "Joined as drawn",
+          "Not all joined",
+          "Joined to something it should not be"
+        ],
+        [
+          "Joined as drawn",
+          "Not all joined",
+          "Joined to something it should not be"
+        ]
+      ],
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "The diagram is also given as a written list of connections. Holes can be typed or reached with the arrow keys, and the board is also given as a written list; scored the same way.",
+    "revisit": "Listing every leg at each joint, then checking that its strip holds those legs and nothing else",
+    "hints": [
+      "Write the list first. This circuit has five joints, and two of them are the rails.",
+      "Give each of the other three joints its own row, then place one part at a time. Afterward, check each row against your list for a missing leg and for an extra one."
+    ]
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "GENERATIVE",
+    "prompt": "Find or draw a small circuit with at least four parts, none of it above 9 V. Letter its joints, write the list, and draw where each leg would go on a breadboard. Then plan a second layout that looks different and is the same circuit.",
+    "calibration_question": "What in your second layout would you check first, and why there?",
+    "accessible_equivalent": "Say the joint list aloud, then name a hole for every leg in two different layouts."
+  },
+  "drills": [
+    {
+      "id": "volta.build.schematic-to-board.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 90,
+      "pass_threshold": {
+        "min_correct": 4,
+        "item_count": 4
+      },
+      "prompt": "Complete each statement.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "where the parts sit"
+          ],
+          [
+            "not joined"
+          ],
+          [
+            "4"
+          ],
+          [
+            "last"
+          ]
+        ],
+        "slot_labels": [
+          "A schematic shows what is joined, and does not show",
+          "Two lines cross with no dot. They are",
+          "A battery, a switch, a resistor and an LED form one loop. The number of joints is",
+          "You connect the battery"
+        ],
+        "slot_options": [
+          [
+            "where the parts sit",
+            "which legs connect",
+            "which way an LED faces"
+          ],
+          [
+            "joined",
+            "not joined"
+          ],
+          [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          [
+            "first",
+            "last"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+      "explanation": "A diagram is about connections. A dot marks a joint, and a bare crossing is not one. Four parts in one loop have four joints between them. The battery goes on last, after the check."
+    },
+    {
+      "id": "volta.build.schematic-to-board.d7.order",
+      "type": "ORDER_SEQUENCE",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 120,
+      "pass_threshold": {
+        "min_correct": 9,
+        "item_count": 10
+      },
+      "prompt": "You have a diagram, a breadboard and the parts. Put the steps in order.",
+      "validation_payload": {
+        "accuracy_metric": "kendall_tau",
+        "correct": [
+          "Letter each joint in the diagram",
+          "Choose a row for every joint you lettered",
+          "Push the parts in between those rows",
+          "Measure between the rails to check for a short",
+          "Connect the battery"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "Keyboard-operated move up and move down buttons, with each new position announced; scored the same way.",
+      "explanation": "You cannot give a joint a row before you know the joints, or place a part before its rows are chosen. The check for a short comes after the parts are in and before the battery goes on."
+    },
+    {
+      "id": "volta.build.schematic-to-board.d30.recall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 7
+      },
+      "prompt": "Without notes: explain how you turn a schematic into a working breadboard, and what you check before you connect the battery.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "joint",
+          "list",
+          "row",
+          "direction",
+          "short",
+          "extra",
+          "last"
+        ],
+        "keyword_synonyms": {
+          "joint": [
+            "joints",
+            "node",
+            "nodes"
+          ],
+          "list": [
+            "letter",
+            "write"
+          ],
+          "row": [
+            "rows",
+            "strip",
+            "strips"
+          ],
+          "direction": [
+            "anode",
+            "polarity",
+            "way around"
+          ],
+          "short": [
+            "continuity",
+            "rails"
+          ],
+          "extra": [
+            "nothing else",
+            "missing"
+          ],
+          "last": [
+            "disconnected",
+            "battery off"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A spoken answer turned into text by the device; scored the same way.",
+      "explanation": "A schematic shows joints, not positions. Letter each joint and list its legs. Give each joint its own row, then place the parts between rows, with LEDs in the right direction. Check each row for a missing or extra leg, check for a short between the rails, and connect the battery last."
+    }
+  ]
+}
