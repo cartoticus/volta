@@ -19,7 +19,7 @@
 import { makeBoard, look, glow, partOf } from './board.mjs';
 import { encodeOhms, formatOhms } from './circuit.mjs';
 import { NO_PAD, SOUND, makeJoint, verdict } from './solder.mjs';
-import { makeScope, readable, rmsOf } from './scope.mjs';
+import { makeScope, matched, readable, rmsOf } from './scope.mjs';
 import { SUPPLY, flows, makeHouse } from './house.mjs';
 import { FAULTS, makeSupply, rippleOf, run } from './supply.mjs';
 import { FAULT, LEG, SYSTEMS, dayOf, makeMatch, makePath, makeSplit, makeThree, needOf, smallest, splitFlows, voltsBetween } from './master.mjs';
@@ -47,7 +47,8 @@ const rowProbes = (c, sameHalf) => { const [r, k] = probes(c), row = /^[a-j]/; r
 const LAB_JOINTS = [['+', 'S2', 'R2'], ['S2', 'R1'], ['R1', 'Q1.base'], ['R2', 'D1.a'], ['D1.b', 'Q1.collector'], ['Q1.emitter', '-']];
 const J = id => ({ id, type: 'joint' });
 const freshJoint = () => ({ ...makeBoard({ parts: [] }), joint: makeJoint() });
-const scopeBoard = rand => ({ ...makeBoard({ parts: [] }), scope: makeScope(...pick([[4, 5], [6, 8], [8, 4], [12, 10], [16, 20], [6, 20], [12, 5]], rand)) });
+export const WAVES = [[4, 5], [6, 8], [8, 4], [12, 10], [16, 20], [6, 20], [12, 5]];      // peak in volts, period in milliseconds
+const scopeBoard = rand => ({ ...makeBoard({ parts: [] }), scope: makeScope(...pick(WAVES, rand)) });
 const houseBoard = over => ({ ...makeBoard({ parts: [] }), volts: SUPPLY, house: { ...makeHouse(), ...over } });
 const supplyBoard = over => ({ ...makeBoard({ parts: [] }), volts: SUPPLY, supply: makeSupply(over) });
 /* The master electrician models. volts is the highest voltage in the picture. */
@@ -425,7 +426,7 @@ export const LABS = [
       { kind: 'answer', unit: 'Hz', tol: 0.06, text: 'What is the frequency?', want: b => 1000 / b.scope.period, hint: 'Divide 1000 by the period in milliseconds.', work: b => `1000 ÷ ${num(b.scope.period)} ms = ${num(1000 / b.scope.period)} Hz` },
       { kind: 'answer', unit: 'V', tol: 0.04, text: 'What is its RMS voltage?', want: b => rmsOf(b.scope.peak), hint: 'Multiply the peak by 0.707.', work: b => `${num(b.scope.peak)} V × 0.707 = ${num(rmsOf(b.scope.peak))} V` },
       { kind: 'do', text: 'Now test that number. Two equal resistors are below the screen, one on the wave and one on DC. Raise the DC supply until both are equally hot.', hint: 'Each press is half a volt. Go up until the words say that both are about equally hot, and pick the setting where the two bars match best.',
-        test: c => { const s = c.board.scope; return Math.abs(s.dc - rmsOf(s.peak)) <= 0.27; }, use: 'The DC voltage is the RMS voltage of the wave, to the nearest half volt. That is what RMS means.' },
+        test: c => matched(c.board.scope), use: 'The DC voltage is the RMS voltage of the wave, to the nearest half volt. That is what RMS means.' },
     ],
     learned: 'Peak and period come straight off the screen. Frequency and RMS follow from them. RMS is the DC voltage that would heat a resistor just as much, which is why it is the number people use for AC.',
   },

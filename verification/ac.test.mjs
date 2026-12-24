@@ -3,10 +3,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { EXAMPLE_WAVE, GATE_SUPPLY, GATE_WAVE, LESSON_SUPPLY } from '../js/ac-figures.mjs';
-import { heatAC, heatDC, makeScope, readable, rmsOf, scopeArt, sine } from '../js/scope.mjs';
+import { heatAC, heatDC, makeScope, matched, readable, rmsOf, scopeArt, sine } from '../js/scope.mjs';
 import { EVENTS, flows, houseArt, houseWords, makeHouse, runEvent, settle, trips } from '../js/house.mjs';
 import { FAULTS, makeSupply, peakOf, rippleHz, rippleOf, run } from '../js/supply.mjs';
-import { context, labById } from '../js/labs.mjs';
+import { context, labById, WAVES } from '../js/labs.mjs';
 import { tidyNumber } from '../js/numeric.mjs';
 import { figure } from '../js/figures.mjs';
 
@@ -92,4 +92,10 @@ test('three wires lab: the breaker trips again while the fault is still there, a
 test('no number in a gate can be read off its own lesson, and no lesson suggests working on household wiring', () => {
   for (const [name, taken] of [['what-ac-is', ['125 Hz', '4.2', '8 ms', '12 V']], ['power-supplies', ['14.1', '12.7', '25 mA', '100 humps', '240 V']], ['hot-neutral-ground', ['10 A']]]) for (const t of taken) assert.ok(!new RegExp(`(?<![\\d.])${t.replace('.', '\\.')}`).test(by(name).content.reading_markdown.replace(/12 V RMS|12 × 1/g, '')), `${name}: ${t}`);
   for (const m of lessons) { assert.equal(m.dag_branch, 'ee.ac'); const lab = labById(['read-a-wave', 'three-wires', 'what-trips', 'inside-an-adapter'][lessons.indexOf(m)]); assert.equal(lab.module, m.id); assert.equal(lab.real, undefined, 'on the screen only'); assert.equal(!!lab.theory, m !== lessons[0]); }
+});
+test('scope lab: every wave it can pick has one DC setting that matches, and it is the one with the closest heat', () => {
+  for (const [peak, period] of WAVES) {
+    const at = Array.from({ length: 41 }, (_, i) => ({ ...makeScope(peak, period), dc: i / 2 })), ok = at.filter(matched), gap = s => Math.abs(heatDC(s) - heatAC(s));
+    assert.equal(ok.length, 1, `${peak} V`); assert.equal(gap(ok[0]), Math.min(...at.map(gap)), `${peak} V`);
+  }
 });

@@ -2,7 +2,7 @@
    Each has the same shape as the soldering bench: mount(root, {board, onChange, say}) returns {paint}. */
 import { $, $$, esc } from './ui.mjs';
 import { figure } from './figures.mjs';
-import { heatAC, heatDC, scopeArt, sine, turnKnob } from './scope.mjs';
+import { heatAC, heatDC, matched, scopeArt, sine, turnKnob } from './scope.mjs';
 import { EVENTS, houseArt, houseWords, makeHouse, runEvent, settle } from './house.mjs';
 import { POINTS, rippleOf, run, waveOf } from './supply.mjs';
 
@@ -21,7 +21,7 @@ export function mountScope(root, { board, onChange, say }) {
     const s = board().scope, svg = $('.sc-svg', root); svg.innerHTML = scopeArt({ f: sine(s.peak, s.period), volts: s.volts, ms: s.ms });
     svg.setAttribute('aria-label', `A sine wave. It rises ${s.peak / s.volts > 4 ? 'off the top of the screen' : `${(s.peak / s.volts).toFixed(1)} squares above the middle`}, and one full cycle is ${(s.period / s.ms).toFixed(1)} squares wide.`);
     $('[data-shows=volts]', root).textContent = `${s.volts} V`; $('[data-shows=ms]', root).textContent = `${s.ms} ms`; $('[data-shows=dc]', root).textContent = `${s.dc.toFixed(1)} V`;
-    const a = heatAC(s), d = heatDC(s), close = Math.abs(d - a) <= a * 0.12, most = Math.max(a, d);
+    const a = heatAC(s), d = heatDC(s), close = matched(s), most = Math.max(a, d);
     $('.ac-heat', root).innerHTML = [['AC', a], ['DC', d]].map(([n, w]) => `<span>${n}</span><i style="width:${(w / most * 80).toFixed(1)}%"></i>`).join('');
     $('.ac-heat', root).setAttribute('aria-label', 'Bars for the heat in each resistor'); $('[data-heat]', root).textContent = close ? 'Both resistors are about equally hot.' : d < a ? 'The resistor on the wave is hotter.' : 'The resistor on DC is hotter.';
   } };

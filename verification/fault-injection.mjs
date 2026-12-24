@@ -196,6 +196,7 @@ const CASES = [
   ['a wrong 2023 gate answer', 'modules/m6-08-house-load-2023.arc-module.json', '"22640"', '"22840"', E, 'house load, 2023'],
   ['the lighting margin counted twice in 2023', 'modules/m6-09-commercial-load-2023.arc-module.json', '"104.6"', '"111.2"', E, 'shop load, 2023'],
   ['a swapped sentence that is no longer in the lesson', 'data/editions.json', 'These are the main rules in the 2026 edition.', 'These are main rules in the 2026 edition.', E, '2023 wording'],
+  ['a wave with no matching DC setting', 'js/scope.mjs', '<= 0.25;', '<= 0.15;', A, 'every wave it can pick'],
   ['prefixes ignored', 'js/numeric.mjs', 'm: 1e-3', 'm: 1', U, 'numbers are tidied'],
 ];
 const run = (dir, suite, name) => new Promise(done => {
