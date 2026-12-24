@@ -1,0 +1,315 @@
+{
+  "id": "volta.master.cables",
+  "version": "1.0.0",
+  "domain": "VOLTA Master Electrician Theory",
+  "dag_branch": "ee.master",
+  "profile": "CONCEPT",
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "agent",
+    "generator_id": "claude-volta-master/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "ecm-cables",
+      "study-burial",
+      "osha-1910-305"
+    ]
+  },
+  "prerequisites": [
+    "volta.master.raceways"
+  ],
+  "content": {
+    "title": "Cable Types and Burial Depth",
+    "prequestion": {
+      "prompt": "Before reading: a roll of ordinary house cable is left over. May it be buried in plastic pipe to feed a shed?",
+      "options": [
+        "Yes, the pipe keeps it dry",
+        "No, a buried pipe counts as wet inside",
+        "Yes, if it is new",
+        "Not sure"
+      ],
+      "answer": 1,
+      "why": "Water gets into every buried pipe, through joints and from damp air. So the code treats the inside as wet, and house cable has paper and insulation that are not made for it.",
+      "why_not": [
+        "It seems so, but water finds its way in, and damp air condenses in the pipe.",
+        null,
+        "Age is not the matter. The cable is not made for wet places.",
+        null
+      ]
+    },
+    "reading_markdown": "## The letters tell you where it may go\n\nFor single wires, the letters describe the insulation:\n\n- **T:** thermoplastic\n- **H:** heat resistant, 75 °C. **HH:** 90 °C.\n- **W:** may be used in **wet** places\n- **N:** nylon skin, which makes it slippery to pull\n- **-2:** 90 °C even when wet\n\nSo **THHN** is a 90 °C wire with a nylon skin for **dry** places. **THWN** may get wet. Many wires carry several marks at once.\n\n## Cables\n\n- **NM-B:** the usual cable inside houses. Dry places only, inside walls.\n- **UF-B:** looks similar, but its cover is solid plastic around each wire. It may be **buried directly** and get wet.\n- **MC:** wires in a flexible **metal armor**, with a ground wire. Common in shops and offices.\n- **AC:** an older armored cable, for dry places. Its armor is part of the ground path.\n- **SER:** heavy cable for service entrances, and for feeders inside a building.\n- **Flexible cords,** such as **SJTW** and **SOOW:** fine strands for things that move. The **S** without a **J** means extra hard use. The **W** means outdoors. A cord never takes the place of fixed wiring.\n\n## Underground: how deep?\n\n**Cover** is measured from the **top** of the cable or conduit up to the **surface**. The stronger the protection, the less cover it needs. In an ordinary yard, for circuits up to 1,000 V:\n\n- **24 in.** for cable buried **directly**\n- **18 in.** for **PVC** conduit\n- **6 in.** for **rigid metal** conduit\n\nOne common exception: a **120 V circuit of 20 A or less with GFCI protection**, at a home, may have **12 in.** Under streets and driveways, other depths apply.\n\n![fig:burial]\n\nBefore any digging, in the US, people call **811**. The buried lines are then marked, free of charge.\n\n## Worked example\n\nNia plans on paper a circuit from a house to a shed: 120 V, 20 A, with GFCI protection, across a lawn.\n\n- **Inside the wall of the house:** dry, so **NM-B** is right.\n- **Under the lawn:** wet, and no pipe is planned, so **UF-B**. With GFCI at 120 V and 20 A, **12 in.** of cover is allowed.\n- **Without the GFCI**, the same cable would need **24 in.**\n- If she used PVC pipe instead, the wires inside would need a **W**, because the inside of a buried pipe counts as wet."
+  },
+  "gate": {
+    "type": "CLOZE",
+    "scoring_class": "B",
+    "expected_duration_s": 600,
+    "pass_threshold": {
+      "min_correct": 7,
+      "item_count": 8
+    },
+    "prompt": "Choose the answer that fits. You need 7 of 8.",
+    "validation_payload": {
+      "accuracy_metric": "correct_slot_ratio",
+      "accept": [
+        [
+          "NM-B cable"
+        ],
+        [
+          "UF-B cable"
+        ],
+        [
+          "THWN-2 wire"
+        ],
+        [
+          "MC cable"
+        ],
+        [
+          "SOOW cord"
+        ],
+        [
+          "cable laid directly in the earth"
+        ],
+        [
+          "rigid metal conduit"
+        ],
+        [
+          "the top of the cable or conduit"
+        ]
+      ],
+      "slot_labels": [
+        "Hidden in the dry walls of a new house",
+        "Laid straight in the earth, with no pipe",
+        "Single wires pulled into a buried plastic pipe, where 90 °C is wanted",
+        "Armored, with its own ground wire, for the walls of an office",
+        "A saw that is moved around all day",
+        "Needs the most cover in a yard",
+        "Needs the least cover in a yard",
+        "Cover is measured from the surface down to"
+      ],
+      "slot_options": [
+        [
+          "NM-B cable",
+          "UF-B cable",
+          "THWN-2 wire",
+          "THHN wire",
+          "MC cable",
+          "SOOW cord"
+        ],
+        [
+          "NM-B cable",
+          "UF-B cable",
+          "THWN-2 wire",
+          "THHN wire",
+          "MC cable",
+          "SOOW cord"
+        ],
+        [
+          "NM-B cable",
+          "UF-B cable",
+          "THWN-2 wire",
+          "THHN wire",
+          "MC cable",
+          "SOOW cord"
+        ],
+        [
+          "NM-B cable",
+          "UF-B cable",
+          "THWN-2 wire",
+          "THHN wire",
+          "MC cable",
+          "SOOW cord"
+        ],
+        [
+          "NM-B cable",
+          "UF-B cable",
+          "THWN-2 wire",
+          "THHN wire",
+          "MC cable",
+          "SOOW cord"
+        ],
+        [
+          "cable laid directly in the earth",
+          "PVC conduit",
+          "rigid metal conduit"
+        ],
+        [
+          "cable laid directly in the earth",
+          "PVC conduit",
+          "rigid metal conduit"
+        ],
+        [
+          "the top of the cable or conduit",
+          "its center",
+          "the bottom of the trench"
+        ]
+      ],
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+    "revisit": "What the letters on a wire promise about water and heat, and how protection changes the depth",
+    "hints": [
+      "The inside of a buried pipe counts as a wet place.",
+      "The more a cable is protected, the less earth it needs above it."
+    ]
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "GENERATIVE",
+    "prompt": "On paper, plan the wiring from a house to a garden light and a shed. Name each cable, the cover it needs, and the reason. Then read the letters printed on the cord of an appliance that is unplugged.",
+    "calibration_question": "Where on your plan does the wiring pass from a dry place to a wet one, and what changes there?",
+    "accessible_equivalent": "Describe the route aloud, naming the cable and the cover at each part."
+  },
+  "drills": [
+    {
+      "id": "volta.master.cables.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 90,
+      "pass_threshold": {
+        "min_correct": 3,
+        "item_count": 3
+      },
+      "prompt": "Match each letter to its meaning.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "wet places"
+          ],
+          [
+            "nylon skin"
+          ],
+          [
+            "90 °C"
+          ]
+        ],
+        "slot_labels": [
+          "W",
+          "N",
+          "HH"
+        ],
+        "slot_options": [
+          [
+            "90 °C",
+            "nylon skin",
+            "wet places"
+          ],
+          [
+            "90 °C",
+            "nylon skin",
+            "wet places"
+          ],
+          [
+            "90 °C",
+            "nylon skin",
+            "wet places"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+      "explanation": "W means wet places, N a nylon skin, and HH insulation for 90 °C."
+    },
+    {
+      "id": "volta.master.cables.d7.set",
+      "type": "CONSTRUCT_SET",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "ratio": 1
+      },
+      "prompt": "Select the three true statements about cables and burial.",
+      "validation_payload": {
+        "accuracy_metric": "set_f1",
+        "correct_set": [
+          "The inside of a buried conduit counts as wet",
+          "UF-B cable may be buried directly",
+          "Rigid metal conduit needs less cover than PVC"
+        ],
+        "distractors": [
+          "NM-B cable may be buried in a pipe",
+          "Cover is measured to the bottom of the trench",
+          "A flexible cord may be used as fixed wiring",
+          "THHN with no other mark suits wet places",
+          "All buried wiring needs the same cover"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A labelled checkbox list; scored the same way.",
+      "explanation": "Water gets into buried pipes, so wires in them need a W. Cover is measured to the top of the cable or conduit. The stronger the protection, the less cover."
+    },
+    {
+      "id": "volta.master.cables.d30.recall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 7
+      },
+      "prompt": "Without notes: explain how the letters on wire and cable tell you where it may be used, and what sets the depth for burying it.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "w",
+          "nm-b",
+          "uf-b",
+          "heat",
+          "cover",
+          "conduit",
+          "gfci"
+        ],
+        "keyword_synonyms": {
+          "w": [
+            "wet",
+            "water",
+            "damp"
+          ],
+          "nm-b": [
+            "nm",
+            "house cable",
+            "dry"
+          ],
+          "uf-b": [
+            "uf",
+            "buried directly",
+            "directly"
+          ],
+          "heat": [
+            "90",
+            "75",
+            "hh"
+          ],
+          "cover": [
+            "depth",
+            "deep",
+            "inches"
+          ],
+          "conduit": [
+            "pipe",
+            "pvc",
+            "rigid"
+          ],
+          "gfci": [
+            "12",
+            "ground-fault"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A spoken answer turned into text by the device; scored the same way.",
+      "explanation": "W means a wire may get wet, H and HH give its temperature, and N a nylon skin. NM-B is for dry walls and UF-B may be buried directly. Cover is measured from the top of the cable or conduit to the surface. Cable buried directly needs 24 inches, PVC conduit 18 and rigid metal conduit 6. A 120 V, 20 A circuit with GFCI at a home needs 12."
+    }
+  ]
+}

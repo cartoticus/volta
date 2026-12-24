@@ -115,6 +115,90 @@
     "version": "1.0.0",
     "print": "401e85660ffae87c"
   },
+  "volta.master.code": {
+    "version": "1.0.0",
+    "print": "051f5a6aedca54e9"
+  },
+  "volta.master.plans": {
+    "version": "1.0.0",
+    "print": "66e1a289afbf20ef"
+  },
+  "volta.master.three-phase": {
+    "version": "1.0.0",
+    "print": "c3ab0dc3914cc5d7"
+  },
+  "volta.master.ampacity": {
+    "version": "1.0.0",
+    "print": "f328089cc1a84899"
+  },
+  "volta.master.overcurrent": {
+    "version": "1.0.0",
+    "print": "13bf00396032813a"
+  },
+  "volta.master.branch-circuits": {
+    "version": "1.0.0",
+    "print": "ef1a30081b2dc78c"
+  },
+  "volta.master.voltage-drop": {
+    "version": "1.0.0",
+    "print": "38373ae1476cf1b9"
+  },
+  "volta.master.service": {
+    "version": "1.0.0",
+    "print": "d7d7fb914c481f36"
+  },
+  "volta.master.house-load": {
+    "version": "1.0.0",
+    "print": "4ad7aa2c13bcfafd"
+  },
+  "volta.master.commercial-load": {
+    "version": "1.0.0",
+    "print": "eceec09ec0e0253e"
+  },
+  "volta.master.feeder": {
+    "version": "1.0.0",
+    "print": "cd20319a8b5804cc"
+  },
+  "volta.master.transformer": {
+    "version": "1.0.0",
+    "print": "0571b75a375ab7e1"
+  },
+  "volta.master.fault-current": {
+    "version": "1.0.0",
+    "print": "e6b4d588800d958b"
+  },
+  "volta.master.temporary": {
+    "version": "1.0.0",
+    "print": "d41c9fb932bb779a"
+  },
+  "volta.master.panelboards": {
+    "version": "1.0.0",
+    "print": "babb8666a90ae197"
+  },
+  "volta.master.electrodes": {
+    "version": "1.0.0",
+    "print": "d4fd041c50917db1"
+  },
+  "volta.master.bonding": {
+    "version": "1.0.0",
+    "print": "06592dee513e18ab"
+  },
+  "volta.master.raceways": {
+    "version": "1.0.0",
+    "print": "355965d27ffbefdb"
+  },
+  "volta.master.conduit-fill": {
+    "version": "1.0.0",
+    "print": "1ae6260b02b50776"
+  },
+  "volta.master.box-fill": {
+    "version": "1.0.0",
+    "print": "813ce7edde14e376"
+  },
+  "volta.master.cables": {
+    "version": "1.0.0",
+    "print": "58e51f0ce1c9eb8a"
+  },
   "volta.theory.kirchhoff": {
     "version": "1.0.0",
     "print": "c4444e05c7c4267b"

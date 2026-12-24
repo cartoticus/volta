@@ -1,0 +1,324 @@
+{
+  "id": "volta.master.service",
+  "version": "1.0.0",
+  "domain": "VOLTA Master Electrician Theory",
+  "dag_branch": "ee.master",
+  "profile": "CONCEPT",
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "agent",
+    "generator_id": "claude-volta-master/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "ecmag-ch2",
+      "mn-faq",
+      "osha-1910-303",
+      "ecm-services-ground"
+    ]
+  },
+  "prerequisites": [
+    "volta.ac.hot-neutral-ground",
+    "volta.master.code"
+  ],
+  "content": {
+    "title": "The Electrical Service",
+    "prequestion": {
+      "prompt": "Before reading: a house has its main breaker turned off. Which wires on the property are still live?",
+      "options": [
+        "None",
+        "The ones between the utility and the main breaker",
+        "Only the wires to the kitchen",
+        "Not sure"
+      ],
+      "answer": 1,
+      "why": "The main breaker cuts off everything after it. The wires that feed it come straight from the utility. Nothing in the house can turn those off.",
+      "why_not": [
+        "The main breaker only cuts off what comes after it. The wires that arrive at it stay live.",
+        null,
+        "Every circuit in the house comes after the main breaker, so the kitchen is off as well.",
+        null
+      ]
+    },
+    "reading_markdown": "## Where the building begins\n\nThe **service** is the equipment and wires that bring power from the utility into a building. The words matter, because different rules hold on each side of one point.\n\n![fig:service-parts]\n\n- **Service drop:** the utility's wires through the air. If they are buried, they are a **service lateral**.\n- **Weatherhead:** the hood on top of the pipe, where the wires enter. It keeps out rain.\n- **Service entrance conductors:** the wires from there, through the meter, to the main switch.\n- **Meter:** counts the energy used. It belongs to the utility.\n- **Service disconnect:** the main switch or breaker. It turns off the whole building.\n- **Feeder:** any set of wires after the service disconnect that supplies another panel.\n- **Panelboard:** splits the power into branch circuits.\n\n## What makes the first wires different\n\nOrdinary wires have a breaker ahead of them. **Service conductors do not.** The utility's own fuse is far too large to protect them. A fault there can burn until the utility cuts the power. That is why the code keeps them short, and mostly outside.\n\nIt also means that **turning off the main leaves the wires ahead of it live**. Only the utility can shut those off.\n\n## The main switch in the 2026 edition\n\nFor a one-family or two-family house, the service disconnect must now be:\n\n- **outdoors**, and easy to reach\n- **on the house, or in sight of it and within 50 ft**\n- marked **EMERGENCY DISCONNECT**, in white letters on red\n\nFirefighters can then cut the power without going in. Older houses have their main breaker inside, and those are not made illegal by a new edition.\n\n## One place for the neutral and the ground\n\nAt the service disconnect, the **neutral** is joined to the metal case and to the **ground wires**, and a wire runs to the **grounding electrode**, often a rod in the earth. This joining, the **main bonding jumper**, is done here and **not again in any later panel**. A later lesson explains why.\n\n## Worked example\n\nA new house has its main breaker in a box outside, next to the meter. From there, wires run through the basement to a panel by the stairs.\n\n- The breaker outside is the **service disconnect**.\n- The wires to the basement come **after** it, so they are a **feeder**, with a separate neutral and ground.\n- The basement panel is an ordinary **panelboard**, even though it is the largest one in the house. The neutral is **not** joined to its case.\n- If the breaker outside is off, the basement panel is dead. The wires from the meter to that breaker are still live."
+  },
+  "gate": {
+    "type": "CLOZE",
+    "scoring_class": "B",
+    "expected_duration_s": 600,
+    "pass_threshold": {
+      "min_correct": 6,
+      "item_count": 7
+    },
+    "prompt": "Choose the letter from the drawing. A letter can be used more than once. You need 6 of 7.",
+    "diagram": "gate-service",
+    "validation_payload": {
+      "accuracy_metric": "correct_slot_ratio",
+      "accept": [
+        [
+          "E"
+        ],
+        [
+          "C"
+        ],
+        [
+          "F"
+        ],
+        [
+          "E"
+        ],
+        [
+          "G"
+        ],
+        [
+          "A"
+        ],
+        [
+          "H"
+        ]
+      ],
+      "slot_labels": [
+        "The main switch for the building",
+        "Service entrance conductors",
+        "The feeder",
+        "The place where the neutral is joined to the metal case",
+        "Holds the breakers for the branch circuits",
+        "Steps the utility's high voltage down",
+        "Makes the connection to the earth"
+      ],
+      "slot_options": [
+        [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F",
+          "G",
+          "H"
+        ],
+        [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F",
+          "G",
+          "H"
+        ],
+        [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F",
+          "G",
+          "H"
+        ],
+        [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F",
+          "G",
+          "H"
+        ],
+        [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F",
+          "G",
+          "H"
+        ],
+        [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F",
+          "G",
+          "H"
+        ],
+        [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F",
+          "G",
+          "H"
+        ]
+      ],
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+    "revisit": "Which switch comes first, what the wires are called on each side of it, and what is joined there",
+    "hints": [
+      "Find the first switch after the meter. The names of the wires change there.",
+      "A large panel is not always the service."
+    ]
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "GENERATIVE",
+    "prompt": "From the sidewalk, look at how power reaches a house. On paper, draw what you can see, from the pole or the ground box to the meter, and name each part. Do not touch or open anything.",
+    "calibration_question": "Which part could you not see, and what must be there anyway?",
+    "accessible_equivalent": "Describe the path of the power aloud, naming each part in order."
+  },
+  "drills": [
+    {
+      "id": "volta.master.service.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 90,
+      "pass_threshold": {
+        "min_correct": 3,
+        "item_count": 3
+      },
+      "prompt": "Match each name to its meaning.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "utility wires through the air"
+          ],
+          [
+            "main switch of the building"
+          ],
+          [
+            "wires from the main switch to a panel"
+          ]
+        ],
+        "slot_labels": [
+          "Service drop",
+          "Service disconnect",
+          "Feeder"
+        ],
+        "slot_options": [
+          [
+            "main switch of the building",
+            "utility wires through the air",
+            "wires from the main switch to a panel"
+          ],
+          [
+            "main switch of the building",
+            "utility wires through the air",
+            "wires from the main switch to a panel"
+          ],
+          [
+            "main switch of the building",
+            "utility wires through the air",
+            "wires from the main switch to a panel"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+      "explanation": "The drop comes from the pole. The disconnect cuts off the building. Wires between it and another panel are a feeder."
+    },
+    {
+      "id": "volta.master.service.d7.set",
+      "type": "CONSTRUCT_SET",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "ratio": 1
+      },
+      "prompt": "Select the three true statements about services.",
+      "validation_payload": {
+        "accuracy_metric": "set_f1",
+        "correct_set": [
+          "Service conductors have no breaker ahead of them in the building",
+          "A new house needs its main switch outdoors in the 2026 edition",
+          "The neutral is joined to the metal case at the service disconnect"
+        ],
+        "distractors": [
+          "Turning off the main switch makes the meter wires safe",
+          "The neutral is joined to the case again in every panel",
+          "A feeder is the wire between the pole and the house",
+          "Any switch counts as a service disconnect",
+          "The meter protects the wires from overload"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A labelled checkbox list; scored the same way.",
+      "explanation": "Wires ahead of the main switch have only the utility's protection, and stay live when it is off. Since 2026 the switch for a house is outdoors. The neutral joins the case there, and nowhere after it."
+    },
+    {
+      "id": "volta.master.service.d30.recall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 7
+      },
+      "prompt": "Without notes: describe the parts of a service from the utility to the panel, and say what is special about the wires before the main switch.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "drop",
+          "weatherhead",
+          "meter",
+          "disconnect",
+          "feeder",
+          "live",
+          "neutral"
+        ],
+        "keyword_synonyms": {
+          "drop": [
+            "lateral",
+            "overhead"
+          ],
+          "weatherhead": [
+            "hood"
+          ],
+          "meter": [
+            "metering"
+          ],
+          "disconnect": [
+            "main switch",
+            "main breaker",
+            "main"
+          ],
+          "feeder": [
+            "feeders"
+          ],
+          "live": [
+            "hot",
+            "energized",
+            "no breaker",
+            "unprotected"
+          ],
+          "neutral": [
+            "bonding jumper",
+            "bonded",
+            "joined"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A spoken answer turned into text by the device; scored the same way.",
+      "explanation": "The service drop reaches the weatherhead. Service entrance conductors run through the meter to the service disconnect, the main switch. A feeder goes on to the panel. The wires before the disconnect have no breaker in the building and stay live when it is off. The neutral is joined to the case at the disconnect only."
+    }
+  ]
+}

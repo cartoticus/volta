@@ -1,0 +1,260 @@
+{
+  "id": "volta.master.overcurrent",
+  "version": "1.0.0",
+  "domain": "VOLTA Master Electrician Theory",
+  "dag_branch": "ee.master",
+  "profile": "SKILL",
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "agent",
+    "generator_id": "claude-volta-master/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "iaei-ampacity",
+      "ecmag-feeders",
+      "osha-1910-304"
+    ]
+  },
+  "prerequisites": [
+    "volta.master.ampacity"
+  ],
+  "content": {
+    "title": "Overcurrent Protection",
+    "prequestion": {
+      "prompt": "Before reading: a load will run at 16 A for five hours at a time. Which is the smallest breaker that suits it?",
+      "options": [
+        "15 A",
+        "16 A",
+        "20 A",
+        "Not sure"
+      ],
+      "answer": 2,
+      "why": "A load that lasts three hours or more needs a quarter extra, because a breaker warms up over time. 16 A plus a quarter is 20 A.",
+      "why_not": [
+        "The load alone is more than 15 A, so this one would trip.",
+        "There is no standard 16 A breaker, and a breaker run at its full rating for hours can trip from its own warmth.",
+        null,
+        null
+      ]
+    },
+    "reading_markdown": "## The breaker protects the wire\n\nA breaker or a fuse is chosen to open before the **wire** gets too hot. It must also carry the load without tripping for no reason. So the breaker sits between two numbers:\n\n**load ≤ breaker ≤ wire**\n\nIf the breaker is larger than the wire can stand, the wire becomes the fuse. That is how fires start inside walls.\n\n## The load side: 125% for long runs\n\nA load that stays on for **three hours or more** is a **continuous load**. Shop lights are the usual example. A breaker in a closed panel warms up under a steady load, so:\n\n**smallest breaker = 125% of the continuous load + 100% of the rest**\n\nThe wire has to be sized for that same figure.\n\n## Standard sizes\n\nBreakers come in set sizes. Those up to 400 A are:\n\n15, 20, 25, 30, 35, 40, 45, 50, 60, 70, 80, 90, 100, 110, 125, 150, 175, 200, 225, 250, 300, 350, 400.\n\nAbove that come 450, 500, 600, 700, 800, 1,000, 1,200, 1,600 and 2,000.\n\n## The wire side: the next size up\n\nAn ampacity rarely matches a standard size. The code allows the **next standard size above** the wire's ampacity, on these conditions:\n\n- The breaker is **800 A or less**. Above 800 A, the breaker may not be larger than the wire's ampacity, so you go **down**.\n- The circuit is not one that feeds several receptacles for plug-in loads. There, people can keep adding load.\n- The **load itself** still fits within the wire's ampacity. The rounding helps the breaker. It does not make the wire any larger.\n\n## Small wires have a fixed cap\n\nWhatever the table says, for ordinary circuits the breaker may not be more than:\n\n- **15 A** on 14 AWG copper\n- **20 A** on 12 AWG copper\n- **30 A** on 10 AWG copper\n\n![fig:breaker-between]\n\n## Worked example\n\nA shop's lights draw **32 A** all day. A few other loads on the same feeder add **12 A** now and then. The choices of copper wire are 8 AWG at 50 A, 6 AWG at 65 A and 4 AWG at 85 A.\n\n- Smallest rating: 32 × 1.25 + 12 = **52 A**\n- The next standard size is **60 A**.\n- 8 AWG at 50 A is below 52 A, so it is too small. **6 AWG** carries 65 A, and 60 A protects it."
+  },
+  "gate": {
+    "type": "CLOZE",
+    "scoring_class": "B",
+    "expected_duration_s": 900,
+    "pass_threshold": {
+      "min_correct": 6,
+      "item_count": 6
+    },
+    "prompt": "A feeder carries 44 A of lighting that is on all day, and 10 A of other loads. The copper wires to choose from are 8 AWG at 50 A, 6 AWG at 65 A and 4 AWG at 85 A. Those ampacities already include every correction.",
+    "validation_payload": {
+      "accuracy_metric": "correct_slot_ratio",
+      "accept": [
+        [
+          "65"
+        ],
+        [
+          "70"
+        ],
+        [
+          "6 AWG"
+        ],
+        [
+          "Yes, it is the next standard size up"
+        ],
+        [
+          "1000"
+        ],
+        [
+          "30"
+        ]
+      ],
+      "slot_labels": [
+        "Smallest rating the feeder needs, in A",
+        "Smallest standard breaker, in A",
+        "Smallest wire that is allowed",
+        "Does that breaker suit that wire?",
+        "A different set of wires has an ampacity of 1,140 A. Largest standard breaker for it, in A",
+        "A 10 AWG copper wire reads 35 A in the table. Largest breaker on an ordinary circuit, in A"
+      ],
+      "slot_units": [
+        "A",
+        "A",
+        null,
+        null,
+        "A",
+        "A"
+      ],
+      "slot_options": [
+        null,
+        null,
+        [
+          "8 AWG",
+          "6 AWG",
+          "4 AWG"
+        ],
+        [
+          "Yes, it is the next standard size up",
+          "No, it must not exceed the ampacity",
+          "Yes, any breaker suits a feeder"
+        ],
+        null,
+        null
+      ],
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+    "revisit": "What the breaker has to be larger than, what it has to be smaller than, and when rounding up is not allowed",
+    "hints": [
+      "Continuous load gets a quarter extra. The rest does not.",
+      "Rounding up stops at a certain breaker size, and small wires have caps of their own."
+    ]
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "GENERATIVE",
+    "prompt": "On paper, choose a continuous load and another load. Work out the smallest rating, choose a breaker, then find a wire for it in a published ampacity table. Draw load, breaker and wire as three marks on one line.",
+    "calibration_question": "Where on your line would a mistake start a fire, and where would it only cause a nuisance?",
+    "accessible_equivalent": "Say the three numbers in order, and explain why each must be no larger than the next."
+  },
+  "drills": [
+    {
+      "id": "volta.master.overcurrent.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 90,
+      "pass_threshold": {
+        "min_correct": 3,
+        "item_count": 3
+      },
+      "prompt": "Complete each statement.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "30"
+          ],
+          [
+            "20"
+          ],
+          [
+            "3"
+          ]
+        ],
+        "slot_labels": [
+          "A continuous load of 24 A and nothing else. Smallest breaker, in A",
+          "Largest breaker on 12 AWG copper for an ordinary circuit, in A",
+          "A load counts as continuous if it lasts this many hours or more"
+        ],
+        "slot_units": [
+          "A",
+          "A",
+          "h"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+      "explanation": "24 × 1.25 = 30 A. 12 AWG copper is capped at 20 A. Three hours or more makes a load continuous."
+    },
+    {
+      "id": "volta.master.overcurrent.d7.set",
+      "type": "CONSTRUCT_SET",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "ratio": 1
+      },
+      "prompt": "Select the three true statements about choosing a breaker.",
+      "validation_payload": {
+        "accuracy_metric": "set_f1",
+        "correct_set": [
+          "A breaker that is too large lets the wire overheat",
+          "The next standard size up is allowed for a 95 A wire that feeds one panel",
+          "Above 800 A the breaker may not exceed the ampacity of the wire"
+        ],
+        "distractors": [
+          "Rounding up lets the wire carry a larger load",
+          "14 AWG copper may be on a 20 A breaker for receptacles",
+          "The 125% rule applies to every load",
+          "A larger breaker is the cure for one that trips",
+          "Only the load matters, not the wire"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A labelled checkbox list; scored the same way.",
+      "explanation": "The breaker protects the wire. Rounding up is allowed up to 800 A, except on circuits with several receptacles, and it never raises what the wire may carry. The extra quarter is for continuous loads only."
+    },
+    {
+      "id": "volta.master.overcurrent.d30.recall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 7
+      },
+      "prompt": "Without notes: explain how you choose a breaker for a circuit with a continuous load, and when you may round up.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "125",
+          "800",
+          "continuous",
+          "ampacity",
+          "standard",
+          "next",
+          "protects"
+        ],
+        "keyword_synonyms": {
+          "125": [
+            "quarter",
+            "1.25"
+          ],
+          "800": [
+            "eight hundred",
+            "above"
+          ],
+          "continuous": [
+            "three hours",
+            "3 hours",
+            "long"
+          ],
+          "ampacity": [
+            "wire",
+            "wires"
+          ],
+          "standard": [
+            "sizes",
+            "size"
+          ],
+          "next": [
+            "round up",
+            "rounding",
+            "up"
+          ],
+          "protects": [
+            "protect",
+            "overheat",
+            "overheats",
+            "overheating"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A spoken answer turned into text by the device; scored the same way.",
+      "explanation": "The breaker protects the wire from overheating and must carry the load. Take 125% of the continuous load plus the rest, and choose the smallest standard size that covers it. The wire's ampacity must cover that figure too. The next standard size above the ampacity is allowed up to 800 A, but not on circuits with several receptacles."
+    }
+  ]
+}

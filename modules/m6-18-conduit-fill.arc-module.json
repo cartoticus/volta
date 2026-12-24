@@ -1,0 +1,271 @@
+{
+  "id": "volta.master.conduit-fill",
+  "version": "1.0.0",
+  "domain": "VOLTA Master Electrician Theory",
+  "dag_branch": "ee.master",
+  "profile": "SKILL",
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "agent",
+    "generator_id": "claude-volta-master/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "study-fill",
+      "fm-5424-5",
+      "osha-1910-305"
+    ]
+  },
+  "prerequisites": [
+    "volta.master.raceways"
+  ],
+  "content": {
+    "title": "Conduit Fill",
+    "prequestion": {
+      "prompt": "Before reading: ten wires fit easily into a conduit by hand, on the bench. Why might the code still call it too full?",
+      "options": [
+        "The wires would weigh too much",
+        "Pulling them through the bends would damage them, and heat could not get out",
+        "The conduit could burst",
+        "Not sure"
+      ],
+      "answer": 1,
+      "why": "On a bench, nothing is pulled. In a building, wires are dragged through long runs and bends, and crowded wires scrape, jam and run hot.",
+      "why_not": [
+        "Weight is not the limit. Rubbing while pulling, and trapped heat, are.",
+        null,
+        "Wires do not press outward enough to burst anything. The insulation is what suffers.",
+        null
+      ]
+    },
+    "reading_markdown": "## Leave room\n\nWires are **pulled** through conduit. If it is too full, the insulation scrapes off, or the wires jam at a bend. A crowded conduit also traps heat. So the code limits how much of the **inside area** the wires may take up.\n\n- **one wire:** 53%\n- **two wires:** 31%\n- **three or more:** 40%\n\nTwo looks strange. Two round wires side by side make a wide, flat shape that jams easily, so their limit is the lowest.\n\nThere is one relief. A **nipple**, a short piece of conduit no longer than **24 in.**, may be filled to **60%**. The wires are pushed through it and barely rub.\n\n## What counts\n\n**Every wire counts**, hot, neutral **and ground**. This is where conduit fill differs from crowding in the ampacity lesson, where the ground wire is left out. Fill is about **space**. Ampacity is about **heat**.\n\nUse the area **with** the insulation. The code's tables list it by wire size and type of insulation.\n\n## The method\n\n- Look up the area of each wire, in square inches.\n- Multiply by how many there are, and **add them all**.\n- Find the smallest conduit whose **40% column** is at least that much.\n\nIf all the wires are the same size and type, ready-made tables give the number directly.\n\n![fig:fill]\n\n## Worked example\n\n**Three 6 AWG** wires at 0.0507 in² each and **one 10 AWG** ground wire at 0.0211 in² go into EMT. The 40% areas are: ½ in. EMT 0.122 in², ¾ in. EMT 0.213 in², 1 in. EMT 0.346 in².\n\n- 3 × 0.0507 = **0.1521 in²**\n- 1 × 0.0211 = **0.0211 in²**\n- Total: **0.1732 in²**, with **four** wires, so the limit is 40%.\n- ½ in. has only 0.122. **¾ in.** has 0.213, so it is the smallest that will do.\n- The whole inside area of ¾ in. EMT is 0.533 in². So the fill is 0.1732 ÷ 0.533 = **32%**."
+  },
+  "gate": {
+    "type": "CLOZE",
+    "scoring_class": "B",
+    "expected_duration_s": 900,
+    "pass_threshold": {
+      "min_correct": 6,
+      "item_count": 6
+    },
+    "prompt": "These wires share one run of EMT: four 4 AWG at 0.0824 in² each, three 10 AWG at 0.0211 in² each, and one 8 AWG ground wire at 0.0366 in². The 40% areas of EMT: ¾ in. 0.213, 1 in. 0.346, 1¼ in. 0.598, 1½ in. 0.814 in². The whole inside area of 1¼ in. EMT is 1.496 in².",
+    "validation_payload": {
+      "accuracy_metric": "correct_slot_ratio",
+      "accept": [
+        [
+          "40"
+        ],
+        [
+          "0.43",
+          "0.4295",
+          "0.429"
+        ],
+        [
+          "1¼ in."
+        ],
+        [
+          "29",
+          "28.7"
+        ],
+        [
+          "60"
+        ],
+        [
+          "31"
+        ]
+      ],
+      "slot_labels": [
+        "Limit for this number of wires, in percent",
+        "Area of all the wires, in in², to three figures",
+        "Smallest EMT that will do",
+        "Share of the whole area of 1¼ in. EMT, in percent, to the nearest whole number",
+        "Limit if the run were a nipple 18 in. long, in percent",
+        "Limit for a run with only two wires, in percent"
+      ],
+      "slot_units": [
+        "%",
+        "in²",
+        null,
+        "%",
+        "%",
+        "%"
+      ],
+      "slot_options": [
+        null,
+        null,
+        [
+          "¾ in.",
+          "1 in.",
+          "1¼ in.",
+          "1½ in."
+        ],
+        null,
+        null,
+        null
+      ],
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+    "revisit": "Which wires count toward fill, and how the limit depends on the number of wires",
+    "hints": [
+      "Add the ground wire too. It takes up space.",
+      "Compare the total with the 40% areas, not with the whole inside area."
+    ]
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "GENERATIVE",
+    "prompt": "On paper, draw the end of a conduit as a circle, 10 cm across. Cut out paper circles for four wires, sized so that they cover exactly 40% of it, and lay them in. Then try 60%.",
+    "calibration_question": "Did 40% look fuller or emptier than you expected? Where would the wires rub at a bend?",
+    "accessible_equivalent": "Describe how you would work out the size of four circles that cover 40% of a larger one."
+  },
+  "drills": [
+    {
+      "id": "volta.master.conduit-fill.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 90,
+      "pass_threshold": {
+        "min_correct": 3,
+        "item_count": 3
+      },
+      "prompt": "Match each case to its limit.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "53%"
+          ],
+          [
+            "31%"
+          ],
+          [
+            "40%"
+          ]
+        ],
+        "slot_labels": [
+          "One wire",
+          "Two wires",
+          "Five wires"
+        ],
+        "slot_options": [
+          [
+            "31%",
+            "40%",
+            "53%"
+          ],
+          [
+            "31%",
+            "40%",
+            "53%"
+          ],
+          [
+            "31%",
+            "40%",
+            "53%"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+      "explanation": "One wire may fill 53%, two 31%, and three or more 40%."
+    },
+    {
+      "id": "volta.master.conduit-fill.d7.set",
+      "type": "CONSTRUCT_SET",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "ratio": 1
+      },
+      "prompt": "Select the three true statements about conduit fill.",
+      "validation_payload": {
+        "accuracy_metric": "set_f1",
+        "correct_set": [
+          "The ground wire counts toward fill",
+          "Two wires have the lowest limit",
+          "A nipple up to 24 in. long may be filled to 60%"
+        ],
+        "distractors": [
+          "Only wires that carry current count",
+          "The area of the bare metal is used",
+          "Fill is the same thing as the crowding factor for ampacity",
+          "Any number of wires may fill 53%",
+          "A longer run may be filled more"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A labelled checkbox list; scored the same way.",
+      "explanation": "Fill is about space, so every wire counts, with its insulation. The crowding factor is about heat and counts only wires that carry current."
+    },
+    {
+      "id": "volta.master.conduit-fill.d30.recall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 7
+      },
+      "prompt": "Without notes: explain why conduit fill is limited, what the limits are, and how you find the size for a mix of wires.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "pull",
+          "insulation",
+          "heat",
+          "40%",
+          "31%",
+          "area",
+          "add"
+        ],
+        "keyword_synonyms": {
+          "pull": [
+            "pulled",
+            "pulling",
+            "dragged"
+          ],
+          "insulation": [
+            "scrape",
+            "scrapes",
+            "damage"
+          ],
+          "heat": [
+            "hot"
+          ],
+          "40%": [
+            "40",
+            "forty"
+          ],
+          "31%": [
+            "31",
+            "two wires"
+          ],
+          "area": [
+            "areas",
+            "square inches",
+            "space"
+          ],
+          "add": [
+            "total",
+            "sum",
+            "added"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A spoken answer turned into text by the device; scored the same way.",
+      "explanation": "Wires are pulled through, so a full conduit scrapes the insulation, and it traps heat. One wire may fill 53%, two 31%, and three or more 40%. For a mix, add the areas of all the wires with their insulation, ground wires included, and choose the smallest conduit whose 40% area is at least that total."
+    }
+  ]
+}

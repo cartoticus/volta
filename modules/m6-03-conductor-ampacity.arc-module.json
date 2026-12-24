@@ -1,0 +1,261 @@
+{
+  "id": "volta.master.ampacity",
+  "version": "1.0.0",
+  "domain": "VOLTA Master Electrician Theory",
+  "dag_branch": "ee.master",
+  "profile": "SKILL",
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "agent",
+    "generator_id": "claude-volta-master/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "iaei-ampacity",
+      "ufc-interior"
+    ]
+  },
+  "prerequisites": [
+    "volta.master.code"
+  ],
+  "content": {
+    "title": "Conductor Ampacity",
+    "prequestion": {
+      "prompt": "Before reading: nine hot wires share one conduit in a hot attic. Compared with one circuit in a cool wall, how much current may each wire carry?",
+      "options": [
+        "The same, because the wire is the same",
+        "Less",
+        "More, because the load is shared",
+        "Not sure"
+      ],
+      "answer": 1,
+      "why": "A wire is limited by how hot it gets. Hot air and warm neighbors both slow the escape of heat, so the same wire reaches its limit at a lower current.",
+      "why_not": [
+        "The metal is the same, but the limit is about heat. Its insulation reaches its limit sooner in a hot, crowded pipe.",
+        null,
+        "The other wires carry their own loads. They only add heat.",
+        null
+      ]
+    },
+    "reading_markdown": "## Ampacity is about heat\n\nCurrent warms a wire. Too much heat ruins the insulation. **Ampacity** is the current a wire can carry all the time without getting hotter than its insulation can stand.\n\nThe code gives a table of ampacities. It lists each wire size under three temperature columns: **60, 75 and 90 °C**. The table assumes air at **30 °C (86 °F)** and **no more than three wires carrying current** together.\n\n## Two corrections\n\nIf the surroundings are not like that, multiply.\n\n- **Temperature correction:** hotter air, smaller factor.\n- **Adjustment for crowding:** more than three wires that carry current. For **4 to 6** wires use **80%**, for **7 to 9** use **70%**, for **10 to 20** use **50%**.\n\n**Which wires count?**\n\n- Every **hot** wire counts.\n- A **ground** wire never counts.\n- A **neutral** that carries only the difference between hot wires does **not** count.\n- But in a three-phase wye circuit that mostly feeds electronics or LED lights, the neutral **does** count. Those loads draw current in pulses that add up in the neutral instead of cancelling.\n\n## Two limits, and the lower one wins\n\nThis is the step that people miss.\n\n- **Limit 1, the wire in its surroundings:** start from the column for the wire's **insulation**, often 90 °C, and apply both factors.\n- **Limit 2, the terminals:** a wire ends at a breaker or a lug, which has its own temperature rating, usually **75 °C**, or 60 °C on small equipment. Read the wire's value in **that** column, with no factors.\n\n**The ampacity you may use is the lower of the two.** The 90 °C column is a good place to start the arithmetic, but it is almost never the final answer.\n\n![fig:two-limits]\n\n## Worked example\n\nSix 6 AWG copper wires with 90 °C insulation, all hot, run through a space at 38 °C. The terminals are rated 75 °C. For this wire the table gives **75 A** at 90 °C and **65 A** at 75 °C. The factor for 38 °C is **0.91**.\n\n- Six wires carry current, so the crowding factor is **0.80**.\n- Limit 1: 75 × 0.91 × 0.80 = **54.6 A**\n- Limit 2: **65 A**\n- The lower one wins: **about 55 A**.\n\nWith only three wires, limit 1 would be 75 × 0.91 = 68 A. Then the terminals would set the limit, at 65 A."
+  },
+  "gate": {
+    "type": "CLOZE",
+    "scoring_class": "B",
+    "expected_duration_s": 900,
+    "pass_threshold": {
+      "min_correct": 6,
+      "item_count": 6
+    },
+    "prompt": "One conduit runs through a boiler room at 43 °C. It holds two four-wire 208Y/120 V circuits that feed mostly computers, plus one ground wire. The wires are 2 AWG copper: 130 A in the 90 °C column, which matches their insulation, and 115 A in the 75 °C column, which matches the terminals. The factor for 43 °C is 0.87. Round amps to the nearest whole number.",
+    "validation_payload": {
+      "accuracy_metric": "correct_slot_ratio",
+      "accept": [
+        [
+          "8"
+        ],
+        [
+          "70"
+        ],
+        [
+          "79",
+          "79.2",
+          "79.17"
+        ],
+        [
+          "115"
+        ],
+        [
+          "79",
+          "79.2",
+          "79.17"
+        ],
+        [
+          "90",
+          "90.5",
+          "90.48"
+        ]
+      ],
+      "slot_labels": [
+        "How many wires count as carrying current?",
+        "Adjustment for crowding, in percent",
+        "Limit 1, the wire in its surroundings, in A",
+        "Limit 2, the terminals, in A",
+        "Ampacity you may use, in A",
+        "Ampacity you may use if each circuit gets its own conduit, at the same temperature, in A"
+      ],
+      "slot_units": [
+        "1",
+        "%",
+        "A",
+        "A",
+        "A",
+        "A"
+      ],
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+    "revisit": "Which wires count toward crowding, and why there are two limits",
+    "hints": [
+      "Think about what computers do to the current in the neutral.",
+      "For the last one, count the wires in one conduit again. It is not three."
+    ]
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "GENERATIVE",
+    "prompt": "Draw two boxes, one for each limit. For a wire of your choice, take its three table values from a code book or a published table, choose a hot place and a number of wires, and fill in both boxes.",
+    "calibration_question": "In your example, which limit won? What would have to change for the other one to win?",
+    "accessible_equivalent": "Work through the same example aloud, naming each limit before you give its number."
+  },
+  "drills": [
+    {
+      "id": "volta.master.ampacity.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 90,
+      "pass_threshold": {
+        "min_correct": 3,
+        "item_count": 3
+      },
+      "prompt": "Complete each statement.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "40"
+          ],
+          [
+            "80"
+          ],
+          [
+            "is not counted"
+          ]
+        ],
+        "slot_labels": [
+          "A wire reads 40 A after both factors, and 50 A in the terminal column. Ampacity you may use, in A",
+          "Five hot wires share a conduit. Adjustment, in percent",
+          "A ground wire in the conduit"
+        ],
+        "slot_units": [
+          "A",
+          "%",
+          null
+        ],
+        "slot_options": [
+          null,
+          null,
+          [
+            "is counted",
+            "is not counted"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+      "explanation": "The lower limit wins. Four to six wires that carry current means 80%. Ground wires are never counted for crowding."
+    },
+    {
+      "id": "volta.master.ampacity.d7.set",
+      "type": "CONSTRUCT_SET",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "ratio": 1
+      },
+      "prompt": "Select the three true statements about ampacity.",
+      "validation_payload": {
+        "accuracy_metric": "set_f1",
+        "correct_set": [
+          "The lower of the two limits is the one to use",
+          "Crowding factors start with the fourth wire that carries current",
+          "Hotter surroundings lower the current a wire may carry"
+        ],
+        "distractors": [
+          "90 °C insulation lets you use the 90 °C column as the final answer",
+          "The ground wire counts toward crowding",
+          "Factors are applied to the terminal limit as well",
+          "A neutral always counts",
+          "Crowding matters only for aluminum wire"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A labelled checkbox list; scored the same way.",
+      "explanation": "Factors apply to the insulation column. The terminal column is read as it stands. Then the lower one wins. The neutral counts only when it carries real current of its own."
+    },
+    {
+      "id": "volta.master.ampacity.d30.recall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 7
+      },
+      "prompt": "Without notes: explain what ampacity means, what the two corrections are for, and how you decide which limit to use.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "heat",
+          "insulation",
+          "surrounding",
+          "crowding",
+          "terminals",
+          "lower",
+          "factor"
+        ],
+        "keyword_synonyms": {
+          "heat": [
+            "hot",
+            "temperature",
+            "warm",
+            "hotter"
+          ],
+          "insulation": [
+            "covering"
+          ],
+          "surrounding": [
+            "surroundings",
+            "air",
+            "ambient"
+          ],
+          "crowding": [
+            "more than three",
+            "bundled",
+            "adjustment",
+            "neighbors"
+          ],
+          "terminals": [
+            "terminal",
+            "lug",
+            "breaker",
+            "75"
+          ],
+          "lower": [
+            "smaller",
+            "lowest",
+            "least"
+          ],
+          "factor": [
+            "factors",
+            "multiply",
+            "percent"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A spoken answer turned into text by the device; scored the same way.",
+      "explanation": "Ampacity is the current a wire can carry all the time without overheating its insulation. One factor corrects for the temperature of the surroundings, and one for crowding by more than three wires that carry current. That gives the first limit. The terminals give the second, read from their own column. Use the lower one."
+    }
+  ]
+}

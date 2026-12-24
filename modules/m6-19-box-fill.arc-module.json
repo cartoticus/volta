@@ -1,0 +1,268 @@
+{
+  "id": "volta.master.box-fill",
+  "version": "1.0.0",
+  "domain": "VOLTA Master Electrician Theory",
+  "dag_branch": "ee.master",
+  "profile": "SKILL",
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "agent",
+    "generator_id": "claude-volta-master/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "box-article",
+      "osha-1910-305",
+      "study-fill"
+    ]
+  },
+  "prerequisites": [
+    "volta.master.code"
+  ],
+  "content": {
+    "title": "Box Fill",
+    "prequestion": {
+      "prompt": "Before reading: why does the code care how full a junction box is?",
+      "options": [
+        "Full boxes are hard to paint",
+        "Crushed wires and trapped heat start fires",
+        "Full boxes use more power",
+        "Not sure"
+      ],
+      "answer": 1,
+      "why": "Pushing too many wires into a box bends them sharply, pulls connections loose and leaves no room for heat to spread. Loose connections are a common cause of fires.",
+      "why_not": [
+        "That would be a matter of looks. The rule is about fires.",
+        null,
+        "The box makes no difference to the power that is used.",
+        null
+      ]
+    },
+    "reading_markdown": "## Every item takes up a share\n\nA box needs room for its wires, its devices and some air. Rather than measure each part, the code gives **every item an allowance** of volume. You add the allowances and choose a box with at least that many **cubic inches, in³**.\n\nThe allowance goes by wire size:\n\n- **14 AWG:** 2.00 in³\n- **12 AWG:** 2.25 in³\n- **10 AWG:** 2.50 in³\n\n## What counts, and how much\n\n- **Each insulated wire** that enters and ends in the box: **1** allowance. A wire that passes straight through also counts as **1**.\n- **All the ground wires together:** **1** allowance, for up to **four** of them. Each one after that adds a **quarter**. Use the largest size.\n- **All the clamps inside the box together:** **1**, of the largest wire in the box. A clamp outside the box counts as nothing.\n- **Each switch or receptacle:** **2**, of the wire size connected to it.\n- **Pigtails:** short wires that begin and end inside the box: **0**.\n- **Wire connectors:** **0**.\n\n## Reading a cable\n\nA cable marked **12/2 with ground** has **two** insulated 12 AWG wires and a bare ground wire. **14/3 with ground** has **three** insulated 14 AWG wires and a ground wire. The ground wire is not in the number.\n\n## Choosing the box\n\nPlastic boxes have their volume stamped inside. For standard metal boxes, the code has a table. Extension rings and raised covers add their own stamped volume.\n\n![fig:box-count]\n\n## Worked example\n\nA plastic box holds one switch. **Two 14/2** cables with ground enter through clamps that are **part of the box**, inside it. There is one pigtail for the grounds.\n\n- Insulated wires: 2 cables × 2 = 4 × 2.00 = **8.00 in³**\n- Grounds: two of them, together **1** × 2.00 = **2.00 in³**\n- Clamps: together **1** × 2.00 = **2.00 in³**\n- The switch: **2** × 2.00 = **4.00 in³**\n- The pigtail: **0**\n- Total: **16.00 in³**. A box marked **18 in³** is large enough. One marked 14 in³ is not."
+  },
+  "gate": {
+    "type": "CLOZE",
+    "scoring_class": "B",
+    "expected_duration_s": 900,
+    "pass_threshold": {
+      "min_correct": 6,
+      "item_count": 6
+    },
+    "prompt": "Two 12/2 cables and one 14/3 cable, all with ground, enter a box through clamps inside it. The box holds one receptacle, connected to the 12 AWG wires, and two pigtails. Allowances: 14 AWG 2.00 in³, 12 AWG 2.25 in³.",
+    "validation_payload": {
+      "accuracy_metric": "correct_slot_ratio",
+      "accept": [
+        [
+          "15"
+        ],
+        [
+          "2.25"
+        ],
+        [
+          "2.25"
+        ],
+        [
+          "4.5"
+        ],
+        [
+          "24"
+        ],
+        [
+          "25.5 in³"
+        ]
+      ],
+      "slot_labels": [
+        "Insulated wires, in in³",
+        "Ground wires, in in³",
+        "Clamps, in in³",
+        "The receptacle, in in³",
+        "Total, in in³",
+        "Smallest box that will do"
+      ],
+      "slot_units": [
+        "in³",
+        "in³",
+        "in³",
+        "in³",
+        "in³",
+        null
+      ],
+      "slot_options": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        [
+          "18 in³",
+          "21 in³",
+          "22.5 in³",
+          "25.5 in³",
+          "30.3 in³"
+        ]
+      ],
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+    "revisit": "How many allowances each kind of item takes, and which wire size sets its volume",
+    "hints": [
+      "Count the 12 AWG and the 14 AWG wires separately.",
+      "Grounds and clamps each go by the largest wire. Pigtails take nothing."
+    ]
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "GENERATIVE",
+    "prompt": "On paper, plan a box with three cables and one device. Count its volume, then add a fourth cable and count again. Do not open a real box to do this.",
+    "calibration_question": "Which item took the most room? Was it what you expected before you counted?",
+    "accessible_equivalent": "List the items in your box aloud, with the allowance for each, and give the total."
+  },
+  "drills": [
+    {
+      "id": "volta.master.box-fill.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 90,
+      "pass_threshold": {
+        "min_correct": 3,
+        "item_count": 3
+      },
+      "prompt": "Match each item to the number of allowances it takes.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "2"
+          ],
+          [
+            "1"
+          ],
+          [
+            "0"
+          ]
+        ],
+        "slot_labels": [
+          "One receptacle",
+          "All the clamps inside the box",
+          "One pigtail"
+        ],
+        "slot_options": [
+          [
+            "0",
+            "1",
+            "2"
+          ],
+          [
+            "0",
+            "1",
+            "2"
+          ],
+          [
+            "0",
+            "1",
+            "2"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+      "explanation": "A device takes two allowances, all internal clamps together take one, and pigtails take none."
+    },
+    {
+      "id": "volta.master.box-fill.d7.set",
+      "type": "CONSTRUCT_SET",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "ratio": 1
+      },
+      "prompt": "Select the three true statements about box fill.",
+      "validation_payload": {
+        "accuracy_metric": "set_f1",
+        "correct_set": [
+          "Four ground wires together count once",
+          "A switch counts twice",
+          "A wire that passes straight through counts once"
+        ],
+        "distractors": [
+          "Every ground wire counts once",
+          "Pigtails count once each",
+          "Wire connectors count once each",
+          "A clamp outside the box counts once",
+          "A 14/3 cable has two insulated wires"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A labelled checkbox list; scored the same way.",
+      "explanation": "Up to four grounds share one allowance. A device takes two. A 14/3 cable has three insulated wires, and its ground wire is extra."
+    },
+    {
+      "id": "volta.master.box-fill.d30.recall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 7
+      },
+      "prompt": "Without notes: explain how to work out whether a box is large enough, and say what each kind of item counts for.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "insulated",
+          "ground",
+          "clamps",
+          "device",
+          "pigtails",
+          "volume",
+          "add"
+        ],
+        "keyword_synonyms": {
+          "insulated": [
+            "wire",
+            "wires",
+            "conductor",
+            "conductors"
+          ],
+          "ground": [
+            "grounds",
+            "grounding"
+          ],
+          "clamps": [
+            "clamp"
+          ],
+          "device": [
+            "switch",
+            "receptacle",
+            "devices"
+          ],
+          "pigtails": [
+            "pigtail"
+          ],
+          "volume": [
+            "cubic",
+            "in³",
+            "cubic inches"
+          ],
+          "add": [
+            "total",
+            "sum"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A spoken answer turned into text by the device; scored the same way.",
+      "explanation": "Each insulated wire counts once, by its size. Up to four ground wires count once together, and so do all the internal clamps. Each switch or receptacle counts twice. Pigtails and connectors count for nothing. Add the volumes, and choose a box with at least that many cubic inches."
+    }
+  ]
+}

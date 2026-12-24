@@ -17,6 +17,10 @@ const FAMILY = {
   '°': /^(?:°|deg|degrees?)$/i,
   1: /^(?:1|x|×|times|v\/v)$/i,              // a plain number: a gain or a power factor
   '%': /^(?:%|percent)$/i,
+  ft: /^(?:ft\.?|foot|feet|['′])$/i,
+  in: /^(?:in\.?|inch|inches|["″])$/i,
+  'in²': /^(?:in\.?\s*(?:²|\^?2)|sq(?:uare|\.)?\s*in(?:\.|ch|ches)?)$/i,
+  'in³': /^(?:in\.?\s*(?:³|\^?3)|cu(?:bic|\.)?\s*in(?:\.|ch|ches)?)$/i,
 };
 const WORDS = [[/^milli\s*/i, 'm'], [/^kilo\s*/i, 'k'], [/^mega\s*/i, 'M'], [/^meg\s*(?=o|Ω|Ω|$)/i, 'M'], [/^micro\s*/i, 'u']];
 
@@ -37,7 +41,7 @@ export function parseUnit(text) {
   const p = t[0], rest = t.slice(1).trim();
   if (p in PREFIX) {
     for (const [family, re] of Object.entries(FAMILY)) {
-      if (['%', 'h', '°', '1'].includes(family) || !re.test(rest)) continue;
+      if (['%', 'h', '°', '1', 'ft', 'in', 'in²', 'in³'].includes(family) || !re.test(rest)) continue;
       // Phone keyboards capitalise. "MA" is milliamps in this course; "M" is mega only for ohms and hertz.
       const sym = p === 'M' && !['Ω', 'Hz'].includes(family) ? 'm' : p;
       return { scale: PREFIX[sym], family };

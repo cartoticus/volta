@@ -7,7 +7,7 @@ import { join } from 'node:path';
 import { spawn } from 'node:child_process';
 
 const ROOT = new URL('..', import.meta.url).pathname;
-const U = 'unit', B = 'browser', G = 'guess-status', C = 'car', CB = 'car-browser', T = 'theory', TB = 'theory-browser', BT = 'build', BB = 'build-browser', R = 'repair', RB = 'repair-browser', A = 'ac', AB = 'ac-browser';
+const U = 'unit', B = 'browser', G = 'guess-status', C = 'car', CB = 'car-browser', T = 'theory', TB = 'theory-browser', BT = 'build', BB = 'build-browser', R = 'repair', RB = 'repair-browser', A = 'ac', AB = 'ac-browser', M = 'master', MB = 'master-browser';
 const CASES = [
   ['hints forgotten on reopen', 'js/arc.mjs', 'if (a && Date.now() - a.started < ATTEMPT_LIFE) return a;', '', B, 'skill gate'],
   ['confidence not required', 'js/arc.mjs', "return { error: 'Record your confidence first.' }", '{}', B, 'unfinished or unreadable'],
@@ -169,6 +169,21 @@ const CASES = [
   ['a reset that ignores the fault', 'js/ac-view.mjs', 'const again = settle(h);', 'const again = null;', AB, 'three wires lab'],
   ['clipped waves accepted', 'js/scope.mjs', 'up <= 4 && up >= 1.5', 'up >= 1.5', A, 'the trace is drawn'],
   ['any protection counted in the shock step', 'js/labs.mjs', "h.event === 'across' && !h.tripped", "!h.tripped", AB, 'what trips lab'],
+  ['hidden lessons still listed', 'js/app.mjs', '(!isTheory(m) || theoryOn()) && !arc.held(m)', '!isTheory(m) || theoryOn()', MB, 'hide until reviewed'],
+  ['hidden lessons still ask for reviews', 'js/arc.mjs', 'm => !held(m) && [', 'm => [', MB, 'ask for no reviews'],
+  ['a hidden lab opens from a saved link', 'js/app.mjs', 'if (hidden && arc.held(hidden))', 'if (false)', MB, 'hide until reviewed'],
+  ['a reviewed lesson stays hidden', 'js/arc.mjs', "=== 'ee.master' && !m.provenance.reviewed_by", "=== 'ee.master'", MB, 'comes back by itself'],
+  ['the switch forgets', 'js/focus.mjs', 'state.hideUnreviewed = on; save();', 'state.hideUnreviewed = on;', MB, 'hide until reviewed'],
+  ['the master electrician warning missing', 'js/app.mjs', "isMaster(m) ? MASTER_DANGER : ''", "''", MB, 'study-only warning'],
+  ['a master electrician lab not marked as theory', 'js/labs.mjs', "time: 9, bench: 'path', theory: true", "time: 9, bench: 'path'", M, '21 lessons'],
+  ['a wrong gate answer', 'modules/m6-08-house-load.arc-module.json', '"17600"', '"17900"', M, 'house load'],
+  ['a wrong example', 'modules/m6-18-conduit-fill.arc-module.json', '**0.1732 in²**', '**0.1832 in²**', M, 'conduit and box fill'],
+  ['the plan drawing changed', 'js/master-figures.mjs', '[34, 122], [92, 122], [150, 122]', '[34, 122], [92, 122]', M, 'plans'],
+  ['a rod that trips the breaker', 'js/master.mjs', 'far: 5,', 'far: -24.6,', M, 'fault path model'],
+  ['the high leg always on line B', 'js/master.mjs', "t.high === 'B' ? id", "true ? id", M, 'three-phase model'],
+  ['the round-up rule gone', 'js/master.mjs', 'BREAKERS.find(b => b >= WIRES[i][1])', 'BREAKERS.at(-1)', M, 'breaker and wire model'],
+  ['the neutral answer shown early', 'js/labs.mjs', 'lamp: true, ask: true', 'lamp: true', MB, 'open neutral lab'],
+  ['square inches not read', 'js/numeric.mjs', "sq(?:uare|", "sx(?:uare|", M, 'read with their units'],
   ['prefixes ignored', 'js/numeric.mjs', 'm: 1e-3', 'm: 1', U, 'numbers are tidied'],
 ];
 const run = (dir, suite, name) => new Promise(done => {

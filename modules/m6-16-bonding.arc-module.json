@@ -1,0 +1,235 @@
+{
+  "id": "volta.master.bonding",
+  "version": "1.0.0",
+  "domain": "VOLTA Master Electrician Theory",
+  "dag_branch": "ee.master",
+  "profile": "CONCEPT",
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "agent",
+    "generator_id": "claude-volta-master/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "ecm-services-ground",
+      "ecm-open-neutral",
+      "osha-1910-304"
+    ]
+  },
+  "prerequisites": [
+    "volta.master.electrodes"
+  ],
+  "content": {
+    "title": "Bonding and the Fault Path",
+    "prequestion": {
+      "prompt": "Before reading: a hot wire comes loose and touches the metal case of a washing machine. What makes the breaker trip?",
+      "options": [
+        "The current through the floor",
+        "The current back through the ground wire to the panel",
+        "The breaker senses that the case is live",
+        "Not sure"
+      ],
+      "answer": 1,
+      "why": "The ground wire is a path of very low resistance back to the source. Hundreds of amps rush through it, and the breaker opens at once.",
+      "why_not": [
+        "A floor lets through a small current at most. That is enough to hurt a person, and far too little for a breaker.",
+        null,
+        "An ordinary breaker only senses current. It cannot tell what is live.",
+        null
+      ]
+    },
+    "reading_markdown": "## Current goes back to its source\n\nElectricity does not try to reach the earth. It tries to get **back to where it came from**: the transformer. A breaker trips when a **large** current flows. So for a fault to trip it, there has to be a complete, low-resistance path from the fault **back to the transformer**.\n\n## The path\n\n![fig:fault-path]\n\nWhen a hot wire touches a metal case, the current goes:\n\n- through the **case**\n- along the **equipment grounding conductor**, the ground wire, to the panel\n- across the **main bonding jumper**, which joins the ground wires to the neutral at the service\n- back along the **service neutral** to the transformer\n\nEvery link is needed. If one is missing, a small current flows, or none at all. The breaker stays closed, and the case **stays live**, waiting for someone to touch it.\n\n**A ground rod is not one of the links.** Through the soil, 120 V may push 5 A. No breaker trips on that.\n\n## Bonding\n\n**Bonding** means joining metal parts so that they are at the same voltage and can carry fault current. Metal pipes and cases, and building steel, are bonded so that no two things a person can touch have a voltage between them.\n\n## Why only once?\n\nThe neutral carries current all day. The ground wire should carry **none**. If the two are joined **again** after the service, in a second panel or at an appliance, the neutral current has two ways back. Some of it flows through ground wires, metal pipes and cases, all day long. The breaker sees nothing wrong. This is called **objectionable current**. It gives shocks, and it can start fires.\n\nSo: **join them at the service. Keep them apart everywhere after it.**\n\n## Worked example\n\nA metal lamp has a two-wire cord, with no ground wire. The hot wire frays and touches the case.\n\n- **Is there a path back?** Not until someone touches the lamp.\n- **Does the breaker trip?** No. No current flows, so it cannot.\n- **Is current on metal in normal use?** No. The case has a voltage, but no current, until a person becomes the path.\n\nWith a three-wire cord, the ground wire would complete the path, and the breaker would trip at once. A **GFCI** would not need the ground wire. It would trip when the current began to pass through the person."
+  },
+  "gate": {
+    "type": "CLASSIFY",
+    "scoring_class": "B",
+    "expected_duration_s": 600,
+    "pass_threshold": {
+      "min_correct": 8,
+      "item_count": 9
+    },
+    "prompt": "The circuits have ordinary breakers and no GFCI. Take everything that is not mentioned as right. What happens in each case? You need 8 of 9.",
+    "validation_payload": {
+      "accuracy_metric": "bucket_assignment",
+      "buckets": {
+        "The breaker trips": [
+          "A hot wire touches the grounded metal box of a switch",
+          "The hot wire inside a well-grounded water heater touches its case",
+          "A nail joins the hot wire and the ground wire inside a wall"
+        ],
+        "The breaker does not trip, and metal stays live": [
+          "A hot wire touches a case whose ground wire has broken off",
+          "A hot wire touches a metal pole that has a ground rod but no ground wire",
+          "A hot wire touches a case, and the main bonding jumper was never installed"
+        ],
+        "Current flows on metal in normal use": [
+          "The neutral is joined to the case of a second panel in the basement",
+          "A dryer's neutral is joined to its case, which also has a ground wire",
+          "At a receptacle, someone joined the neutral screw to the ground screw"
+        ]
+      },
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "The same items as a labelled list with a menu for each; scored the same way.",
+    "revisit": "The links in the path back to the transformer, and what happens when the neutral is joined to ground twice",
+    "hints": [
+      "For each fault, trace the path all the way back to the transformer. Is every link there?",
+      "If there is no fault at all, ask which wires the everyday current can use."
+    ]
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "GENERATIVE",
+    "prompt": "Draw the whole loop, from the transformer to a metal appliance and back. Then break it in one place, redraw it, and write what a person would feel. Do this on paper only.",
+    "calibration_question": "Which broken link would be the hardest to notice in daily life? How could it be found before someone is hurt?",
+    "accessible_equivalent": "Say each link of the loop aloud, then choose one to break and say what follows."
+  },
+  "drills": [
+    {
+      "id": "volta.master.bonding.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 90,
+      "pass_threshold": {
+        "min_correct": 3,
+        "item_count": 3
+      },
+      "prompt": "Match each part to its job.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "carries fault current to the panel"
+          ],
+          [
+            "joins ground wires to the neutral"
+          ],
+          [
+            "leads lightning into the earth"
+          ]
+        ],
+        "slot_labels": [
+          "Ground wire",
+          "Main bonding jumper",
+          "Ground rod"
+        ],
+        "slot_options": [
+          [
+            "leads lightning into the earth",
+            "joins ground wires to the neutral",
+            "carries fault current to the panel"
+          ],
+          [
+            "leads lightning into the earth",
+            "joins ground wires to the neutral",
+            "carries fault current to the panel"
+          ],
+          [
+            "leads lightning into the earth",
+            "joins ground wires to the neutral",
+            "carries fault current to the panel"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+      "explanation": "The ground wire and the main bonding jumper are links in the fault path. The rod is for lightning and surges."
+    },
+    {
+      "id": "volta.master.bonding.d7.set",
+      "type": "CONSTRUCT_SET",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "ratio": 1
+      },
+      "prompt": "Select the three true statements about bonding.",
+      "validation_payload": {
+        "accuracy_metric": "set_f1",
+        "correct_set": [
+          "Fault current returns to the transformer, not to the earth",
+          "The neutral and the ground are joined at the service only",
+          "A broken ground wire can leave a metal case live with no warning"
+        ],
+        "distractors": [
+          "A ground rod can stand in for a ground wire",
+          "The ground wire carries part of the current in normal use",
+          "A breaker trips as soon as metal is live",
+          "Joining neutral and ground in every panel is safer",
+          "Bonding is only for lightning"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A labelled checkbox list; scored the same way.",
+      "explanation": "Current returns to its source through the low-resistance path that bonding provides. A second joining puts everyday current on metal. A break in the ground wire shows no sign until a fault comes."
+    },
+    {
+      "id": "volta.master.bonding.d30.recall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 7
+      },
+      "prompt": "Without notes: explain the path that fault current takes, why a ground rod is not enough, and why neutral and ground are joined only once.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "transformer",
+          "ground wire",
+          "jumper",
+          "neutral",
+          "trip",
+          "resistance",
+          "normal"
+        ],
+        "keyword_synonyms": {
+          "transformer": [
+            "source"
+          ],
+          "ground wire": [
+            "grounding conductor",
+            "equipment grounding"
+          ],
+          "jumper": [
+            "bonding",
+            "joined",
+            "bonded"
+          ],
+          "neutral": [
+            "neutrals"
+          ],
+          "trip": [
+            "trips",
+            "opens",
+            "breaker"
+          ],
+          "resistance": [
+            "soil",
+            "earth",
+            "rod"
+          ],
+          "normal": [
+            "everyday",
+            "all day",
+            "objectionable"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A spoken answer turned into text by the device; scored the same way.",
+      "explanation": "Fault current goes from the metal case along the ground wire, across the main bonding jumper to the neutral, and back to the transformer. That path has low resistance, so the breaker trips. Soil has too much resistance for that, so a rod is not enough. If neutral and ground are joined twice, everyday current flows on ground wires and metal."
+    }
+  ]
+}

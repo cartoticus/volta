@@ -1,0 +1,250 @@
+{
+  "id": "volta.master.house-load",
+  "version": "1.0.0",
+  "domain": "VOLTA Master Electrician Theory",
+  "dag_branch": "ee.master",
+  "profile": "SKILL",
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "agent",
+    "generator_id": "claude-volta-master/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "ecm-dwelling-2026",
+      "study-120",
+      "ecmag-90-130"
+    ]
+  },
+  "prerequisites": [
+    "volta.master.service"
+  ],
+  "content": {
+    "title": "Load Calculation for a House",
+    "prequestion": {
+      "prompt": "Before reading: the labels of everything electric in a house add up to 200 A. What size of service does the house need?",
+      "options": [
+        "At least 200 A",
+        "Usually a good deal less",
+        "More, for safety",
+        "Not sure"
+      ],
+      "answer": 1,
+      "why": "Nobody runs the oven, the dryer, the dishwasher and every light at full power at once. The code uses measured habits to reduce the total. The reduction is called a demand factor.",
+      "why_not": [
+        "That would be right if everything ran at the same time. In a house it hardly ever does.",
+        null,
+        "Extra room is fine, but the rules already have a margin. The full total is seldom needed.",
+        null
+      ]
+    },
+    "reading_markdown": "## Not everything runs at once\n\nA house could draw a great deal if everything ran together. It never does. A **load calculation** adds up what is there, then applies a **demand factor**, which is the share likely to run at one time. The answer sets the smallest service.\n\nThere are two methods. This lesson uses the shorter one, the **optional method**, in Article 120 of the 2026 edition. It is for a single home whose service is **100 A or more**.\n\n## What changed in 2026\n\nIf you learned from an older book, two numbers are different:\n\n- Lighting and ordinary receptacles now count as **2 VA for each square foot**. It was 3.\n- The first **8,000 VA** are counted in full. It was 10,000.\n\nLED lighting is a large part of the reason.\n\n## Step 1: the general loads\n\nAdd up, in volt-amperes:\n\n- **2 VA × floor area** in square feet, measured on the outside, without open porches and garage\n- **1,500 VA** for each small-appliance circuit (at least two) and for the laundry circuit\n- the **label value** of each appliance that is fastened in place or on its own circuit: range, oven, dryer, water heater, dishwasher\n\n## Step 2: the demand factor\n\n- the first **8,000 VA** at **100%**\n- everything above that at **40%**\n\n## Step 3: heating or cooling, and the car\n\n- Heating and cooling do not run together, so add only **the larger one**. Air conditioning counts at **100%**.\n- An electric car charger counts at **100%** of its label. It runs for hours.\n\n## Step 4: amps\n\nDivide by **240 V**. Then choose the next standard size up. **For a house, the service switch must be at least 100 A.**\n\n## Worked example\n\nA house of **1,800 ft²**. Two small-appliance circuits and a laundry circuit. Range 9,600 VA, water heater 4,500 VA, dryer 4,800 VA. Air conditioner 4,800 VA. Gas furnace.\n\n- Lighting: 1,800 × 2 = **3,600**\n- Three circuits: 3 × 1,500 = **4,500**\n- Appliances: 9,600 + 4,500 + 4,800 = **18,900**\n- General loads: **27,000 VA**\n- After the demand factor: 8,000 + 40% of 19,000 = **15,600 VA**\n- With the air conditioner: 15,600 + 4,800 = **20,400 VA**\n- 20,400 ÷ 240 = **85 A**, so a **100 A** service.\n\nThe labels alone would have come to over 130 A."
+  },
+  "gate": {
+    "type": "CLOZE",
+    "scoring_class": "B",
+    "expected_duration_s": 900,
+    "pass_threshold": {
+      "min_correct": 6,
+      "item_count": 6
+    },
+    "prompt": "Use the optional method of the 2026 edition. House of 2,400 ft². Two small-appliance circuits and one laundry circuit. Range 12,000 VA, water heater 4,500 VA, dishwasher 1,200 VA, dryer 5,000 VA. Air conditioner 6,000 VA, gas heat. Car charger 7,200 VA.",
+    "validation_payload": {
+      "accuracy_metric": "correct_slot_ratio",
+      "accept": [
+        [
+          "4800"
+        ],
+        [
+          "32000"
+        ],
+        [
+          "17600"
+        ],
+        [
+          "30800"
+        ],
+        [
+          "128",
+          "128.3",
+          "128.33"
+        ],
+        [
+          "150"
+        ]
+      ],
+      "slot_labels": [
+        "Lighting and ordinary receptacles, in VA",
+        "All general loads together, in VA",
+        "General loads after the demand factor, in VA",
+        "Total for the house, in VA",
+        "Current at 240 V, in A",
+        "Smallest standard size for the service, in A"
+      ],
+      "slot_units": [
+        "VA",
+        "VA",
+        "VA",
+        "VA",
+        "A",
+        "A"
+      ],
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+    "revisit": "What goes into the general loads, which part of them is reduced, and what is added in full afterward",
+    "hints": [
+      "The small-appliance circuits and the laundry circuit are general loads as well.",
+      "The air conditioner and the charger are not reduced. Add them after the demand factor."
+    ]
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "GENERATIVE",
+    "prompt": "Do the calculation for a home you know. Use its floor area, and take the values from the labels you can read without opening or moving anything. Guess the rest, and mark the guesses.",
+    "calibration_question": "Which single load changed the answer most? What would happen if it were replaced by a gas one?",
+    "accessible_equivalent": "Go through the four steps aloud, with round numbers for a home you know."
+  },
+  "drills": [
+    {
+      "id": "volta.master.house-load.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 90,
+      "pass_threshold": {
+        "min_correct": 3,
+        "item_count": 3
+      },
+      "prompt": "Complete each statement.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "12000"
+          ],
+          [
+            "3000"
+          ],
+          [
+            "100"
+          ]
+        ],
+        "slot_labels": [
+          "General loads of 18,000 VA after the demand factor, in VA",
+          "Lighting for 1,500 ft² in the 2026 edition, in VA",
+          "Smallest service switch for a house, in A"
+        ],
+        "slot_units": [
+          "VA",
+          "VA",
+          "A"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+      "explanation": "8,000 + 40% of 10,000 = 12,000 VA. 1,500 × 2 = 3,000 VA. A house needs at least 100 A."
+    },
+    {
+      "id": "volta.master.house-load.d7.set",
+      "type": "CONSTRUCT_SET",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "ratio": 1
+      },
+      "prompt": "Select the three true statements about the optional method in 2026.",
+      "validation_payload": {
+        "accuracy_metric": "set_f1",
+        "correct_set": [
+          "Only the larger of heating and cooling is added",
+          "The first 8,000 VA of general loads count in full",
+          "A car charger counts at its full label value"
+        ],
+        "distractors": [
+          "Lighting counts at 3 VA for each square foot",
+          "The range is left out because it is rarely used",
+          "Everything above 8,000 VA is ignored",
+          "It may be used for a 60 A service",
+          "The garage floor counts toward the area"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A labelled checkbox list; scored the same way.",
+      "explanation": "Heating and cooling do not run together. The first 8,000 VA are at 100% and the rest at 40%. A charger runs for hours, so it is not reduced. Lighting is 2 VA for each square foot since 2026."
+    },
+    {
+      "id": "volta.master.house-load.d30.recall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 7
+      },
+      "prompt": "Without notes: explain how to size the service of a house by the optional method, and why the total is reduced.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "240",
+          "area",
+          "circuits",
+          "appliances",
+          "demand",
+          "larger",
+          "once"
+        ],
+        "keyword_synonyms": {
+          "240": [
+            "divide",
+            "amps"
+          ],
+          "area": [
+            "square foot",
+            "square feet",
+            "floor"
+          ],
+          "circuits": [
+            "small-appliance",
+            "laundry",
+            "1500",
+            "1,500"
+          ],
+          "appliances": [
+            "range",
+            "dryer",
+            "water heater",
+            "label",
+            "nameplate"
+          ],
+          "demand": [
+            "40%",
+            "40",
+            "reduced"
+          ],
+          "larger": [
+            "heating",
+            "cooling",
+            "air conditioner"
+          ],
+          "once": [
+            "same time",
+            "together"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A spoken answer turned into text by the device; scored the same way.",
+      "explanation": "Add 2 VA for each square foot of floor area, 1,500 VA for each small-appliance and laundry circuit, and the label values of the fixed appliances. Take the first 8,000 VA in full and 40% of the rest, because not everything runs at once. Add the larger of heating and cooling, and the car charger in full. Divide by 240 V, and choose the next standard size, at least 100 A."
+    }
+  ]
+}

@@ -1,0 +1,269 @@
+{
+  "id": "volta.master.voltage-drop",
+  "version": "1.0.0",
+  "domain": "VOLTA Master Electrician Theory",
+  "dag_branch": "ee.master",
+  "profile": "SKILL",
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "agent",
+    "generator_id": "claude-volta-master/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "ufc-engineering",
+      "fm-5424-3"
+    ]
+  },
+  "prerequisites": [
+    "volta.master.ampacity"
+  ],
+  "content": {
+    "title": "Voltage Drop on AC Runs",
+    "prequestion": {
+      "prompt": "Before reading: a wire is thick enough for its load by the ampacity rules. Can it still be too thin?",
+      "options": [
+        "No, ampacity covers everything",
+        "Yes, if the run is long",
+        "Yes, but only on DC",
+        "Not sure"
+      ],
+      "answer": 1,
+      "why": "Ampacity is about heat, and heat does not depend on length. But every foot of wire uses up a little voltage. On a long run, too little may be left for the load.",
+      "why_not": [
+        "Ampacity covers heat. It says nothing about the voltage that is left at the far end.",
+        null,
+        "AC loses voltage in the wire as well.",
+        null
+      ]
+    },
+    "reading_markdown": "## Two different jobs\n\n**Ampacity** makes sure that a wire does not overheat, at any length. **Voltage drop** asks a separate question: how much voltage is left at the far end? Lights dim, motors run hot and electronics reset when it is too little.\n\nIn the NEC, limits on voltage drop are mostly **advice**, not rules. The usual advice is at most **3%** on a branch circuit or a feeder, and at most **5%** for both together. Some owners make it a requirement. The US military does, in its own buildings.\n\n## The formula\n\nVoltage drop is Ohm's law, with the resistance of the wire.\n\n**Single-phase: drop = 2 × L × I × R ÷ 1000**\n\n- **L** is the length one way, in feet. The **2** is there because the current goes out and comes back.\n- **I** is the current, in amps.\n- **R** is the resistance of 1,000 ft of that wire, in ohms, from a table.\n\n**Three-phase, balanced: use 1.732 in place of the 2.**\n\nThen **percent = drop ÷ source voltage × 100**.\n\n## When it is too much\n\nA larger wire has less resistance. Turn the formula around to find the most resistance you can accept, then pick the first wire at or below it:\n\n**R = allowed drop × 1000 ÷ (2 × L × I)**\n\nA **higher voltage** helps even more. At twice the voltage, the same power needs half the current. So the drop halves, and it is a smaller share of a larger voltage.\n\nIf the hot wires are made larger to cut the drop, the **ground wire** must grow in the same proportion. Otherwise a fault at the far end might not draw enough current to trip the breaker.\n\n## Worked example\n\nA 120 V circuit carries **16 A** to a gate motor **90 ft** away. It uses 12 AWG copper, at **1.98 Ω** for 1,000 ft.\n\n- Drop: 2 × 90 × 16 × 1.98 ÷ 1000 = **5.7 V**\n- Percent: 5.7 ÷ 120 = **4.8%**, which is over 3%.\n- Allowed drop: 3% of 120 V = **3.6 V**\n- Most resistance: 3.6 × 1000 ÷ (2 × 90 × 16) = **1.25 Ω** for 1,000 ft\n- **10 AWG** has 1.24 Ω, so it just fits. Its drop is **3.57 V**.\n\nThe 12 AWG wire was safe. It just was not good enough for the distance."
+  },
+  "gate": {
+    "type": "CLOZE",
+    "scoring_class": "B",
+    "expected_duration_s": 900,
+    "pass_threshold": {
+      "min_correct": 6,
+      "item_count": 6
+    },
+    "prompt": "A 240 V single-phase circuit carries 32 A to a workshop 180 ft away. Resistance for 1,000 ft of copper: 8 AWG 0.778 Ω, 6 AWG 0.491 Ω, 4 AWG 0.308 Ω. Round to one decimal place.",
+    "validation_payload": {
+      "accuracy_metric": "correct_slot_ratio",
+      "accept": [
+        [
+          "9",
+          "8.96"
+        ],
+        [
+          "3.7",
+          "3.73",
+          "3.75",
+          "3.8"
+        ],
+        [
+          "7.2"
+        ],
+        [
+          "6 AWG"
+        ],
+        [
+          "5.7",
+          "5.66"
+        ],
+        [
+          "1.732",
+          "1.73",
+          "1.7"
+        ]
+      ],
+      "slot_labels": [
+        "Voltage drop with 8 AWG, in V",
+        "That drop, in percent",
+        "Most drop that 3% allows, in V",
+        "Smallest wire that stays within 3%",
+        "Voltage drop with that wire, in V",
+        "In the formula for a balanced three-phase load, the 2 becomes"
+      ],
+      "slot_units": [
+        "V",
+        "%",
+        "V",
+        null,
+        "V",
+        "1"
+      ],
+      "slot_options": [
+        null,
+        null,
+        null,
+        [
+          "8 AWG",
+          "6 AWG",
+          "4 AWG"
+        ],
+        null,
+        null
+      ],
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+    "revisit": "What each letter in the formula stands for, and how to work backward from the drop you can accept",
+    "hints": [
+      "Use the distance one way. The 2 in the formula takes care of the way back.",
+      "Percent is always of the source voltage."
+    ]
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "GENERATIVE",
+    "prompt": "On paper, pick a current and a wire from a published resistance table. Work out how far it can go at 120 V before it loses 3%, then do the same at 240 V.",
+    "calibration_question": "The distance at 240 V came out larger. By how much, and does that match what you expected?",
+    "accessible_equivalent": "Do the same sum aloud with round numbers, and say what happens when the voltage doubles."
+  },
+  "drills": [
+    {
+      "id": "volta.master.voltage-drop.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 90,
+      "pass_threshold": {
+        "min_correct": 3,
+        "item_count": 3
+      },
+      "prompt": "Complete each statement.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "6.24",
+            "6.2"
+          ],
+          [
+            "2"
+          ],
+          [
+            "smaller"
+          ]
+        ],
+        "slot_labels": [
+          "3% of 208 V, in V",
+          "100 ft one way, 10 A, wire with 1 Ω for 1,000 ft, single-phase. Drop, in V",
+          "A larger wire makes the drop"
+        ],
+        "slot_units": [
+          "V",
+          "V",
+          null
+        ],
+        "slot_options": [
+          null,
+          null,
+          [
+            "smaller",
+            "larger",
+            "no different"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+      "explanation": "208 × 0.03 = 6.24 V. 2 × 100 × 10 × 1 ÷ 1000 = 2 V. A larger wire has less resistance."
+    },
+    {
+      "id": "volta.master.voltage-drop.d7.set",
+      "type": "CONSTRUCT_SET",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "ratio": 1
+      },
+      "prompt": "Select the three true statements about voltage drop.",
+      "validation_payload": {
+        "accuracy_metric": "set_f1",
+        "correct_set": [
+          "Doubling the length doubles the drop",
+          "A wire can meet the ampacity rules and still drop too much voltage",
+          "The same power at a higher voltage loses a smaller share of it"
+        ],
+        "distractors": [
+          "The formula uses the distance there and back for L",
+          "Voltage drop is a larger problem on short runs",
+          "A smaller wire lowers the drop",
+          "The 3% figure is a strict rule in every NEC circuit",
+          "Only the hot wire has any drop"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A labelled checkbox list; scored the same way.",
+      "explanation": "Drop grows with length, current and resistance. Ampacity does not look at length. L is one way, because the 2 already counts the return. In the NEC, 3% is advice for most circuits."
+    },
+    {
+      "id": "volta.master.voltage-drop.d30.recall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 7
+      },
+      "prompt": "Without notes: explain how voltage drop differs from ampacity, how to work it out on a single-phase run, and what to do when it is too large.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "2",
+          "length",
+          "current",
+          "resistance",
+          "percent",
+          "larger",
+          "voltage"
+        ],
+        "keyword_synonyms": {
+          "2": [
+            "two",
+            "twice",
+            "back",
+            "return"
+          ],
+          "length": [
+            "long",
+            "distance",
+            "feet"
+          ],
+          "current": [
+            "amps"
+          ],
+          "resistance": [
+            "ohms"
+          ],
+          "percent": [
+            "3%",
+            "3",
+            "5%"
+          ],
+          "larger": [
+            "bigger",
+            "thicker"
+          ],
+          "voltage": [
+            "volts"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A spoken answer turned into text by the device; scored the same way.",
+      "explanation": "Ampacity is about heat and does not depend on length. Voltage drop is the voltage lost along the wire. On single-phase it is 2 times the length one way, times the current, times the resistance for 1,000 feet, divided by 1,000. The 2 counts the return. Compare it with 3 percent of the source voltage. If it is too large, use a larger wire or a higher voltage."
+    }
+  ]
+}
