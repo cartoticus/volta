@@ -1,8 +1,8 @@
 {
-  "corpus_version": "1.3.0",
+  "corpus_version": "1.4.0",
   "spec_version": "4.4.0",
   "domain": "ee",
-  "generated_for": "VOLTA 0.9.0",
+  "generated_for": "VOLTA 0.10.0",
   "modules": [
     {
       "file": "e1-00-voltage-current-resistance.arc-module.json",
@@ -330,6 +330,69 @@
       "prerequisites": [
         "volta.build.breadboard",
         "volta.build.transistor-switch"
+      ],
+      "tracks": [
+        "electrical"
+      ]
+    },
+    {
+      "file": "r5-00-solder-joints.arc-module.json",
+      "id": "volta.repair.solder-joints",
+      "title": "Good and Bad Solder Joints",
+      "unit": "Soldering and repair",
+      "summary": "Judge a solder joint by its shape, and name what went wrong.",
+      "profile": "CONCEPT",
+      "dag_branch": "ee.repair",
+      "prerequisites": [
+        "volta.ee.safety",
+        "volta.ee.components"
+      ],
+      "tracks": [
+        "electrical"
+      ]
+    },
+    {
+      "file": "r5-01-soldering.arc-module.json",
+      "id": "volta.repair.soldering",
+      "title": "Soldering and Desoldering",
+      "unit": "Soldering and repair",
+      "summary": "Make a joint, take a part out, and keep yourself and the board safe.",
+      "profile": "CONCEPT",
+      "dag_branch": "ee.repair",
+      "prerequisites": [
+        "volta.repair.solder-joints"
+      ],
+      "tracks": [
+        "electrical"
+      ]
+    },
+    {
+      "file": "r5-02-testing-parts.arc-module.json",
+      "id": "volta.repair.testing-parts",
+      "title": "Testing Parts on a Board",
+      "unit": "Soldering and repair",
+      "summary": "Tell good from bad on a board, and know when you cannot tell yet.",
+      "profile": "CONCEPT",
+      "dag_branch": "ee.repair",
+      "prerequisites": [
+        "volta.ee.multimeter",
+        "volta.build.transistor-switch"
+      ],
+      "tracks": [
+        "electrical"
+      ]
+    },
+    {
+      "file": "r5-03-dead-board.arc-module.json",
+      "id": "volta.repair.dead-board",
+      "title": "Repairing a Dead Board",
+      "unit": "Soldering and repair",
+      "summary": "Follow the voltage to the fault, then choose the repair that fits it.",
+      "profile": "CONCEPT",
+      "dag_branch": "ee.repair",
+      "prerequisites": [
+        "volta.repair.soldering",
+        "volta.repair.testing-parts"
       ],
       "tracks": [
         "electrical"

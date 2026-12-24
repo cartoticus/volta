@@ -206,6 +206,18 @@
     "k-color": {
       "title": "Kuphaldt, Color Codes",
       "url": "https://ibiblio.org/kuphaldt/electricCircuits/Ref/REF_2.html"
+    },
+    "ifixit-solder": {
+      "title": "iFixit, soldering and desoldering",
+      "url": "https://www.ifixit.com/Guide/How+To+Desolder+Soldering+Points/750"
+    },
+    "adafruit-solder": {
+      "title": "Adafruit, Guide to Excellent Soldering",
+      "url": "https://learn.adafruit.com/adafruit-guide-excellent-soldering?view=all"
+    },
+    "illinois-solder": {
+      "title": "University of Illinois, soldering safety",
+      "url": "https://www.drs.illinois.edu/Page/SafetyLibrary/SolderingSafety"
     }
   },
   "items": [
@@ -533,7 +545,43 @@
         "neets-flux",
         "stanford-solder"
       ],
-      "own": "How to choose an iron, and the advice to work with the power off."
+      "own": "How to choose an iron, and the advice to work with the power off.",
+      "need": "temperature-controlled soldering iron"
+    },
+    {
+      "id": "solder-pump",
+      "name": "Solder pump",
+      "group": "power",
+      "tracks": [
+        "electrical",
+        "automotive"
+      ],
+      "use": "Sucks melted solder out of a joint, so that a part can come out. Also called a solder sucker.",
+      "choose": "A simple spring-loaded one is enough for small boards. Look for a nozzle that can stand heat.",
+      "safe": "Take the power off the board first. Set the pump, melt the solder with the iron, then put the nozzle close and press the button. Wear safety glasses, and empty it with care, because the bits may contain lead.",
+      "src": [
+        "ifixit-solder",
+        "illinois-solder"
+      ],
+      "own": "How to choose one, and the advice on emptying it."
+    },
+    {
+      "id": "fume-extractor",
+      "name": "Fume extractor",
+      "group": "power",
+      "tracks": [
+        "electrical",
+        "automotive"
+      ],
+      "use": "Pulls the smoke from soldering away from your face and through a filter.",
+      "choose": "For a bench, choose a small one with a carbon or HEPA filter that can stand close to the work.",
+      "safe": "Place it beside the joint and keep your head out of the smoke. Lead-free solder needs one too, because the smoke comes from the flux. Change the filter as its maker says.",
+      "src": [
+        "illinois-solder",
+        "ifixit-solder"
+      ],
+      "own": "The advice on filter changes and on size.",
+      "need": "fume extractor"
     },
     {
       "id": "heat-gun",
@@ -564,7 +612,8 @@
       "src": [
         "osha-ppe"
       ],
-      "own": "The advice on splash goggles and on replacing scratched pairs."
+      "own": "The advice on splash goggles and on replacing scratched pairs.",
+      "need": "safety glasses"
     },
     {
       "id": "gloves",
@@ -713,7 +762,8 @@
         "neets-flux",
         "stanford-solder"
       ],
-      "own": "The comparison of melting temperatures and the plumbing solder warning."
+      "own": "The comparison of melting temperatures and the plumbing solder warning.",
+      "need": "Rosin-core solder"
     },
     {
       "id": "flux",
@@ -731,6 +781,23 @@
         "stanford-solder"
       ],
       "own": "The warning about plumbing flux."
+    },
+    {
+      "id": "desoldering-braid",
+      "name": "Desoldering braid",
+      "group": "wiring",
+      "tracks": [
+        "electrical",
+        "automotive"
+      ],
+      "use": "Woven copper that soaks up melted solder, to free a part or clear a bridge. Also called solder wick.",
+      "choose": "Pick a width close to that of the pad. Braid with flux in it works better than plain copper.",
+      "safe": "Press it on the joint with the iron for two or three seconds, then lift both together. Never drag it, because that can tear the pad. It gets as hot as the iron, so hold it by the reel.",
+      "src": [
+        "ifixit-solder"
+      ],
+      "own": "How to choose the width, and the warnings about dragging and holding.",
+      "need": "Desoldering braid"
     },
     {
       "id": "nine-volt",

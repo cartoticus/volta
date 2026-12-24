@@ -34,7 +34,7 @@ for (const m of mods) test(`full loop: ${m.content.title}`, async () => {
   assert.deepEqual(page.errors, []); await page.context().close();
 });
 
-const withLab = mods.filter(m => /^volta\.(ee|build)\./.test(m.id));   // the car lessons use the bench, not a lab
+const withLab = mods.filter(m => /^volta\.(ee|build|repair)\./.test(m.id));   // the car lessons use the bench, not a lab
 const ohm = mods.find(m => m.id.endsWith('ohms-law')), atGate = m => phases({ ...Object.fromEntries(m.prerequisites.map(p => [p, 'PHASE_4_SPACED_QUEUE'])), [m.id]: 'PHASE_2_GATE' });
 test('skill gate: a hint or a slow answer cannot clear it, even after closing and reopening', async () => {
   let page = await openPage({ state: atGate(ohm) });
@@ -70,7 +70,7 @@ test('a slipped review returns to the gate, then to the queue a day later', asyn
   const due = Date.parse((await saved(page)).cards[m.id].due) - await page.evaluate(() => Date.now()); assert.ok(due > 0.9 * DAY && due < 1.1 * DAY); await page.context().close();
 });
 test('set questions: right and wrong picks are both shown, in the review result and in the attempts table', async () => {
-  const drills = mods.flatMap(m => m.drills.filter(d => d.validation_payload.correct_set).map(d => [m, d])); assert.equal(drills.length, 24);
+  const drills = mods.flatMap(m => m.drills.filter(d => d.validation_payload.correct_set).map(d => [m, d])); assert.equal(drills.length, 28);
   for (const [m, d] of drills) {
     const { correct_set: good, distractors: bad } = d.validation_payload, n = good.length;
     for (const [picks, want] of [[[...good.slice(1), bad[0]], `${n - 1} of ${n} right, and 1 wrong pick.`], [[...good, ...bad], `${n} of ${n} right, and ${bad.length} wrong picks.`], [good, `${n} of ${n} right.`]]) {
@@ -197,7 +197,7 @@ test('lab: a circuit can be wired and measured with the keyboard alone', async (
 });
 test('labs follow the field switch, open from their lesson, and a bad address falls back to the bench', async () => {
   const page = await openPage(); await page.click('[data-view=bench]'); const all = await page.locator('.labs .mod').count(); assert.equal(all, withLab.length + 3);
-  await page.click('[data-focus=automotive]'); assert.equal(await page.locator('.labs [data-lab=odd-one-out]').count(), 0); assert.equal(await page.locator('.labs .mod').count(), all - 1 - mods.filter(m => m.id.startsWith('volta.build.')).length);
+  await page.click('[data-focus=automotive]'); assert.equal(await page.locator('.labs [data-lab=odd-one-out]').count(), 0); assert.equal(await page.locator('.labs .mod').count(), all - 1 - mods.filter(m => /^volta\.(build|repair)\./.test(m.id)).length);
   await page.click('[data-focus=all]'); await page.click('[data-view=modules]'); assert.equal(await page.locator('[data-lab]').count(), withLab.length);
   await page.click('[data-lab=odd-one-out]'); assert.match(await page.locator('h1').textContent(), /resistor that lies/);
   await page.reload(); await page.waitForSelector('.lab'); await page.evaluate(() => { location.hash = 'labs/nothing'; }); await page.waitForSelector('.labs');
@@ -245,12 +245,12 @@ test('meter dial: each symbol opens what it is, when to use it and why, and does
   await page.evaluate(() => { location.hash = 'meter'; }); await page.waitForSelector('.setting'); await page.click('[data-help=cont]'); assert.match(await pop.textContent(), /beeps/); await page.click('[data-pop-do]');
   assert.equal(await page.evaluate(() => document.activeElement.id), 'set-cont'); assert.deepEqual(page.errors, []); await page.context().close();
 });
-test('every lab has the realistic meter, and its dial stops only at the settings that lab uses', async () => {
+test('every lab that measures has the realistic meter, and its dial stops only at the settings that lab uses', async () => {
   const page = await openPage(), box = page.locator('.meter-box'), on = () => box.getAttribute('data-on'), angle = () => page.locator('.mm-dial').evaluate(g => parseFloat(g.style.transform.slice(7)));
   const round = async () => { const start = await on(), seen = [start]; for (let i = 0; i < 12; i++) { await page.click('[data-turn="1"]'); if (await on() === start) break; seen.push(await on()); } return seen.sort().join(); };
   await page.click('[data-view=bench]'); const ids = await page.locator('.labs [data-lab]').evaluateAll(b => b.map(x => x.dataset.lab)); assert.equal(ids.length, withLab.length + 3);
-  const want = { 'every-setting': 'a10,cap,cont,dcv,diode,ma,mv,off,ohms,temp,ua', 'ac-settings': 'acv,clamp,dcv,hz,ncv', 'hidden-resistor': 'dcv,ma,off', 'odd-one-out': 'off,ohms', 'inside-the-breadboard': 'cont,dcv,ma,off,ohms', 'build-from-diagram': 'cont,dcv,ma,off,ohms' };
-  for (const id of ids) { await openLab(page, id); assert.equal(await page.locator('.bench .mm').count(), 1, id); assert.equal(await page.locator('.lcd, [data-mode]').count(), 0, id); assert.equal(await round(), want[id] || 'dcv,ma,off,ohms', id); }
+  const want = { 'every-setting': 'a10,cap,cont,dcv,diode,ma,mv,off,ohms,temp,ua', 'ac-settings': 'acv,clamp,dcv,hz,ncv', 'hidden-resistor': 'dcv,ma,off', 'odd-one-out': 'off,ohms', 'inside-the-breadboard': 'cont,dcv,ma,off,ohms', 'build-from-diagram': 'cont,dcv,ma,off,ohms', 'crack-and-bridge': 'cont,dcv,ma,off,ohms', 'in-place-or-out': 'cont,dcv,diode,ma,off,ohms', 'dead-board': 'cont,dcv,diode,ma,off,ohms' };
+  for (const id of ids) { await openLab(page, id); if (id === 'solder-a-joint') { assert.equal(await page.locator('.lab-meter').isVisible(), false, 'nothing to measure'); continue; } assert.equal(await page.locator('.bench .mm').count(), 1, id); assert.equal(await page.locator('.lcd, [data-mode]').count(), 0, id); assert.equal(await round(), want[id] || 'dcv,ma,off,ohms', id); }
   await openLab(page, 'three-measurements'); await setDial(page, 'ohms'); const from = await angle(); await page.click('[data-turn="1"]'); assert.equal(await on(), 'ma'); assert.ok(await angle() > from, 'a skip still turns the way it was pressed');
   assert.match(await page.locator('.mm-lead.red').evaluate(g => g.style.transform), /128px/, 'the red lead follows the dial');
   await page.click('[data-help=temp]'); assert.match(await page.locator('.mm-pop').textContent(), /does not use this setting.*thermocouple/s); assert.equal(await page.locator('[data-pop-do]').count(), 0); await page.keyboard.press('Escape');
@@ -365,7 +365,7 @@ test('every lesson says it was reviewed by AI only and links to its sources, lou
 });
 test('field switch, automotive: shared basics stay, bench-only topics go, and nothing about credit changes', async () => {
   const color = 'volta.ee.color-code', page = await openPage({ state: phases({ [color]: 'PHASE_4_SPACED_QUEUE' }, T0 - HOUR) });
-  const before = (await saved(page)).fsm, automotive = mods.length - 1 - mods.filter(m => /^volta\.(theory|build)\./.test(m.id)).length;      // no color code, no theory, and no circuit building
+  const before = (await saved(page)).fsm, automotive = mods.length - 1 - mods.filter(m => /^volta\.(theory|build|repair)\./.test(m.id)).length;      // no color code, no theory, and no circuit building
   await page.click('[data-focus=automotive]');
   assert.equal(await page.locator(`.trace [data-status="${color}"]`).count(), 0);
   assert.equal(await page.locator('.trace li').count(), automotive);

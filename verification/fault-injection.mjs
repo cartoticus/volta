@@ -7,7 +7,7 @@ import { join } from 'node:path';
 import { spawn } from 'node:child_process';
 
 const ROOT = new URL('..', import.meta.url).pathname;
-const U = 'unit', B = 'browser', G = 'guess-status', C = 'car', CB = 'car-browser', T = 'theory', TB = 'theory-browser', BT = 'build', BB = 'build-browser';
+const U = 'unit', B = 'browser', G = 'guess-status', C = 'car', CB = 'car-browser', T = 'theory', TB = 'theory-browser', BT = 'build', BB = 'build-browser', R = 'repair', RB = 'repair-browser';
 const CASES = [
   ['hints forgotten on reopen', 'js/arc.mjs', 'if (a && Date.now() - a.started < ATTEMPT_LIFE) return a;', '', B, 'skill gate'],
   ['confidence not required', 'js/arc.mjs', "return { error: 'Record your confidence first.' }", '{}', B, 'unfinished or unreadable'],
@@ -145,6 +145,17 @@ const CASES = [
   ['a capacitor filled without R1', 'js/labs.mjs', 'const throughR1 = c =>', 'const throughR1 = c => true ||', 'labs', 'charge through R1'],
   ['typed holes ignored', 'js/bread-view.mjs', "box.value = ''; use(h);", "box.value = '';", BB, 'from the keyboard'],
   ['the breadboard probes measure nothing', 'js/lab-view.mjs', 'h ? stripOf(h) : null', 'null', BB, 'find the strips'],
+  ['cold metal takes solder', 'js/solder.mjs', 'if (hot(j, side)) j.bond[side] = true;', 'j.bond[side] = true;', R, 'each way of soldering'],
+  ['old solder bonds with no flux', 'js/solder.mjs', 'if (j.flux) for', 'if (true) for', R, 'heat comes first'],
+  ['pads never lift from heat', 'js/solder.mjs', 'TOO_LONG = 10', 'TOO_LONG = 99', R, 'each way of soldering'],
+  ['a leg can be torn out of solid solder', 'js/solder.mjs', 'if (j.bond.pad) { j.lifted = true;', 'if (false) { j.lifted = true;', R, 'heat comes first'],
+  ['a gate joint drawn as another kind', 'js/repair-figures.mjs', "['G', MOVED,", "['G', LITTLE,", R, 'kind of joint that is drawn'],
+  ['a wrong key: a drifted resistor in place', 'modules/r5-02-testing-parts.arc-module.json', 'marked 2.2 kΩ, reads 6.8 kΩ in place', 'marked 2.2 kΩ, reads 1.8 kΩ in place', R, 'each in-place reading'],
+  ['repair gate fault moved', 'js/repair-board.mjs', "part: 'J1'", "part: 'Q1'", R, 'gate key is what'],
+  ['the repair warning missing', 'js/app.mjs', "m.dag_branch === 'ee.repair' ? REPAIR_DANGER : ''", "''", RB, 'warns about mains'],
+  ['the repair gate board missing', 'js/app.mjs', "gate.workspace === 'repair-bench'", 'false', RB, 'repair gate'],
+  ['any beep counted as the bridge', 'js/labs.mjs', "c.measured.has('R1') && bridged(c, 'D1')", "c.measured.has('R1')", R, 'bridge lab'],
+  ['a torn pad counted as a clean removal', 'js/labs.mjs', 'c.board.joint.out && !c.board.joint.lifted && !c.board.joint.solder', '(c.board.joint.out || c.board.joint.lifted)', RB, 'spoil one'],
   ['prefixes ignored', 'js/numeric.mjs', 'm: 1e-3', 'm: 1', U, 'numbers are tidied'],
 ];
 const run = (dir, suite, name) => new Promise(done => {

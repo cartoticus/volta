@@ -1,0 +1,282 @@
+{
+  "id": "volta.repair.dead-board",
+  "version": "1.0.0",
+  "domain": "VOLTA Soldering and Repair",
+  "dag_branch": "ee.repair",
+  "profile": "CONCEPT",
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "agent",
+    "generator_id": "claude-volta-repair/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "nutsvolts-repair",
+      "jlcpcb-repair",
+      "adafruit-solder"
+    ]
+  },
+  "prerequisites": [
+    "volta.repair.soldering",
+    "volta.repair.testing-parts"
+  ],
+  "content": {
+    "title": "Repairing a Dead Board",
+    "prequestion": {
+      "prompt": "Before reading: a small battery radio has gone completely dead. What do you check first?",
+      "options": [
+        "Whether power is getting to the board",
+        "Whether the largest chip is faulty",
+        "Whether every joint needs new solder",
+        "Not sure"
+      ],
+      "answer": 0,
+      "why": "Nothing on a board works without its supply. A flat battery, a dirty contact or a broken wire is common, quick to check, and needs no soldering.",
+      "why_not": [
+        null,
+        "A chip can fail, but it is hard to test and hard to replace. Start with what is common and easy to check.",
+        "New heat on good joints can do harm, and it tells you nothing about the cause.",
+        null
+      ]
+    },
+    "reading_markdown": "## Should you open it at all?\n\nThis lesson is about small boards that run on ordinary batteries. Leave these alone:\n\n- **Anything that plugs into the wall.** Its capacitors can hold a dangerous charge long after it is unplugged.\n- **Lithium battery packs,** above all a swollen, warm or damaged one. They can catch fire.\n\n## Look before you measure\n\nAsk what happened. Was it dropped, did it get wet, or did it fade over weeks? Then take the battery out and look closely, under a bright light. Look for a green or white crust at the battery contacts, a loose wire, a burned part, a cracked track, and joints that look wrong. Many repairs end here.\n\nIf a part has **burned**, something made it burn. A new one will burn too unless you find the cause. For the same reason, never fit a bigger fuse.\n\n## Follow the voltage\n\nIf looking does not find it, power the board and measure. Work out first what a **healthy** board would show. Then put the black probe on battery minus and move the red one along the path, starting at battery plus.\n\n- **The supply:** is the full voltage reaching the board?\n- **Along the path:** where does the voltage change when it should not?\n\nA closed switch, a good fuse, a track and a sound joint should all have **almost 0 V** across them. In a path that has stopped, the break is the place that **holds the voltage**. The good parts in that path have 0 V across them, because no current flows.\n\nThat is why a dead lamp or LED proves little. It may be perfectly good, with nothing reaching it.\n\n## Is it told to work?\n\nA transistor switch can be healthy and still be off. Before you blame it, measure from its **base to its emitter**. About 0.7 V means that it is being told to turn on. If you find 0 V there, look for the fault in the path that feeds the base.\n\n## Confirm with the power off\n\nOne reading gives you a suspect. Take the battery out and check it with ohms or continuity. If there is another path beside it, lift a leg.\n\n## Fit the repair to the fault\n\n- **A cracked or unbonded joint:** heat it again with a little fresh solder. If the old solder is dirty, soak it up first.\n- **A failed part:** replace it with one of the same value and rating, the same way around.\n- **A cracked track:** solder a short insulated wire from one good point on that copper to the next. Solder alone does not hold across a crack.\n- **A lifted pad:** a short wire too, from the leg to the next point on the same copper.\n- **A bridge:** take the extra solder away.\n\nChanging a good part does harm. It heats the board, and it hides the fact that you have not found the fault.\n\n## Prove it\n\nBefore the battery goes back in, check your joint with continuity, and check that it is not joined to its neighbors. Then power up and **measure the same place again**. It should now show what a healthy board shows. If anything smells or gets hot, take the battery out at once.\n\n## Worked example\n\nA flashlight on a 9 V battery is dead. Sol finds nothing by eye, so the meter comes out. All readings are from battery minus.\n\n![fig:board-path]\n\n- After the fuse there are 9 V, and after the closed switch there are 9 V. The supply is fine, and so are both parts.\n- At the far end of the copper track there are 0 V.\n\nA track should have the same voltage at both ends. This one has 9 V across it, so the break is in the track. The LED is dark only because nothing reaches it.\n\nWith the battery out, continuity from end to end of the track shows OL. Under a magnifying glass there is a hairline crack near a screw hole. The fault is broken copper, not a bad joint, so heating a joint would not help. Sol solders a short insulated wire across the break, and hears a beep from end to end.\n\nThe battery goes in, and the LED lights. Sol measures across the track once more and reads 0 V. Now it is repaired."
+  },
+  "gate": {
+    "type": "CLOZE",
+    "scoring_class": "B",
+    "expected_duration_s": 720,
+    "pass_threshold": {
+      "min_correct": 6,
+      "item_count": 6
+    },
+    "workspace": "repair-bench",
+    "prompt": "This battery light is dead. Transistor Q1 should switch lamp L1 on, with resistor R1 feeding its base. The parts are soldered to a board with copper tracks T1 and T2. J1 is the solder joint that holds the collector leg of Q1 to its pad. One thing has failed. Use the meter to find it, then report what you found. Only your findings are scored, not your probing.",
+    "validation_payload": {
+      "accuracy_metric": "correct_slot_ratio",
+      "accept": [
+        [
+          "0"
+        ],
+        [
+          "0.66",
+          "0.7"
+        ],
+        [
+          "5.9"
+        ],
+        [
+          "J1 (solder joint)"
+        ],
+        [
+          "Heat it again with a little fresh solder"
+        ],
+        [
+          "0"
+        ]
+      ],
+      "slot_labels": [
+        "Power on: voltage across lamp L1, in V",
+        "Power on: voltage from the base of Q1 (red) to its emitter (black), in V",
+        "Power on: voltage from TP4 (red) to TP5 (black), in V",
+        "What has failed?",
+        "Which repair fits it?",
+        "After the repair, with the lamp lit: voltage from TP4 to TP5, to the nearest volt"
+      ],
+      "slot_units": [
+        "V",
+        "V",
+        "V",
+        null,
+        null,
+        "V"
+      ],
+      "slot_options": [
+        null,
+        null,
+        null,
+        [
+          "F1 (fuse)",
+          "T1 (track)",
+          "L1 (lamp)",
+          "J1 (solder joint)",
+          "Q1 (transistor)",
+          "R1 (resistor)",
+          "T2 (track)"
+        ],
+        [
+          "Replace the part",
+          "Solder a short insulated wire across the break",
+          "Heat it again with a little fresh solder",
+          "Take the extra solder away",
+          "Fit a larger fuse"
+        ],
+        null
+      ],
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "Every test point can also be chosen from two labelled lists, and the readings are announced; scored the same way.",
+    "revisit": "Working out what each place should read when healthy, then finding the place that holds a voltage it should not",
+    "hints": [
+      "Decide first what a healthy board would show across the lamp, across Q1, and across every joint and track.",
+      "Move the red probe along the path with the black one on battery minus. Then ask whether Q1 is being told to turn on."
+    ]
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "GENERATIVE",
+    "prompt": "Think of a small battery-powered thing you own. Write a one-page plan for finding out why it is dead: what you would look for, three places you would measure, and what each should read if it is healthy.",
+    "calibration_question": "At which point in your plan would you be most tempted to swap a part before you were sure, and what reading would stop you?",
+    "accessible_equivalent": "Say the plan aloud in order, with the healthy reading for each of the three places."
+  },
+  "drills": [
+    {
+      "id": "volta.repair.dead-board.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 90,
+      "pass_threshold": {
+        "min_correct": 4,
+        "item_count": 4
+      },
+      "prompt": "A dead board on a 12 V supply. One path holds a fuse, a closed switch, a relay coil and their joints, and something in it is open.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "0"
+          ],
+          [
+            "0"
+          ],
+          [
+            "12"
+          ],
+          [
+            "the supply"
+          ]
+        ],
+        "slot_labels": [
+          "Voltage across the good fuse, in V",
+          "Voltage across the relay coil, if the coil is good, in V",
+          "Voltage across the open place, in V",
+          "The first thing to check is"
+        ],
+        "slot_units": [
+          "V",
+          "V",
+          "V",
+          null
+        ],
+        "slot_options": [
+          null,
+          null,
+          null,
+          [
+            "the supply",
+            "the relay"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+      "explanation": "No current flows in an open path, so the good parts have 0 V across them, and the break holds the full 12 V. Start with the supply."
+    },
+    {
+      "id": "volta.repair.dead-board.d7.set",
+      "type": "CONSTRUCT_SET",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 150,
+      "pass_threshold": {
+        "ratio": 1
+      },
+      "prompt": "Select the three repairs that fit their faults.",
+      "validation_payload": {
+        "accuracy_metric": "set_f1",
+        "correct_set": [
+          "A hairline break in the copper: a short insulated wire across it",
+          "A leg that is loose in its solder: heat, and a little fresh solder",
+          "A diode that has failed open: a new one of the same type, the same way around"
+        ],
+        "distractors": [
+          "A blown fuse: one with a higher rating",
+          "A copper pad that has come loose: more solder on top",
+          "A burned resistor: a new one, and straight back to work",
+          "A dark LED with 0 V across it: a new LED",
+          "A hairline break in the copper: heat the nearest joint"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A labelled checkbox list; scored the same way.",
+      "explanation": "Copper that is broken needs a wire, a loose leg needs heat and solder, and a failed part needs an equal one. A bigger fuse or a new part without a cause leaves the fault in place, solder does not hold a loose pad, and an LED with 0 V across it may be fine."
+    },
+    {
+      "id": "volta.repair.dead-board.d30.recall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 7
+      },
+      "prompt": "Without notes: describe how you would find and repair the fault on a dead battery-powered board, from the first look to the final check.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "look",
+          "supply",
+          "healthy",
+          "voltage",
+          "confirm",
+          "joint",
+          "prove"
+        ],
+        "keyword_synonyms": {
+          "look": [
+            "inspect",
+            "eye",
+            "visual"
+          ],
+          "supply": [
+            "battery",
+            "power"
+          ],
+          "healthy": [
+            "should read",
+            "expected",
+            "compare"
+          ],
+          "voltage": [
+            "volts",
+            "9 V"
+          ],
+          "confirm": [
+            "ohms",
+            "continuity"
+          ],
+          "joint": [
+            "solder",
+            "resolder"
+          ],
+          "prove": [
+            "again",
+            "measure again",
+            "test"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A spoken answer turned into text by the device; scored the same way.",
+      "explanation": "Look first, with the battery out. Then check the supply. Follow the voltage and compare each place with its healthy reading. The break holds the voltage. Confirm it with continuity or ohms, with the power off. Fit the repair to the fault: solder for a joint, a new part, or a wire for a track. Then measure again to prove it."
+    }
+  ]
+}

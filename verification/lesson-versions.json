@@ -83,6 +83,22 @@
     "version": "1.0.0",
     "print": "f2930c8122aa0ed3"
   },
+  "volta.repair.solder-joints": {
+    "version": "1.0.0",
+    "print": "f96cad45fb7aad34"
+  },
+  "volta.repair.soldering": {
+    "version": "1.0.0",
+    "print": "4230eef1c71c8451"
+  },
+  "volta.repair.testing-parts": {
+    "version": "1.0.0",
+    "print": "eef787ffadb41b93"
+  },
+  "volta.repair.dead-board": {
+    "version": "1.0.0",
+    "print": "ce0ea763074df188"
+  },
   "volta.theory.kirchhoff": {
     "version": "1.0.0",
     "print": "c4444e05c7c4267b"

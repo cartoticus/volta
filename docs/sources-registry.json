@@ -1,5 +1,5 @@
 {
-  "registry_version": "1.4.0",
+  "registry_version": "1.5.0",
   "last_reviewed": "2026-12-24",
   "note": "Every id in a module's provenance.sources must appear here. Lessons are original writing; these were used for facts and cross-checking. 'reading' is what each lesson shows the learner: where to check it, and what the links do not cover.",
   "sources": [
@@ -401,6 +401,86 @@
       "publisher": "onsemi, hosted by Montana State University",
       "url": "https://www.montana.edu/aolson/ee503/2N3903-D_onsemi.pdf",
       "tier": "A",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "adafruit-solder",
+      "title": "Adafruit Guide to Excellent Soldering",
+      "publisher": "Adafruit Industries",
+      "url": "https://learn.adafruit.com/adafruit-guide-excellent-soldering?view=all",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "nasa-solder",
+      "title": "Through-Hole Soldering, General Requirements",
+      "publisher": "NASA Workmanship Standards",
+      "url": "https://workmanship.nasa.gov/lib/insp/2%20books/links/sections/601%20General%20Requirements.html",
+      "tier": "A",
+      "license": "US government work. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "ifixit-solder",
+      "title": "How to Solder and Desolder Connections",
+      "publisher": "iFixit",
+      "url": "https://www.ifixit.com/Guide/How+To+Desolder+Soldering+Points/750",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "illinois-solder-safety",
+      "title": "Soldering Safety",
+      "publisher": "University of Illinois, Division of Research Safety",
+      "url": "https://www.drs.illinois.edu/Page/SafetyLibrary/SolderingSafety",
+      "tier": "A",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "hse-solder",
+      "title": "Electronics (soldering) and lung disease",
+      "publisher": "UK Health and Safety Executive",
+      "url": "https://hse.gov.uk/lung-disease/electronics-soldering.htm",
+      "tier": "A",
+      "license": "Copyrighted by the UK Crown. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "fluke-diode",
+      "title": "How to Test Diodes with a Digital Multimeter",
+      "publisher": "Fluke",
+      "url": "https://www.fluke.com/en-us/learn/blog/digital-multimeters/how-to-test-diodes",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "fluke-resistance",
+      "title": "How to Measure Resistance with a Digital Multimeter",
+      "publisher": "Fluke",
+      "url": "https://www.fluke.com/en-us/learn/best-practices/test-tools-basics/digital-multimeters/how-to-measure-resistance",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "ee-notebook-incircuit",
+      "title": "In-Circuit vs. Out-of-Circuit Testing",
+      "publisher": "EE Notebook",
+      "url": "https://applied-ee.github.io/ee-notebook/docs/retro-legacy/testing-and-troubleshooting/in-circuit-vs-out-of-circuit-testing/",
+      "tier": "C",
+      "license": "No license stated. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "nutsvolts-repair",
+      "title": "Repairing Circuit Boards",
+      "publisher": "Nuts and Volts magazine, Alan Lowne",
+      "url": "https://nutsvolts.com/magazine/article/repairing-circuit-boards",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "jlcpcb-repair",
+      "title": "How to Repair a PCB: Traces, Pads, Solder Joints and Corrosion",
+      "publisher": "JLCPCB",
+      "url": "https://jlcpcb.com/blog/how-to-repair-pcb",
+      "tier": "B",
       "license": "Copyrighted. Linked and used to check facts; nothing copied"
     }
   ],
@@ -1188,6 +1268,110 @@
         }
       ],
       "not_covered": "Lettering the joints and listing their legs is our way of teaching the method."
+    },
+    "volta.repair.solder-joints": {
+      "links": [
+        {
+          "source": "adafruit-solder",
+          "title": "Adafruit Guide to Excellent Soldering, Adafruit Industries",
+          "url": "https://learn.adafruit.com/adafruit-guide-excellent-soldering?view=all",
+          "covers": "each kind of bad joint, how it happens and how to mend it"
+        },
+        {
+          "source": "nasa-solder",
+          "title": "Through-Hole Soldering, General Requirements, NASA Workmanship Standards",
+          "url": "https://workmanship.nasa.gov/lib/insp/2%20books/links/sections/601%20General%20Requirements.html",
+          "covers": "what a sound joint looks like, and signs of movement and poor heating"
+        },
+        {
+          "source": "ifixit-solder",
+          "title": "How to Solder and Desolder Connections, iFixit",
+          "url": "https://www.ifixit.com/Guide/How+To+Desolder+Soldering+Points/750",
+          "covers": "why lead-free joints may be dull but still curve"
+        }
+      ],
+      "not_covered": "The names used here are plain words for faults that the sources call by several names. Standards for factory and space work set stricter rules."
+    },
+    "volta.repair.soldering": {
+      "links": [
+        {
+          "source": "ifixit-solder",
+          "title": "How to Solder and Desolder Connections, iFixit",
+          "url": "https://www.ifixit.com/Guide/How+To+Desolder+Soldering+Points/750",
+          "covers": "the steps for soldering, braid and a pump, with times and temperatures"
+        },
+        {
+          "source": "adafruit-solder",
+          "title": "Adafruit Guide to Excellent Soldering, Adafruit Industries",
+          "url": "https://learn.adafruit.com/adafruit-guide-excellent-soldering?view=all",
+          "covers": "tip care, the right solder, and mending bad joints"
+        },
+        {
+          "source": "illinois-solder-safety",
+          "title": "Soldering Safety, University of Illinois, Division of Research Safety",
+          "url": "https://www.drs.illinois.edu/Page/SafetyLibrary/SolderingSafety",
+          "covers": "burns, eyes, fire, lead and hand washing"
+        },
+        {
+          "source": "hse-solder",
+          "title": "Electronics (soldering) and lung disease, UK Health and Safety Executive",
+          "url": "https://hse.gov.uk/lung-disease/electronics-soldering.htm",
+          "covers": "why the smoke matters, and asthma"
+        },
+        {
+          "source": "jlcpcb-repair",
+          "title": "How to Repair a PCB: Traces, Pads, Solder Joints and Corrosion, JLCPCB",
+          "url": "https://jlcpcb.com/blog/how-to-repair-pcb",
+          "covers": "lifted pads, and fresh solder on old joints"
+        }
+      ],
+      "not_covered": "Temperatures differ between guides by 50 °C or more. Follow the maker of your solder. Tiny surface-mount parts need other methods, which this lesson leaves out."
+    },
+    "volta.repair.testing-parts": {
+      "links": [
+        {
+          "source": "fluke-resistance",
+          "title": "How to Measure Resistance with a Digital Multimeter, Fluke",
+          "url": "https://www.fluke.com/en-us/learn/best-practices/test-tools-basics/digital-multimeters/how-to-measure-resistance",
+          "covers": "power off, drained capacitors, other paths, and lifting one leg"
+        },
+        {
+          "source": "fluke-diode",
+          "title": "How to Test Diodes with a Digital Multimeter, Fluke",
+          "url": "https://www.fluke.com/en-us/learn/blog/digital-multimeters/how-to-test-diodes",
+          "covers": "diode readings that mean good, open and shorted"
+        },
+        {
+          "source": "ee-notebook-incircuit",
+          "title": "In-Circuit vs. Out-of-Circuit Testing, EE Notebook",
+          "url": "https://applied-ee.github.io/ee-notebook/docs/retro-legacy/testing-and-troubleshooting/in-circuit-vs-out-of-circuit-testing/",
+          "covers": "which readings can be trusted in place"
+        }
+      ],
+      "not_covered": "The rules for calling a part good, bad or unknown are worked out from how parallel paths behave. A part that passes with a meter can still fail under load or when hot."
+    },
+    "volta.repair.dead-board": {
+      "links": [
+        {
+          "source": "nutsvolts-repair",
+          "title": "Repairing Circuit Boards, Nuts and Volts magazine, Alan Lowne",
+          "url": "https://nutsvolts.com/magazine/article/repairing-circuit-boards",
+          "covers": "looking first, supply checks, and finding the cause before you replace a part"
+        },
+        {
+          "source": "jlcpcb-repair",
+          "title": "How to Repair a PCB: Traces, Pads, Solder Joints and Corrosion, JLCPCB",
+          "url": "https://jlcpcb.com/blog/how-to-repair-pcb",
+          "covers": "joints, cracked tracks, lifted pads, and checks after a repair"
+        },
+        {
+          "source": "adafruit-solder",
+          "title": "Adafruit Guide to Excellent Soldering, Adafruit Industries",
+          "url": "https://learn.adafruit.com/adafruit-guide-excellent-soldering?view=all",
+          "covers": "bridges and lifted pads"
+        }
+      ],
+      "not_covered": "Following the voltage along one path is VOLTA's way of teaching it. Boards with chips and several supplies need their own diagram and more tests."
     }
   }
 }

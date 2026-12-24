@@ -7,6 +7,7 @@
    A lab can also be a row of stations: a step with board(rand) puts its own board on the bench,
    which stays until the next step that has one. at names a station so a link can open it, and
    use is said when the step is done.
+   solder: true shows one solder joint (solder.mjs) in place of a circuit. It is board.joint.
    bread: true puts the parts on a breadboard (breadboard.mjs), and diagram is a figure to build from.
    ctx is {board, view, across(partId), measured}.
 
@@ -14,6 +15,7 @@
    which shows the voltage warning, and has no real section. */
 import { makeBoard, look, glow, partOf } from './board.mjs';
 import { encodeOhms, formatOhms } from './circuit.mjs';
+import { NO_PAD, SOUND, makeJoint, verdict } from './solder.mjs';
 import { JOINED, compare, makeBread } from './breadboard.mjs';
 
 const V = 9;
@@ -36,6 +38,12 @@ const throughR1 = c => near(Math.abs(look({ ...c.board, charge: { C1: 0 }, meter
 const probes = c => [c.board.bread.probe.red || ' ', c.board.bread.probe.black || ' '];
 const rowProbes = (c, sameHalf) => { const [r, k] = probes(c), row = /^[a-j]/; return c.board.meter.mode === 'cont' && row.test(r) && row.test(k) && r !== k && r.slice(1) === k.slice(1) && (r[0] <= 'e' === k[0] <= 'e') === sameHalf; };
 const LAB_JOINTS = [['+', 'S2', 'R2'], ['S2', 'R1'], ['R1', 'Q1.base'], ['R2', 'D1.a'], ['D1.b', 'Q1.collector'], ['Q1.emitter', '-']];
+const J = id => ({ id, type: 'joint' });
+const freshJoint = () => ({ ...makeBoard({ parts: [] }), joint: makeJoint() });
+/** Does the meter beep across a part that should not? */
+const bridged = (c, id) => c.board.meter.mode === 'cont' && c.view.net[`${id}.a`] === c.view.net[`${id}.b`] && [c.board.meter.red, c.board.meter.black].sort().join() === `${id}.a,${id}.b`;
+/** Is one leg of a part free, so that nothing is beside it? */
+const alone = (c, id) => ['a', 'b'].some(side => !c.board.wires.some(w => w.a === `${id}.${side}` || w.b === `${id}.${side}`));
 /** A loop with the load's return wire missing, for the meter to bridge. */
 const gap = load => makeBoard({ parts: [battery, sw, load], wires: ['BAT1.a S1.a', `S1.b ${load.id}.a`] });
 const mainsBoard = closed => makeBoard({ parts: [{ id: 'OUT1', type: 'outlet', volts: 120 }, sw, { id: 'L1', type: 'lamp', ohms: 240, watts: 60 }], closed, wires: ['OUT1.a S1.a', 'S1.b L1.a', 'L1.b OUT1.b'] });
@@ -304,6 +312,86 @@ export const LABS = [
     real: { need: ['9 V battery and clip', 'A push button', 'A 2N3904 transistor', 'LED', '470 Ω and 10 kΩ resistors', 'Breadboard and jumper wires', 'Multimeter'],
       steps: ['Letter the joints and write your list.', 'Use continuity to find which legs of the button are joined before you press it, and which join when you do.', 'Look up your transistor\'s leg order. Then build with the battery disconnected.', 'Test for a short between the rails, connect the battery, and press the button.'],
       note: 'If the LED does not light, disconnect the battery before you change anything. Then check the board against your list, joint by joint.' },
+  },
+  {
+    id: 'crack-and-bridge', module: 'volta.repair.solder-joints', title: 'Find the bad joint', time: 8, repair: true, modes: ['cont', 'volts', 'amps', 'ohms'],
+    goal: 'Use the meter on joints that the eye cannot settle: one that does not join, and one place that joins but should not.',
+    steps: [
+      { kind: 'do', text: 'The switch is closed, but the LED is dark. One of the solder joints J1, J2 and J3 has a hidden crack. Open the switch. Then test each joint on continuity, with one probe on its pad and the other on its leg.',
+        board: rand => { const b = makeBoard({ parts: [battery, sw, J('J1'), R('R1', 470), J('J2'), { id: 'D1', type: 'led' }, J('J3')], closed: true, wires: ['BAT1.a S1.a', 'S1.b J1.a', 'J1.b R1.a', 'R1.b J2.a', 'J2.b D1.a', 'D1.b J3.a', 'J3.b BAT1.b'] }); partOf(b, pick(['J1', 'J2', 'J3'], rand)).fault = 'open'; return b; },
+        hint: 'Dial to continuity, with S1 open. Tap both sides of J1, then of J2, then of J3. A sound joint beeps.', test: c => !c.board.closed && ['J1', 'J2', 'J3'].every(id => c.measured.has(id)) },
+      { kind: 'choice', text: 'Which joint is cracked?', options: () => ['J1', 'J2', 'J3'], want: b => b.parts.find(p => p.type === 'joint' && p.fault).id, hint: 'The cracked one stays silent and shows OL.' },
+      { kind: 'do', text: 'Resolder that joint. Then take the probes off, close the switch and see if the LED lights.', hint: 'The Resolder buttons are under Parts, and they work only with the switch open.', test: c => c.board.closed && !c.board.meter.red && !c.board.meter.black && c.view.part.D1.amps > 0.01, use: 'The crack was too fine to see, but the meter found it.' },
+      { kind: 'do', text: 'Here is another board. Every joint conducts, but the LED is dark. A bridge of solder joins two pads that should be separate. It is drawn as a wire. Open the switch and test continuity across R1, then across D1.',
+        board: () => makeBoard({ parts: [battery, sw, R('R1', 470), { id: 'D1', type: 'led' }], closed: true, wires: ['BAT1.a S1.a', 'S1.b R1.a', 'R1.b D1.a', 'D1.b BAT1.b', 'D1.a D1.b'] }),
+        hint: 'Dial to continuity, with S1 open. The beep should not be there: both parts have more than a few ohms.', test: c => !c.board.closed && c.measured.has('R1') && bridged(c, 'D1') },
+      { kind: 'do', text: 'Take the bridge away. Then take the probes off and close the switch.', hint: 'Choose Wire and tap the one that joins both sides of D1, or remove it from the wire list.', test: c => c.board.closed && !c.board.meter.red && !c.board.meter.black && c.view.part.D1.amps > 0.01 },
+    ],
+    learned: 'A meter answers two questions about soldering. Is this joined that should be? And is this separate that should be? Ask both before you power a board.',
+    real: { need: ['A small battery-powered board you do not need, such as from a broken toy', 'Multimeter', 'A magnifying glass'],
+      care: 'Use only a board that ran on ordinary batteries, never one that plugged into the wall. Take the batteries out first, and leave lithium packs alone.',
+      steps: ['Look at the joints under a bright light, with the magnifying glass. Find a smooth one, and any that look different.', 'With the batteries out, touch one probe to a pad and the other to the leg in it. A sound joint beeps.', 'Find two pads side by side with no copper between them, and test those too.'],
+      note: 'There is no soldering in this one. A beep between neighbors is not always a bridge, because a track on the other side of the board may join them.' },
+  },
+  {
+    id: 'solder-a-joint', module: 'volta.repair.soldering', title: 'Make it, spoil it, mend it, undo it', time: 10, solder: true,
+    goal: 'Make a sound joint, make a bad one on purpose, mend it, then take the part out without harming the pad.',
+    steps: [
+      { kind: 'do', text: 'Make a sound joint. Each button takes about a second, so there is no rush, but ten seconds of heat in one go is too long.', board: () => freshJoint(),
+        hint: 'Put the iron on the pad and the leg together. Wait a second. Feed solder twice, then take the iron away. Keep holding the part until the solder has set.', test: c => verdict(c.board.joint) === SOUND, use: 'The solder curves smoothly from the pad up to the leg.' },
+      { kind: 'do', text: 'Now make a bad one on purpose, on a new pad. Heat only the leg, and see what the solder does.', board: () => freshJoint(),
+        hint: 'Iron on the leg only, wait a second, feed solder once, take the iron away, and wait until it sets.', test: c => verdict(c.board.joint) === NO_PAD, use: 'It looks like plenty of solder, but it only holds the leg. The pad was too cold.' },
+      { kind: 'do', text: 'Mend that joint. Do not start on a new pad.', hint: 'Heat the pad and the leg together, wait a second, then feed a little fresh solder. Its flux helps the solder take to the pad. If you end up with too much, use the braid.',
+        test: c => verdict(c.board.joint) === SOUND },
+      { kind: 'do', text: 'Take the part out, with the pad left flat on the board.', hint: 'Put the braid on the joint with the iron on top. It soaks up the solder. When the hole is clear, pull the leg out. If the pad lifts, take a new pad and part, solder it, and try again.',
+        test: c => c.board.joint.out && !c.board.joint.lifted && !c.board.joint.solder, use: 'The hole is clear and the pad is flat, so a new part can go straight in.' },
+    ],
+    learned: 'Heat both, feed the joint, hold still. Nearly every bad joint comes from skipping one of those three. And a part comes out only once its solder is gone or liquid, never by force.',
+    real: { need: ['A temperature-controlled soldering iron with a stand', 'Rosin-core solder made for electronics', 'Desoldering braid', 'A soldering practice kit, or perforated board and spare resistors', 'Something to hold the board, such as a small vise', 'Safety glasses, and a fume extractor', 'Multimeter'],
+      care: 'Nothing here has power: no battery is connected at any point. Wear safety glasses and work over a surface that cannot burn. If you have not soldered before, or you are under 18, do this with someone who has. Hold parts with pliers, because they get as hot as the joint. If you burn yourself, hold the burn under cool running water at once.',
+      steps: ['Set the iron as the solder\'s maker says, wipe the tip, and put a little solder on it.', 'Solder ten joints. Heat the pad and the leg together, feed the solder into the joint, take the solder away, then the iron.', 'Look at each one and name what you see. Mend any that are not sound.', 'Check each joint from pad to leg on continuity, and check that neighbors are not joined.', 'Take one part out with the braid. Unplug the iron and wash your hands.'],
+      note: 'Never solder on anything that has power or that plugs into the wall. The iron stays dangerously hot for minutes after you switch it off. Do not leave it on when you walk away.' },
+  },
+  {
+    id: 'in-place-or-out', module: 'volta.repair.testing-parts', title: 'In place, or lifted out', time: 10, modes: ['ohms', 'diode', 'volts', 'cont', 'amps'],
+    goal: 'See how the rest of the board changes a reading, and lift one leg to get the truth about a part.',
+    steps: [
+      { kind: 'do', text: 'R1 is marked 1 kΩ. The switch is open, so the board is dead. Measure R1 where it is, on ohms.',
+        board: rand => makeBoard({ parts: [battery, sw, R('R1', 1000, { actual: pick([985, 1010, 640, 700], rand) }), R('R2', 2200), R('R3', 2200)], wires: ['BAT1.a S1.a', 'S1.b R1.a', 'R1.a R2.a', 'R2.b R3.a', 'R1.b R3.b', 'R3.b BAT1.b'] }),
+        hint: 'Dial to Ω, and a probe on each side of R1.', test: c => ohmsRead(c, 'R1') > 0 },
+      { kind: 'choice', text: 'It reads less than 1 kΩ. Without working out the other path, what does that tell you about R1?', options: () => ['R1 is good', 'R1 is bad', 'Nothing certain yet'], want: () => 'Nothing certain yet', hint: 'Look for another way from one side of R1 to the other.', use: 'R2 and R3 make a second path beside R1. A good R1 would read low here too.' },
+      { kind: 'do', text: 'Lift one leg of R1: remove the wire from its right side. Then measure R1 again.', hint: 'Choose Wire and tap the wire between R1 and R3, on the right side of each. Leave the probes on R1.', test: c => ohmsRead(c, 'R1') > 0 && alone(c, 'R1') },
+      { kind: 'choice', text: 'R1 is marked 1 kΩ, with a tolerance of 5%. Is it good?', options: () => ['R1 is good', 'R1 is bad'], want: b => (near(partOf(b, 'R1').actual, 1000, 0.05) ? 'R1 is good' : 'R1 is bad'), hint: 'With 5% tolerance, a good one reads from 950 Ω to 1050 Ω.' },
+      { kind: 'do', text: 'Next board. D1 is a diode beside motor M1. Measure D1 where it is, on diode test.', board: () => makeBoard({ parts: [battery, sw, { id: 'M1', type: 'motor', ohms: 12 }, { id: 'D1', type: 'diode' }], wires: ['BAT1.a S1.a', 'S1.b M1.a', 'M1.b BAT1.b', 'M1.a D1.b', 'D1.a M1.b'] }),
+        hint: 'Dial to the diode symbol, with a probe on each side of D1.', test: c => c.board.meter.mode === 'diode' && c.across('D1') && c.view.meter.kind === 'value' && c.view.meter.value < 0.1 },
+      { kind: 'choice', text: 'It reads almost 0 V. What does that tell you?', options: () => ['D1 is shorted', 'D1 is good', 'Nothing certain yet'], want: () => 'Nothing certain yet', hint: 'The motor is only 12 Ω. Where does the meter\'s small current go?', use: 'The meter\'s current went through the motor, so D1 was never tested.' },
+      { kind: 'do', text: 'Lift one leg of D1. Then measure it with the red probe on its anode.', hint: 'Remove one of the two wires between D1 and M1. The anode is the flat side of the triangle, on the left.', test: c => alone(c, 'D1') && reads(c, 'diode', 'D1') > 0.4 },
+      { kind: 'do', text: 'Swap the probes to finish the test.', hint: 'Red on the right side of D1 and black on the left.', test: c => alone(c, 'D1') && c.board.meter.mode === 'diode' && c.across('D1') && c.board.meter.red === 'D1.b' && c.view.meter.kind === 'open', use: 'It conducts one way and blocks the other, so D1 is good. In place, it looked shorted.' },
+    ],
+    learned: 'A meter measures everything between its probes, not just the part you have in mind. If there is another path, lift one leg before you call a part good or bad.',
+    real: { need: ['A 1 kΩ resistor and two 2.2 kΩ resistors', 'A 1N4001 diode', 'Breadboard', 'Multimeter'],
+      steps: ['Put the 1 kΩ resistor on the breadboard with the two 2.2 kΩ ones in series beside it. No battery is needed.', 'Measure across the 1 kΩ. Work out what you should see, and compare.', 'Pull one leg of the 1 kΩ out of its hole and measure again.', 'Do the same with the diode beside the 1 kΩ, on diode test.'],
+      note: 'No battery is used in this one. Keep your fingers off the probe tips, because your body is a second path too.' },
+  },
+  {
+    id: 'dead-board', module: 'volta.repair.dead-board', title: 'Bring a dead board back', time: 12, repair: true, modes: ['volts', 'ohms', 'cont', 'diode', 'amps'],
+    goal: 'Find the one fault on a dead board, choose the repair that fits it, and prove that it worked.',
+    setup: rand => {
+      const b = makeBoard({ parts: [battery, { id: 'F1', type: 'fuse' }, sw, R('R1', 10000), R('R2', 470), J('J1'), { id: 'D1', type: 'led' }, { id: 'Q1', type: 'transistor' }, J('J2')], closed: true,
+        wires: ['BAT1.a F1.a', 'F1.b S1.a', 'S1.b R1.a', 'R1.a R2.a', 'R1.b Q1.base', 'R2.b J1.a', 'J1.b D1.a', 'D1.b Q1.collector', 'Q1.emitter J2.a', 'J2.b BAT1.b'] });
+      b.secret = pick(['F1', 'R1', 'R2', 'D1', 'Q1', 'J1', 'J2'], rand); partOf(b, b.secret).fault = 'open';
+      return b;
+    },
+    steps: [
+      { kind: 'choice', text: 'The switch is closed, but the LED is dark. Q1 should be on, with R1 feeding its base. Measure until you know what failed.', options: () => ['F1', 'R1', 'R2', 'J1', 'D1', 'Q1', 'J2'], want: b => b.secret,
+        hint: 'Work along the path with the black probe on battery minus. When healthy, there is 9 V after the switch, about 0.7 V from the base to the emitter of Q1, and almost 0 V across each joint and the fuse. If no part of the path holds the voltage it should, check whether the base is being fed.' },
+      { kind: 'do', text: 'Open the switch and make the repair that fits: a new part, or fresh solder for a joint.', hint: 'The Replace and Resolder buttons are under Parts.', test: c => { const { view } = flipped(c.board, true); return !c.board.closed && view.part.D1.amps > 0.01; } },
+      { kind: 'do', text: 'Prove it: close the switch and measure across R2. A healthy board has about 7 V there.', hint: 'Dial to volts, with the probes on both sides of R2.', test: c => c.board.closed && near(volts(c, 'R2'), 7, 0.05) },
+    ],
+    learned: 'You compared each reading with what a healthy board would show, and followed the voltage to the place where it stopped. Then you chose the repair by the cause, and measured again before you called it done.',
+    real: { need: ['9 V battery and clip', 'A 2N3904 transistor', 'LED', '470 Ω and 10 kΩ resistors', 'Switch, breadboard and jumper wires', 'Multimeter'],
+      steps: ['Build the circuit on a breadboard, without the fuse. Measure and write down the healthy voltages.', 'Disconnect the battery. Have someone pull one leg a little way out of its hole while you look away.', 'Find it with the meter, push it back in, and measure again.'],
+      note: 'A leg that is not quite in its hole acts just like a cracked joint. Hide only faults that break the path. Never hide one that joins the two sides of the battery.' },
   },
   {
     id: 'every-setting', module: null, guide: true, tracks: ['electrical', 'automotive'], title: 'Every setting on the meter', time: 20,

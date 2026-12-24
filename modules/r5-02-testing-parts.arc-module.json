@@ -1,0 +1,247 @@
+{
+  "id": "volta.repair.testing-parts",
+  "version": "1.0.0",
+  "domain": "VOLTA Soldering and Repair",
+  "dag_branch": "ee.repair",
+  "profile": "CONCEPT",
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "agent",
+    "generator_id": "claude-volta-repair/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "fluke-resistance",
+      "fluke-diode",
+      "ee-notebook-incircuit"
+    ]
+  },
+  "prerequisites": [
+    "volta.ee.multimeter",
+    "volta.build.transistor-switch"
+  ],
+  "content": {
+    "title": "Testing Parts on a Board",
+    "prequestion": {
+      "prompt": "Before reading: you put a meter on ohms and touch the two legs of a resistor that is still soldered to its board. What does the meter measure?",
+      "options": [
+        "Only the resistor",
+        "Everything that joins the two points it touches",
+        "Only the copper between the legs",
+        "Not sure"
+      ],
+      "answer": 1,
+      "why": "The meter sends a small current in at one probe and out at the other. The current takes every path there is, through the resistor and through anything else that joins the same two points.",
+      "why_not": [
+        "That is true for a loose resistor. On a board, other parts may join the same two points.",
+        null,
+        "If only copper joined the legs, the reading would be almost zero. The current also goes through the resistor and other parts.",
+        null
+      ]
+    },
+    "reading_markdown": "## Three answers, not two\n\nWhen a part is loose on the bench, a test says **good** or **bad**. On a board there is a third answer: **unknown**. Other parts may give the meter's current another way around. Knowing when you do not know saves you from replacing good parts.\n\nFirst make the board safe to test. For ohms, continuity, diode test and capacitance, **take the battery out** and drain the capacitors. A voltage left in the circuit spoils the reading.\n\n## Resistors\n\n![fig:second-path]\n\nTwo paths side by side always have less resistance than either one alone. So a second path can only pull the reading **down**. That gives you three rules for a resistor in place:\n\n- **Reads clearly higher than its marking, beyond its tolerance:** it is **bad**. No second path can do that.\n- **Reads lower, and there is another path:** **unknown**. It may be good with company, or it may be faulty.\n- **Reads as marked:** good **only if** the diagram shows no other path. If there is one and you do not know its size, a part that has drifted high can read just right.\n\n## Lift one leg\n\nTo settle an unknown, take **one leg** out of the board. That cuts every other path, because current needs both ends. Measure, then solder the leg back. You do not have to remove the whole part, and one leg is less heat for the board.\n\n## Diodes\n\nOn **diode test**, a good silicon diode reads about **0.5 to 0.8 V** one way and **OL** the other.\n\n- **OL both ways**, with a leg lifted: open, so bad.\n- **Almost zero both ways**, with a leg lifted: shorted, so bad.\n- **Almost zero both ways, in place:** look at what is beside it. A motor, a relay coil or a transformer winding has only a few ohms, and the meter's current goes straight through it. **Unknown** until you lift a leg.\n\n## Transistors\n\nAn NPN transistor looks like two diodes to the meter, from the base to the collector and from the base to the emitter. Each should read one way and block the other. In place, the same warning applies: a low reading may belong to a neighbor.\n\n## Capacitors\n\nCapacitors side by side **add up**. In place, a capacitance reading includes every other one across the same two points. So a reading that is too high proves nothing about the one you suspect.\n\n## Let the circuit test itself\n\nWith the battery in, voltages are often the better test, because nothing has to come off the board. Here the part does its own job while you watch.\n\n- **A good fuse** has almost 0 V across it. One that holds the **whole supply** is blown.\n- **A silicon diode that is conducting** has about 0.7 V across it. If it has **several volts** across it in the forward direction, it is open.\n- **A transistor switch** has two states to check. With about 0.7 V from base to emitter, its load should be on. With 0 V there, it should be off. If it does both, it is good.\n\n## Worked example\n\nNoor tests three parts on a small fan controller. The battery is out and the capacitors are drained.\n\n- **R7, marked 470 Ω,** reads 212 Ω. The diagram shows R8 across it. The reading is low, and there is a second path, so R7 is **unknown**. Noor lifts one leg and reads 466 Ω. R7 is **good**.\n- **R9, marked 15 kΩ,** reads 48 kΩ, and it has parts beside it too. Noor does not lift anything. Nothing beside a good 15 kΩ resistor could make it read higher. R9 is **bad**.\n- **D5** reads 0.02 V both ways, and it is wired across the fan. It is tempting to call it shorted, but the fan's winding would do the same. With one leg lifted, it reads 0.58 V one way and OL the other. D5 is **good**.\n\nOne part had to be replaced. Going by the first readings alone, it would have been three."
+  },
+  "gate": {
+    "type": "CLASSIFY",
+    "scoring_class": "B",
+    "expected_duration_s": 600,
+    "pass_threshold": {
+      "min_correct": 11,
+      "item_count": 12
+    },
+    "prompt": "Each line is a separate part on a battery-powered board. Voltages were measured with the board switched on. All other readings were taken with the battery out and the capacitors drained. Resistors have a tolerance of 5%, and the diodes are silicon. Judge each part from what the line says. You need 11 of 12.",
+    "validation_payload": {
+      "accuracy_metric": "bucket_assignment",
+      "buckets": {
+        "Good": [
+          "R1, marked 1 kΩ, reads 1.02 kΩ with one leg lifted",
+          "R2, marked 330 Ω, reads 328 Ω in place, and the diagram shows no other path between its legs",
+          "D1 reads 0.61 V one way and OL the other, with one leg lifted",
+          "Q1 switches a lamp: the lamp is lit with 0.7 V from base to emitter, and dark with 0 V"
+        ],
+        "Bad": [
+          "R3, marked 2.2 kΩ, reads 6.8 kΩ in place, and the diagram shows another path beside it",
+          "Fuse F1 has the full 9 V supply across it",
+          "D2 has 5 V across it, with the plus side on its anode",
+          "D3 reads OL both ways, with one leg lifted"
+        ],
+        "Unknown until a leg is lifted": [
+          "R4, marked 10 kΩ, reads 3.9 kΩ in place, and the diagram shows another path beside it",
+          "R5, marked 4.7 kΩ, reads 4.6 kΩ in place, and there is another path beside it whose size you do not know",
+          "D4 reads 0.01 V both ways in place, and a 10 Ω motor is wired across it",
+          "C1, marked 100 µF, reads 320 µF in place, and two other capacitors are wired across it"
+        ]
+      },
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "A keyboard-operated list with a labelled choice for each part; scored the same way.",
+    "revisit": "What a second path can do to a reading, and what it can never do",
+    "hints": [
+      "For each reading taken in place, ask first whether anything else joins the same two points.",
+      "Then ask which way the neighbor would push the reading. If it could not have caused what you see, the part did."
+    ]
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "GENERATIVE",
+    "prompt": "Pick a resistor, a diode and a capacitor. For each, invent one reading taken in place that proves the part is bad and one that proves nothing. Say why in each case.",
+    "calibration_question": "For which of the three was it hardest to find a reading that proves something, and why?",
+    "accessible_equivalent": "Say the six readings aloud, each with the reason it does or does not settle the question."
+  },
+  "drills": [
+    {
+      "id": "volta.repair.testing-parts.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 90,
+      "pass_threshold": {
+        "min_correct": 4,
+        "item_count": 4
+      },
+      "prompt": "Complete each statement about testing parts in place.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "lower"
+          ],
+          [
+            "higher"
+          ],
+          [
+            "one leg"
+          ],
+          [
+            "OL"
+          ]
+        ],
+        "slot_labels": [
+          "A second path beside a resistor makes the reading",
+          "A second capacitor beside the first makes the reading",
+          "To cut off every other path, lift",
+          "A good silicon diode in the blocking direction shows"
+        ],
+        "slot_options": [
+          [
+            "higher",
+            "lower"
+          ],
+          [
+            "higher",
+            "lower"
+          ],
+          [
+            "one leg",
+            "both legs"
+          ],
+          [
+            "OL",
+            "0.6 V"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+      "explanation": "Side by side, resistances come out lower and capacitances add up. One lifted leg is enough, because current needs both ends. A good diode shows OL in the blocking direction."
+    },
+    {
+      "id": "volta.repair.testing-parts.d7.set",
+      "type": "CONSTRUCT_SET",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 150,
+      "pass_threshold": {
+        "ratio": 1
+      },
+      "prompt": "The battery is out, the capacitors are drained, and nothing has been lifted. Every part here has another path beside it. Select the three readings that already prove something.",
+      "validation_payload": {
+        "accuracy_metric": "set_f1",
+        "correct_set": [
+          "A 100 Ω resistor reads 5.1 kΩ",
+          "A 22 kΩ resistor reads 90 kΩ",
+          "A 680 Ω resistor reads 1.4 kΩ"
+        ],
+        "distractors": [
+          "A 100 Ω resistor reads 61 Ω",
+          "A 22 kΩ resistor reads 22 kΩ",
+          "A 680 Ω resistor reads 0.3 Ω",
+          "A diode reads 0.02 V both ways",
+          "A 10 µF capacitor reads 57 µF"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A labelled checkbox list; scored the same way.",
+      "explanation": "Another path can only lower a resistance, so a reading far above the marking proves the resistor bad. Everything else on the list could be the work of a neighbor."
+    },
+    {
+      "id": "volta.repair.testing-parts.d30.recall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 7
+      },
+      "prompt": "Without notes: explain why a part can test wrong while it is on a board, which readings you can still trust, and how you settle a doubtful one.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "path",
+          "lower",
+          "higher",
+          "lift",
+          "battery",
+          "diode",
+          "unknown"
+        ],
+        "keyword_synonyms": {
+          "path": [
+            "paths",
+            "parallel",
+            "beside"
+          ],
+          "lower": [
+            "down",
+            "less",
+            "low"
+          ],
+          "higher": [
+            "above",
+            "high"
+          ],
+          "lift": [
+            "one leg",
+            "lifted",
+            "desolder"
+          ],
+          "battery": [
+            "power",
+            "dead"
+          ],
+          "diode": [
+            "diodes",
+            "0.6",
+            "0.7"
+          ],
+          "unknown": [
+            "not certain",
+            "cannot tell",
+            "can't tell"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A spoken answer turned into text by the device; scored the same way.",
+      "explanation": "Other parts give the current a second path, so a resistor in place can read lower than it is, never higher. A reading above the marking means it is bad. A low one is unknown. A diode beside a motor or coil can look shorted. Take the battery out, lift one leg, and measure again."
+    }
+  ]
+}
