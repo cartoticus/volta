@@ -34,7 +34,7 @@ for (const m of mods) test(`full loop: ${m.content.title}`, async () => {
   assert.deepEqual(page.errors, []); await page.context().close();
 });
 
-const withLab = mods.filter(m => /^volta\.(ee|build|repair|ac)\.|^volta\.master\.(three-phase|overcurrent|service|bonding)$/.test(m.id));   // the car lessons use the bench, not a lab, and four master electrician lessons have one
+const withLab = mods.filter(m => /^volta\.(ee|build|repair|ac)\.|^volta\.master\.(three-phase|overcurrent|service|bonding|lockout|motor-control|transfer)$/.test(m.id));   // the car lessons use the bench, not a lab, and seven master electrician lessons have one
 const ohm = mods.find(m => m.id.endsWith('ohms-law')), atGate = m => phases({ ...Object.fromEntries(m.prerequisites.map(p => [p, 'PHASE_4_SPACED_QUEUE'])), [m.id]: 'PHASE_2_GATE' });
 test('skill gate: a hint or a slow answer cannot clear it, even after closing and reopening', async () => {
   let page = await openPage({ state: atGate(ohm) });
