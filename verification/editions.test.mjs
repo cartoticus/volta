@@ -41,7 +41,7 @@ test('each 2023 lesson stands in for one 2026 lesson, asks for the same first, a
   }
 });
 test('changes: each names a real lesson and gives both rules and a listed source; lessons outside the list say the same in both', () => {
-  const urls = new Set(reg.sources.map(s => s.url)), ids = new Set(changes.map(c => c.lesson)); assert.equal(changes.length, 14);
+  const urls = new Set(reg.sources.map(s => s.url)), ids = new Set(changes.map(c => c.lesson)); assert.equal(changes.length, 37);
   for (const c of changes) { assert.ok(index.some(e => e.id === c.lesson), c.lesson); for (const k of ['t', 'was', 'now']) assert.ok(c[k].length > 2, c.t); assert.notEqual(c.was, c.now); assert.ok(c.src.length && c.src.every(s => urls.has(s.url)), c.t); }
   for (const e of index.filter(x => x.id.startsWith('volta.master.') && !x.instead_of && !ids.has(x.id))) assert.doesNotMatch(strings(file(e.id)).join('\n'), /\b20(23|26)\b/, `${e.id} names an edition`);
 });
@@ -64,7 +64,7 @@ test('progress: a pass counts only for its own edition where the test differs, b
 });
 test('a 2023 lesson that cannot be loaded is counted in 2023 only, and stops nothing else', async () => {
   arc.reset(); await arc.loadModules(async url => { if (/finding-a-rule-2023/.test(url)) throw new Error('offline'); return json(url); });
-  assert.equal(arc.loadProblem, ''); arc.setEdition('2023'); assert.match(arc.loadProblem, /^1 of 60 /); assert.deepEqual(arc.missingPrereqs('volta.master.plans'), ['volta.master.code']); arc.reset(); assert.equal(arc.loadProblem, '');
+  assert.equal(arc.loadProblem, ''); arc.setEdition('2023'); assert.match(arc.loadProblem, /^1 of 74 /); assert.deepEqual(arc.missingPrereqs('volta.master.plans'), ['volta.master.code']); arc.reset(); assert.equal(arc.loadProblem, '');
 });
 test('if the list of changes cannot be loaded, the course still opens, by the 2026 code', async () => {
   arc.reset(); arc.state.edition = '2023'; await arc.loadModules(async url => { if (/editions/.test(url)) throw new Error('offline'); return json(url); });

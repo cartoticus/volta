@@ -7,7 +7,7 @@ import { join } from 'node:path';
 import { spawn } from 'node:child_process';
 
 const ROOT = new URL('..', import.meta.url).pathname;
-const U = 'unit', B = 'browser', G = 'guess-status', C = 'car', CB = 'car-browser', T = 'theory', TB = 'theory-browser', BT = 'build', BB = 'build-browser', R = 'repair', RB = 'repair-browser', A = 'ac', AB = 'ac-browser', M = 'master', MB = 'master-browser', E = 'editions', EB = 'editions-browser';
+const U = 'unit', B = 'browser', G = 'guess-status', C = 'car', CB = 'car-browser', T = 'theory', TB = 'theory-browser', BT = 'build', BB = 'build-browser', R = 'repair', RB = 'repair-browser', A = 'ac', AB = 'ac-browser', M = 'master', MB = 'master-browser', E = 'editions', EB = 'editions-browser', Q = 'equipment', QB = 'equipment-browser';
 const CASES = [
   ['hints forgotten on reopen', 'js/arc.mjs', 'if (a && Date.now() - a.started < ATTEMPT_LIFE) return a;', '', B, 'skill gate'],
   ['confidence not required', 'js/arc.mjs', "return { error: 'Record your confidence first.' }", '{}', B, 'unfinished or unreadable'],
@@ -197,6 +197,23 @@ const CASES = [
   ['the lighting margin counted twice in 2023', 'modules/m6-09-commercial-load-2023.arc-module.json', '"104.6"', '"111.2"', E, 'shop load, 2023'],
   ['a swapped sentence that is no longer in the lesson', 'data/editions.json', 'These are the main rules in the 2026 edition.', 'These are main rules in the 2026 edition.', E, '2023 wording'],
   ['a wave with no matching DC setting', 'js/scope.mjs', '<= 0.25;', '<= 0.15;', A, 'every wave it can pick'],
+  ['the second supply forgotten', 'js/equipment.mjs', 'return l.control ? LOCK.control : 0;', 'return l.main ? LOCK.control : 0;', QB, 'lockout lab'],
+  ['a lock allowed on a closed switch', 'js/equipment.mjs', 'if (l.main || l.control) return', 'if (false) return', Q, 'lockout: the model'],
+  ['one check of the tester taken as enough', 'js/equipment.mjs', 'first >= 0 && last > first && [', '[', Q, 'lockout: the model'],
+  ['a charge that vanishes with the switch', 'js/equipment.mjs', 'l.main || l.charged ? LOCK.stored', 'l.main ? LOCK.stored', Q, 'lockout: the model'],
+  ['a seal-in contact that never opens', 'js/equipment.mjs', "seal: s.pulled && s.fault", "seal: s.ran && s.fault", Q, 'motor control'],
+  ['a starter reading on the wrong side of the coil', 'js/equipment.mjs', 'c.coil && !c.overload ? v3 : 0', 'c.coil ? v3 : 0', Q, 'starter: the voltages'],
+  ['backfeed not seen', 'js/equipment.mjs', "g && toStreet ? 'backfeed'", "false ? 'backfeed'", QB, 'generator lab'],
+  ['an interlock that lets both breakers on', 'js/equipment.mjs', "t.kind === 'interlock' && (", 'false && (', Q, 'transfer: each line'],
+  ['the pool drawing changed', 'js/equipment-figures.mjs', "name: 'receptacle', ft: 8", "name: 'receptacle', ft: 5", Q, 'pool: the gate'],
+  ['a wrong motor answer', 'modules/m6-25-motor-circuits.arc-module.json', '"24.25"', '"22.31"', Q, 'motor circuits'],
+  ['the house charged with the margin', 'modules/m6-34-ev-chargers.arc-module.json', '"138"', '"150"', Q, 'car charger'],
+  ['the feeder breaker rounded up', 'modules/m6-25-motor-circuits.arc-module.json', '"70"', '"80"', Q, 'motor circuits'],
+  ['the 120% rule taken from the main', 'modules/m6-33-solar-and-batteries.arc-module.json', '"70"', '"40"', Q, 'solar: the 120'],
+  ['a hotter temperature code allowed', 'modules/m6-27-hazardous-locations.arc-module.json', 'T2 = 300 °C', 'T2 = 200 °C', Q, 'hazardous'],
+  ['a starter fault in the wrong group', 'modules/m6-24-motor-control.arc-module.json', 'The Start button is stuck in"', 'The Start button is worn"', Q, 'motor control'],
+  ['the voltage scrolls out of view', 'css/app.css', '.lab-danger{position:sticky', '.lab-danger{position:static', QB, 'highest voltage stays'],
+  ['the banner names a lower voltage', 'js/labs.mjs', "danger: '7,200 V'", "danger: '240 V'", M, '35 lessons'],
   ['prefixes ignored', 'js/numeric.mjs', 'm: 1e-3', 'm: 1', U, 'numbers are tidied'],
 ];
 const run = (dir, suite, name) => new Promise(done => {

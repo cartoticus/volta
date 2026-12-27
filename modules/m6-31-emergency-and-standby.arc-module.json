@@ -1,0 +1,235 @@
+{
+  "id": "volta.master.emergency",
+  "version": "1.0.0",
+  "domain": "VOLTA Master Electrician Theory",
+  "dag_branch": "ee.master",
+  "profile": "CONCEPT",
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "agent",
+    "generator_id": "claude-volta-master/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "ecm-emergency",
+      "ecm-700",
+      "osha-1910-308",
+      "ecmag-ch58-2026"
+    ]
+  },
+  "prerequisites": [
+    "volta.master.transfer"
+  ],
+  "content": {
+    "title": "Emergency and Standby Systems",
+    "prequestion": {
+      "prompt": "Before reading: a movie theater has one generator. It feeds the exit signs and also the popcorn machines. How should the two be wired?",
+      "options": [
+        "Together, since they share the generator",
+        "Apart, with a transfer switch for each kind",
+        "The popcorn machines first",
+        "Not sure"
+      ],
+      "answer": 1,
+      "why": "Trouble in a popcorn machine must never darken the exits. So the emergency wiring is kept separate all the way, even when the source is the same.",
+      "why_not": [
+        "A short circuit in one machine could then take down the exit signs.",
+        null,
+        "If the generator cannot carry everything, the optional loads go off first.",
+        null
+      ]
+    },
+    "reading_markdown": "## Three kinds of backup\n\nThe code sorts backup power by **who asks for it** and **what is at stake**:\n\n- **Emergency system.** The law requires it, and **lives** depend on it at once: people have to see the way out, and be warned.\n- **Legally required standby.** The law requires it too, but it serves something else: it helps **firefighters**, or it prevents a hazard to health or a dangerous process running out of control.\n- **Optional standby.** No law asks for it. The owner wants to avoid discomfort, lost goods or lost work.\n\nThe same machine can fall into different kinds. A pump for a private well is the owner's own choice. The question is never what the machine is, but **who requires it, and why**.\n\n## How fast\n\n- Emergency power: within **10 seconds**\n- Legally required standby: within **60 seconds**\n- Optional standby: no limit in the code\n\nTen seconds in a dark, smoky stairway is a long time. That is why many emergency lights have a battery of their own.\n\n## Kept apart\n\nEmergency wiring must be **independent of all other wiring**. It does not share boxes, raceways or cables with ordinary circuits, with a few exceptions, such as inside the transfer equipment. The emergency loads have **their own transfer switch**, which serves nothing else.\n\nWhen one generator feeds all three kinds and gets short of power, **optional loads are shed first**, then the legally required ones. The emergency loads are the last to go.\n\n## Only the nearest breaker\n\nIn an emergency system the breakers must be **selectively coordinated**. A fault in one circuit opens only the breaker directly ahead of it. The rest stays lit. In an ordinary building, a fault may sometimes trip a larger breaker upstream as well, and that is accepted.\n\nA **sign** at the service entrance says what kind of emergency source there is and where it stands. Firefighters need to know what is still live after they have cut the main.\n\n## Tests\n\nA system that has never run is a hope, not a plan. Emergency systems are tested when they are new, and then **regularly, with a written record**.\n\n## Worked example\n\nA tall office building has one generator of 300 kW. The emergency loads are 60 kW, the legally required ones 90 kW, and the tenants would like to add 200 kW of their own.\n\n- **Total:** 60 + 90 + 200 = **350 kW**, which is more than 300 kW.\n- **Is that allowed?** Yes, if the optional loads are dropped automatically. The first two need only 150 kW.\n- **How much of the optional load can stay?** 300 − 150 = **150 kW**.\n- **How many transfer switches?** At least two: one for the emergency loads alone, and one or more for the rest."
+  },
+  "gate": {
+    "type": "CLASSIFY",
+    "scoring_class": "B",
+    "expected_duration_s": 600,
+    "pass_threshold": {
+      "min_correct": 11,
+      "item_count": 12
+    },
+    "prompt": "Sort these loads. The law requires backup power for the first two kinds, and a building's owner chose the third. You need 11 of 12.",
+    "validation_payload": {
+      "accuracy_metric": "bucket_assignment",
+      "buckets": {
+        "Emergency system": [
+          "Exit signs in a theater",
+          "Lights on the stairs of an office tower",
+          "The fire alarm panel of a school",
+          "Loudspeakers that tell a stadium crowd how to leave"
+        ],
+        "Legally required standby": [
+          "Fans that clear smoke so that firefighters can work",
+          "Pumps at a city sewage plant, for public health",
+          "Cooling that keeps a chemical from reacting, as the law demands",
+          "Heating in a storm shelter, which local law demands"
+        ],
+        "Optional standby": [
+          "Freezers in an ice cream shop",
+          "Computers in a design office",
+          "The well pump of a farmhouse",
+          "A car wash whose owner hates to close"
+        ]
+      },
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "The same items as a labelled list with a menu for each; scored the same way.",
+    "revisit": "Who asks for the backup power, and whether it is about getting people out",
+    "hints": [
+      "First ask whether a law requires it. If not, you are done.",
+      "Of the two required kinds, one is about people finding their way out and being warned."
+    ]
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "GENERATIVE",
+    "prompt": "Think of a large building you know. Write down three loads that you would want to keep alive in a power failure, and which kind each one is. Do this on paper.",
+    "calibration_question": "Which load was hardest to sort, and what would you ask the building department about it?",
+    "accessible_equivalent": "Name three loads aloud, say which kind each one is, and why."
+  },
+  "drills": [
+    {
+      "id": "volta.master.emergency.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 90,
+      "pass_threshold": {
+        "min_correct": 3,
+        "item_count": 3
+      },
+      "prompt": "Match each kind to its time limit.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "10 seconds"
+          ],
+          [
+            "60 seconds"
+          ],
+          [
+            "no limit"
+          ]
+        ],
+        "slot_labels": [
+          "Emergency system",
+          "Legally required standby",
+          "Optional standby"
+        ],
+        "slot_options": [
+          [
+            "10 seconds",
+            "60 seconds",
+            "no limit"
+          ],
+          [
+            "10 seconds",
+            "60 seconds",
+            "no limit"
+          ],
+          [
+            "10 seconds",
+            "60 seconds",
+            "no limit"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+      "explanation": "The more lives depend on it at once, the shorter the time."
+    },
+    {
+      "id": "volta.master.emergency.d7.set",
+      "type": "CONSTRUCT_SET",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "ratio": 1
+      },
+      "prompt": "Select the three true statements.",
+      "validation_payload": {
+        "accuracy_metric": "set_f1",
+        "correct_set": [
+          "Emergency loads have their own transfer switch",
+          "Optional loads are shed first when power is short",
+          "In an emergency system only the nearest breaker may open on a fault"
+        ],
+        "distractors": [
+          "Emergency wires may share a conduit with ordinary lighting circuits",
+          "Legally required standby must start within 10 seconds",
+          "One generator may never feed more than one kind",
+          "The kind depends only on what the machine is",
+          "A new emergency system never has to be tested again"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A labelled checkbox list; scored the same way.",
+      "explanation": "Separate wiring and separate transfer keep ordinary trouble away from the exits. One generator may serve all three kinds, if it sheds the optional loads first."
+    },
+    {
+      "id": "volta.master.emergency.d30.recall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 7
+      },
+      "prompt": "Without notes: describe the three kinds of backup systems, how fast each must work, and how emergency wiring is protected from trouble elsewhere.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "law",
+          "exit",
+          "optional",
+          "10",
+          "60",
+          "separate",
+          "transfer"
+        ],
+        "keyword_synonyms": {
+          "law": [
+            "required",
+            "legally"
+          ],
+          "exit": [
+            "exits",
+            "way out",
+            "escape"
+          ],
+          "optional": [
+            "owner"
+          ],
+          "10": [
+            "ten"
+          ],
+          "60": [
+            "sixty"
+          ],
+          "separate": [
+            "independent",
+            "apart"
+          ],
+          "transfer": [
+            "breaker",
+            "coordinated"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A spoken answer turned into text by the device; scored the same way.",
+      "explanation": "Emergency systems are required by law and light the way out within 10 seconds. Legally required standby is also set by law, but it helps firefighters or prevents hazards, and it has 60 seconds. Optional standby is the owner's choice. Emergency wiring is kept separate, has its own transfer switch, and only the nearest breaker opens on a fault."
+    }
+  ]
+}

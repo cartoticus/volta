@@ -1,0 +1,284 @@
+{
+  "id": "volta.master.appliances",
+  "version": "1.0.0",
+  "domain": "VOLTA Master Electrician Theory",
+  "dag_branch": "ee.master",
+  "profile": "SKILL",
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "agent",
+    "generator_id": "claude-volta-master/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "ecm-water-heater",
+      "ecm-space-heat",
+      "ecm-ac",
+      "study-120s",
+      "mn-faq",
+      "nahb-gfci"
+    ]
+  },
+  "prerequisites": [
+    "volta.master.overcurrent"
+  ],
+  "content": {
+    "title": "Appliance, Heating and Cooling Circuits",
+    "prequestion": {
+      "prompt": "Before reading: an air conditioner's label says: wire for at least 18 A, breaker of at most 30 A. Why may the breaker be so much larger than the wire?",
+      "options": [
+        "The label has a mistake",
+        "The motor draws far more for a moment when it starts",
+        "The wire only carries half the current",
+        "Not sure"
+      ],
+      "answer": 1,
+      "why": "A compressor pulls several times its running current for a moment at each start. A small breaker would trip every time. The compressor has its own protection against a long overload.",
+      "why_not": [
+        "Labels like this are normal on cooling equipment. The maker works both numbers out.",
+        null,
+        "All of the current goes through each wire. It is the start that makes the difference.",
+        null
+      ]
+    },
+    "reading_markdown": "## Loads that run for hours\n\nYou know the rule from an earlier lesson: a load that runs three hours or more gets a margin of a quarter. Some equipment **counts as continuous whatever you think of its habits**:\n\n- a **tank water heater** of 120 gallons or less\n- **fixed electric heating**, both the heating element and its blower\n\nSo take the current, multiply by **1.25**, and choose the next standard breaker up. For a single appliance without a motor there is also a ceiling: no more than **150%** of its current, or the next standard size above that.\n\n## Cooling: read the label\n\nAn air conditioner or heat pump has a motor sealed inside, and its label has done the arithmetic for you:\n\n- **Minimum circuit ampacity:** the wire must carry at least this. The margin is already in it, so do **not** add another quarter.\n- **Maximum breaker or fuse:** the breaker may not be larger than this.\n\nThe breaker may be bigger than the wire would normally allow. It is there for short circuits, and it has to let the start through. The unit's own overload protection watches the running current.\n\n## Ranges and dryers in a home\n\nNobody uses every burner and the oven at full power for long. So one household range rated **12 kW or less** counts as **8 kW**, not as its label. A dryer counts as **5,000 VA** or its label, whichever is larger. This is the demand in the standard method. The optional method, which you used for a house, starts from the full labels.\n\n## A switch within sight\n\nThe outdoor unit needs a disconnect that can be seen from it and is close by, so that a person working on it knows nobody will turn it on.\n\n## GFCI for the outdoor unit\n\nIn the 2026 edition, outdoor outlets at a home on circuits of up to **60 A** need GFCI protection, and that includes a unit that is wired in. Listed heating and cooling equipment may use a special kind, **Class C**, which is made for equipment that an ordinary GFCI would trip by mistake.\n\n## Worked example\n\n**A 4,500 W, 240 V tank water heater.**\n\n- Current: 4,500 ÷ 240 = **18.75 A**\n- With the margin: 18.75 × 1.25 = **23.4 A**\n- Next standard size: **25 A**\n- Ceiling: 18.75 × 1.5 = 28.1 A, next size up **30 A**. So 25 A and 30 A are both allowed.\n\n**An air conditioner** with a minimum circuit ampacity of 17.9 A and a maximum breaker of 30 A. A 14 AWG copper wire carries 20 A at 75 °C, so it is enough. The breaker may be 30 A. On an ordinary circuit that pair would be forbidden."
+  },
+  "gate": {
+    "type": "CLOZE",
+    "scoring_class": "B",
+    "expected_duration_s": 900,
+    "pass_threshold": {
+      "min_correct": 7,
+      "item_count": 7
+    },
+    "prompt": "All wires are copper, with terminals rated 75 °C, and every circuit is 240 V. Use the standard breaker sizes from the earlier lesson. For the range, use the standard method.",
+    "validation_payload": {
+      "accuracy_metric": "correct_slot_ratio",
+      "accept": [
+        [
+          "22.9",
+          "22.92",
+          "22.917",
+          "23"
+        ],
+        [
+          "28.6",
+          "28.65",
+          "28.646",
+          "28.7",
+          "28.75",
+          "28.8"
+        ],
+        [
+          "30"
+        ],
+        [
+          "40"
+        ],
+        [
+          "35"
+        ],
+        [
+          "12 AWG, which carries 25 A"
+        ],
+        [
+          "33.3",
+          "33.33",
+          "33.333",
+          "33"
+        ]
+      ],
+      "slot_labels": [
+        "A 5,500 W tank water heater. Its current, in A",
+        "That heater's circuit, with the margin, in A",
+        "Smallest standard breaker for it, in A",
+        "A fixed heater of 7,200 W with a 2 A blower. Its circuit, with the margin, in A",
+        "An air conditioner's label says 22.6 A minimum and 35 A maximum. Largest breaker, in A",
+        "Smallest wire for that air conditioner",
+        "One home range, 11 kW on its label. The current it counts for, in A"
+      ],
+      "slot_units": [
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        null,
+        "A"
+      ],
+      "slot_options": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        [
+          "14 AWG, which carries 20 A",
+          "12 AWG, which carries 25 A",
+          "10 AWG, which carries 35 A",
+          "8 AWG, which carries 50 A"
+        ],
+        null
+      ],
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+    "revisit": "Which loads get a quarter extra, which labels already include it, and what one home range counts as",
+    "hints": [
+      "Heating water and heating rooms both get the margin. A blower counts as part of the heater.",
+      "The two numbers on a cooling label answer two different questions. One is about the wire, and the other is about the breaker."
+    ]
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "GENERATIVE",
+    "prompt": "Do the calculation for one appliance whose label you can read without moving or opening anything. Write down its watts and volts, its current, and whether it gets the margin. This is for paper only.",
+    "calibration_question": "Which of these circuits would you have sized wrongly before this lesson, and why?",
+    "accessible_equivalent": "Read the label aloud and say each step of the calculation."
+  },
+  "drills": [
+    {
+      "id": "volta.master.appliances.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 90,
+      "pass_threshold": {
+        "min_correct": 3,
+        "item_count": 3
+      },
+      "prompt": "Match each load to the way its circuit is sized.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "its current, plus a quarter"
+          ],
+          [
+            "the two numbers on its label"
+          ],
+          [
+            "8 kW, whatever its label says"
+          ]
+        ],
+        "slot_labels": [
+          "Tank water heater",
+          "Air conditioner",
+          "Home range of 12 kW or less"
+        ],
+        "slot_options": [
+          [
+            "8 kW, whatever its label says",
+            "its current, plus a quarter",
+            "the two numbers on its label"
+          ],
+          [
+            "8 kW, whatever its label says",
+            "its current, plus a quarter",
+            "the two numbers on its label"
+          ],
+          [
+            "8 kW, whatever its label says",
+            "its current, plus a quarter",
+            "the two numbers on its label"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+      "explanation": "Water heating gets the margin. A cooling label already includes it. A range hardly ever runs flat out, so it counts as 8 kW."
+    },
+    {
+      "id": "volta.master.appliances.d7.set",
+      "type": "CONSTRUCT_SET",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "ratio": 1
+      },
+      "prompt": "Select the three true statements.",
+      "validation_payload": {
+        "accuracy_metric": "set_f1",
+        "correct_set": [
+          "A fixed heater's blower gets the same margin as its heating element",
+          "An air conditioner's wire may be sized from the label with no margin added",
+          "A tank water heater counts as a continuous load"
+        ],
+        "distractors": [
+          "An air conditioner's breaker must never be larger than its wire allows",
+          "The label's maximum breaker is only advice",
+          "A 12 kW range counts as 15 kW",
+          "A dryer counts as 8 kW",
+          "A quarter is added to the minimum on a cooling label"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A labelled checkbox list; scored the same way.",
+      "explanation": "Fixed heating and tank water heaters count as continuous. A cooling label has the margin in it, and its two numbers set the least wire and the most breaker."
+    },
+    {
+      "id": "volta.master.appliances.d30.recall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 7
+      },
+      "prompt": "Without notes: explain how the circuits for a water heater, a fixed heater, an air conditioner and a home range are sized, and why they differ.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "continuous",
+          "125",
+          "label",
+          "minimum",
+          "maximum",
+          "start",
+          "range"
+        ],
+        "keyword_synonyms": {
+          "continuous": [
+            "hours"
+          ],
+          "125": [
+            "1.25",
+            "quarter",
+            "margin"
+          ],
+          "label": [
+            "nameplate"
+          ],
+          "minimum": [
+            "least",
+            "at least"
+          ],
+          "maximum": [
+            "at most",
+            "largest"
+          ],
+          "start": [
+            "starting",
+            "starts"
+          ],
+          "range": [
+            "8 kW",
+            "stove"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A spoken answer turned into text by the device; scored the same way.",
+      "explanation": "A tank water heater and fixed electric heating count as continuous, so their current is multiplied by 1.25. An air conditioner's label gives the minimum for the wire and the maximum for the breaker. The breaker may be large because the motor draws a high current at each start. A home range of 12 kW or less counts as 8 kW, because it hardly ever runs at full power."
+    }
+  ]
+}

@@ -1,0 +1,304 @@
+{
+  "id": "volta.master.sites",
+  "version": "1.0.0",
+  "domain": "VOLTA Master Electrician Theory",
+  "dag_branch": "ee.master",
+  "profile": "CONCEPT",
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "agent",
+    "generator_id": "claude-volta-master/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "study-sites",
+      "hud-803",
+      "ecm-rv",
+      "ecm-marinas"
+    ]
+  },
+  "prerequisites": [
+    "volta.master.house-load",
+    "volta.master.bonding"
+  ],
+  "content": {
+    "title": "Mobile Homes, RVs and Marinas",
+    "prequestion": {
+      "prompt": "Before reading: a mobile home has its own breaker panel inside. Is neutral joined to ground in that panel?",
+      "options": [
+        "Yes, as in any house",
+        "No, they are kept apart there",
+        "Only if it stands still for years",
+        "Not sure"
+      ],
+      "answer": 1,
+      "why": "Its main switch stands outside, on the lot. That is where neutral and ground are joined. The panel inside comes after it, like a second panel in a house.",
+      "why_not": [
+        "In a house the joining is at the service. Here the service equipment is outside, on the lot.",
+        null,
+        "Time makes no difference. The place of the main switch does.",
+        null
+      ]
+    },
+    "reading_markdown": "## The same rule in three places\n\nA mobile home, an RV and a boat have one thing in common: they are fed **from somewhere else**. The service equipment stays on the land, and what is on wheels or afloat gets a feeder or a cord. So the rule from the bonding lesson has the same result each time: **neutral and ground are joined on the land, and kept apart on board**.\n\n## Mobile homes\n\n- The **service equipment** stands outside, **in sight of the home and within 30 ft** of its outer wall. It is not mounted on the mobile home itself.\n- The supply is **four insulated wires**: two hot wires, a neutral and a ground wire. An ordinary feeder may have a bare ground wire. This one may not.\n- For a load of up to **50 A**, a **50 A cord** with four wires is allowed. Above that, the home gets a permanent feeder.\n- The frame of the home is bonded. People stand on wet grass and touch the metal skin.\n\nIf the neutral were joined to the frame inside, the whole outside of the home would carry part of the everyday current. If the neutral then broke, the skin would be **live**.\n\n## RV parks\n\nThe post at each site offers a choice of receptacles. They look different, so that a plug fits only its own:\n\n- **20 A, 120 V**, with GFCI protection, for tools and small things\n- **30 A, 120 V**, with **one** hot wire, for smaller RVs\n- **50 A, 120/240 V**, with **two** hot wires, for large ones\n\nA 50 A plug has more than twice the power of a 30 A plug: 50 A on **each** of two hot wires, against 30 A on one.\n\n## Marinas\n\nIn fresh water a person conducts electricity better than the water around them. Current that leaks from a boat takes the path through a swimmer. The muscles cramp, and the person drowns with no mark on the body. This is **electric shock drowning**. Nobody should swim near a dock with power, and a sign has to say so.\n\nTwo layers of protection open the circuit when current leaks:\n\n- each **receptacle that feeds a boat** has protection at no more than **30 mA**\n- the **feeder to the pier** has protection at no more than **100 mA**\n\nThe one near the boat is more sensitive, so that a single faulty boat does not black out the whole pier. The receptacles for boats are **locking** types of at least **30 A**.\n\n## Worked example\n\nA large RV plugs into the 50 A receptacle. Its load is 42 A on one hot wire and 30 A on the other.\n\n- **Power:** 42 × 120 + 30 × 120 = **8,640 VA**.\n- **Could it use the 30 A receptacle through an adapter?** That gives at most 30 × 120 = 3,600 VA, so most of the load would have to be off.\n- **Neutral current:** 42 − 30 = **12 A**. It returns through the cord to the post, and **none** of it through the frame, because the RV keeps the two apart."
+  },
+  "gate": {
+    "type": "CLOZE",
+    "scoring_class": "B",
+    "expected_duration_s": 900,
+    "pass_threshold": {
+      "min_correct": 8,
+      "item_count": 9
+    },
+    "prompt": "Choose the right supply or rule for each case. You need 8 of 9.",
+    "validation_payload": {
+      "accuracy_metric": "correct_slot_ratio",
+      "accept": [
+        [
+          "Four, all insulated"
+        ],
+        [
+          "A 50 A cord with four wires"
+        ],
+        [
+          "On a post 20 ft from the home, in sight"
+        ],
+        [
+          "Kept apart"
+        ],
+        [
+          "50 A"
+        ],
+        [
+          "30 A"
+        ],
+        [
+          "20 A, with GFCI"
+        ],
+        [
+          "30 mA"
+        ],
+        [
+          "100 mA"
+        ]
+      ],
+      "slot_labels": [
+        "Wires that feed a mobile home with a load of 90 A",
+        "Supply allowed for a mobile home with a load of 38 A",
+        "Place for the main switch of a mobile home",
+        "Neutral and ground in the panel of an RV",
+        "Outlet for an RV that needs both 120 V and 240 V",
+        "Outlet for an RV with a single hot wire and a 26 A load",
+        "Outlet for an electric drill at an RV site",
+        "Leakage protection at the outlet for one boat",
+        "Leakage protection of the pier's supply"
+      ],
+      "slot_options": [
+        [
+          "Three, all insulated",
+          "Three insulated and one bare",
+          "Four, all insulated"
+        ],
+        [
+          "A 50 A cord with three wires",
+          "A 50 A cord with four wires",
+          "A 30 A cord with three wires"
+        ],
+        [
+          "On the skin of the mobile home",
+          "On a post 20 ft from the home, in sight",
+          "At the gate of the park, out of sight"
+        ],
+        [
+          "Joined",
+          "Kept apart"
+        ],
+        [
+          "20 A",
+          "30 A",
+          "50 A"
+        ],
+        [
+          "20 A",
+          "30 A",
+          "50 A"
+        ],
+        [
+          "20 A, with GFCI",
+          "30 A",
+          "50 A"
+        ],
+        [
+          "5 mA",
+          "30 mA",
+          "100 mA",
+          "1,000 mA"
+        ],
+        [
+          "5 mA",
+          "30 mA",
+          "100 mA",
+          "1,000 mA"
+        ]
+      ],
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+    "revisit": "Where neutral and ground are joined, what the three plugs at an RV site differ in, and why a pier has two layers of protection",
+    "hints": [
+      "Count the hot wires each case needs. Then add the neutral and the ground wire.",
+      "Of two layers of protection, the one nearer to the boat has to act first."
+    ]
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "GENERATIVE",
+    "prompt": "Draw a mobile home, its post with the main switch, and the four wires between them. Mark the one place where neutral and ground are joined. Then draw the current if the neutral wire breaks, once with the panel right and once with it wrong.",
+    "calibration_question": "What do a boat, an RV and a mobile home have in common that an ordinary house does not?",
+    "accessible_equivalent": "Describe the four wires aloud, and say where neutral and ground are joined."
+  },
+  "drills": [
+    {
+      "id": "volta.master.sites.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 90,
+      "pass_threshold": {
+        "min_correct": 3,
+        "item_count": 3
+      },
+      "prompt": "Match each place to its limit.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "within 30 ft and in sight"
+          ],
+          [
+            "30 mA of leakage"
+          ],
+          [
+            "100 mA of leakage"
+          ]
+        ],
+        "slot_labels": [
+          "Main switch of a mobile home",
+          "Outlet that feeds a boat",
+          "Pier feeder"
+        ],
+        "slot_options": [
+          [
+            "100 mA of leakage",
+            "30 mA of leakage",
+            "within 30 ft and in sight"
+          ],
+          [
+            "100 mA of leakage",
+            "30 mA of leakage",
+            "within 30 ft and in sight"
+          ],
+          [
+            "100 mA of leakage",
+            "30 mA of leakage",
+            "within 30 ft and in sight"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+      "explanation": "The switch of a mobile home stays close and visible. At a dock, the outlet trips at a smaller leak than the feeder."
+    },
+    {
+      "id": "volta.master.sites.d7.set",
+      "type": "CONSTRUCT_SET",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "ratio": 1
+      },
+      "prompt": "Select the three true statements.",
+      "validation_payload": {
+        "accuracy_metric": "set_f1",
+        "correct_set": [
+          "A mobile home's feeder has an insulated ground wire",
+          "A 50 A RV outlet has two hot wires",
+          "Current that leaks from a boat can make a swimmer drown"
+        ],
+        "distractors": [
+          "Neutral and ground are joined in an RV's own panel",
+          "The main switch belongs on the mobile home's wall",
+          "A 30 A RV outlet supplies 240 V",
+          "Swimming near a dock is safe if the breakers are new",
+          "The pier's feeder must trip before the boat's outlet"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A labelled checkbox list; scored the same way.",
+      "explanation": "All three are fed from the land, so the joining is there. A 50 A outlet has two hot wires, and a 30 A outlet has one. Leakage in the water is a danger to swimmers that no ordinary breaker notices."
+    },
+    {
+      "id": "volta.master.sites.d30.recall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 7
+      },
+      "prompt": "Without notes: explain how a mobile home, an RV and a boat are fed, where neutral and ground are joined, and why marinas have leakage protection.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "four",
+          "neutral",
+          "apart",
+          "sight",
+          "50 A",
+          "leaks",
+          "swimmer"
+        ],
+        "keyword_synonyms": {
+          "four": [
+            "insulated"
+          ],
+          "neutral": [
+            "neutrals"
+          ],
+          "apart": [
+            "not joined",
+            "separate"
+          ],
+          "sight": [
+            "30 ft"
+          ],
+          "50 A": [
+            "30 A",
+            "receptacle"
+          ],
+          "leaks": [
+            "leakage",
+            "leak"
+          ],
+          "swimmer": [
+            "drown",
+            "drowning",
+            "water"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A spoken answer turned into text by the device; scored the same way.",
+      "explanation": "Each is fed from the land. A mobile home gets four insulated wires, and its main switch is outside, in sight and within 30 ft. Neutral and ground are joined there and kept apart on board. An RV site has receptacles of 20 A, 30 A and 50 A. In a marina, current that leaks into the water can make a swimmer drown, so the outlets and the feeder have leakage protection."
+    }
+  ]
+}

@@ -1,8 +1,8 @@
 {
-  "corpus_version": "1.7.0",
+  "corpus_version": "1.8.0",
   "spec_version": "4.4.0",
   "domain": "ee",
-  "generated_for": "VOLTA 0.13.0",
+  "generated_for": "VOLTA 0.14.0",
   "modules": [
     {
       "file": "e1-00-voltage-current-resistance.arc-module.json",
@@ -834,6 +834,225 @@
       "dag_branch": "ee.master",
       "prerequisites": [
         "volta.master.raceways"
+      ],
+      "tracks": [
+        "electrical"
+      ]
+    },
+    {
+      "file": "m6-21-devices-and-lights.arc-module.json",
+      "id": "volta.master.devices",
+      "title": "Receptacles, Switches and Light Fixtures",
+      "unit": "Electrician theory: equipment and motors",
+      "summary": "Match a receptacle, a switch or a light to its circuit and its place.",
+      "profile": "CONCEPT",
+      "dag_branch": "ee.master",
+      "prerequisites": [
+        "volta.master.branch-circuits"
+      ],
+      "tracks": [
+        "electrical"
+      ]
+    },
+    {
+      "file": "m6-22-appliances-heating-cooling.arc-module.json",
+      "id": "volta.master.appliances",
+      "title": "Appliance, Heating and Cooling Circuits",
+      "unit": "Electrician theory: equipment and motors",
+      "summary": "Size the circuit for a water heater, an electric heater, an air conditioner and a range.",
+      "profile": "SKILL",
+      "dag_branch": "ee.master",
+      "prerequisites": [
+        "volta.master.overcurrent"
+      ],
+      "tracks": [
+        "electrical"
+      ]
+    },
+    {
+      "file": "m6-23-disconnects-and-lockout.arc-module.json",
+      "id": "volta.master.lockout",
+      "title": "Disconnects and Lockout",
+      "unit": "Electrician theory: equipment and motors",
+      "summary": "Put the steps in order that prove a machine is dead.",
+      "profile": "CONCEPT",
+      "dag_branch": "ee.master",
+      "prerequisites": [
+        "volta.ee.safety",
+        "volta.master.service"
+      ],
+      "tracks": [
+        "electrical"
+      ]
+    },
+    {
+      "file": "m6-24-motor-control.arc-module.json",
+      "id": "volta.master.motor-control",
+      "title": "Motor Control and Starters",
+      "unit": "Electrician theory: equipment and motors",
+      "summary": "Find out why a motor starter will not start, hold or stop.",
+      "profile": "CONCEPT",
+      "dag_branch": "ee.master",
+      "prerequisites": [
+        "volta.auto.relays",
+        "volta.master.lockout"
+      ],
+      "tracks": [
+        "electrical"
+      ]
+    },
+    {
+      "file": "m6-25-motor-circuits.arc-module.json",
+      "id": "volta.master.motor-circuits",
+      "title": "Motor Circuits: Wire, Breaker and Overload",
+      "unit": "Electrician theory: equipment and motors",
+      "summary": "Size the wire, the breaker and the overload protection for a motor.",
+      "profile": "SKILL",
+      "dag_branch": "ee.master",
+      "prerequisites": [
+        "volta.master.three-phase",
+        "volta.master.overcurrent"
+      ],
+      "tracks": [
+        "electrical"
+      ]
+    },
+    {
+      "file": "m6-26-generators-and-transfer.arc-module.json",
+      "id": "volta.master.transfer",
+      "title": "Generators and Transfer Switches",
+      "unit": "Electrician theory: equipment and motors",
+      "summary": "Tell what feeds a house, and when a generator puts the street in danger.",
+      "profile": "CONCEPT",
+      "dag_branch": "ee.master",
+      "prerequisites": [
+        "volta.master.bonding",
+        "volta.master.lockout"
+      ],
+      "tracks": [
+        "electrical"
+      ]
+    },
+    {
+      "file": "m6-27-hazardous-locations.arc-module.json",
+      "id": "volta.master.hazardous",
+      "title": "Hazardous Locations",
+      "unit": "Electrician theory: special places and systems",
+      "summary": "Classify a place with vapor, dust or fibers, and judge a label.",
+      "profile": "CONCEPT",
+      "dag_branch": "ee.master",
+      "prerequisites": [
+        "volta.master.raceways"
+      ],
+      "tracks": [
+        "electrical"
+      ]
+    },
+    {
+      "file": "m6-28-health-care-and-public.arc-module.json",
+      "id": "volta.master.special-buildings",
+      "title": "Health Care and Public Buildings",
+      "unit": "Electrician theory: special places and systems",
+      "summary": "Find the broken rule in a hospital, a clinic or a hall.",
+      "profile": "CONCEPT",
+      "dag_branch": "ee.master",
+      "prerequisites": [
+        "volta.master.bonding",
+        "volta.master.raceways"
+      ],
+      "tracks": [
+        "electrical"
+      ]
+    },
+    {
+      "file": "m6-29-pools-and-spas.arc-module.json",
+      "id": "volta.master.pools",
+      "title": "Pools, Spas and Fountains",
+      "unit": "Electrician theory: special places and systems",
+      "summary": "Judge the distances, the GFCI protection and the bonding around a pool.",
+      "profile": "CONCEPT",
+      "dag_branch": "ee.master",
+      "prerequisites": [
+        "volta.master.bonding"
+      ],
+      "tracks": [
+        "electrical"
+      ]
+    },
+    {
+      "file": "m6-30-homes-rvs-and-marinas.arc-module.json",
+      "id": "volta.master.sites",
+      "title": "Mobile Homes, RVs and Marinas",
+      "unit": "Electrician theory: special places and systems",
+      "summary": "Choose the supply for a mobile home, an RV site and a boat dock.",
+      "profile": "CONCEPT",
+      "dag_branch": "ee.master",
+      "prerequisites": [
+        "volta.master.house-load",
+        "volta.master.bonding"
+      ],
+      "tracks": [
+        "electrical"
+      ]
+    },
+    {
+      "file": "m6-31-emergency-and-standby.arc-module.json",
+      "id": "volta.master.emergency",
+      "title": "Emergency and Standby Systems",
+      "unit": "Electrician theory: special places and systems",
+      "summary": "Sort backup loads by who requires them and how fast they must return.",
+      "profile": "CONCEPT",
+      "dag_branch": "ee.master",
+      "prerequisites": [
+        "volta.master.transfer"
+      ],
+      "tracks": [
+        "electrical"
+      ]
+    },
+    {
+      "file": "m6-32-alarm-signaling-and-data.arc-module.json",
+      "id": "volta.master.signaling",
+      "title": "Fire Alarm, Signaling and Data Circuits",
+      "unit": "Electrician theory: special places and systems",
+      "summary": "Tell trouble, alarm and supervisory signals apart.",
+      "profile": "CONCEPT",
+      "dag_branch": "ee.master",
+      "prerequisites": [
+        "volta.ee.fault-finding",
+        "volta.master.code"
+      ],
+      "tracks": [
+        "electrical"
+      ]
+    },
+    {
+      "file": "m6-33-solar-and-batteries.arc-module.json",
+      "id": "volta.master.solar",
+      "title": "Solar and Battery Systems",
+      "unit": "Electrician theory: special places and systems",
+      "summary": "Name the parts of a solar system, and size its connection to the panel.",
+      "profile": "CONCEPT",
+      "dag_branch": "ee.master",
+      "prerequisites": [
+        "volta.master.lockout",
+        "volta.master.bonding"
+      ],
+      "tracks": [
+        "electrical"
+      ]
+    },
+    {
+      "file": "m6-34-ev-chargers.arc-module.json",
+      "id": "volta.master.ev",
+      "title": "Electric Vehicle Chargers",
+      "unit": "Electrician theory: special places and systems",
+      "summary": "Size a charger's circuit, and find out whether the house can carry it.",
+      "profile": "SKILL",
+      "dag_branch": "ee.master",
+      "prerequisites": [
+        "volta.master.house-load",
+        "volta.master.overcurrent"
       ],
       "tracks": [
         "electrical"

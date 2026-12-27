@@ -10,7 +10,7 @@
    bench puts something else in place of a circuit: 'solder' is one solder joint (solder.mjs, board.joint), 'scope' an
    oscilloscope (scope.mjs, board.scope), 'house' one 120 V circuit (house.mjs, board.house) and 'supply' a power
    supply (supply.mjs, board.supply). 'split', 'path', 'three' and 'match' are the master electrician theory models
-   (master.mjs, on the board under the same names). volts on such a board is the highest voltage in it.
+   (master.mjs, on the board under the same names), and so are 'lock', 'starter' and 'transfer' (equipment.mjs). volts on such a board is the highest voltage in it.
    bread: true puts the parts on a breadboard (breadboard.mjs), and diagram is a figure to build from.
    ctx is {board, view, across(partId), measured}.
 
@@ -23,6 +23,7 @@ import { makeScope, matched, readable, rmsOf } from './scope.mjs';
 import { SUPPLY, flows, makeHouse } from './house.mjs';
 import { FAULTS, makeSupply, rippleOf, run } from './supply.mjs';
 import { FAULT, LEG, SYSTEMS, dayOf, makeMatch, makePath, makeSplit, makeThree, needOf, smallest, splitFlows, voltsBetween } from './master.mjs';
+import { CONTROL, LOCK, STARTER_FAULTS, STREET, feeds, lockVolts, makeLock, makeStarter, makeTransfer, motorRuns, proven } from './equipment.mjs';
 import { JOINED, compare, makeBread } from './breadboard.mjs';
 
 const V = 9;
@@ -56,6 +57,10 @@ const threeBoard = (system, high) => ({ ...makeBoard({ parts: [] }), volts: Math
 const matchBoard = (cont, other, over) => ({ ...makeBoard({ parts: [] }), volts: 2 * LEG, match: makeMatch(cont, other, over) });
 const splitBoard = over => ({ ...makeBoard({ parts: [] }), volts: 2 * LEG, split: makeSplit(over) });
 const pathBoard = over => ({ ...makeBoard({ parts: [] }), volts: FAULT.volts, path: makePath(over) });
+const lockBoard = over => ({ ...makeBoard({ parts: [] }), volts: LOCK.stored, lock: makeLock(over) });
+const starterBoard = fault => ({ ...makeBoard({ parts: [] }), volts: CONTROL.line, starter: makeStarter(fault) });
+const transferBoard = (kind, over) => ({ ...makeBoard({ parts: [] }), volts: STREET, transfer: makeTransfer(kind, over) });
+const brokenStarter = (list, text, hint, use) => ({ kind: 'choice', text, hint, use, options: () => Object.values(STARTER_FAULTS), want: b => STARTER_FAULTS[b.starter.fault], board: rand => starterBoard(pick(list, rand)) });
 const systemNames = Object.values(SYSTEMS).map(s => s.name);
 const between3 = (c, neutral) => { const { one, two } = c.board.three; return !!one && !!two && [one, two].includes('N') === neutral; };
 const tripBy = (c, what, when) => !!c.board.house.tripped?.by.some(b => b.what === what && (!when || b.when === when));
@@ -477,7 +482,7 @@ export const LABS = [
   },
   /* Master electrician theory: on the screen only, at voltages nobody practices on. */
   {
-    id: 'which-system', module: 'volta.master.three-phase', title: 'Which system is it?', time: 8, bench: 'three', theory: true,
+    id: 'which-system', module: 'volta.master.three-phase', title: 'Which system is it?', time: 8, bench: 'three', theory: true, danger: '480 V',
     goal: 'Tell four three-phase systems apart by the voltages between their wires.',
     steps: [
       { kind: 'do', text: 'The marks on this supply have been lost. Find the voltage between two lines.', board: () => threeBoard('wye208'), hint: 'Choose A for one test point and B for the other.', test: c => between3(c, false) },
@@ -490,7 +495,7 @@ export const LABS = [
     learned: 'Two readings name most systems: line to line, and line to neutral. If the three lines do not read the same to the neutral, one of them is a high leg.',
   },
   {
-    id: 'load-breaker-wire', module: 'volta.master.overcurrent', title: 'Load, breaker, wire', time: 9, bench: 'match', theory: true,
+    id: 'load-breaker-wire', module: 'volta.master.overcurrent', title: 'Load, breaker, wire', time: 9, bench: 'match', theory: true, danger: '240 V',
     goal: 'Choose a breaker and a wire for a load, then see what goes wrong when one of them does not fit.',
     steps: [
       { kind: 'answer', text: 'This load has a part that never stops. What is the smallest rating the circuit needs?', board: rand => matchBoard(pick([24, 32, 40], rand), pick([6, 10, 14], rand)), unit: 'A', tol: 0.01, want: b => needOf(b.match), work: b => `${b.match.cont} × 1.25 + ${b.match.other} = ${num(needOf(b.match))} A`, hint: 'A quarter extra for the part that never stops. Then add the rest as it is.' },
@@ -502,7 +507,7 @@ export const LABS = [
     learned: 'A breaker that trips is protecting a wire. Making the breaker larger without making the wire larger takes that protection away.',
   },
   {
-    id: 'open-neutral', module: 'volta.master.service', title: 'When the service neutral fails', time: 8, bench: 'split', theory: true,
+    id: 'open-neutral', module: 'volta.master.service', title: 'When the service neutral fails', time: 8, bench: 'split', theory: true, danger: '240 V',
     goal: 'See what the neutral of a 120/240 V service does, and what happens to a house when it breaks.',
     steps: [
       { kind: 'answer', text: 'The toaster and the lamp are on. How much current does the neutral carry?', board: () => splitBoard({ toaster: true, lamp: true, ask: true }), unit: 'A', tol: 0.02, want: b => splitFlows(b.split).neutral, work: b => { const f = splitFlows(b.split); return `${f.a.toFixed(1)} − ${f.b.toFixed(1)} = ${f.neutral.toFixed(1)} A`; }, hint: 'The currents in the two legs are opposite, so the neutral carries only the difference.' },
@@ -514,7 +519,7 @@ export const LABS = [
     learned: 'The neutral holds each side of a service at 120 V. Without it, the two sides share 240 V according to their loads, and no breaker notices.',
   },
   {
-    id: 'fault-path', module: 'volta.master.bonding', title: 'The way back for a fault', time: 9, bench: 'path', theory: true,
+    id: 'fault-path', module: 'volta.master.bonding', title: 'The way back for a fault', time: 9, bench: 'path', theory: true, danger: '120 V',
     goal: 'Find out which parts of the grounding system make a breaker trip, and which do not.',
     steps: [
       { kind: 'do', text: 'Everything is wired correctly. Let the hot wire touch the machine\'s case.', board: () => pathBoard(), hint: 'Press Hot wire.', test: c => { const p = c.board.path; return p.touch && p.tripped && p.ground && p.jumper; }, use: 'Hundreds of amps rushed back along the ground wire, across the jumper and through the neutral. The breaker opened at once.' },
@@ -526,6 +531,47 @@ export const LABS = [
       { kind: 'choice', text: 'Which two parts does a breaker need in order to clear a fault to a metal case?', options: () => ['The ground rod and the ground wire', 'The ground wire and the main bonding jumper', 'The ground rod and the main bonding jumper'], want: () => 'The ground wire and the main bonding jumper', hint: 'Which one made no difference?' },
     ],
     learned: 'Fault current has to get back to the transformer. The ground wire and the main bonding jumper give it an easy way. A ground rod does not.',
+  },
+  {
+    id: 'lockout-sequence', module: 'volta.master.lockout', title: 'Make it dead, and prove it', time: 10, bench: 'lock', theory: true, danger: '480 V AC and 680 V DC',
+    goal: 'Take a conveyor out of service in the right order, and find the source that someone else missed.',
+    steps: [
+      { kind: 'do', text: 'A conveyor has to be made dead before a repair. Find out what feeds it, and stop it.', board: () => lockBoard(), hint: 'Press Trace the sources, then Press Stop.', test: c => { const l = c.board.lock; return l.traced && !l.running; }, use: 'It has a second supply that nobody at the machine can see. And stopping it has not made anything dead.' },
+      { kind: 'do', text: 'Now see to it that no source can come back while someone works.', hint: 'Open both switches. Then lock and tag them.', test: c => { const l = c.board.lock; return !l.main && !l.control && l.locked.main && l.locked.control; } },
+      { kind: 'answer', text: 'Both switches are open and locked. How many volts are still on the capacitors in the drive?', hint: 'Touch the tester to the capacitors in the drive.', unit: 'V', tol: 0.01, want: b => lockVolts(b.lock, 'drive') || LOCK.stored, work: () => `The drive turns 480 V AC into about ${LOCK.stored} V DC, and its capacitors hold it for minutes.` },
+      { kind: 'do', text: 'Deal with that energy. Then try to start the conveyor.', hint: 'Wait for the capacitors first.', test: c => { const l = c.board.lock; return !l.charged && l.tried; }, use: 'Nothing moves. That proves the motor is dead. It says nothing about the 120 V for the controls.' },
+      { kind: 'do', text: 'Prove that every place is dead, so that nobody has to trust a tester that may have failed.', hint: 'Known live source, then all three places, then the known live source again.', test: c => proven(c.board.lock), use: 'The tester worked before and after, so the zeros in between can be believed.' },
+      { kind: 'choice', text: 'Another day, another worker. This conveyor has a lock on its 480 V switch, and it does not start. Use the tester. What is still live?', board: () => lockBoard({ running: false, main: false, charged: false, tried: true, locked: { main: true, control: false } }), options: () => ['The motor terminals', 'The capacitors in the drive', 'The control terminals', 'Nothing'], want: () => 'The control terminals', hint: 'Touch each place in turn. Check the tester on the known live source too.', use: '120 V from the panel in the hall. The worker never traced the sources.' },
+      { kind: 'do', text: 'Put it right, and prove it.', hint: 'Trace, open the second switch and lock it. Then test as before.', test: c => { const l = c.board.lock; return l.locked.main && l.locked.control && !l.control && proven(l); } },
+    ],
+    learned: 'Find every source, stop, open, lock, release what is stored, try, and test. Each step covers a mistake that the others would miss.',
+  },
+  {
+    id: 'starter-fault', module: 'volta.master.motor-control', title: 'What is wrong with this starter?', time: 10, bench: 'starter', theory: true, danger: '480 V',
+    goal: 'Use what the motor does, and the voltage at four points, to find the part that has failed.',
+    steps: [
+      { kind: 'do', text: 'This starter is sound. Start the motor, and take your finger off the button.', board: () => starterBoard(''), hint: 'Hold down Start, then let go of it.', test: c => { const s = c.board.starter; return s.pulled && !s.start && !s.stop; }, use: 'The seal-in contact closed when the starter pulled in. It now does what your finger did.' },
+      { kind: 'do', text: 'Now stop it, and let go of Stop.', hint: 'Hold down Stop, then let go of it.', test: c => { const s = c.board.starter; return s.dropped && !s.pulled && !s.stop && !s.start; }, use: 'Stop broke the line, and the seal-in contact opened. That is why the motor stays off.' },
+      brokenStarter(['fuse', 'stop', 'start'], 'This one does not start. Hold down Start, and read the points from left to right. Which part has failed?', 'Look for the first point without voltage. The fault is just before it.', 'The voltage reached one side of that part and not the other.'),
+      brokenStarter(['coil', 'overload'], 'Another one that does not start. Hold down Start again and read all four points. Which part has failed?', 'If the coil is whole and the overload contact is open, no current flows, and the voltage shows on both sides of the coil.', 'Point 4 tells the two apart. With a broken coil it is at 0 V. With an open overload contact it is at 120 V.'),
+      brokenStarter(['seal', 'stuck', 'welded'], 'This one runs, but not as it should. Work both buttons and watch. Which part has failed?', 'Try to start it and let go. Then hold Stop, and let go of that.', 'What the motor does is enough here. Each of these three faults behaves in its own way.'),
+      { kind: 'choice', text: 'The overload relay has tripped. What comes first?', options: () => ['Set it to a higher current', 'Find out why the motor worked too hard', 'Hold the starter closed by hand'], want: () => 'Find out why the motor worked too hard', hint: 'What is the relay telling you?', use: 'It may be a jammed belt, a worn bearing or a lost phase. A qualified person has to look.' },
+    ],
+    learned: 'Follow the voltage until it stops. What a motor does when you let go of Start, and while you hold Stop, tells you the rest.',
+  },
+  {
+    id: 'transfer-backfeed', module: 'volta.master.transfer', title: 'A generator and the street', time: 9, bench: 'transfer', theory: true, danger: '7,200 V',
+    goal: 'See how a generator can put thousands of volts on the street, and what makes that impossible.',
+    steps: [
+      { kind: 'do', text: 'A storm has cut the power, and a crew is at work on the line. In this house someone has run a cord to the dryer outlet. Start the generator, and watch the street.', board: () => transferBoard('cord', { utility: false, inlet: true }), hint: 'Press Generator.', test: c => feeds(c.board.transfer).street === 'backfeed', use: 'The lights are on, and everything looks fine from inside. Outside, the transformer has turned 240 V into about 7,200 V.' },
+      { kind: 'do', text: 'Make the street dead again, with the lights still on.', hint: 'Which breaker joins the house to the street?', test: c => { const f = feeds(c.board.transfer); return f.street === 'dead' && f.house === 'generator'; }, use: 'It works, as long as nobody forgets or turns it back on. A life hangs on one person\'s memory.' },
+      { kind: 'do', text: 'The utility comes back. Someone sees the main breaker off and turns it on. See what happens.', hint: 'Turn the utility on, then the main breaker.', test: c => c.board.transfer.clash, use: 'Two sources out of step push enormous currents through each other.' },
+      { kind: 'do', text: 'This house has a transfer switch instead. The power is out. Feed the house from the generator.', board: () => transferBoard('switch', { utility: false }), hint: 'Start the generator, and move the switch to its side.', test: c => { const f = feeds(c.board.transfer); return f.house === 'generator' && f.street === 'dead'; }, use: 'In no position does the switch join the generator to the street.' },
+      { kind: 'do', text: 'The utility is back. Return the house to it, and shut the generator off.', hint: 'Turn the utility on, move the switch, then stop the generator.', test: c => { const t = c.board.transfer; return feeds(t).house === 'utility' && !t.gen; } },
+      { kind: 'do', text: 'This panel has an interlock, a metal slide between two breakers. The power is out. Feed the house from the generator.', board: () => transferBoard('interlock', { utility: false }), hint: 'The slide lets only one breaker be on. Turn off the main first.', test: c => { const f = feeds(c.board.transfer); return f.house === 'generator' && f.street === 'dead'; }, use: 'The slide made you cut off the street first. It never forgets.' },
+      { kind: 'choice', text: 'The transfer switch in a house does not switch the neutral. Where are neutral and ground joined?', options: () => ['At the generator only', 'At the service only', 'At both, to be safe'], want: () => 'At the service only', hint: 'Does the neutral still reach the service?', use: 'The neutral is never cut, so the joining at the service still counts. A second one would put everyday current on the ground wires.' },
+    ],
+    learned: 'A transformer works both ways. Only equipment that cannot join two sources keeps a generator off the street, and good intentions do not.',
   },
   {
     id: 'every-setting', module: null, guide: true, tracks: ['electrical', 'automotive'], title: 'Every setting on the meter', time: 20,

@@ -1,6 +1,6 @@
 {
-  "registry_version": "1.8.0",
-  "last_reviewed": "2026-12-24",
+  "registry_version": "1.9.0",
+  "last_reviewed": "2026-12-27",
   "note": "Every id in a module's provenance.sources must appear here. Lessons are original writing; these were used for facts and cross-checking. 'reading' is what each lesson shows the learner: where to check it, and what the links do not cover.",
   "sources": [
     {
@@ -485,9 +485,9 @@
     },
     {
       "id": "osha-1910-399",
-      "title": "29 CFR 1910.399, Definitions applicable to electrical safety",
+      "title": "29 CFR 1910.399, Definitions",
       "publisher": "US Occupational Safety and Health Administration",
-      "url": "https://www.law.cornell.edu/cfr/text/29/1910.399",
+      "url": "https://www.govinfo.gov/content/pkg/CFR-2002-title29-vol5/html/CFR-2002-title29-vol5-sec1910-399.htm",
       "tier": "A",
       "license": "Public domain (US government work)"
     },
@@ -938,6 +938,398 @@
       "url": "https://www.mckinneytexas.org/DocumentCenter/View/39888/2026-National-Electrical-Code-Significant-Changes",
       "tier": "B",
       "license": "City government publication. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "ecm-receptacles",
+      "title": "NEC requirements for receptacles",
+      "publisher": "EC&M",
+      "url": "https://www.ecmweb.com/national-electrical-code/code-basics/article/55379610/nec-requirements-for-receptacles",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "study-devices",
+      "title": "Switches, receptacles and luminaires (exam study site, not the code)",
+      "publisher": "Open Exam Prep",
+      "url": "https://open-exam-prep.com/study-guides/icc-electrical-plans-examiner/equipment-general-use/switches-receptacles-luminaires",
+      "tier": "C",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "ecm-water-heater",
+      "title": "Sizing conductors for an electric water heater",
+      "publisher": "EC&M",
+      "url": "https://www.ecmweb.com/national-electrical-code/qa/article/20900131/stumped-by-the-code-nec-requirements-for-sizing-conductors-for-an-electric-water-heater",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "ecm-space-heat",
+      "title": "Serving fixed electric space-heating equipment",
+      "publisher": "EC&M",
+      "url": "https://www.ecmweb.com/national-electrical-code/qa/article/20899563/code-qa-properly-serving-fixed-electric-space-heating-equipment",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "ecm-ac",
+      "title": "Sizing conductors and protective devices for air conditioning",
+      "publisher": "EC&M",
+      "url": "https://www.ecmweb.com/national-electrical-code/code-basics/article/20901145/properly-sizing-conductors-and-protective-devices-for-a-c-and-refrigeration-equipment",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "study-120s",
+      "title": "Standard method calculations (exam study site, not the code)",
+      "publisher": "Open Exam Prep",
+      "url": "https://open-exam-prep.com/study-guides/mn-electrician/ch06-load-calculations/standard-method-calculations",
+      "tier": "C",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "nahb-gfci",
+      "title": "September 1 deadline for GFCI on outdoor air conditioners",
+      "publisher": "National Association of Home Builders",
+      "url": "https://www.nahb.org/blog/2026/08/sept-1-deadline-for-outdoor-air-conditioners-gfci",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "osha-1910-333",
+      "title": "29 CFR 1910.333, Selection and use of work practices",
+      "publisher": "US Occupational Safety and Health Administration",
+      "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.333",
+      "tier": "A",
+      "license": "Public domain (US government work)"
+    },
+    {
+      "id": "osha-3120",
+      "title": "Control of Hazardous Energy: Lockout/Tagout (OSHA 3120)",
+      "publisher": "US Occupational Safety and Health Administration",
+      "url": "https://osha.gov/Publications/osha3120.pdf",
+      "tier": "A",
+      "license": "Public domain (US government work)"
+    },
+    {
+      "id": "osha-loto-etool",
+      "title": "Lockout-tagout tutorial: application of energy control",
+      "publisher": "US Occupational Safety and Health Administration",
+      "url": "https://www.osha.gov/etools/lockout-tagout/tutorial/application-energy-control",
+      "tier": "A",
+      "license": "Public domain (US government work)"
+    },
+    {
+      "id": "bc-motor-control",
+      "title": "Basic Motor Control: Magnetic motor starters",
+      "publisher": "BCcampus",
+      "url": "https://opentextbc.ca/basicmotorcontrol/chapter/magnetic-motor-starters/",
+      "tier": "B",
+      "license": "CC BY 4.0"
+    },
+    {
+      "id": "eepower-3wire",
+      "title": "Understanding three-wire control",
+      "publisher": "EEPower",
+      "url": "https://eepower.com/technical-articles/understanding-three-wire-control/",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "ecm-motors",
+      "title": "Motors and the NEC",
+      "publisher": "EC&M",
+      "url": "https://www.ecmweb.com/national-electrical-code/code-basics/article/20897366/motors-and-the-nec",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "ecm-motors-2",
+      "title": "Motor calculations, part 2",
+      "publisher": "EC&M",
+      "url": "https://www.ecmweb.com/national-electrical-code/code-basics/article/20900481/motor-calculations-part-2",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "ecmag-ch4-2026",
+      "title": "What is new in Chapter 4 of the 2026 NEC",
+      "publisher": "Electrical Contractor Magazine",
+      "url": "https://www.ecmag.com/magazine/articles/article-detail/switched-on--what-s-new-in-chapter-4-of-the-2026-nec",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "ecm-ch4-2026",
+      "title": "Key revisions to Chapter 4 of the 2026 NEC",
+      "publisher": "EC&M",
+      "url": "https://www.ecmweb.com/national-electrical-code/code-basics/article/55412737/key-revisions-to-chapter-4-of-the-2026-nec",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "ecm-700",
+      "title": "Article 700: Emergency systems",
+      "publisher": "EC&M",
+      "url": "https://www.ecmweb.com/national-electrical-code/article/20900151/article-700-emergency-systems",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "osha-1910-306",
+      "title": "29 CFR 1910.306, Specific purpose equipment and installations",
+      "publisher": "US Occupational Safety and Health Administration",
+      "url": "https://www.law.cornell.edu/cfr/text/29/1910.306",
+      "tier": "A",
+      "license": "Public domain (US government work)"
+    },
+    {
+      "id": "ecmag-gen-ground",
+      "title": "Generator grounding and bonding essentials",
+      "publisher": "Electrical Contractor Magazine",
+      "url": "https://www.ecmag.com/magazine/articles/article-detail/codes-standards-generator-grounding-and-bonding-essentials",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "ufc-generators",
+      "title": "UFC 3-540-01, Engine-Driven Generator Systems",
+      "publisher": "US Department of Defense",
+      "url": "https://www.wbdg.org/FFC/DOD/UFC/ufc_3_540_01_2014_c3.pdf",
+      "tier": "A",
+      "license": "Public domain (US government work)"
+    },
+    {
+      "id": "osha-1910-307",
+      "title": "29 CFR 1910.307, Hazardous (classified) locations",
+      "publisher": "US Occupational Safety and Health Administration",
+      "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.307",
+      "tier": "A",
+      "license": "Public domain (US government work)"
+    },
+    {
+      "id": "mn-2026-summary",
+      "title": "2026 NEC adoption review: summary of changes",
+      "publisher": "Minnesota Department of Labor and Industry",
+      "url": "https://www.dli.mn.gov/sites/default/files/pdf/NEC-2026-adoption-review-092525-change-summary.pdf",
+      "tier": "A",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "holt-517",
+      "title": "Patient care spaces, Section 517.13 (2023 edition)",
+      "publisher": "Mike Holt Enterprises",
+      "url": "https://mikeholt.com/files/PDF/23_UNEC2_517.13.pdf",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "ecm-health",
+      "title": "Health care facilities",
+      "publisher": "EC&M",
+      "url": "https://www.ecmweb.com/national-electrical-code/code-basics/article/20896728/health-care-facilities",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "nih-health",
+      "title": "Electrical design of health care facilities",
+      "publisher": "US National Institutes of Health",
+      "url": "https://orf.od.nih.gov/TechnicalResources/Documents/Technical%20Bulletins/26TB/Electrical%20Design%20of%20Healthcare%20Facilities%20-%20February%202026%20TB_508.pdf",
+      "tier": "A",
+      "license": "Public domain (US government work)"
+    },
+    {
+      "id": "ecmag-518",
+      "title": "Assembly occupancies, Article 518",
+      "publisher": "Electrical Contractor Magazine",
+      "url": "https://www.ecmag.com/magazine/articles/article-detail/contractors-assemble!-specific-requirements-outlined-in-article-518",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "study-518",
+      "title": "Assembly, carnivals and temporary wiring (exam study site, not the code)",
+      "publisher": "Open Exam Prep",
+      "url": "https://open-exam-prep.com/study-guides/mn-electrician/ch18-specific-occupancies/assembly-carnivals-temporary",
+      "tier": "C",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "ecm-pools-1",
+      "title": "Keeping pools and spas safe, part 1",
+      "publisher": "EC&M",
+      "url": "https://www.ecmweb.com/national-electrical-code/code-basics/article/21237255/keeping-pools-and-spas-safe",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "ecm-pools-2",
+      "title": "Keeping pools and spas safe, part 2",
+      "publisher": "EC&M",
+      "url": "https://www.ecmweb.com/national-electrical-code/code-basics/article/21239561/keeping-pools-and-spas-safe-part-2-of-2",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "ecm-pool-bonding",
+      "title": "Equipotential bonding for swimming pools and fountains",
+      "publisher": "EC&M",
+      "url": "https://www.ecmweb.com/national-electrical-code/code-basics/article/21268735/understanding-equipotential-bonding-requirements-for-swimming-pools-fountains-and-similar-installations",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "cpsc-pools",
+      "title": "Electrical safety in and around pools",
+      "publisher": "US Consumer Product Safety Commission",
+      "url": "https://www.cpsc.gov/safety-education/safety-guides/pools-and-spas/dont-swim-shocks-electrical-safety-and-around-pools",
+      "tier": "A",
+      "license": "Public domain (US government work)"
+    },
+    {
+      "id": "nkyei-68026",
+      "title": "Pool bonding, Section 680.26 (2023 edition)",
+      "publisher": "Northern Kentucky Electrical Inspectors",
+      "url": "https://www.nkyei.com/pdf/680.26_POOLS.pdf",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "study-sites",
+      "title": "Mobile homes, RVs and marinas (exam study site, not the code)",
+      "publisher": "Open Exam Prep",
+      "url": "https://open-exam-prep.com/study-guides/mn-electrician/ch18-specific-occupancies/mobile-homes-rv-marinas",
+      "tier": "C",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "hud-803",
+      "title": "24 CFR 3280.803, Power supply of manufactured homes",
+      "publisher": "US Department of Housing and Urban Development",
+      "url": "https://www.law.cornell.edu/cfr/text/24/3280.803",
+      "tier": "A",
+      "license": "Public domain (US government work)"
+    },
+    {
+      "id": "ecm-rv",
+      "title": "Recreational vehicles and RV parks",
+      "publisher": "EC&M",
+      "url": "https://www.ecmweb.com/national-electrical-code/article/20898442/recreational-vehicles-and-rv-parks",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "ecm-marinas",
+      "title": "NEC requirements for marinas and boatyards",
+      "publisher": "EC&M",
+      "url": "https://www.ecmweb.com/national-electrical-code/code-basics/article/55335551/nec-requirements-for-marinas-and-boatyards",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "ecm-emergency",
+      "title": "NEC requirements for emergency and standby systems",
+      "publisher": "EC&M",
+      "url": "https://www.ecmweb.com/national-electrical-code/code-basics/article/55285564/nec-requirements-for-emergency-and-standby-systems",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "osha-1910-308",
+      "title": "29 CFR 1910.308, Special systems",
+      "publisher": "US Occupational Safety and Health Administration",
+      "url": "https://www.law.cornell.edu/cfr/text/29/1910.308",
+      "tier": "A",
+      "license": "Public domain (US government work)"
+    },
+    {
+      "id": "ecmag-ch58-2026",
+      "title": "Changes in Chapters 5 to 8 of the 2026 NEC",
+      "publisher": "Electrical Contractor Magazine",
+      "url": "https://www.ecmag.com/magazine/articles/article-detail/beyond-the-general-requirements--changes-in-chapters-5-8",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "fire-literacy",
+      "title": "Increasing your fire alarm literacy",
+      "publisher": "Fire Engineering",
+      "url": "https://www.fireengineering.com/firefighting/increasing-your-fire-alarm-literacy-1/",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "study-nicet",
+      "title": "Supervision of initiating and signaling circuits (exam study site, not the code)",
+      "publisher": "Open Exam Prep",
+      "url": "https://open-exam-prep.com/study-guides/nicet-fire-alarm/power-supplies-circuits-loading-and-calculations/initiating-and-signaling-circuit-supervision",
+      "tier": "C",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "holt-690",
+      "title": "Rapid shutdown, Section 690.12 (2020 edition)",
+      "publisher": "Mike Holt Enterprises",
+      "url": "https://www.mikeholt.com/files/PDF/20SOLAR_690.12.pdf",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "iaei-solar",
+      "title": "Fire and personnel safety for photovoltaic systems",
+      "publisher": "IAEI Magazine",
+      "url": "https://iaeimagazine.org/columns/photovoltaic/fire-and-personnel-safety-requirements-for-photovoltaic-systems/",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "iaei-3741",
+      "title": "Rapid shutdown requirements and UL 3741",
+      "publisher": "IAEI Magazine",
+      "url": "https://iaeimagazine.org/electrical-fundamentals/nec-rapid-shutdown-requirements-and-ul-3741/",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "nyserda-120",
+      "title": "The 120% rule",
+      "publisher": "New York State Energy Research and Development Authority",
+      "url": "https://www.nyserda.ny.gov/-/media/Project/Nyserda/Files/Publications/Fact-Sheets/NY-Sun-The-120-Rule.pdf",
+      "tier": "A",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "osha-solar",
+      "title": "Green job hazards: solar energy, electrical",
+      "publisher": "US Occupational Safety and Health Administration",
+      "url": "https://www.osha.gov/green-jobs/solar/electrical",
+      "tier": "A",
+      "license": "Public domain (US government work)"
+    },
+    {
+      "id": "holt-625",
+      "title": "Electric vehicle power transfer, Article 625 (2023 edition)",
+      "publisher": "Mike Holt Enterprises",
+      "url": "https://mikeholt.com/files/PDF/23_SOLAR_Article_625.pdf",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "ecm-625",
+      "title": "The apprentice's guide to Article 625",
+      "publisher": "EC&M",
+      "url": "https://ecmweb.com/national-electrical-code/article/21277122/the-apprentices-guide-to-article-625",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "ecm-ev-2026",
+      "title": "Electric vehicle power transfer: updates in the 2026 NEC",
+      "publisher": "EC&M",
+      "url": "https://www.ecmweb.com/national-electrical-code/article/55405607/electric-vehicle-power-transfer-systems-updates-in-the-2026-nec",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
     }
   ],
   "reading": {
@@ -2514,6 +2906,442 @@
         }
       ],
       "not_covered": "Lighting values for each type of building are in the code's table. The questions give the value they need. The study site is not the code."
+    },
+    "volta.master.devices": {
+      "links": [
+        {
+          "source": "ecm-receptacles",
+          "title": "NEC requirements for receptacles, EC&M",
+          "url": "https://www.ecmweb.com/national-electrical-code/code-basics/article/55379610/nec-requirements-for-receptacles",
+          "covers": "damp and wet places, the WR and tamper-resistant types, and distances from a bathtub"
+        },
+        {
+          "source": "osha-1910-304",
+          "title": "29 CFR 1910.304, Wiring design and protection, US Occupational Safety and Health Administration",
+          "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.304",
+          "covers": "which receptacle ratings go with which circuit"
+        },
+        {
+          "source": "osha-1910-305",
+          "title": "29 CFR 1910.305, Wiring methods, components and equipment, US Occupational Safety and Health Administration",
+          "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.305",
+          "covers": "receptacles in damp and wet places, in US workplace rules"
+        },
+        {
+          "source": "study-devices",
+          "title": "Switches, receptacles and luminaires (exam study site, not the code)",
+          "url": "https://open-exam-prep.com/study-guides/icc-electrical-plans-examiner/equipment-general-use/switches-receptacles-luminaires",
+          "covers": "switches with motors, closet lights and lights over bathtubs"
+        }
+      ],
+      "not_covered": "Ceiling fans, special plugs, and lights with a low-voltage supply have more rules. Your city or state may have changed some of these."
+    },
+    "volta.master.appliances": {
+      "links": [
+        {
+          "source": "ecm-water-heater",
+          "title": "Sizing conductors for an electric water heater, EC&M",
+          "url": "https://www.ecmweb.com/national-electrical-code/qa/article/20900131/stumped-by-the-code-nec-requirements-for-sizing-conductors-for-an-electric-water-heater",
+          "covers": "tank water heaters as continuous loads, and the ceiling for the breaker"
+        },
+        {
+          "source": "ecm-space-heat",
+          "title": "Serving fixed electric space-heating equipment, EC&M",
+          "url": "https://www.ecmweb.com/national-electrical-code/qa/article/20899563/code-qa-properly-serving-fixed-electric-space-heating-equipment",
+          "covers": "the margin for a heater and its blower"
+        },
+        {
+          "source": "ecm-ac",
+          "title": "Sizing conductors and protective devices for air conditioning, EC&M",
+          "url": "https://www.ecmweb.com/national-electrical-code/code-basics/article/20901145/properly-sizing-conductors-and-protective-devices-for-a-c-and-refrigeration-equipment",
+          "covers": "the two numbers on a cooling label"
+        },
+        {
+          "source": "study-120s",
+          "title": "Standard method calculations (exam study site, not the code)",
+          "url": "https://open-exam-prep.com/study-guides/mn-electrician/ch06-load-calculations/standard-method-calculations",
+          "covers": "ranges and dryers in the standard method"
+        },
+        {
+          "source": "mn-faq",
+          "title": "2026 NEC questions and answers, Minnesota Department of Labor and Industry",
+          "url": "https://www.dli.mn.gov/sites/default/files/pdf/NECFAQ26.pdf",
+          "covers": "GFCI protection for outdoor units, and Class C"
+        },
+        {
+          "source": "nahb-gfci",
+          "title": "September 1 deadline for GFCI on outdoor air conditioners, National Association of Home Builders",
+          "url": "https://www.nahb.org/blog/2026/08/sept-1-deadline-for-outdoor-air-conditioners-gfci",
+          "covers": "the date from which outdoor units at new homes need GFCI protection"
+        }
+      ],
+      "not_covered": "Heat pumps with electric backup heat, commercial kitchens and tankless water heaters need more steps. The appliance's own instructions also count, and they can be stricter."
+    },
+    "volta.master.lockout": {
+      "links": [
+        {
+          "source": "osha-1910-333",
+          "title": "29 CFR 1910.333, Selection and use of work practices, US Occupational Safety and Health Administration",
+          "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.333",
+          "covers": "the electrical rules: which switches count, locks and tags, trying the controls, and testing"
+        },
+        {
+          "source": "osha-3120",
+          "title": "Control of Hazardous Energy: Lockout/Tagout (OSHA 3120), US Occupational Safety and Health Administration",
+          "url": "https://osha.gov/Publications/osha3120.pdf",
+          "covers": "the six steps, and who may take a lock off"
+        },
+        {
+          "source": "osha-loto-etool",
+          "title": "Lockout-tagout tutorial: application of energy control, US Occupational Safety and Health Administration",
+          "url": "https://www.osha.gov/etools/lockout-tagout/tutorial/application-energy-control",
+          "covers": "each step in more detail"
+        },
+        {
+          "source": "osha-1910-305",
+          "title": "29 CFR 1910.305, Wiring methods, components and equipment, US Occupational Safety and Health Administration",
+          "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.305",
+          "covers": "what within sight means for a motor's disconnect"
+        }
+      ],
+      "not_covered": "OSHA's own order also says when to tell the people affected. Your employer's written steps for one machine always come first. This lesson does not cover arc-flash clothing."
+    },
+    "volta.master.motor-control": {
+      "links": [
+        {
+          "source": "bc-motor-control",
+          "title": "Basic Motor Control: Magnetic motor starters, BCcampus",
+          "url": "https://opentextbc.ca/basicmotorcontrol/chapter/magnetic-motor-starters/",
+          "covers": "the starter, its coil, its contacts and the overload relay"
+        },
+        {
+          "source": "eepower-3wire",
+          "title": "Understanding three-wire control, EEPower",
+          "url": "https://eepower.com/technical-articles/understanding-three-wire-control/",
+          "covers": "three-wire control and what happens after a power failure"
+        },
+        {
+          "source": "osha-1910-305",
+          "title": "29 CFR 1910.305, Wiring methods, components and equipment, US Occupational Safety and Health Administration",
+          "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.305",
+          "covers": "US rules for motor control equipment"
+        }
+      ],
+      "not_covered": "Reversing starters, soft starters and variable-speed drives work differently. Meter readings can also mislead when a wire is broken on the neutral side of the coil."
+    },
+    "volta.master.motor-circuits": {
+      "links": [
+        {
+          "source": "ecm-motors",
+          "title": "Motors and the NEC, EC&M",
+          "url": "https://www.ecmweb.com/national-electrical-code/code-basics/article/20897366/motors-and-the-nec",
+          "covers": "the wire, the breaker and the overload device for one motor"
+        },
+        {
+          "source": "ecm-motors-2",
+          "title": "Motor calculations, part 2, EC&M",
+          "url": "https://www.ecmweb.com/national-electrical-code/code-basics/article/20900481/motor-calculations-part-2",
+          "covers": "feeders for several motors"
+        },
+        {
+          "source": "ecmag-ch4-2026",
+          "title": "What is new in Chapter 4 of the 2026 NEC, Electrical Contractor Magazine",
+          "url": "https://www.ecmag.com/magazine/articles/article-detail/switched-on--what-s-new-in-chapter-4-of-the-2026-nec",
+          "covers": "what changed in Chapter 4 of the 2026 edition"
+        },
+        {
+          "source": "ecm-ch4-2026",
+          "title": "Key revisions to Chapter 4 of the 2026 NEC, EC&M",
+          "url": "https://www.ecmweb.com/national-electrical-code/code-basics/article/55412737/key-revisions-to-chapter-4-of-the-2026-nec",
+          "covers": "the new motor designs and drives in the 2026 edition"
+        }
+      ],
+      "not_covered": "Motors that run only for short spells, fuses, high-efficiency designs and variable-speed drives have other percentages. The table currents are in the code book itself."
+    },
+    "volta.master.transfer": {
+      "links": [
+        {
+          "source": "mn-faq",
+          "title": "2026 NEC questions and answers, Minnesota Department of Labor and Industry",
+          "url": "https://www.dli.mn.gov/sites/default/files/pdf/NECFAQ26.pdf",
+          "covers": "listed transfer equipment and interlocks, and the rule against backfeed"
+        },
+        {
+          "source": "ecm-emergency",
+          "title": "NEC requirements for emergency and standby systems, EC&M",
+          "url": "https://www.ecmweb.com/national-electrical-code/code-basics/article/55285564/nec-requirements-for-emergency-and-standby-systems",
+          "covers": "how large an optional standby system has to be, by hand or automatic"
+        },
+        {
+          "source": "ecmag-gen-ground",
+          "title": "Generator grounding and bonding essentials, Electrical Contractor Magazine",
+          "url": "https://www.ecmag.com/magazine/articles/article-detail/codes-standards-generator-grounding-and-bonding-essentials",
+          "covers": "where neutral and ground are joined with a generator"
+        },
+        {
+          "source": "ufc-generators",
+          "title": "UFC 3-540-01, Engine-Driven Generator Systems, US Department of Defense",
+          "url": "https://www.wbdg.org/FFC/DOD/UFC/ufc_3_540_01_2014_c3.pdf",
+          "covers": "generators as separately derived systems"
+        }
+      ],
+      "not_covered": "Batteries, solar inverters that work without the utility, and generators that run in step with the utility need other equipment and the utility's agreement."
+    },
+    "volta.master.hazardous": {
+      "links": [
+        {
+          "source": "osha-1910-307",
+          "title": "29 CFR 1910.307, Hazardous (classified) locations, US Occupational Safety and Health Administration",
+          "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.307",
+          "covers": "classes, divisions, markings and temperature codes, and which equipment is allowed"
+        },
+        {
+          "source": "osha-1910-399",
+          "title": "29 CFR 1910.399, Definitions, US Occupational Safety and Health Administration",
+          "url": "https://www.govinfo.gov/content/pkg/CFR-2002-title29-vol5/html/CFR-2002-title29-vol5-sec1910-399.htm",
+          "covers": "the definitions of each class and division"
+        },
+        {
+          "source": "mn-2026-summary",
+          "title": "2026 NEC adoption review: summary of changes, Minnesota Department of Labor and Industry",
+          "url": "https://www.dli.mn.gov/sites/default/files/pdf/NEC-2026-adoption-review-092525-change-summary.pdf",
+          "covers": "what changed for these places in the 2026 edition"
+        }
+      ],
+      "not_covered": "Classifying a real site is the work of a qualified engineer. Garages, gas stations, aircraft hangars and spray areas have articles of their own, with distances that are not given here. Zones are not covered."
+    },
+    "volta.master.special-buildings": {
+      "links": [
+        {
+          "source": "holt-517",
+          "title": "Patient care spaces, Section 517.13 (2023 edition), Mike Holt Enterprises",
+          "url": "https://mikeholt.com/files/PDF/23_UNEC2_517.13.pdf",
+          "covers": "the two ground paths, and where they are needed"
+        },
+        {
+          "source": "ecm-health",
+          "title": "Health care facilities, EC&M",
+          "url": "https://www.ecmweb.com/national-electrical-code/code-basics/article/20896728/health-care-facilities",
+          "covers": "hospital-grade receptacles at beds"
+        },
+        {
+          "source": "nih-health",
+          "title": "Electrical design of health care facilities, US National Institutes of Health",
+          "url": "https://orf.od.nih.gov/TechnicalResources/Documents/Technical%20Bulletins/26TB/Electrical%20Design%20of%20Healthcare%20Facilities%20-%20February%202026%20TB_508.pdf",
+          "covers": "the three branches and the 10 seconds"
+        },
+        {
+          "source": "ecmag-518",
+          "title": "Assembly occupancies, Article 518, Electrical Contractor Magazine",
+          "url": "https://www.ecmag.com/magazine/articles/article-detail/contractors-assemble!-specific-requirements-outlined-in-article-518",
+          "covers": "places of assembly and their wiring"
+        },
+        {
+          "source": "study-518",
+          "title": "Assembly, carnivals and temporary wiring (exam study site, not the code)",
+          "url": "https://open-exam-prep.com/study-guides/mn-electrician/ch18-specific-occupancies/assembly-carnivals-temporary",
+          "covers": "the limit of 100 people, and what is allowed where no fire rating is needed"
+        }
+      ],
+      "not_covered": "Operating rooms, isolated power, nursing homes and stages have more rules. The code book has the full list of loads for each branch, and the building code decides what must be fire-rated."
+    },
+    "volta.master.pools": {
+      "links": [
+        {
+          "source": "ecm-pools-1",
+          "title": "Keeping pools and spas safe, part 1, EC&M",
+          "url": "https://www.ecmweb.com/national-electrical-code/code-basics/article/21237255/keeping-pools-and-spas-safe",
+          "covers": "distances for receptacles and lights, the switch for the equipment, and GFCI protection for pumps"
+        },
+        {
+          "source": "osha-1910-306",
+          "title": "29 CFR 1910.306, Specific purpose equipment and installations, US Occupational Safety and Health Administration",
+          "url": "https://www.law.cornell.edu/cfr/text/29/1910.306",
+          "covers": "switches, and receptacles within 20 ft, in US workplace rules"
+        },
+        {
+          "source": "ecm-pools-2",
+          "title": "Keeping pools and spas safe, part 2, EC&M",
+          "url": "https://www.ecmweb.com/national-electrical-code/code-basics/article/21239561/keeping-pools-and-spas-safe-part-2-of-2",
+          "covers": "spas, the emergency switch and more"
+        },
+        {
+          "source": "ecm-pool-bonding",
+          "title": "Equipotential bonding for swimming pools and fountains, EC&M",
+          "url": "https://www.ecmweb.com/national-electrical-code/code-basics/article/21268735/understanding-equipotential-bonding-requirements-for-swimming-pools-fountains-and-similar-installations",
+          "covers": "which parts are bonded, and why"
+        },
+        {
+          "source": "mn-faq",
+          "title": "2026 NEC questions and answers, Minnesota Department of Labor and Industry",
+          "url": "https://www.dli.mn.gov/sites/default/files/pdf/NECFAQ26.pdf",
+          "covers": "the deck rule in the 2026 edition"
+        },
+        {
+          "source": "cpsc-pools",
+          "title": "Electrical safety in and around pools, US Consumer Product Safety Commission",
+          "url": "https://www.cpsc.gov/safety-education/safety-guides/pools-and-spas/dont-swim-shocks-electrical-safety-and-around-pools",
+          "covers": "why electricity and pools are so dangerous"
+        },
+        {
+          "source": "nkyei-68026",
+          "title": "Pool bonding, Section 680.26 (2023 edition), Northern Kentucky Electrical Inspectors",
+          "url": "https://www.nkyei.com/pdf/680.26_POOLS.pdf",
+          "covers": "the bonding wire, and the deck rule in the 2023 edition"
+        }
+      ],
+      "not_covered": "Indoor pools, underwater lights, storable pools, fountains and hot tubs have distances of their own. OSHA's rules for workplaces still use some older pool distances."
+    },
+    "volta.master.sites": {
+      "links": [
+        {
+          "source": "study-sites",
+          "title": "Mobile homes, RVs and marinas (exam study site, not the code)",
+          "url": "https://open-exam-prep.com/study-guides/mn-electrician/ch18-specific-occupancies/mobile-homes-rv-marinas",
+          "covers": "service equipment, feeders and cords for mobile homes, and receptacles at RV sites"
+        },
+        {
+          "source": "hud-803",
+          "title": "24 CFR 3280.803, Power supply of manufactured homes, US Department of Housing and Urban Development",
+          "url": "https://www.law.cornell.edu/cfr/text/24/3280.803",
+          "covers": "the federal rule for a mobile home's power supply"
+        },
+        {
+          "source": "ecm-rv",
+          "title": "Recreational vehicles and RV parks, EC&M",
+          "url": "https://www.ecmweb.com/national-electrical-code/article/20898442/recreational-vehicles-and-rv-parks",
+          "covers": "RVs and RV parks"
+        },
+        {
+          "source": "ecm-marinas",
+          "title": "NEC requirements for marinas and boatyards, EC&M",
+          "url": "https://www.ecmweb.com/national-electrical-code/code-basics/article/55335551/nec-requirements-for-marinas-and-boatyards",
+          "covers": "leakage protection, receptacles and signs at docks"
+        }
+      ],
+      "not_covered": "Load calculations for a whole park or marina are not covered. A manufactured home on a permanent foundation can follow other rules, and floating buildings have an article of their own."
+    },
+    "volta.master.emergency": {
+      "links": [
+        {
+          "source": "ecm-emergency",
+          "title": "NEC requirements for emergency and standby systems, EC&M",
+          "url": "https://www.ecmweb.com/national-electrical-code/code-basics/article/55285564/nec-requirements-for-emergency-and-standby-systems",
+          "covers": "the three kinds, their time limits, and separate wiring"
+        },
+        {
+          "source": "ecm-700",
+          "title": "Article 700: Emergency systems, EC&M",
+          "url": "https://www.ecmweb.com/national-electrical-code/article/20900151/article-700-emergency-systems",
+          "covers": "tests, written records and marking"
+        },
+        {
+          "source": "osha-1910-308",
+          "title": "29 CFR 1910.308, Special systems, US Occupational Safety and Health Administration",
+          "url": "https://www.law.cornell.edu/cfr/text/29/1910.308",
+          "covers": "US workplace rules for emergency power"
+        },
+        {
+          "source": "ecmag-ch58-2026",
+          "title": "Changes in Chapters 5 to 8 of the 2026 NEC, Electrical Contractor Magazine",
+          "url": "https://www.ecmag.com/magazine/articles/article-detail/beyond-the-general-requirements--changes-in-chapters-5-8",
+          "covers": "what changed in the 2026 edition"
+        }
+      ],
+      "not_covered": "Which loads a law requires is set by the building code and the fire code, not by the electrical code. Batteries, fire pumps and critical operations power have more rules."
+    },
+    "volta.master.signaling": {
+      "links": [
+        {
+          "source": "fire-literacy",
+          "title": "Increasing your fire alarm literacy, Fire Engineering",
+          "url": "https://www.fireengineering.com/firefighting/increasing-your-fire-alarm-literacy-1/",
+          "covers": "alarm, trouble and supervisory signals, explained for firefighters"
+        },
+        {
+          "source": "study-nicet",
+          "title": "Supervision of initiating and signaling circuits (exam study site, not the code)",
+          "url": "https://open-exam-prep.com/study-guides/nicet-fire-alarm/power-supplies-circuits-loading-and-calculations/initiating-and-signaling-circuit-supervision",
+          "covers": "how circuits are supervised, and Class A and Class B"
+        },
+        {
+          "source": "osha-1910-308",
+          "title": "29 CFR 1910.308, Special systems, US Occupational Safety and Health Administration",
+          "url": "https://www.law.cornell.edu/cfr/text/29/1910.308",
+          "covers": "keeping fire alarm and low-power circuits away from power wires"
+        },
+        {
+          "source": "ecmag-ch58-2026",
+          "title": "Changes in Chapters 5 to 8 of the 2026 NEC, Electrical Contractor Magazine",
+          "url": "https://www.ecmag.com/magazine/articles/article-detail/beyond-the-general-requirements--changes-in-chapters-5-8",
+          "covers": "the new articles for limited-energy circuits"
+        }
+      ],
+      "not_covered": "How a panel reports a short between its two wires depends on the panel, so this lesson leaves it out. Where detectors go, and how often they are tested, is set by the fire alarm code, NFPA 72."
+    },
+    "volta.master.solar": {
+      "links": [
+        {
+          "source": "holt-690",
+          "title": "Rapid shutdown, Section 690.12 (2020 edition), Mike Holt Enterprises",
+          "url": "https://www.mikeholt.com/files/PDF/20SOLAR_690.12.pdf",
+          "covers": "rapid shutdown: the 30 seconds, the voltages and the switch"
+        },
+        {
+          "source": "iaei-solar",
+          "title": "Fire and personnel safety for photovoltaic systems, IAEI Magazine",
+          "url": "https://iaeimagazine.org/columns/photovoltaic/fire-and-personnel-safety-requirements-for-photovoltaic-systems/",
+          "covers": "dangers of solar systems for people and for fire"
+        },
+        {
+          "source": "iaei-3741",
+          "title": "Rapid shutdown requirements and UL 3741, IAEI Magazine",
+          "url": "https://iaeimagazine.org/electrical-fundamentals/nec-rapid-shutdown-requirements-and-ul-3741/",
+          "covers": "shutdown inside the array"
+        },
+        {
+          "source": "nyserda-120",
+          "title": "The 120% rule, New York State Energy Research and Development Authority",
+          "url": "https://www.nyserda.ny.gov/-/media/Project/Nyserda/Files/Publications/Fact-Sheets/NY-Sun-The-120-Rule.pdf",
+          "covers": "the 120% rule with examples"
+        },
+        {
+          "source": "osha-solar",
+          "title": "Green job hazards: solar energy, electrical, US Occupational Safety and Health Administration",
+          "url": "https://www.osha.gov/green-jobs/solar/electrical",
+          "covers": "work safety with solar equipment"
+        }
+      ],
+      "not_covered": "Sizing the DC wires, grounding of the array, arc-fault protection, battery rooms and connections ahead of the main breaker are not covered. The sources for shutdown and the bus were written for editions before 2026."
+    },
+    "volta.master.ev": {
+      "links": [
+        {
+          "source": "holt-625",
+          "title": "Electric vehicle power transfer, Article 625 (2023 edition), Mike Holt Enterprises",
+          "url": "https://mikeholt.com/files/PDF/23_SOLAR_Article_625.pdf",
+          "covers": "the circuit, the margin, adjustable settings and GFCI protection, in the 2023 edition"
+        },
+        {
+          "source": "ecm-625",
+          "title": "The apprentice's guide to Article 625, EC&M",
+          "url": "https://ecmweb.com/national-electrical-code/article/21277122/the-apprentices-guide-to-article-625",
+          "covers": "an overview of the rules for chargers"
+        },
+        {
+          "source": "ecm-ev-2026",
+          "title": "Electric vehicle power transfer: updates in the 2026 NEC, EC&M",
+          "url": "https://www.ecmweb.com/national-electrical-code/article/55405607/electric-vehicle-power-transfer-systems-updates-in-the-2026-nec",
+          "covers": "what changed for chargers in the 2026 edition"
+        },
+        {
+          "source": "ecmag-ch58-2026",
+          "title": "Changes in Chapters 5 to 8 of the 2026 NEC, Electrical Contractor Magazine",
+          "url": "https://www.ecmag.com/magazine/articles/article-detail/beyond-the-general-requirements--changes-in-chapters-5-8",
+          "covers": "the disconnect, and who may install a charger"
+        }
+      ],
+      "not_covered": "Chargers for the public, fast DC chargers, and cars that feed power back into the house are not covered. Your utility may want to know before a charger is added."
     }
   }
 }

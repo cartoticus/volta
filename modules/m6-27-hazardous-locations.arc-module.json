@@ -1,0 +1,324 @@
+{
+  "id": "volta.master.hazardous",
+  "version": "1.0.0",
+  "domain": "VOLTA Master Electrician Theory",
+  "dag_branch": "ee.master",
+  "profile": "CONCEPT",
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "agent",
+    "generator_id": "claude-volta-master/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "osha-1910-307",
+      "osha-1910-399",
+      "mn-2026-summary"
+    ]
+  },
+  "prerequisites": [
+    "volta.master.raceways"
+  ],
+  "content": {
+    "title": "Hazardous Locations",
+    "prequestion": {
+      "prompt": "Before reading: an explosion-proof light is used in a room with flammable vapor. How does it work?",
+      "options": [
+        "It keeps all vapor out",
+        "It holds an explosion inside and cools the gas that escapes",
+        "It uses a voltage too low for a spark",
+        "Not sure"
+      ],
+      "answer": 1,
+      "why": "Vapor gets into every housing in time. This one is strong enough for an explosion inside. The hot gas escapes through long, tight joints and is too cool at the end to light the room.",
+      "why_not": [
+        "No ordinary housing can keep vapor out for years as it warms and cools.",
+        null,
+        "That is another method, called intrinsic safety. It exists, but it is not this one.",
+        null
+      ]
+    },
+    "reading_markdown": "## Why some rooms need special equipment\n\nEvery switch makes a spark, and every motor gets warm. In a room with flammable vapor or dust, that is enough to set off an explosion. The code sorts such places by two questions: **what** is in the air, and **how often**.\n\n## Class: what is it?\n\n- **Class I:** flammable **gas or vapor**, such as gasoline or solvent\n- **Class II:** combustible **dust**, such as flour, grain or coal\n- **Class III:** fibers and **flyings** that catch fire easily, such as lint, but do not hang in the air\n\n## Division: how often?\n\n- **Division 1:** the danger is there **in normal operation**.\n- **Division 2:** it is there **only when something goes wrong**, such as a leak, a spill or a failed fan.\n\nA **group** letter follows: **A to D** for gases, **E to G** for dusts. Substances in one group explode with similar force. There is also a newer system of **zones**, which this lesson leaves out.\n\n## Reading the label\n\nEquipment for these places is marked with its **class**, **division**, **group** and **temperature**. All of them have to fit.\n\n- **Class:** a housing for vapor may not suit dust, and one for dust does not suit vapor. They protect in different ways.\n- **Division:** equipment marked for Division 1 may be used in **Division 2** of the same class and group. The reverse is not true.\n- **Temperature:** the marking gives the hottest surface. It must stay **below the temperature at which the substance ignites**. Some codes are T1 = 450 °C, T2 = 300 °C, T3 = 200 °C, T4 = 135 °C and T6 = 85 °C. **A higher number is cooler.**\n\n## Two ways to protect\n\n- **Explosion-proof**, for vapor: the housing holds an explosion inside, and the escaping gas cools in the joints. That is why every bolt matters, and why threaded conduit must be tight.\n- **Dust-ignition-proof**, for dust: the housing keeps the dust **out**, and its surface stays cool enough under a layer of dust.\n\nConduit in vapor areas also has **seals**, plugs of hardened compound. They stop flames and gas from traveling through the pipe to the next room.\n\n## Worked example\n\nA shop sprays lacquer in a booth all day. The lacquer's solvent ignites at 225 °C. Next to the booth is a passage, where vapor appears only if the booth's fan stops.\n\n- **The booth:** vapor in normal operation, so **Class I, Division 1**.\n- **The passage:** vapor only after a failure, so **Class I, Division 2**.\n- **A light marked T2** may reach 300 °C. That is above 225 °C, so it is **not allowed**, even though its class is right.\n- **A light marked T3**, at most 200 °C, fits. If it is marked for Class I, Division 1 and the right group, it may hang in the booth **and** in the passage."
+  },
+  "gate": {
+    "type": "CLOZE",
+    "scoring_class": "B",
+    "expected_duration_s": 900,
+    "pass_threshold": {
+      "min_correct": 9,
+      "item_count": 10
+    },
+    "prompt": "Choose the class and division for each place. Then decide whether each piece of equipment may be used. Where the group is not mentioned, it is right. You need 9 of 10.",
+    "validation_payload": {
+      "accuracy_metric": "correct_slot_ratio",
+      "accept": [
+        [
+          "Class I, Division 1"
+        ],
+        [
+          "Class I, Division 2"
+        ],
+        [
+          "Class II, Division 1"
+        ],
+        [
+          "Class II, Division 2"
+        ],
+        [
+          "Class III"
+        ],
+        [
+          "Not classified"
+        ],
+        [
+          "Allowed"
+        ],
+        [
+          "Not allowed"
+        ],
+        [
+          "Not allowed"
+        ],
+        [
+          "Allowed"
+        ]
+      ],
+      "slot_labels": [
+        "A room where parts are washed in open tanks of gasoline-like solvent",
+        "A store for sealed drums of solvent, with vapor only if one leaks",
+        "A mill room with clouds of flour in the air during normal work",
+        "A room beside a grain elevator, with dust in the air only if a machine breaks",
+        "A cotton mill room where loose lint gathers on everything",
+        "An office with a printer and paper files",
+        "A light marked Class I, Division 1, in a Division 2 area with the same vapor",
+        "A motor marked only for Class II, in a room with gasoline vapor",
+        "A heater marked T2, near a vapor that ignites at 230 °C",
+        "A light marked T4 and right in every other way, near that same vapor"
+      ],
+      "slot_options": [
+        [
+          "Class I, Division 1",
+          "Class I, Division 2",
+          "Class II, Division 1",
+          "Class II, Division 2",
+          "Class III",
+          "Not classified"
+        ],
+        [
+          "Class I, Division 1",
+          "Class I, Division 2",
+          "Class II, Division 1",
+          "Class II, Division 2",
+          "Class III",
+          "Not classified"
+        ],
+        [
+          "Class I, Division 1",
+          "Class I, Division 2",
+          "Class II, Division 1",
+          "Class II, Division 2",
+          "Class III",
+          "Not classified"
+        ],
+        [
+          "Class I, Division 1",
+          "Class I, Division 2",
+          "Class II, Division 1",
+          "Class II, Division 2",
+          "Class III",
+          "Not classified"
+        ],
+        [
+          "Class I, Division 1",
+          "Class I, Division 2",
+          "Class II, Division 1",
+          "Class II, Division 2",
+          "Class III",
+          "Not classified"
+        ],
+        [
+          "Class I, Division 1",
+          "Class I, Division 2",
+          "Class II, Division 1",
+          "Class II, Division 2",
+          "Class III",
+          "Not classified"
+        ],
+        [
+          "Allowed",
+          "Not allowed"
+        ],
+        [
+          "Allowed",
+          "Not allowed"
+        ],
+        [
+          "Allowed",
+          "Not allowed"
+        ],
+        [
+          "Allowed",
+          "Not allowed"
+        ]
+      ],
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+    "revisit": "The two questions that sort a place, and what each part of the marking promises",
+    "hints": [
+      "First name what is in the air. Then ask whether it is there on an ordinary day.",
+      "For temperature, turn the T code into degrees and compare it with the ignition temperature."
+    ]
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "GENERATIVE",
+    "prompt": "Sketch a gas station from memory on paper. Mark where vapor is likely on an ordinary day, where it could only come from a spill or a leak, and where there is none.",
+    "calibration_question": "Where was it hard to decide between the two divisions? What would you need to know?",
+    "accessible_equivalent": "Describe the gas station aloud, and say which areas you would put in each division."
+  },
+  "drills": [
+    {
+      "id": "volta.master.hazardous.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 90,
+      "pass_threshold": {
+        "min_correct": 3,
+        "item_count": 3
+      },
+      "prompt": "Match each class to what it is about.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "gas or vapor"
+          ],
+          [
+            "dust"
+          ],
+          [
+            "fibers and flyings"
+          ]
+        ],
+        "slot_labels": [
+          "Class I",
+          "Class II",
+          "Class III"
+        ],
+        "slot_options": [
+          [
+            "dust",
+            "fibers and flyings",
+            "gas or vapor"
+          ],
+          [
+            "dust",
+            "fibers and flyings",
+            "gas or vapor"
+          ],
+          [
+            "dust",
+            "fibers and flyings",
+            "gas or vapor"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+      "explanation": "Gas and vapor are Class I, dust is Class II, and fibers are Class III. The division then says how often."
+    },
+    {
+      "id": "volta.master.hazardous.d7.set",
+      "type": "CONSTRUCT_SET",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "ratio": 1
+      },
+      "prompt": "Select the three true statements.",
+      "validation_payload": {
+        "accuracy_metric": "set_f1",
+        "correct_set": [
+          "Division 2 means that the danger is there only when something goes wrong",
+          "A T4 marking means a cooler surface than T2",
+          "Seals keep gas and flames from traveling through conduit"
+        ],
+        "distractors": [
+          "An explosion-proof housing keeps all vapor out",
+          "Equipment for dust can also be used for vapor",
+          "Division 2 equipment may be used in Division 1",
+          "The division tells which substance is in the air",
+          "A higher T number means a hotter surface"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A labelled checkbox list; scored the same way.",
+      "explanation": "The division is about how often. A higher T number is cooler. Explosion-proof equipment contains an explosion, and seals keep it from spreading through the pipe."
+    },
+    {
+      "id": "volta.master.hazardous.d30.recall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 7
+      },
+      "prompt": "Without notes: explain how hazardous places are sorted by class and division, and what has to be right on the label of equipment used there.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "vapor",
+          "dust",
+          "fibers",
+          "normal",
+          "leak",
+          "group",
+          "temperature"
+        ],
+        "keyword_synonyms": {
+          "vapor": [
+            "gas"
+          ],
+          "dust": [
+            "flour",
+            "grain"
+          ],
+          "fibers": [
+            "flyings",
+            "lint"
+          ],
+          "normal": [
+            "ordinary"
+          ],
+          "leak": [
+            "failure",
+            "goes wrong",
+            "fails"
+          ],
+          "group": [
+            "groups"
+          ],
+          "temperature": [
+            "ignites",
+            "ignition"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A spoken answer turned into text by the device; scored the same way.",
+      "explanation": "Class I is flammable gas or vapor, Class II is dust, and Class III is fibers. Division 1 means the danger is there in normal operation. Division 2 means it is there only after a leak or another failure. The label must match the class, the division and the group. Its temperature must stay below the point at which the substance ignites."
+    }
+  ]
+}

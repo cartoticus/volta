@@ -11,6 +11,7 @@ import { mountBread } from './bread-view.mjs';
 import { mountSolder } from './solder-view.mjs';
 import { mountHouse, mountScope, mountSupply } from './ac-view.mjs';
 import { mountMatch, mountPath, mountSplit, mountThree } from './master-view.mjs';
+import { mountLockout, mountStarter, mountTransfer } from './equipment-view.mjs';
 import { holeName, stripOf } from './breadboard.mjs';
 import { NAME, advance, findWire, glow, hot, jackFor, partOf, replacePart, shortPath, stillBlows, stillShort, stress, terminalName, terminals } from './board.mjs';
 
@@ -30,7 +31,8 @@ const RING = ['off', 'volts', 'mv', 'ohms', 'cont', 'diode', 'cap', 'temp', 'ua'
 const MODEL = { solder: 'The joint is a simplified model. Real heating times depend on the iron, the pad and the part.', scope: 'The wave is a perfect sine wave. Real signals carry some noise.',
   house: 'The circuit is a simplified model. Real currents depend on the wiring, the skin and the shoes, and real devices take a little time to act.', supply: 'The parts are simplified models. A real transformer and real diodes lose a little more voltage under load.',
   split: 'The loads are plain resistances. Real lamps, motors and electronics behave less evenly, and fail.', path: 'The wires are plain resistances with typical values. Real currents depend on their length and size, and on the soil.',
-  three: 'The voltages are exact. Real supplies are a few percent higher or lower.', match: 'Real breakers and wires heat up over time. The wire ratings here already include every correction.' };
+  three: 'The voltages are exact. Real supplies are a few percent higher or lower.', match: 'Real breakers and wires heat up over time. The wire ratings here already include every correction.',
+  lock: 'The steps are one example. A real machine has its own written steps, and only trained people follow them.', starter: 'The readings are ideal. On real equipment a broken wire can give a misleading voltage.', transfer: 'The model shows what is joined to what. A real generator would often stall or trip on such a load, but nobody can count on that.' };
 const TOOLS = { ncv: ['Tester tip', ''], clamp: ['Clamp', 'Second wire'] };      // what the probe buttons are called on these settings
 
 export function labCards(labs) {
@@ -43,7 +45,7 @@ export function labCards(labs) {
 export function mountLab(root, lab, opts) {
   const measured = new Set(), modes = lab.modes || ['volts', 'amps', 'ohms'], guide = !!lab.guide, ring = modes.every(m => RING.includes(m)) ? RING : modes, live = ring === RING ? RING.filter(m => m === 'off' || modes.includes(m)) : modes, free = !lab.steps.length, done = new Set();
   const onBread = !!lab.bread;      // a breadboard, in place of loose parts and wires
-  const own = { solder: mountSolder, scope: mountScope, house: mountHouse, supply: mountSupply, split: mountSplit, path: mountPath, three: mountThree, match: mountMatch }[lab.bench];      // a bench of its own, in place of a circuit: no wires and no meter
+  const own = { solder: mountSolder, scope: mountScope, house: mountHouse, supply: mountSupply, split: mountSplit, path: mountPath, three: mountThree, match: mountMatch, lock: mountLockout, starter: mountStarter, transfer: mountTransfer }[lab.bench];      // a bench of its own, in place of a circuit: no wires and no meter
   let bread, bench, board, at, station = 0, tool, from = null, step = 0, misses = 0, undo = null, ctx, spoken = '', speakTimer;
   const has = type => board.parts.some(p => p.type === type);
   /** Puts a board on the bench. The meter stays as the learner left it, apart from the probes. */
@@ -60,7 +62,7 @@ export function mountLab(root, lab, opts) {
   root.innerHTML = `<div class="lab" data-lab-open="${esc(lab.id)}">
     <button class="btn quiet" id="labBack">All labs</button>
     <div class="view-head"><h1>${esc(lab.title)}</h1><p>${esc(lab.goal)}</p></div>
-    ${lab.theory ? DANGER : ''}<div class="note ai-notice"><b>Reviewed by AI only.</b> No qualified person has checked this lab, so it may contain mistakes.${free ? '' : ' Its sources are listed at the end.'}</div>
+    ${lab.danger ? `<p class="lab-danger"><b>DANGER: ${esc(lab.danger)}.</b> On screen only. Never do this for real.</p>` : ''}${lab.theory ? DANGER : ''}<div class="note ai-notice"><b>Reviewed by AI only.</b> No qualified person has checked this lab, so it may contain mistakes.${free ? '' : ' Its sources are listed at the end.'}</div>
     <div class="lab-grid">
       <section id="labStep" class="lab-step" aria-label="Current step"${free ? ' hidden' : ''}></section>
       <section class="bench" aria-label="Lab board">
@@ -92,6 +94,7 @@ export function mountLab(root, lab, opts) {
     ${lab.theory ? '<p class="note"><b>There is no real-parts version of this lab.</b> Work at this voltage is for licensed electricians and other qualified workers.</p>' : lab.real || free ? '' : '<p class="note"><b>This lab is on the screen only.</b> Hands-on work in VOLTA uses DC.</p>'}
     ${free ? '' : `<div class="read sources"><h3>Sources</h3><p class="small muted">These cover the ideas in this lab. The lab steps and part values are VOLTA's own.</p>${opts.sources}</div>`}
   </div>`;
+  const banner = $('.lab-danger', root); if (banner) banner.style.setProperty('--head', `${document.querySelector('header.top')?.offsetHeight || 0}px`);      // it stays in view right under the page header
   const say = text => { $('#labSay', root).textContent = text; };
 
   /* ---- drawing ---- */

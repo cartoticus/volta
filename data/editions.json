@@ -1,5 +1,5 @@
 {
- "checked": "December 24, 2026",
+ "checked": "December 27, 2026",
  "note": "Wording holds the sentences that differ in lessons whose test is the same in both editions. Lessons whose test differs have a file of their own for 2023.",
  "changes": [
   {
@@ -217,6 +217,302 @@
      "url": "https://www.ecmag.com/magazine/articles/article-detail/wired-for-change--what-s-new-for-chapter-3-in-the-2026-nec"
     }
    ]
+  },
+  {
+   "lesson": "volta.master.devices",
+   "t": "Where the rules for wall switches and dimmers are",
+   "was": "Article 404.",
+   "now": "Article 406, together with receptacles. Article 404 keeps the larger switches.",
+   "src": [
+    {
+     "t": "Electrical Contractor Magazine: What is new in Chapter 4 of the 2026 NEC",
+     "url": "https://www.ecmag.com/magazine/articles/article-detail/switched-on--what-s-new-in-chapter-4-of-the-2026-nec"
+    }
+   ]
+  },
+  {
+   "lesson": "volta.master.devices",
+   "t": "Tamper-resistant receptacles in parks and recreation areas",
+   "was": "Not on the list of places.",
+   "now": "On the list.",
+   "src": [
+    {
+     "t": "Minnesota Department of Labor and Industry: 2026 NEC adoption review: summary of changes",
+     "url": "https://www.dli.mn.gov/sites/default/files/pdf/NEC-2026-adoption-review-092525-change-summary.pdf"
+    }
+   ]
+  },
+  {
+   "lesson": "volta.master.appliances",
+   "t": "GFCI protection for an outdoor cooling unit at a home",
+   "was": "Circuits of up to 50 A. Listed heating and cooling equipment had until September 1, 2026.",
+   "now": "Circuits of up to 60 A. Listed heating and cooling equipment may use a Class C GFCI.",
+   "src": [
+    {
+     "t": "Minnesota Department of Labor and Industry: 2026 NEC questions and answers",
+     "url": "https://www.dli.mn.gov/sites/default/files/pdf/NECFAQ26.pdf"
+    },
+    {
+     "t": "Minnesota Department of Labor and Industry: 2026 NEC adoption review: summary of changes",
+     "url": "https://www.dli.mn.gov/sites/default/files/pdf/NEC-2026-adoption-review-092525-change-summary.pdf"
+    }
+   ]
+  },
+  {
+   "lesson": "volta.master.appliances",
+   "t": "What may share the circuit of a central heater",
+   "was": "Equipment that belongs to the heater, such as a pump or an air cleaner.",
+   "now": "Also the light and the receptacle that the code requires beside it.",
+   "src": [
+    {
+     "t": "EC&M: Key revisions to Chapter 4 of the 2026 NEC",
+     "url": "https://www.ecmweb.com/national-electrical-code/code-basics/article/55412737/key-revisions-to-chapter-4-of-the-2026-nec"
+    }
+   ]
+  },
+  {
+   "lesson": "volta.master.lockout",
+   "t": "Disconnects for split air conditioners, except in one-family and two-family homes",
+   "was": "No rule of its own in Article 440. The general rule on marking covered it.",
+   "now": "The outdoor disconnect must say where the indoor unit is.",
+   "src": [
+    {
+     "t": "Electrical Contractor Magazine: What is new in Chapter 4 of the 2026 NEC",
+     "url": "https://www.ecmag.com/magazine/articles/article-detail/switched-on--what-s-new-in-chapter-4-of-the-2026-nec"
+    },
+    {
+     "t": "EC&M: Key revisions to Chapter 4 of the 2026 NEC",
+     "url": "https://www.ecmweb.com/national-electrical-code/code-basics/article/55412737/key-revisions-to-chapter-4-of-the-2026-nec"
+    }
+   ]
+  },
+  {
+   "lesson": "volta.master.motor-circuits",
+   "t": "New high-efficiency motors, designs BE and CE",
+   "was": "Not mentioned.",
+   "now": "They have rules of their own, because they draw even more current at the start.",
+   "src": [
+    {
+     "t": "EC&M: Key revisions to Chapter 4 of the 2026 NEC",
+     "url": "https://www.ecmweb.com/national-electrical-code/code-basics/article/55412737/key-revisions-to-chapter-4-of-the-2026-nec"
+    }
+   ]
+  },
+  {
+   "lesson": "volta.master.motor-circuits",
+   "t": "A GFCI between a variable-speed drive and its motor",
+   "was": "No rule of its own in Article 430.",
+   "now": "Not allowed.",
+   "src": [
+    {
+     "t": "EC&M: Key revisions to Chapter 4 of the 2026 NEC",
+     "url": "https://www.ecmweb.com/national-electrical-code/code-basics/article/55412737/key-revisions-to-chapter-4-of-the-2026-nec"
+    }
+   ]
+  },
+  {
+   "lesson": "volta.master.motor-circuits",
+   "t": "Labels on motor control centers",
+   "was": "No label was required to say where the power is shut off.",
+   "now": "A permanent label must say where every disconnect for it is.",
+   "src": [
+    {
+     "t": "Electrical Contractor Magazine: What is new in Chapter 4 of the 2026 NEC",
+     "url": "https://www.ecmag.com/magazine/articles/article-detail/switched-on--what-s-new-in-chapter-4-of-the-2026-nec"
+    }
+   ]
+  },
+  {
+   "lesson": "volta.master.transfer",
+   "t": "Size of a home standby system with a solar or battery inverter",
+   "was": "Two ways to size a system that starts by itself.",
+   "now": "A third way, for listed inverters that can work with or without the utility.",
+   "src": [
+    {
+     "t": "Minnesota Department of Labor and Industry: 2026 NEC adoption review: summary of changes",
+     "url": "https://www.dli.mn.gov/sites/default/files/pdf/NEC-2026-adoption-review-092525-change-summary.pdf"
+    }
+   ]
+  },
+  {
+   "lesson": "volta.master.hazardous",
+   "t": "Wiring methods for vapor areas",
+   "was": "Lists in the text.",
+   "now": "A table, with six more methods.",
+   "src": [
+    {
+     "t": "Minnesota Department of Labor and Industry: 2026 NEC adoption review: summary of changes",
+     "url": "https://www.dli.mn.gov/sites/default/files/pdf/NEC-2026-adoption-review-092525-change-summary.pdf"
+    }
+   ]
+  },
+  {
+   "lesson": "volta.master.special-buildings",
+   "t": "GFCI protection in operating rooms",
+   "was": "No rule that each receptacle needs its own.",
+   "now": "If it is used, each receptacle has its own, so that one fault does not cut off the rest.",
+   "src": [
+    {
+     "t": "Minnesota Department of Labor and Industry: 2026 NEC adoption review: summary of changes",
+     "url": "https://www.dli.mn.gov/sites/default/files/pdf/NEC-2026-adoption-review-092525-change-summary.pdf"
+    }
+   ]
+  },
+  {
+   "lesson": "volta.master.pools",
+   "t": "Bonding of the deck around a pool",
+   "was": "A single bare copper wire in a ring was enough where the deck had no steel in it.",
+   "now": "Steel, mesh or a copper grid in most cases. The ring alone is no longer enough.",
+   "src": [
+    {
+     "t": "Minnesota Department of Labor and Industry: 2026 NEC questions and answers",
+     "url": "https://www.dli.mn.gov/sites/default/files/pdf/NECFAQ26.pdf"
+    },
+    {
+     "t": "Northern Kentucky Electrical Inspectors: Pool bonding, Section 680.26 (2023 edition)",
+     "url": "https://www.nkyei.com/pdf/680.26_POOLS.pdf"
+    }
+   ]
+  },
+  {
+   "lesson": "volta.master.pools",
+   "t": "How far down the deck rule reaches",
+   "was": "2 ft below the water level.",
+   "now": "3 ft below the water level.",
+   "src": [
+    {
+     "t": "Electrical Contractor Magazine: Changes in Chapters 5 to 8 of the 2026 NEC",
+     "url": "https://www.ecmag.com/magazine/articles/article-detail/beyond-the-general-requirements--changes-in-chapters-5-8"
+    }
+   ]
+  },
+  {
+   "lesson": "volta.master.pools",
+   "t": "GFCI protection for three-phase pool equipment",
+   "was": "Circuits of up to 60 A.",
+   "now": "Circuits of up to 100 A.",
+   "src": [
+    {
+     "t": "City of McKinney, Texas: 2026 National Electrical Code significant changes",
+     "url": "https://www.mckinneytexas.org/DocumentCenter/View/39888/2026-National-Electrical-Code-Significant-Changes"
+    }
+   ]
+  },
+  {
+   "lesson": "volta.master.sites",
+   "t": "Highest voltage between lines at a marina",
+   "was": "250 V.",
+   "now": "600 V.",
+   "src": [
+    {
+     "t": "Electrical Contractor Magazine: Changes in Chapters 5 to 8 of the 2026 NEC",
+     "url": "https://www.ecmag.com/magazine/articles/article-detail/beyond-the-general-requirements--changes-in-chapters-5-8"
+    }
+   ]
+  },
+  {
+   "lesson": "volta.master.sites",
+   "t": "Leakage protection at a marina",
+   "was": "No test was required by this article.",
+   "now": "It must be coordinated and tested, with a written record.",
+   "src": [
+    {
+     "t": "Electrical Contractor Magazine: Changes in Chapters 5 to 8 of the 2026 NEC",
+     "url": "https://www.ecmag.com/magazine/articles/article-detail/beyond-the-general-requirements--changes-in-chapters-5-8"
+    },
+    {
+     "t": "Minnesota Department of Labor and Industry: 2026 NEC adoption review: summary of changes",
+     "url": "https://www.dli.mn.gov/sites/default/files/pdf/NEC-2026-adoption-review-092525-change-summary.pdf"
+    }
+   ]
+  },
+  {
+   "lesson": "volta.master.sites",
+   "t": "A new mobile home on an old electrical post",
+   "was": "No rule on surge protection for this case.",
+   "now": "A surge protector is required when the old equipment is connected again.",
+   "src": [
+    {
+     "t": "Electrical Contractor Magazine: Changes in Chapters 5 to 8 of the 2026 NEC",
+     "url": "https://www.ecmag.com/magazine/articles/article-detail/beyond-the-general-requirements--changes-in-chapters-5-8"
+    },
+    {
+     "t": "Minnesota Department of Labor and Industry: 2026 NEC adoption review: summary of changes",
+     "url": "https://www.dli.mn.gov/sites/default/files/pdf/NEC-2026-adoption-review-092525-change-summary.pdf"
+    }
+   ]
+  },
+  {
+   "lesson": "volta.master.emergency",
+   "t": "Concrete that protects the wires of an emergency system or a fire pump",
+   "was": "At least 2 in.",
+   "now": "At least 5 in., unless an engineer documents that 2 in. lasts two hours in a fire.",
+   "src": [
+    {
+     "t": "Electrical Contractor Magazine: Changes in Chapters 5 to 8 of the 2026 NEC",
+     "url": "https://www.ecmag.com/magazine/articles/article-detail/beyond-the-general-requirements--changes-in-chapters-5-8"
+    }
+   ]
+  },
+  {
+   "lesson": "volta.master.signaling",
+   "t": "Where the rules for limited-energy circuits are",
+   "was": "Spread over Articles 725, 760, 800 and others.",
+   "now": "Gathered in a new set of articles in Chapter 7.",
+   "src": [
+    {
+     "t": "Electrical Contractor Magazine: Changes in Chapters 5 to 8 of the 2026 NEC",
+     "url": "https://www.ecmag.com/magazine/articles/article-detail/beyond-the-general-requirements--changes-in-chapters-5-8"
+    }
+   ]
+  },
+  {
+   "lesson": "volta.master.solar",
+   "t": "Voltage worked out by an engineer instead of by the table",
+   "was": "Only for systems of 100 kW or more.",
+   "now": "For a system of any size.",
+   "src": [
+    {
+     "t": "Minnesota Department of Labor and Industry: 2026 NEC adoption review: summary of changes",
+     "url": "https://www.dli.mn.gov/sites/default/files/pdf/NEC-2026-adoption-review-092525-change-summary.pdf"
+    }
+   ]
+  },
+  {
+   "lesson": "volta.master.ev",
+   "t": "A disconnect for a car charger that is wired in",
+   "was": "Only above 60 A, or above 150 V to ground.",
+   "now": "For every one.",
+   "src": [
+    {
+     "t": "Electrical Contractor Magazine: Changes in Chapters 5 to 8 of the 2026 NEC",
+     "url": "https://www.ecmag.com/magazine/articles/article-detail/beyond-the-general-requirements--changes-in-chapters-5-8"
+    }
+   ]
+  },
+  {
+   "lesson": "volta.master.ev",
+   "t": "Who may install a charger that is wired in",
+   "was": "No rule of its own in Article 625.",
+   "now": "Qualified persons only.",
+   "src": [
+    {
+     "t": "Electrical Contractor Magazine: Changes in Chapters 5 to 8 of the 2026 NEC",
+     "url": "https://www.ecmag.com/magazine/articles/article-detail/beyond-the-general-requirements--changes-in-chapters-5-8"
+    }
+   ]
+  },
+  {
+   "lesson": "volta.master.ev",
+   "t": "Emergency shut-off for chargers outside one-family and two-family homes",
+   "was": "No rule of its own.",
+   "now": "A marked switch in plain view, between 20 ft and 100 ft away.",
+   "src": [
+    {
+     "t": "Electrical Contractor Magazine: Changes in Chapters 5 to 8 of the 2026 NEC",
+     "url": "https://www.ecmag.com/magazine/articles/article-detail/beyond-the-general-requirements--changes-in-chapters-5-8"
+    }
+   ]
   }
  ],
  "wording": {
@@ -250,6 +546,34 @@
    [
     "Since 2026, receptacles may not be within 24 in. below a countertop.",
     "A receptacle below a countertop may not serve it."
+   ]
+  ],
+  "volta.master.appliances": [
+   [
+    "In the 2026 edition, outdoor outlets at a home on circuits of up to **60 A** need GFCI protection, and that includes a unit that is wired in. Listed heating and cooling equipment may use a special kind, **Class C**, which is made for equipment that an ordinary GFCI would trip by mistake.",
+    "In the 2023 edition, outdoor outlets at a home on circuits of up to **50 A** need GFCI protection, and that includes a unit that is wired in. Listed heating and cooling equipment was given time until **September 1, 2026**, because ordinary GFCIs tripped on it by mistake. The 2026 edition goes up to 60 A, and allows a special kind for this equipment."
+   ]
+  ],
+  "volta.master.pools": [
+   [
+    "For the deck, the 2026 edition wants the steel in the concrete, a steel mesh or a copper grid under those 3 ft. One copper wire laid in a ring is no longer enough in most cases.",
+    "For the deck, the 2023 edition accepts the steel in the concrete or a copper grid under those 3 ft. Where there is no steel, one bare 8 AWG copper wire in a ring is also accepted, 18 to 24 in. from the wall of the pool and 4 to 6 in. deep. The 2026 edition no longer accepts the ring alone in most cases."
+   ]
+  ],
+  "volta.master.signaling": [
+   [
+    "The 2026 edition gathers these rules in a new set of articles in Chapter 7. In older books they are spread over Articles 725, 760 and 800, and others.",
+    "In the 2023 edition these rules are spread over Articles 725, 760 and 800, and others. The 2026 edition gathers them in a new set of articles in Chapter 7."
+   ]
+  ],
+  "volta.master.ev": [
+   [
+    "In the load calculation of the earlier lesson, the charger is added at **100%** of its label or setting.",
+    "In the load calculation of the earlier lesson, the charger is added at **100%** of its label or setting. In the 2023 edition it counts as at least **7,200 VA**, even if that is lower."
+   ],
+   [
+    "In the 2026 edition, every charger that is wired in needs a **disconnect**, in a place that is easy to reach. For one with a plug, of at most 60 A and 150 V to ground, the plug can serve as the disconnect.",
+    "In the 2023 edition, a charger rated **more than 60 A or more than 150 V to ground** needs a **disconnect**, in a place that is easy to reach. The one in the example is below both limits, since a 240 V house circuit has 120 V to ground. The 2026 edition asks for a disconnect at every charger that is wired in."
    ]
   ]
  }

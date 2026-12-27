@@ -1,0 +1,237 @@
+{
+  "id": "volta.master.devices",
+  "version": "1.0.0",
+  "domain": "VOLTA Master Electrician Theory",
+  "dag_branch": "ee.master",
+  "profile": "CONCEPT",
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "agent",
+    "generator_id": "claude-volta-master/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "ecm-receptacles",
+      "osha-1910-304",
+      "osha-1910-305",
+      "study-devices"
+    ]
+  },
+  "prerequisites": [
+    "volta.master.branch-circuits"
+  ],
+  "content": {
+    "title": "Receptacles, Switches and Light Fixtures",
+    "prequestion": {
+      "prompt": "Before reading: a kitchen circuit has a 20 A breaker and several receptacles. May they be ordinary 15 A receptacles?",
+      "options": [
+        "No, they must be 20 A",
+        "Yes, 15 A or 20 A",
+        "Yes, but only one of them",
+        "Not sure"
+      ],
+      "answer": 1,
+      "why": "On a 20 A circuit with more than one receptacle, both sizes are allowed. The parts inside a 15 A receptacle can pass 20 A on to the next one.",
+      "why_not": [
+        "Only a receptacle that is alone on its circuit has to match the breaker.",
+        null,
+        "It is the other way round. One receptacle alone on the circuit is the case that needs the full rating.",
+        null
+      ]
+    },
+    "reading_markdown": "## The rating has to fit the circuit\n\nA receptacle, a switch and a light each have a rating. For receptacles the rule depends on the circuit:\n\n- **15 A circuit:** 15 A receptacles only. A 20 A receptacle would invite a machine that the circuit cannot feed.\n- **20 A circuit with two or more receptacles:** 15 A or 20 A. An ordinary duplex counts as two.\n- **One single receptacle alone on its circuit:** its rating must be **at least that of the circuit**.\n\nA **switch** has to carry its load. An ordinary wall switch may run a **motor** only up to **80%** of its own rating, because a motor is hard on the contacts. A switch opens the **hot** wire. A light with its neutral switched would look dead and still be live.\n\n## Damp is not wet\n\n- **Damp:** under a roof, where rain does not hit, but the air is moist. The cover must close when nothing is plugged in.\n- **Wet:** rain or spray can hit it. The cover must keep water out **even with a cord plugged in**.\n\nIn both places the receptacle itself must be the **weather-resistant** type, marked **WR**. A good cover does not replace that.\n\n## Where children are\n\nA **tamper-resistant** receptacle has shutters. They open only when both blades of a plug push at the same time, so a hairpin in one slot does nothing. Homes, guest rooms in hotels, child care, schools and waiting rooms need this type. One mounted higher than **5½ ft** is exempt.\n\n## Places to stay out of\n\n- **Bathtubs and showers:** no receptacle within **3 ft**, measured across, up to a height of 8 ft. There is an exception for a bathroom too small to allow it.\n- **Hanging lights and ceiling fans:** not within **3 ft** across from the tub, unless they are more than **8 ft** above its rim. A person standing in the water could reach them.\n- **Clothes closets:** no bare bulbs, and no hanging lights. A hot bulb against a sweater starts a fire. A covered LED or bulb fixture needs **12 in.** from the space where things are stored.\n\n## Worked example\n\nA house has a back porch with a deep roof and, ten steps away, a post by the vegetable beds. One 20 A circuit feeds a duplex at each.\n\n- **Rating:** there are several receptacles on a 20 A circuit, so 15 A duplexes are fine.\n- **Porch:** no rain reaches it, so it is **damp**. A cover that closes when empty is enough.\n- **Post:** rain hits it, so it is **wet**. It needs a cover that stays weatherproof with a plug in.\n- **Type:** both are outdoors at a home, so both are **WR** and **tamper-resistant**. They need GFCI protection as well, from the earlier lesson."
+  },
+  "gate": {
+    "type": "CLASSIFY",
+    "scoring_class": "B",
+    "expected_duration_s": 600,
+    "pass_threshold": {
+      "min_correct": 11,
+      "item_count": 12
+    },
+    "prompt": "Take everything that is not mentioned as right. What is wrong in each case, if anything? You need 11 of 12.",
+    "validation_payload": {
+      "accuracy_metric": "bucket_assignment",
+      "buckets": {
+        "Wrong rating for its circuit or load": [
+          "A 20 A receptacle on a 15 A bedroom circuit",
+          "One single 15 A receptacle, alone on a 20 A circuit",
+          "A 20 A wall switch that runs an 18 A motor"
+        ],
+        "Wrong kind for damp, wet or children": [
+          "A receptacle without shutters, low on the wall of a hotel guest room",
+          "A receptacle out in the rain, with a flap that shuts only when it is empty",
+          "An indoor receptacle, not marked WR, under a good cover on an open patio"
+        ],
+        "Not allowed in that spot": [
+          "A light that hangs 5 ft above the rim of a bathtub",
+          "A bare bulb on the wall of a clothes closet",
+          "A receptacle 2 ft from the shower in a large bathroom"
+        ],
+        "Nothing is wrong": [
+          "Four 15 A duplex receptacles on a 20 A storeroom circuit",
+          "A covered LED light on a closet ceiling, 14 in. from the shelf space",
+          "A WR receptacle on a roofed porch, with a cover that closes when it is empty"
+        ]
+      },
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "The same items as a labelled list with a menu for each; scored the same way.",
+    "revisit": "How the rating follows from the circuit, what damp and wet ask of a cover, and the two rooms with places to stay out of",
+    "hints": [
+      "Check in a fixed order: the rating, then the kind, then the place.",
+      "For a cover, ask one question first: can rain hit it?"
+    ]
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "GENERATIVE",
+    "prompt": "Look around your home, without touching or opening anything. Sketch one room and write down, for each receptacle and light, whether its place is dry, damp or wet, and which rule applies to it.",
+    "calibration_question": "Which receptacle has the hardest life, and what in its type or cover deals with that?",
+    "accessible_equivalent": "Say aloud what you notice about each receptacle and light, and which rule applies."
+  },
+  "drills": [
+    {
+      "id": "volta.master.devices.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 90,
+      "pass_threshold": {
+        "min_correct": 3,
+        "item_count": 3
+      },
+      "prompt": "Match each type to the danger it deals with.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "a child with a hairpin"
+          ],
+          [
+            "rain and sunlight"
+          ],
+          [
+            "water at a plug in use"
+          ]
+        ],
+        "slot_labels": [
+          "Tamper-resistant",
+          "Weather-resistant",
+          "Cover that works with a cord in"
+        ],
+        "slot_options": [
+          [
+            "a child with a hairpin",
+            "rain and sunlight",
+            "water at a plug in use"
+          ],
+          [
+            "a child with a hairpin",
+            "rain and sunlight",
+            "water at a plug in use"
+          ],
+          [
+            "a child with a hairpin",
+            "rain and sunlight",
+            "water at a plug in use"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+      "explanation": "Shutters stop a hairpin. WR parts stand up to weather. A cover for wet places has to work while something is plugged in."
+    },
+    {
+      "id": "volta.master.devices.d7.set",
+      "type": "CONSTRUCT_SET",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "ratio": 1
+      },
+      "prompt": "Select the three true statements.",
+      "validation_payload": {
+        "accuracy_metric": "set_f1",
+        "correct_set": [
+          "A single receptacle alone on a 20 A circuit must be rated 20 A",
+          "A wet place needs a cover that works with a cord plugged in",
+          "A bare bulb is not allowed in a clothes closet"
+        ],
+        "distractors": [
+          "Every receptacle on a 20 A circuit must be rated 20 A",
+          "A roofed porch counts as a wet place",
+          "A good cover makes an indoor receptacle fit for a patio",
+          "A light may hang at any height over a bathtub",
+          "A wall switch may run a motor of its full rating"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A labelled checkbox list; scored the same way.",
+      "explanation": "A receptacle that is alone must match its circuit. Several may be 15 A on a 20 A circuit. Wet places need a cover that works in use, and the receptacle must be WR as well. Closets rule out bare bulbs, and bathtubs rule out low hanging lights."
+    },
+    {
+      "id": "volta.master.devices.d30.recall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 7
+      },
+      "prompt": "Without notes: explain how to choose a receptacle for its circuit, and what changes when it is outdoors, near children, near a bathtub, or when a light goes in a closet.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "circuit",
+          "single",
+          "damp",
+          "wet",
+          "weather-resistant",
+          "tamper-resistant",
+          "closet"
+        ],
+        "keyword_synonyms": {
+          "circuit": [
+            "breaker"
+          ],
+          "single": [
+            "alone"
+          ],
+          "damp": [
+            "roof",
+            "porch"
+          ],
+          "wet": [
+            "rain"
+          ],
+          "weather-resistant": [
+            "WR",
+            "weather resistant"
+          ],
+          "tamper-resistant": [
+            "shutters",
+            "tamper resistant"
+          ],
+          "closet": [
+            "bathtub",
+            "tub",
+            "bulb"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A spoken answer turned into text by the device; scored the same way.",
+      "explanation": "A receptacle must fit its circuit: 15 A on a 15 A circuit, either size on a shared 20 A circuit, and the full rating for a single one that is alone. In a damp place the cover closes when empty. In a wet place it must keep rain out in use. Both need the weather-resistant type. Near children it is tamper-resistant. None goes close to a bathtub, and a closet gets no bare bulb."
+    }
+  ]
+}

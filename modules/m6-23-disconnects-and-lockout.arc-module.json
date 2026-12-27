@@ -1,0 +1,224 @@
+{
+  "id": "volta.master.lockout",
+  "version": "1.0.0",
+  "domain": "VOLTA Master Electrician Theory",
+  "dag_branch": "ee.master",
+  "profile": "CONCEPT",
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "agent",
+    "generator_id": "claude-volta-master/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "osha-1910-333",
+      "osha-3120",
+      "osha-loto-etool",
+      "osha-1910-305"
+    ]
+  },
+  "prerequisites": [
+    "volta.ee.safety",
+    "volta.master.service"
+  ],
+  "content": {
+    "title": "Disconnects and Lockout",
+    "prequestion": {
+      "prompt": "Before reading: a worker presses the red stop button of a large machine, and it stops. Is it safe to reach inside?",
+      "options": [
+        "Yes, it has stopped",
+        "No, it can start again and parts of it are still live",
+        "Yes, if someone guards the button",
+        "Not sure"
+      ],
+      "answer": 1,
+      "why": "A stop button opens a small control circuit. The power wires stay live as far as the starter, and a fault or another person can start the machine again.",
+      "why_not": [
+        "It has only stopped moving. Nothing has been disconnected.",
+        null,
+        "A guard can look away or misunderstand. A lock cannot. And the wires inside are still live.",
+        null
+      ]
+    },
+    "reading_markdown": "## A stop button is not a disconnect\n\nA stop button tells a control circuit to let go. It does not separate the machine from its supply. US workplace rules say so directly: push buttons, selector switches and interlocks may **not** be the only thing that makes a machine dead.\n\nA **disconnect** opens the power wires themselves. For a motor it must be **within sight**, which has an exact meaning: **visible, and no more than 50 ft away**. The idea is simple. The person at the machine can see the switch, and can see anyone who walks up to it.\n\n## One machine, several sources\n\nThis is where people die. A machine can be fed by:\n\n- its **main supply**\n- a **control circuit from another panel**, often 120 V\n- a generator, solar panels or a battery backup\n- **capacitors**, which stay charged after the power is off\n- things that are not electric: a raised load, a spring, air pressure\n\nOpening the largest switch deals with only one of them. So the list of sources comes **first**, while everything can still be traced.\n\n## Lock and tag\n\nA **lock** holds the switch open. A **tag** says whose lock it is and why it is there. A tag alone only warns. It holds nothing.\n\n- Each worker uses **their own lock**, with the only key. Six people on the job means six locks.\n- **Only the person who put a lock on takes it off.**\n- Energy that is stored is dealt with **after** the switches are locked. Otherwise a capacitor could charge again.\n\n## Prove it\n\nTwo proofs are needed, because each finds mistakes the other cannot.\n\n- **Operate the controls.** Nothing should happen. If the machine moves, a source was missed. Then return the control to off, so that it does not start by surprise when power comes back.\n- **Test for voltage** at the place of work, between all the wires and from each one to ground. The tester has to be proven **before and after** on something known to be live. A tester that died in between shows zero on everything.\n\nThis is work for **qualified** people with training and protective gear. The lesson explains the reasons. It does not make anyone ready to do it.\n\n## Worked example\n\nA 480 V mixer has its disconnect on the wall beside it. A worker opens it and locks it. The mixer does not start. A tester at the motor's wires reads zero. The worker then touches a terminal in the starter box, and gets a **120 V** shock.\n\n- **What was missed?** The control circuit came from a lighting panel in the hall.\n- **Which step would have found it?** The list of sources, made at the start. A test at **every** terminal in the box, and not only at the motor, would also have found it.\n- **Why did trying the start button not show it?** With no 480 V, the motor could not turn. That proof only shows that the motor is dead."
+  },
+  "gate": {
+    "type": "ORDER_SEQUENCE",
+    "scoring_class": "B",
+    "expected_duration_s": 420,
+    "pass_threshold": {
+      "min_correct": 21,
+      "item_count": 21
+    },
+    "prompt": "A conveyor has a raised arm. It is fed by a 480 V supply and by a 120 V control circuit from another panel. A qualified worker has to replace a part inside. Put the steps in the order that this lesson gives.",
+    "validation_payload": {
+      "accuracy_metric": "kendall_tau",
+      "correct": [
+        "List everything that can feed it or move it",
+        "Press stop, and wait until it stands still",
+        "Open every switch on the list",
+        "Put on your own lock and tag",
+        "Block the raised arm, and let the capacitors run down",
+        "Try the start button, then set the control back to off",
+        "Prove the tester, test the wires, and prove it again"
+      ],
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "Keyboard-operated move up and move down buttons, with each new position announced; scored the same way.",
+    "revisit": "Why the list comes first, what has to be locked before stored energy is dealt with, and which proof comes last",
+    "hints": [
+      "Three groups: know it, make it dead, prove it.",
+      "Stored energy can come back as long as a switch can be closed. And the last step is the one that allows a hand inside."
+    ]
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "GENERATIVE",
+    "prompt": "Draw a machine with three sources of energy, one of them not electric. Write down what you would open, lock, release and test, and in which order. This is for paper only.",
+    "calibration_question": "Which step would a person in a hurry be most likely to skip, and what would then go unnoticed?",
+    "accessible_equivalent": "Describe the machine and its three sources aloud, and say the steps in order."
+  },
+  "drills": [
+    {
+      "id": "volta.master.lockout.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 90,
+      "pass_threshold": {
+        "min_correct": 3,
+        "item_count": 3
+      },
+      "prompt": "Match each item to what it does.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "only opens a control circuit"
+          ],
+          [
+            "holds a switch open"
+          ],
+          [
+            "says who and why"
+          ]
+        ],
+        "slot_labels": [
+          "Stop button",
+          "Lock",
+          "Tag"
+        ],
+        "slot_options": [
+          [
+            "holds a switch open",
+            "only opens a control circuit",
+            "says who and why"
+          ],
+          [
+            "holds a switch open",
+            "only opens a control circuit",
+            "says who and why"
+          ],
+          [
+            "holds a switch open",
+            "only opens a control circuit",
+            "says who and why"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+      "explanation": "A stop button disconnects nothing. The lock does the holding. The tag gives the reason and the name."
+    },
+    {
+      "id": "volta.master.lockout.d7.set",
+      "type": "CONSTRUCT_SET",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "ratio": 1
+      },
+      "prompt": "Select the three true statements.",
+      "validation_payload": {
+        "accuracy_metric": "set_f1",
+        "correct_set": [
+          "Each worker puts on a lock of their own",
+          "A tester is proven on a live source before and after the test",
+          "A control circuit can stay live after the main switch is open"
+        ],
+        "distractors": [
+          "A tag is as strong as a lock",
+          "The supervisor may remove any lock at the end of the shift, to save time",
+          "A machine that does not start has no live parts",
+          "Within sight means anywhere in the same building",
+          "Capacitors are safe as soon as the power is off"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A labelled checkbox list; scored the same way.",
+      "explanation": "Every worker has a lock, and takes only that one off. The tester is proven twice, since it could fail in between. A machine can have a second source, and that is why a failed start proves only that the motor is dead."
+    },
+    {
+      "id": "volta.master.lockout.d30.recall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 7
+      },
+      "prompt": "Without notes: explain how a machine is made dead and how that is proven, and why a stop button is not enough.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "source",
+          "disconnect",
+          "lock",
+          "tag",
+          "stored",
+          "start",
+          "tester"
+        ],
+        "keyword_synonyms": {
+          "source": [
+            "sources"
+          ],
+          "disconnect": [
+            "switch",
+            "switches"
+          ],
+          "lock": [
+            "locks",
+            "locked"
+          ],
+          "tag": [
+            "tags"
+          ],
+          "stored": [
+            "capacitor",
+            "capacitors"
+          ],
+          "start": [
+            "try"
+          ],
+          "tester": [
+            "test",
+            "voltage"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A spoken answer turned into text by the device; scored the same way.",
+      "explanation": "First list every source of energy, because a stop button only opens a control circuit. Stop the machine and open each disconnect. Each worker puts on a lock and a tag. Then stored energy is released, such as in capacitors. Try to start it, and set the control back to off. Last, prove the tester on a live source, test every wire, and prove the tester again."
+    }
+  ]
+}

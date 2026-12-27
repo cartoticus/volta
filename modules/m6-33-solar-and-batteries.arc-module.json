@@ -1,0 +1,307 @@
+{
+  "id": "volta.master.solar",
+  "version": "1.0.0",
+  "domain": "VOLTA Master Electrician Theory",
+  "dag_branch": "ee.master",
+  "profile": "CONCEPT",
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "agent",
+    "generator_id": "claude-volta-master/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "holt-690",
+      "iaei-solar",
+      "iaei-3741",
+      "nyserda-120",
+      "osha-solar"
+    ]
+  },
+  "prerequisites": [
+    "volta.master.lockout",
+    "volta.master.bonding"
+  ],
+  "content": {
+    "title": "Solar and Battery Systems",
+    "prequestion": {
+      "prompt": "Before reading: firefighters turn off the main breaker of a house with solar panels on the roof. It is noon. What is still live?",
+      "options": [
+        "Nothing",
+        "The panels, and the wires from them as far as something opens the circuit",
+        "Only the battery in the smoke detector",
+        "Not sure"
+      ],
+      "answer": 1,
+      "why": "Sunlight makes the voltage. No switch turns off the sun. So the code demands a way to bring the wires away from the roof down to a low voltage, quickly.",
+      "why_not": [
+        "That is true of an ordinary house. Here there is a second source on the roof.",
+        null,
+        "Panels are a source as long as there is light.",
+        null
+      ]
+    },
+    "reading_markdown": "## A source that you cannot switch off\n\nA solar panel makes voltage **whenever light falls on it**. Several panels in series can reach **600 V DC** on a house. DC is harder to interrupt than AC. Its arc does not go out 120 times a second, so a loose connector can burn on.\n\n## From roof to panel\n\n![fig:solar-path]\n\n- The **modules** together form the **array**. They make DC.\n- The **DC disconnect** opens the wires from the roof.\n- The **inverter** turns DC into AC, in step with the utility. If the utility fails, an ordinary inverter **stops**, so that it does not feed the street.\n- The **AC disconnect** separates it from the building.\n- A breaker in the panel connects it to the bus. Power comes **in** through this breaker.\n\nA **battery** is a source of its own as well. Neither darkness nor the main switch empties it.\n\n## Rapid shutdown\n\nOn a building, a switch outside has to bring the voltage down for firefighters. Within **30 seconds** after it is used:\n\n- **outside** the array, more than **1 ft** from it: no more than **30 V**\n- **inside** the array: no more than **80 V**, or equipment listed for the job\n\nFor a house the switch is **outdoors**, where it can be reached. A sign shows where it is. The modules themselves still make voltage in the light. The system only keeps it from adding up.\n\n## The bus gets power from two ends\n\nIn an ordinary panel, the main breaker protects the metal **bus**. With solar there is a second source, and both could load the bus together. One way to stay safe is the **120% rule**:\n\n- **main breaker + solar ≤ 120% of the bus rating**\n- where the solar part is **125% of the inverter's output current**\n- and the solar breaker sits at the **opposite end** from the main, so that the two currents never add up at one point\n\nThe breaker itself is also sized from **125%** of the inverter's output, because it runs for hours.\n\n## Worked example\n\nA panel has a **200 A** bus and a 200 A main breaker. An inverter gives at most **24 A** at 240 V.\n\n- **Room on the bus:** 200 × 1.2 = 240 A, less 200 A for the main = **40 A**.\n- **What the inverter needs:** 24 × 1.25 = **30 A**, so a 30 A breaker.\n- **Does it fit?** 30 is less than 40, so yes.\n- **Larger inverter?** 40 ÷ 1.25 = **32 A** is the most that this panel can take in this way. For more, the main breaker could be made smaller, or the connection could be made ahead of the main."
+  },
+  "gate": {
+    "type": "CLOZE",
+    "scoring_class": "B",
+    "expected_duration_s": 900,
+    "pass_threshold": {
+      "min_correct": 7,
+      "item_count": 8
+    },
+    "prompt": "Use the drawing for the first four. They ask for a letter, and a letter can be used more than once. The rest are about a different house. You need 7 of 8.",
+    "diagram": "gate-solar",
+    "validation_payload": {
+      "accuracy_metric": "correct_slot_ratio",
+      "accept": [
+        [
+          "D"
+        ],
+        [
+          "C"
+        ],
+        [
+          "F"
+        ],
+        [
+          "A"
+        ],
+        [
+          "30"
+        ],
+        [
+          "70"
+        ],
+        [
+          "35"
+        ],
+        [
+          "As far from the main breaker as possible"
+        ]
+      ],
+      "slot_labels": [
+        "Turns DC into AC",
+        "Opens the wires from the roof by hand",
+        "Lets solar power into the panel",
+        "Makes voltage as long as there is light",
+        "The most voltage allowed 5 ft from the array, 30 seconds after rapid shutdown, in V",
+        "A panel has a 225 A bus and a 200 A main breaker. Room for solar by the 120% rule, in A",
+        "An inverter gives at most 28 A. Smallest standard breaker for it, in A",
+        "Place for that breaker in the panel"
+      ],
+      "slot_units": [
+        null,
+        null,
+        null,
+        null,
+        "V",
+        "A",
+        "A",
+        null
+      ],
+      "slot_options": [
+        [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F",
+          "G"
+        ],
+        [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F",
+          "G"
+        ],
+        [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F",
+          "G"
+        ],
+        [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F",
+          "G"
+        ],
+        null,
+        null,
+        null,
+        [
+          "Right beside the main breaker",
+          "As far from the main breaker as possible",
+          "Anywhere, if it is large enough"
+        ]
+      ],
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+    "revisit": "The path from the roof to the panel, the two limits after rapid shutdown, and how the bus is protected from two sources",
+    "hints": [
+      "Follow the energy from the roof. What does each box do to it?",
+      "Take 120% of the bus, and subtract what is already there."
+    ]
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "GENERATIVE",
+    "prompt": "Draw a house with solar panels, an inverter, a panel and a battery. Mark what is live at noon with the main off, before and after rapid shutdown. Use paper only.",
+    "calibration_question": "What would you want a firefighter to know about this house before going up to the roof?",
+    "accessible_equivalent": "Describe the house aloud, and say what is live at noon before and after rapid shutdown."
+  },
+  "drills": [
+    {
+      "id": "volta.master.solar.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 90,
+      "pass_threshold": {
+        "min_correct": 3,
+        "item_count": 3
+      },
+      "prompt": "Match each part to its job.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "turns DC into AC"
+          ],
+          [
+            "brings the voltage down for firefighters"
+          ],
+          [
+            "keeps the bus from carrying too much"
+          ]
+        ],
+        "slot_labels": [
+          "Inverter",
+          "Rapid shutdown",
+          "120% rule"
+        ],
+        "slot_options": [
+          [
+            "brings the voltage down for firefighters",
+            "keeps the bus from carrying too much",
+            "turns DC into AC"
+          ],
+          [
+            "brings the voltage down for firefighters",
+            "keeps the bus from carrying too much",
+            "turns DC into AC"
+          ],
+          [
+            "brings the voltage down for firefighters",
+            "keeps the bus from carrying too much",
+            "turns DC into AC"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+      "explanation": "The inverter changes the kind of current. Rapid shutdown protects people on the roof. The 120% rule protects the bus."
+    },
+    {
+      "id": "volta.master.solar.d7.set",
+      "type": "CONSTRUCT_SET",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "ratio": 1
+      },
+      "prompt": "Select the three true statements.",
+      "validation_payload": {
+        "accuracy_metric": "set_f1",
+        "correct_set": [
+          "A solar module makes voltage whenever light falls on it",
+          "An ordinary inverter stops when the utility fails",
+          "A solar breaker is sized from 125% of the inverter's output"
+        ],
+        "distractors": [
+          "Opening the main breaker makes a solar system dead",
+          "DC arcs go out more easily than AC arcs",
+          "The solar breaker belongs next to the main breaker",
+          "After rapid shutdown the modules make no voltage at all",
+          "A battery is empty once the utility is off"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A labelled checkbox list; scored the same way.",
+      "explanation": "Light is the source, so no switch stops it. The inverter waits for the utility. Its breaker gets the margin of a continuous load."
+    },
+    {
+      "id": "volta.master.solar.d30.recall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 7
+      },
+      "prompt": "Without notes: follow solar power from the roof to the panel, explain why it cannot simply be switched off, and explain the 120% rule.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "light",
+          "inverter",
+          "dc",
+          "rapid shutdown",
+          "bus",
+          "120",
+          "opposite"
+        ],
+        "keyword_synonyms": {
+          "light": [
+            "sun",
+            "sunlight"
+          ],
+          "inverter": [
+            "inverters"
+          ],
+          "dc": [
+            "direct current"
+          ],
+          "rapid shutdown": [
+            "shutdown",
+            "30 V"
+          ],
+          "bus": [
+            "busbar"
+          ],
+          "120": [
+            "120%"
+          ],
+          "opposite": [
+            "125"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A spoken answer turned into text by the device; scored the same way.",
+      "explanation": "Modules make DC as long as there is light, so no switch can stop them. The inverter turns it into AC, and it stops when the utility fails. Rapid shutdown brings the wires outside the array down to 30 V within 30 seconds. The bus gets power from two sources. By the 120% rule, the main breaker plus 125% of the inverter's output may be at most 120% of the bus rating, with the solar breaker at the opposite end."
+    }
+  ]
+}

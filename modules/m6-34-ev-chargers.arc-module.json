@@ -1,0 +1,274 @@
+{
+  "id": "volta.master.ev",
+  "version": "1.0.0",
+  "domain": "VOLTA Master Electrician Theory",
+  "dag_branch": "ee.master",
+  "profile": "SKILL",
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "agent",
+    "generator_id": "claude-volta-master/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "holt-625",
+      "ecm-625",
+      "ecm-ev-2026",
+      "ecmag-ch58-2026"
+    ]
+  },
+  "prerequisites": [
+    "volta.master.house-load",
+    "volta.master.overcurrent"
+  ],
+  "content": {
+    "title": "Electric Vehicle Chargers",
+    "prequestion": {
+      "prompt": "Before reading: a car charger draws 40 A. Is a 40 A breaker right for it?",
+      "options": [
+        "Yes, the numbers match",
+        "No, it runs for hours, so it needs a margin",
+        "No, 40 A breakers do not exist",
+        "Not sure"
+      ],
+      "answer": 1,
+      "why": "Charging takes all night. That makes it a continuous load, and its circuit has to be a quarter larger than its current.",
+      "why_not": [
+        "They would match for a load that runs a few minutes. This one can run until morning.",
+        null,
+        "It is a standard size. It is just too small for this.",
+        null
+      ]
+    },
+    "reading_markdown": "## The longest-running load in the house\n\nAn oven runs for an hour. A car charges for **six or eight**, at full current. That makes the charger a **continuous load**, always:\n\n- **circuit rating ≥ 125% of the charger's current**\n- turned around: **charger current ≤ 80% of the circuit rating**\n\nThe box on the wall is properly called **supply equipment**. The real charger is inside the car. The box decides whether the car may draw power, and how much, and it cuts off the current if there is a leak.\n\n## Its own circuit\n\nA charger of more than 16 A or more than 120 V gets a **circuit of its own**, with nothing else on it. A **receptacle** for charging needs **GFCI protection**. Many are wired in directly instead, and then there is no plug that could overheat.\n\n## A setting instead of a new service\n\nMany models can be **adjusted** to a lower current. The circuit and the load may then be sized from the **setting**, not from the largest value. There are conditions: the setting must be out of reach of the user, behind a cover or a password, and the label must show it.\n\nThere is also **load management**. A device measures what the house is using, and slows down the charging when the oven comes on. Either way, an old house can often charge a car without a new service.\n\n## Adding it to the house\n\nIn the load calculation of the earlier lesson, the charger is added at **100%** of its label or setting. No demand factor applies to it. Use the **100%**, not the 125%. The margin is for its own circuit.\n\n## The disconnect\n\nIn the 2026 edition, every charger that is wired in needs a **disconnect**, in a place that is easy to reach. For one with a plug, of at most 60 A and 150 V to ground, the plug can serve as the disconnect.\n\n## Worked example\n\nA charger of **40 A** at 240 V is planned. The house's own calculated load is **16,800 VA**, and the service is 100 A.\n\n- **Power:** 40 × 240 = **9,600 VA**\n- **Circuit:** 40 × 1.25 = **50 A**\n- **House with charger:** 16,800 + 9,600 = 26,400 VA, and 26,400 ÷ 240 = **110 A**. That is too much for 100 A.\n- **Set to 30 A instead:** 30 × 240 = 7,200 VA. The house is then at 24,000 VA, or **100 A**. It just fits.\n- **Is 30 A enough?** In ten hours it gives 7.2 × 10 = **72 kWh**. That fills the battery of most cars from empty."
+  },
+  "gate": {
+    "type": "CLOZE",
+    "scoring_class": "B",
+    "expected_duration_s": 900,
+    "pass_threshold": {
+      "min_correct": 7,
+      "item_count": 7
+    },
+    "prompt": "A charger of 48 A at 240 V is planned for a house. The house's own calculated load is 21,600 VA, and its service is 125 A. The copper wires to choose from are 8 AWG at 50 A, 6 AWG at 65 A and 4 AWG at 85 A.",
+    "validation_payload": {
+      "accuracy_metric": "correct_slot_ratio",
+      "accept": [
+        [
+          "11520"
+        ],
+        [
+          "60"
+        ],
+        [
+          "6 AWG"
+        ],
+        [
+          "138"
+        ],
+        [
+          "120"
+        ],
+        [
+          "Only the lower setting"
+        ],
+        [
+          "40"
+        ]
+      ],
+      "slot_labels": [
+        "Power of the charger, in VA",
+        "Least rating of its circuit, in A",
+        "Smallest wire for that circuit",
+        "Total current of the house with the charger, in A",
+        "Total current if the charger is set to 30 A, in A",
+        "Which of the two does the service allow?",
+        "Another house has a 50 A circuit ready for a charger. Highest setting it allows, in A"
+      ],
+      "slot_units": [
+        "VA",
+        "A",
+        null,
+        "A",
+        "A",
+        null,
+        "A"
+      ],
+      "slot_options": [
+        null,
+        null,
+        [
+          "8 AWG",
+          "6 AWG",
+          "4 AWG"
+        ],
+        null,
+        null,
+        [
+          "Both",
+          "Only the lower setting",
+          "Neither"
+        ],
+        null
+      ],
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+    "revisit": "Where the margin of a quarter belongs, and where it does not",
+    "hints": [
+      "The charger's own circuit gets the margin. The total for the house does not.",
+      "The last question runs the rule backward: from the circuit to the charger."
+    ]
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "GENERATIVE",
+    "prompt": "Do the calculation for a charger in a house you know, or in one that you invent. Write down the house's load, the size of the service, and the highest setting that still fits. This is for paper only.",
+    "calibration_question": "If the car is home for ten hours every night, how large does the charger really have to be?",
+    "accessible_equivalent": "Say each step of the calculation aloud, and give the highest setting that fits."
+  },
+  "drills": [
+    {
+      "id": "volta.master.ev.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 90,
+      "pass_threshold": {
+        "min_correct": 3,
+        "item_count": 3
+      },
+      "prompt": "Match each number to its use.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "its own circuit"
+          ],
+          [
+            "the load of the house"
+          ],
+          [
+            "the highest setting on it"
+          ]
+        ],
+        "slot_labels": [
+          "125% of the charger's current",
+          "100% of the charger's current",
+          "80% of a circuit's rating"
+        ],
+        "slot_options": [
+          [
+            "its own circuit",
+            "the highest setting on it",
+            "the load of the house"
+          ],
+          [
+            "its own circuit",
+            "the highest setting on it",
+            "the load of the house"
+          ],
+          [
+            "its own circuit",
+            "the highest setting on it",
+            "the load of the house"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+      "explanation": "The margin belongs to the circuit. The house counts the charger as it is. Turned around, the margin is 80% of the circuit."
+    },
+    {
+      "id": "volta.master.ev.d7.set",
+      "type": "CONSTRUCT_SET",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "ratio": 1
+      },
+      "prompt": "Select the three true statements.",
+      "validation_payload": {
+        "accuracy_metric": "set_f1",
+        "correct_set": [
+          "A charger counts as a continuous load",
+          "A locked lower setting may be used to size the circuit",
+          "A receptacle for charging needs GFCI protection"
+        ],
+        "distractors": [
+          "A 50 A charger fits on a 50 A circuit",
+          "The house's load counts the charger at 125%",
+          "A 40% demand factor applies to a car charger",
+          "A charger may share its circuit with the garage lights",
+          "The box on the wall holds the battery charger itself"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A labelled checkbox list; scored the same way.",
+      "explanation": "Charging lasts for hours, so its circuit gets a quarter extra. A setting that users cannot change may stand in for the full rating. The charger has a circuit of its own."
+    },
+    {
+      "id": "volta.master.ev.d30.recall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 7
+      },
+      "prompt": "Without notes: explain how a car charger's circuit is sized, how it is added to the load of a house, and what can be done when the service is too small.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "continuous",
+          "125",
+          "own",
+          "100%",
+          "setting",
+          "management",
+          "service"
+        ],
+        "keyword_synonyms": {
+          "continuous": [
+            "hours"
+          ],
+          "125": [
+            "quarter",
+            "margin",
+            "1.25"
+          ],
+          "own": [
+            "nothing else"
+          ],
+          "100%": [
+            "full",
+            "100"
+          ],
+          "setting": [
+            "adjusted",
+            "lower"
+          ],
+          "management": [
+            "slows",
+            "measures"
+          ],
+          "service": [
+            "services"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A spoken answer turned into text by the device; scored the same way.",
+      "explanation": "Charging is a continuous load, so the circuit is sized at 125% of its current, and it is a circuit of its own. In the load of the house it counts at 100%. If the service is too small, the charger can be adjusted to a lower setting that users cannot change. Or a load management device slows it down when the house needs the power."
+    }
+  ]
+}
