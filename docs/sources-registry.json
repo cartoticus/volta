@@ -1,5 +1,5 @@
 {
-  "registry_version": "1.9.0",
+  "registry_version": "1.10.0",
   "last_reviewed": "2026-12-27",
   "note": "Every id in a module's provenance.sources must appear here. Lessons are original writing; these were used for facts and cross-checking. 'reading' is what each lesson shows the learner: where to check it, and what the links do not cover.",
   "sources": [
@@ -1328,6 +1328,198 @@
       "title": "Electric vehicle power transfer: updates in the 2026 NEC",
       "publisher": "EC&M",
       "url": "https://www.ecmweb.com/national-electrical-code/article/55405607/electric-vehicle-power-transfer-systems-updates-in-the-2026-nec",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "axis-dori",
+      "title": "Pixel density based on IEC 62676-4:2014",
+      "publisher": "Axis Communications",
+      "url": "https://whitepapers.axis.com/en-us/pixel-density-based-on-iec-62676-4-2014",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "axis-2025",
+      "title": "Pixel density based on IEC 62676-4:2025",
+      "publisher": "Axis Communications",
+      "url": "https://whitepapers.axis.com/en/pixel-density-based-on-iec-62676-4-2025",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "axis-wdr",
+      "title": "Wide dynamic range",
+      "publisher": "Axis Communications",
+      "url": "https://whitepapers.axis.com/wide-dynamic-range",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "scantips-fov",
+      "title": "Field of view calculator and formulas",
+      "publisher": "scantips.com",
+      "url": "https://www.scantips.com/fieldofview.html",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "ccw-image",
+      "title": "Common CCTV camera image problems",
+      "publisher": "CCTV Camera World",
+      "url": "https://www.cctvcameraworld.com/guides/cctv-security-camera-image-problem/",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "ccw-balun",
+      "title": "Video baluns for HD-CVI, TVI and AHD",
+      "publisher": "CCTV Camera World",
+      "url": "https://www.cctvcameraworld.com/video-balun-hdcvi-tvi-ahd.html",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "usc-1801",
+      "title": "18 U.S.C. 1801, Video voyeurism",
+      "publisher": "US Code, by Legal Information Institute, Cornell",
+      "url": "https://www.law.cornell.edu/uscode/text/18/1801",
+      "tier": "A",
+      "license": "Public domain"
+    },
+    {
+      "id": "usc-2511",
+      "title": "18 U.S.C. 2511, Interception of communications",
+      "publisher": "US Code, by Legal Information Institute, Cornell",
+      "url": "https://www.law.cornell.edu/uscode/18/2511.shtml",
+      "tier": "A",
+      "license": "Public domain"
+    },
+    {
+      "id": "rcfp-recording",
+      "title": "Reporter's Recording Guide",
+      "publisher": "Reporters Committee for Freedom of the Press",
+      "url": "https://reporterscommittee.org/introduction-to-reporters-recording-guide",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "ftc-ipcam",
+      "title": "Using IP Cameras Safely",
+      "publisher": "US Federal Trade Commission",
+      "url": "https://consumer.ftc.gov/articles/using-ip-cameras-safely",
+      "tier": "A",
+      "license": "Public domain"
+    },
+    {
+      "id": "ccp-distance",
+      "title": "CCTV camera video max cable distance guide",
+      "publisher": "CCTV Camera Pros",
+      "url": "https://videos.cctvcamerapros.com/surveillance-system-installations/cctv-camera-video-max-cable-distance-guide.html",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "ccp-coax",
+      "title": "Best coax cable for CCTV camera installations",
+      "publisher": "CCTV Camera Pros",
+      "url": "https://videos.cctvcamerapros.com/surveillance-systems/best-coax-cable-for-cctv-camera-installations.html",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "ccp-nopicture",
+      "title": "Troubleshooting a CCTV camera with no picture",
+      "publisher": "CCTV Camera Pros",
+      "url": "https://videos.cctvcamerapros.com/?p=36407",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "ccp-drop",
+      "title": "12V DC and 24V AC voltage drop chart",
+      "publisher": "CCTV Camera Pros",
+      "url": "https://cctvcamerapros.com/AC-DC-voltage-drop-cable-distance-s/846.htm",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "reolink-cable",
+      "title": "Getting Started with Ethernet Cable",
+      "publisher": "Reolink",
+      "url": "https://support.reolink.com/articles/12963787551769-Getting-Started-with-Ethernet-Cable/",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "fluke-cca",
+      "title": "Tips to identify copper clad aluminium cables",
+      "publisher": "Fluke Networks",
+      "url": "https://de.flukenetworks.com/blog/cabling-chronicles/cca-not-worth-savings-or-risk",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "digikey-poe",
+      "title": "An Introduction to Power-over-Ethernet",
+      "publisher": "DigiKey",
+      "url": "https://www.digikey.co.uk/en/articles/an-introduction-to-power-over-ethernet2",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "clinton-power",
+      "title": "CCTV 101: Camera Power Explained",
+      "publisher": "Clinton Electronics",
+      "url": "https://www.clintonelectronics.com/?p=41202",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "hyper-awg",
+      "title": "Common Wire Gauges",
+      "publisher": "HyperPhysics, Georgia State University",
+      "url": "https://hyperphysics.gsu.edu/hbase/Tables/wirega.html",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "speco-drop",
+      "title": "How to calculate DC voltage drop for long wire runs",
+      "publisher": "Speco Technologies",
+      "url": "https://info.specotech.com/how-to-calculate-dc-voltage-drop-for-long-wire-runs",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "speco-loop",
+      "title": "Video ground loop interference",
+      "publisher": "Speco Technologies",
+      "url": "https://info.specotech.com/video-ground-loop-interference",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "swann-long",
+      "title": "Extended cables: power requirements",
+      "publisher": "Swann",
+      "url": "https://support.swann.com/hc/en-us/articles/4803925744793",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "siw-utp",
+      "title": "Troubleshooting UTP CCTV systems",
+      "publisher": "Security InfoWatch",
+      "url": "https://www.securityinfowatch.com/video-surveillance/article/10523128/troubleshooting-utp-cctv-systems",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "dw-loss",
+      "title": "Troubleshooting video loss for analog cameras",
+      "publisher": "Digital Watchdog",
+      "url": "https://support.digital-watchdog.com/hc/en-us/articles/43284054382356-Troubleshooting-Video-Loss-For-Analog-Cameras",
       "tier": "B",
       "license": "Copyrighted. Linked and used to check facts; nothing copied"
     }
@@ -3342,6 +3534,200 @@
         }
       ],
       "not_covered": "Chargers for the public, fast DC chargers, and cars that feed power back into the house are not covered. Your utility may want to know before a charger is added."
+    },
+    "volta.cctv.placing": {
+      "links": [
+        {
+          "source": "axis-dori",
+          "title": "Pixel density based on IEC 62676-4:2014, Axis Communications",
+          "url": "https://whitepapers.axis.com/en-us/pixel-density-based-on-iec-62676-4-2014",
+          "covers": "the four levels in pixels per foot, and what they leave out"
+        },
+        {
+          "source": "axis-2025",
+          "title": "Pixel density based on IEC 62676-4:2025, Axis Communications",
+          "url": "https://whitepapers.axis.com/en/pixel-density-based-on-iec-62676-4-2025",
+          "covers": "the new names and steps since 2025"
+        },
+        {
+          "source": "scantips-fov",
+          "title": "Field of view, scantips.com",
+          "url": "https://www.scantips.com/fieldofview.html",
+          "covers": "the link between distance, sensor, focal length and width"
+        },
+        {
+          "source": "axis-wdr",
+          "title": "Wide dynamic range, Axis Communications",
+          "url": "https://whitepapers.axis.com/wide-dynamic-range",
+          "covers": "doors and windows as scenes with too much contrast"
+        },
+        {
+          "source": "ccw-image",
+          "title": "Common camera image problems, CCTV Camera World",
+          "url": "https://www.cctvcameraworld.com/guides/cctv-security-camera-image-problem/",
+          "covers": "infrared light thrown back by a near wall"
+        },
+        {
+          "source": "usc-1801",
+          "title": "18 U.S.C. 1801, video voyeurism, Legal Information Institute",
+          "url": "https://www.law.cornell.edu/uscode/text/18/1801",
+          "covers": "the federal rule for places where people undress. It covers federal places, and states have their own"
+        },
+        {
+          "source": "usc-2511",
+          "title": "18 U.S.C. 2511, interception of communications, Legal Information Institute",
+          "url": "https://www.law.cornell.edu/uscode/18/2511.shtml",
+          "covers": "recording talk, and the consent of one party"
+        },
+        {
+          "source": "rcfp-recording",
+          "title": "Reporter's Recording Guide, Reporters Committee for Freedom of the Press",
+          "url": "https://reporterscommittee.org/introduction-to-reporters-recording-guide",
+          "covers": "states that ask for everyone's consent"
+        },
+        {
+          "source": "ftc-ipcam",
+          "title": "Using IP Cameras Safely, US Federal Trade Commission",
+          "url": "https://consumer.ftc.gov/articles/using-ip-cameras-safely",
+          "covers": "passwords, updates and who can watch"
+        }
+      ],
+      "not_covered": "Mounting height, signs, rules for workplaces and the advice on masks are general knowledge. So are weather ratings. Real lenses with short focal lengths bend the picture at its edges, and the formula leaves that out. The shops and yards are made up."
+    },
+    "volta.cctv.cable": {
+      "links": [
+        {
+          "source": "ccp-distance",
+          "title": "CCTV camera video cable distance guide, CCTV Camera Pros",
+          "url": "https://videos.cctvcamerapros.com/surveillance-system-installations/cctv-camera-video-max-cable-distance-guide.html",
+          "covers": "how far each kind of coax camera reaches"
+        },
+        {
+          "source": "ccp-coax",
+          "title": "Best coax cable for CCTV, CCTV Camera Pros",
+          "url": "https://videos.cctvcamerapros.com/surveillance-systems/best-coax-cable-for-cctv-camera-installations.html",
+          "covers": "75 Ω, solid copper, steel centers and siamese cable"
+        },
+        {
+          "source": "ccw-balun",
+          "title": "Video baluns, CCTV Camera World",
+          "url": "https://www.cctvcameraworld.com/video-balun-hdcvi-tvi-ahd.html",
+          "covers": "pictures over twisted pairs, and their distances"
+        },
+        {
+          "source": "reolink-cable",
+          "title": "Getting started with Ethernet cable, Reolink",
+          "url": "https://support.reolink.com/articles/12963787551769-Getting-Started-with-Ethernet-Cable/",
+          "covers": "Cat5e, RJ45, T568B and 100 m"
+        },
+        {
+          "source": "fluke-cca",
+          "title": "Copper-clad aluminum cable, Fluke Networks",
+          "url": "https://de.flukenetworks.com/blog/cabling-chronicles/cca-not-worth-savings-or-risk",
+          "covers": "why CCA falls short"
+        },
+        {
+          "source": "digikey-poe",
+          "title": "An Introduction to Power-over-Ethernet, DigiKey",
+          "url": "https://www.digikey.co.uk/en/articles/an-introduction-to-power-over-ethernet2",
+          "covers": "44 to 57 V, the test before power, and the watts"
+        },
+        {
+          "source": "ccp-nopicture",
+          "title": "Troubleshooting a camera with no picture, CCTV Camera Pros",
+          "url": "https://videos.cctvcamerapros.com/?p=36407",
+          "covers": "24 V AC on a 12 V DC camera"
+        }
+      ],
+      "not_covered": "BNC plugs, siamese colors, polarity, keeping cables apart from household wiring, passive injectors and the drip loop are general knowledge. Distances differ between makers, and between kinds of HD camera. Local rules may ask for a license to install camera cable."
+    },
+    "volta.cctv.power": {
+      "links": [
+        {
+          "source": "clinton-power",
+          "title": "CCTV 101: Camera Power Explained, Clinton Electronics",
+          "url": "https://www.clintonelectronics.com/?p=41202",
+          "covers": "infrared current, the 80% and 10% rules, and the cures"
+        },
+        {
+          "source": "hyper-awg",
+          "title": "Common Wire Gauges, HyperPhysics, Georgia State University",
+          "url": "https://hyperphysics.gsu.edu/hbase/Tables/wirega.html",
+          "covers": "ohms per 1,000 ft"
+        },
+        {
+          "source": "speco-drop",
+          "title": "How to calculate DC voltage drop, Speco Technologies",
+          "url": "https://info.specotech.com/how-to-calculate-dc-voltage-drop-for-long-wire-runs",
+          "covers": "counting the wire out and back"
+        },
+        {
+          "source": "ccp-drop",
+          "title": "12 V DC and 24 V AC cable distance chart, CCTV Camera Pros",
+          "url": "https://cctvcamerapros.com/AC-DC-voltage-drop-cable-distance-s/846.htm",
+          "covers": "distances for a loss of 10%"
+        },
+        {
+          "source": "swann-long",
+          "title": "Extended cables and power, Swann",
+          "url": "https://support.swann.com/hc/en-us/articles/4803925744793",
+          "covers": "pictures lost at night on long cables"
+        },
+        {
+          "source": "digikey-poe",
+          "title": "An Introduction to Power-over-Ethernet, DigiKey",
+          "url": "https://www.digikey.co.uk/en/articles/an-introduction-to-power-over-ethernet2",
+          "covers": "the voltage and watts of PoE"
+        }
+      ],
+      "not_covered": "The model treats a camera as a steady current. Many real cameras draw more current when their voltage falls, which makes a long cable worse. Resistance rises a little in hot places. The advice about turning a supply up is general knowledge: Swann, one of the sources, does suggest supplies of up to 15 V for its own cameras on long cables. Follow your maker. The systems are made up."
+    },
+    "volta.cctv.fault": {
+      "links": [
+        {
+          "source": "siw-utp",
+          "title": "Troubleshooting UTP CCTV systems, Security InfoWatch",
+          "url": "https://www.securityinfowatch.com/video-surveillance/article/10523128/troubleshooting-utp-cctv-systems",
+          "covers": "voltage at the camera under load, reversed wires and rolling bars"
+        },
+        {
+          "source": "ccp-nopicture",
+          "title": "Troubleshooting a camera with no picture, CCTV Camera Pros",
+          "url": "https://videos.cctvcamerapros.com/?p=36407",
+          "covers": "fuses, another input, a test cable and a spare supply"
+        },
+        {
+          "source": "dw-loss",
+          "title": "Troubleshooting video loss for analog cameras, Digital Watchdog",
+          "url": "https://support.digital-watchdog.com/hc/en-us/articles/43284054382356-Troubleshooting-Video-Loss-For-Analog-Cameras",
+          "covers": "swapping inputs, and testing with a separate supply"
+        },
+        {
+          "source": "speco-loop",
+          "title": "Video ground loop interference, Speco Technologies",
+          "url": "https://info.specotech.com/video-ground-loop-interference",
+          "covers": "rolling bars, metal walls and isolators"
+        },
+        {
+          "source": "ccw-image",
+          "title": "Common camera image problems, CCTV Camera World",
+          "url": "https://www.cctvcameraworld.com/guides/cctv-security-camera-image-problem/",
+          "covers": "infrared glare at night"
+        },
+        {
+          "source": "swann-long",
+          "title": "Extended cables and power, Swann",
+          "url": "https://support.swann.com/hc/en-us/articles/4803925744793",
+          "covers": "pictures lost at night"
+        },
+        {
+          "source": "kuphaldt-ref",
+          "title": "Kuphaldt, Troubleshooting: Theory and Practice",
+          "url": "https://ibiblio.org/kuphaldt/electricCircuits/Ref/REF_8.html",
+          "covers": "troubleshooting method"
+        }
+      ],
+      "not_covered": "The steps for network cameras, ladders, drilling and written reports are general knowledge. The order of the steps is VOLTA's own. Real faults can come in pairs, and a real camera may behave oddly instead of going dark. The systems are made up."
     }
   }
 }

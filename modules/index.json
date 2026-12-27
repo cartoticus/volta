@@ -1,8 +1,8 @@
 {
-  "corpus_version": "1.8.0",
+  "corpus_version": "1.9.0",
   "spec_version": "4.4.0",
   "domain": "ee",
-  "generated_for": "VOLTA 0.14.0",
+  "generated_for": "VOLTA 0.15.0",
   "modules": [
     {
       "file": "e1-00-voltage-current-resistance.arc-module.json",
@@ -456,6 +456,69 @@
         "volta.ac.what-ac-is",
         "volta.build.diodes-leds",
         "volta.build.capacitor"
+      ],
+      "tracks": [
+        "electrical"
+      ]
+    },
+    {
+      "file": "c7-00-placing.arc-module.json",
+      "id": "volta.cctv.placing",
+      "title": "Choosing and Placing Cameras",
+      "unit": "Security cameras",
+      "summary": "Pick a lens and a place that show what you need to see, and nothing you should not.",
+      "profile": "CONCEPT",
+      "dag_branch": "ee.cctv",
+      "prerequisites": [
+        "volta.ee.basics"
+      ],
+      "tracks": [
+        "electrical"
+      ]
+    },
+    {
+      "file": "c7-01-cable.arc-module.json",
+      "id": "volta.cctv.cable",
+      "title": "Camera Cable and Connectors",
+      "unit": "Security cameras",
+      "summary": "Match the cable and the plug to the camera, and know how far each one reaches.",
+      "profile": "CONCEPT",
+      "dag_branch": "ee.cctv",
+      "prerequisites": [
+        "volta.cctv.placing"
+      ],
+      "tracks": [
+        "electrical"
+      ]
+    },
+    {
+      "file": "c7-02-power.arc-module.json",
+      "id": "volta.cctv.power",
+      "title": "Powering Cameras",
+      "unit": "Security cameras",
+      "summary": "Size the supply and the wire, so that the farthest camera still works at night.",
+      "profile": "SKILL",
+      "dag_branch": "ee.cctv",
+      "prerequisites": [
+        "volta.cctv.cable",
+        "volta.ee.series-parallel",
+        "volta.ac.power-supplies"
+      ],
+      "tracks": [
+        "electrical"
+      ]
+    },
+    {
+      "file": "c7-03-camera-fault.arc-module.json",
+      "id": "volta.cctv.fault",
+      "title": "Finding a Camera Fault",
+      "unit": "Security cameras",
+      "summary": "Split a dead camera into power and picture, prove which part failed, and report it.",
+      "profile": "CONCEPT",
+      "dag_branch": "ee.cctv",
+      "prerequisites": [
+        "volta.cctv.power",
+        "volta.ee.fault-finding"
       ],
       "tracks": [
         "electrical"

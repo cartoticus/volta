@@ -10,7 +10,9 @@
    bench puts something else in place of a circuit: 'solder' is one solder joint (solder.mjs, board.joint), 'scope' an
    oscilloscope (scope.mjs, board.scope), 'house' one 120 V circuit (house.mjs, board.house) and 'supply' a power
    supply (supply.mjs, board.supply). 'split', 'path', 'three' and 'match' are the master electrician theory models
-   (master.mjs, on the board under the same names), and so are 'lock', 'starter' and 'transfer' (equipment.mjs). volts on such a board is the highest voltage in it.
+   (master.mjs, on the board under the same names), and so are 'lock', 'starter' and 'transfer' (equipment.mjs).
+   'site', 'link', 'run' and 'system' are the security camera models (cctv.mjs). poe marks a lab above 24 V only because of
+   Power over Ethernet, which gets a warning of its own. volts on such a board is the highest voltage in it.
    bread: true puts the parts on a breadboard (breadboard.mjs), and diagram is a figure to build from.
    ctx is {board, view, across(partId), measured}.
 
@@ -24,6 +26,7 @@ import { SUPPLY, flows, makeHouse } from './house.mjs';
 import { FAULTS, makeSupply, rippleOf, run } from './supply.mjs';
 import { FAULT, LEG, SYSTEMS, dayOf, makeMatch, makePath, makeSplit, makeThree, needOf, smallest, splitFlows, voltsBetween } from './master.mjs';
 import { CONTROL, LOCK, STARTER_FAULTS, STREET, feeds, lockVolts, makeLock, makeStarter, makeTransfer, motorRuns, proven } from './equipment.mjs';
+import { FAULTS_CCTV, POE, SUPPLY_V, linkResult, makeLink, makeRun, makeSite, makeSystem, runView, siteView, thinnest } from './cctv.mjs';
 import { JOINED, compare, makeBread } from './breadboard.mjs';
 
 const V = 9;
@@ -61,6 +64,11 @@ const lockBoard = over => ({ ...makeBoard({ parts: [] }), volts: LOCK.stored, lo
 const starterBoard = fault => ({ ...makeBoard({ parts: [] }), volts: CONTROL.line, starter: makeStarter(fault) });
 const transferBoard = (kind, over) => ({ ...makeBoard({ parts: [] }), volts: STREET, transfer: makeTransfer(kind, over) });
 const brokenStarter = (list, text, hint, use) => ({ kind: 'choice', text, hint, use, options: () => Object.values(STARTER_FAULTS), want: b => STARTER_FAULTS[b.starter.fault], board: rand => starterBoard(pick(list, rand)) });
+const siteBoard = over => ({ ...makeBoard({ parts: [] }), site: makeSite(over) });
+const linkBoard = over => ({ ...makeBoard({ parts: [] }), volts: POE.high, link: makeLink(over) });
+const runBoard = over => ({ ...makeBoard({ parts: [] }), volts: SUPPLY_V, run: makeRun(over) });
+const systemBoard = (fault, over) => ({ ...makeBoard({ parts: [] }), volts: SUPPLY_V, system: makeSystem(fault, over) });
+const brokenSystem = (list, text, hint, use) => ({ kind: 'choice', text, hint, use, options: () => Object.values(FAULTS_CCTV), want: b => FAULTS_CCTV[b.system.fault], board: rand => systemBoard(pick(list, rand), { extra: pick([3.5, 4, 4.5], rand) }) });
 const systemNames = Object.values(SYSTEMS).map(s => s.name);
 const between3 = (c, neutral) => { const { one, two } = c.board.three; return !!one && !!two && [one, two].includes('N') === neutral; };
 const tripBy = (c, what, when) => !!c.board.house.tripped?.by.some(b => b.what === what && (!when || b.when === when));
@@ -479,6 +487,63 @@ export const LABS = [
       { ...failed(['diode', 'regulator']), text: 'Another one, also with 2200 µF. Its fault is different. Which part has failed?', hint: 'Compare B, C and D. If C has humps, count them: a healthy bridge gives two for every cycle at B.' },
     ],
     learned: 'Each stage does one job: the transformer makes the voltage smaller, the diodes make it one-sided, the capacitor fills the gaps and the regulator holds it steady. A failed part leaves its mark on the wave right after it.',
+  },
+  /* Security cameras. */
+  {
+    id: 'place-a-camera', module: 'volta.cctv.placing', title: 'Place a camera', time: 9, bench: 'site',
+    goal: 'Get a face in enough detail, out of the glare, and keep the fitting rooms out of the picture.',
+    steps: [
+      { kind: 'do', text: 'The camera hangs on the left wall and looks at the counter. Choose the lens that can identify a stranger there and still sees as much as possible.', board: () => siteBoard(), hint: 'You need about 80 pixels per foot. A longer lens gives more, and a narrower view.', test: c => { const s = c.board.site; return s.place === 'left' && s.lens === 6; }, use: 'The 12 mm lens gives even more detail, but only half the width. Choose the shortest lens that does the job.' },
+      { kind: 'answer', text: 'How wide is the view at the counter now? The sensor is 4.8 mm wide.', board: rand => siteBoard({ ask: true, lens: pick([4, 6, 12], rand) }), unit: 'ft', tol: 0.02, want: b => siteView(b.site).width, work: b => `${siteView(b.site).feet} × 4.8 ÷ ${b.site.lens} = ${num(siteView(b.site).width)} ft`, hint: 'Distance × sensor width ÷ focal length. The distance and the lens are in the words under the drawing.' },
+      { kind: 'do', text: 'Now the camera has to show the faces of people who come in at the door. From the back wall they are black. Find a place with good faces and nothing private in the picture.', board: () => siteBoard({ place: 'back', lens: 6, target: 'door' }), hint: 'Look along the glass and not out through it. Then see what is behind the door in the picture.', test: c => { const v = siteView(c.board.site); return !v.dark && !v.prying && v.px >= 80; }, use: 'The light now falls on the faces from the side, and the fitting rooms are behind the camera.' },
+      { kind: 'choice', text: 'The owner prefers the right corner. The faces are well lit there too. Why is it still the wrong place?', board: () => siteBoard({ place: 'frontRight', lens: 6, target: 'door' }), options: () => ['It is too far from the door', 'It looks out into the bright street', 'It looks into the fitting rooms'], want: () => 'It looks into the fitting rooms', hint: 'Follow the view past the door.', use: 'No lens on this list cures that. A good picture never makes up for a view like this one.' },
+      { kind: 'choice', text: 'The camera has a microphone, and it is on when you unpack it. What do you do?', options: () => ['Leave it on, because more evidence is better', 'Turn it off until you have checked the recording law', 'Leave it on, and tell nobody'], want: () => 'Turn it off until you have checked the recording law', hint: 'Who in the shop has agreed to be recorded?', use: 'Recording talk has stricter rules than recording pictures, and they differ from state to state.' },
+    ],
+    learned: 'Distance and lens decide how much detail you get. Light and privacy decide where the camera may hang.',
+    real: { care: 'No electricity is needed. Use the camera of a phone. Take pictures only of someone who has agreed, and delete them afterward.', need: ['A phone with a camera', 'A tape measure', 'Someone who agrees to be in the picture'],
+      steps: ['Stand the person against a wall and step back 10 ft. Hold the phone sideways, without zoom, and take a picture.', 'Measure how many feet of the wall fit across the picture.', 'Look up how many pixels wide the picture is. Divide by the feet. That is your pixels per foot.', 'Repeat at 20 ft and 40 ft. The number should halve each time.', 'Enlarge the face in each picture. At what number of pixels per foot could a stranger still identify it?', 'Now place the person in front of a bright window, and compare.'],
+      note: 'A phone has far more pixels than most security cameras, so its faces stay clear for longer. It also brightens dark faces by itself.' },
+  },
+  {
+    id: 'cable-and-plugs', module: 'volta.cctv.cable', title: 'Pick the cable and the plugs', time: 8, bench: 'link', theory: true, poe: true, danger: '44 to 57 V DC',
+    goal: 'Get a picture from four cameras by matching the cable, the plugs and the distance.',
+    steps: [
+      { kind: 'do', text: 'A coax camera hangs 500 ft from its recorder. Choose a cable and its ends so that the picture arrives.', board: () => linkBoard({ feet: 500 }), hint: 'The recorder has BNC jacks. Which cable has a good center?', test: c => linkResult(c.board.link).ok, use: '500 ft is no trouble for RG-59 with a solid copper center.' },
+      { kind: 'do', text: 'In this building only Cat5e is in the wall, and the camera is a coax camera. Get its picture to the recorder without a new cable.', board: () => linkBoard({ feet: 400, cable: 'cat', ends: 'bnc' }), hint: 'Something has to fit the camera to a twisted pair, at both ends.', test: c => linkResult(c.board.link).ok && c.board.link.cable === 'cat', use: 'One pair carries the picture. The camera still needs its 12 V.' },
+      { kind: 'do', text: 'A network camera hangs 550 ft from its switch, and it has no link. Find out what it needs.', board: () => linkBoard({ camera: 'net', feet: 550, cable: 'cat', ends: 'rj45' }), hint: 'One run may be 328 ft. How could you make two runs out of it?', test: c => linkResult(c.board.link).ok, use: 'Two runs of 275 ft are both under the limit.' },
+      { kind: 'do', text: 'This network camera is only 250 ft away, but it restarts all the time. The cable was very cheap. Put it right.', board: () => linkBoard({ camera: 'net', feet: 250, cable: 'clad', ends: 'rj45' }), hint: 'What is the metal in the wires?', test: c => linkResult(c.board.link).ok, use: 'Solid copper has less resistance, so enough of the power arrives.' },
+      { kind: 'choice', text: 'Someone plugs a laptop into a port of a PoE switch that follows the standard. What happens?', options: () => ['The laptop gets 48 V and is damaged', 'The switch tests first, and sends no power', 'The switch turns itself off'], want: () => 'The switch tests first, and sends no power', hint: 'What does the source do before it sends power?', use: 'It finds no sign of a device made for this power. The network still works. An injector without that test is another matter.' },
+    ],
+    learned: 'Match the family first: BNC with coax, RJ45 with network cable. Then check the metal and the distance.',
+  },
+  {
+    id: 'power-the-far-camera', module: 'volta.cctv.power', title: 'Power the far camera', time: 10, bench: 'run',
+    goal: 'See why a camera fails only at night, and cure it in two ways.',
+    steps: [
+      { kind: 'do', text: 'This camera passed its test at noon. Let night fall.', board: rand => runBoard({ feet: pick([220, 240, 260], rand), fixed: true }), hint: 'Press Night.', test: c => c.board.run.dark && !runView(c.board.run).works, use: 'The infrared lights came on, the current rose from 0.2 A to 0.5 A, and the cable took more of the voltage.' },
+      { kind: 'answer', text: 'It is night, and the camera draws 0.5 A. This cable is a different length. 20 AWG wire has 10.2 Ω per 1,000 ft. How many volts does the cable lose?', board: rand => runBoard({ feet: pick([150, 200, 250], rand), dark: true, fixed: true, ask: true }), unit: 'V', tol: 0.02, want: b => runView(b.run).drop, work: b => `2 × ${b.run.feet} ÷ 1,000 × 10.2 × 0.5 = ${num(runView(b.run).drop)} V`, hint: 'The current goes out and back, so count the distance twice.' },
+      { kind: 'do', text: 'Cure it with other wire. Choose the thinnest that works at night, because thick wire costs more.', board: rand => runBoard({ feet: pick([220, 240, 260], rand), dark: true }), hint: 'A lower number is a thicker wire. At least 10.8 V has to arrive.', test: c => { const r = c.board.run; return r.dark && r.awg === thinnest(r); } },
+      { kind: 'do', text: 'In this house the 20 AWG wire is already in the wall and has to stay. How far from the camera may the supply be? Choose the longest distance that works at night.', board: () => runBoard({ feet: 200, dark: true, fixed: true, move: true }), hint: 'Shorter cable, less loss. Try them.', test: c => { const r = c.board.run; return r.dark && r.awg === 20 && r.feet === 100; } },
+      { kind: 'answer', text: 'Now the supply. How many amps must it be rated for at least, if all the cameras run at night and load it to no more than 80%?', board: rand => runBoard({ feet: 100, dark: true, fixed: true, count: pick([4, 6, 8], rand) }), unit: 'A', tol: 0.02, want: b => b.run.count * b.run.night / 0.8, work: b => `${b.run.count} × 0.5 ÷ 0.8 = ${num(b.run.count * b.run.night / 0.8)} A`, hint: 'Each camera draws 0.5 A at night. Add them up, then divide by 0.8. The number of cameras is under the drawing.' },
+      { kind: 'choice', text: 'Before the camera is connected, a meter shows 12 V at the end of its cable. What does that prove about the cable at night?', options: () => ['That it is good enough', 'Very little', 'That it is too thin'], want: () => 'Very little', hint: 'How much current flows while nothing is connected?', use: 'With no current there is no loss. Measure with the camera running, at night.' },
+    ],
+    learned: 'Plan with the night current, count the wire twice, and check the voltage at the camera while it runs.',
+    real: { need: ['9 V battery and clip', 'Two 47 Ω and two 470 Ω resistors', 'Breadboard and jumper wires', 'Multimeter'],
+      steps: ['The two 47 Ω resistors stand for the long cable, one for each wire. One 470 Ω resistor stands for the camera by day.', 'Join battery plus, 47 Ω, 470 Ω, 47 Ω and battery minus in one loop.', 'Measure the voltage across the 470 Ω resistor. With a fresh battery, expect about 7.5 V.', 'Night: put the second 470 Ω resistor beside the first, so the "camera" draws more. Measure again. Expect about 6.4 V.', 'Take one leg of both 470 Ω resistors out, and measure at the end of the "cable". You get the full battery voltage, though the cable has not changed.', 'Replace both 47 Ω resistors with plain jumper wires, which stand for thick cable, and compare.'],
+      note: 'Nothing here is a real camera or a real supply. A worn battery gives lower numbers.' },
+  },
+  {
+    id: 'no-picture', module: 'volta.cctv.fault', title: 'No picture', time: 10, bench: 'system',
+    goal: 'Find seven kinds of fault with one meter and three swaps.',
+    steps: [
+      { kind: 'do', text: 'This system is sound. Measure at the camera end, at night.', board: () => systemBoard(''), hint: 'Under Meter, choose Camera end. Then press Night.', test: c => { const s = c.board.system; return s.at === 'camera' && s.dark; }, use: '11.5 V, with a picture. Remember what good looks like: a small loss, a little more at night.' },
+      brokenSystem(['fuse', 'power', 'reversed'], 'No picture here. Measure at both ends of the power cable. What has failed?', 'Where does the 12 V stop? And look for a minus sign.', 'The meter alone settled it. All three are on the power path.'),
+      brokenSystem(['camera', 'coax', 'input'], 'No picture here either. Check the power first, then swap one thing at a time. What has failed?', 'If the voltage at the camera is good, leave the power alone. Try the three swaps, and put each one back.', 'The one swap that brought the picture back names the part.'),
+      brokenSystem(['joint'], 'The owner says that this camera "dies every evening". What has failed?', 'Compare the camera end by day and at night. The box end stays at 12 V.', 'By day the camera draws little, and the bad joint hides. At night it cannot.'),
+      { kind: 'answer', text: 'How much resistance is in that power cable, joint included? The camera draws 0.5 A at night.', unit: 'Ω', tol: 0.03, want: b => b.system.loop + b.system.extra, work: b => `(12 − ${(SUPPLY_V - 0.5 * (b.system.loop + b.system.extra)).toFixed(2)}) ÷ 0.5 = ${num(b.system.loop + b.system.extra)} Ω`, hint: 'At night, take the voltage at the camera end from the voltage at the box end. Then divide by the current.' },
+      { kind: 'choice', text: 'You have made a new joint. When is the job done?', options: () => ['When the picture is back at noon', 'When the camera has good voltage and a picture at night', 'When the box end shows 12 V'], want: () => 'When the camera has good voltage and a picture at night', hint: 'When did it fail?', use: 'Prove it under the conditions of the fault, and write both readings in the report.' },
+    ],
+    learned: 'Measure at the camera with everything connected, by day and at night. That one place splits power from picture. After that, change one thing at a time.',
   },
   /* Master electrician theory: on the screen only, at voltages nobody practices on. */
   {

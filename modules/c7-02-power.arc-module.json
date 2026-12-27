@@ -1,0 +1,300 @@
+{
+  "id": "volta.cctv.power",
+  "version": "1.0.0",
+  "domain": "VOLTA Security Cameras",
+  "dag_branch": "ee.cctv",
+  "profile": "SKILL",
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "agent",
+    "generator_id": "claude-volta-cctv/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "clinton-power",
+      "hyper-awg",
+      "speco-drop",
+      "ccp-drop",
+      "swann-long",
+      "digikey-poe"
+    ]
+  },
+  "prerequisites": [
+    "volta.cctv.cable",
+    "volta.ee.series-parallel",
+    "volta.ac.power-supplies"
+  ],
+  "content": {
+    "title": "Powering Cameras",
+    "prequestion": {
+      "prompt": "Before reading: a 12 V camera at the end of a long, thin cable works all day and restarts again and again after dark. What has changed at night?",
+      "options": [
+        "The supply gives less voltage",
+        "The camera draws more current",
+        "The cable has more resistance",
+        "Not sure"
+      ],
+      "answer": 1,
+      "why": "After dark the camera switches on its infrared lights. The extra current loses more voltage in the same cable, and too little is left for the camera.",
+      "why_not": [
+        "The supply gives the same voltage day and night. What arrives at the camera is another matter.",
+        null,
+        "The resistance of the cable hardly changes. Something else in Ohm's law does.",
+        null
+      ]
+    },
+    "reading_markdown": "## Three questions\n\n- Can the **supply** feed every camera at once, at the worst moment?\n- Does enough **voltage** reach the farthest camera?\n- If not, what is the cheapest change that cures it?\n\n## Start with the night current\n\nA camera's data sheet lists its **maximum** current. The infrared lights are on then, and they can double what it draws by day. Always work with that number. A system planned in daylight fails after sunset.\n\n## The supply\n\nAdd up the night currents of all cameras. Then leave some room: a common rule is to use no more than **80%** of what the supply can give.\n\n- **smallest supply = total current ÷ 0.8**\n\nIts voltage has to match the camera's label. A supply that can give more amps than needed does no harm, because the camera takes only what it needs.\n\nMany systems use one **supply box** with a separate fuse for each camera. One shorted cable then puts out one camera and not all of them. The box is fed with household voltage. **Leave its wall side to an electrician.**\n\n## The cable\n\nThe cable takes a share of the voltage. The current goes out on one wire and **comes back on the other**, so it passes through twice the distance.\n\n- **voltage lost = 2 × distance ÷ 1,000 × ohms per 1,000 ft × current**\n\nCopper wire, rounded:\n\n- 22 AWG: 16.1 Ω per 1,000 ft\n- 20 AWG: 10.2 Ω\n- 18 AWG: 6.4 Ω\n- 16 AWG: 4.0 Ω\n\nA **higher** gauge number is a **thinner** wire. A common rule allows a loss of **10%**. A 12 V camera should get at least **10.8 V**. If the maker gives another figure, use that.\n\n![fig:cable-run]\n\n## If too little arrives\n\n- Use **thicker wire**.\n- Move the **supply closer**, so that the low-voltage run is shorter.\n- Give the far camera **its own supply** nearby.\n\nDo not simply turn the supply up. By day, when the camera draws less, the cable loses less, and nearly all of the higher voltage lands on the camera.\n\nA full 12 V reading at the end of an **unconnected** cable proves nothing. No current flows, so nothing is lost. Measure at the camera, with the camera running, at night.\n\n## Why PoE uses a higher voltage: for study only\n\nPower is volts times amps. At 48 V a camera needs only **a quarter** of the current it needs at 12 V. In the same cable a quarter of the current loses a quarter of the volts, and a **sixteenth** of the power. That is how thin network cable can feed a camera 328 ft away. For a PoE switch, add up the **watts** of the cameras and compare them with the switch's total. PoE runs above our 24 V limit, so in VOLTA it stays on paper.\n\n## Worked example\n\nLeo has eight cameras on 12 V. Each draws 0.25 A by day and 0.5 A at night. The farthest is 150 ft away, on 20 AWG wire.\n\n- Total at night: 8 × 0.5 = **4 A**. Smallest supply: 4 ÷ 0.8 = **5 A**.\n- Lost on the way to the farthest camera: 2 × 150 ÷ 1,000 × 10.2 × 0.5 = **1.53 V**.\n- It gets 12 − 1.53 = **10.47 V**. That is under 10.8 V, so it restarts at night.\n- With 18 AWG: 0.3 × 6.4 × 0.5 = 0.96 V lost, and **11.04 V** arrives. That works."
+  },
+  "gate": {
+    "type": "CLOZE",
+    "scoring_class": "B",
+    "expected_duration_s": 900,
+    "pass_threshold": {
+      "min_correct": 6,
+      "item_count": 6
+    },
+    "prompt": "Four identical cameras share one 12 V supply. Each draws 0.2 A by day and 0.55 A at night. The farthest is 200 ft from the supply, on its own cable of 20 AWG wire. Use 16.1, 10.2, 6.4 and 4.0 Ω per 1,000 ft for 22, 20, 18 and 16 AWG. A camera needs at least 10.8 V.",
+    "validation_payload": {
+      "accuracy_metric": "correct_slot_ratio",
+      "accept": [
+        [
+          "2.2"
+        ],
+        [
+          "2.75",
+          "2.8"
+        ],
+        [
+          "2.24",
+          "2.2",
+          "2.25",
+          "2.244"
+        ],
+        [
+          "9.76",
+          "9.8",
+          "9.75",
+          "9.756"
+        ],
+        [
+          "It gives a picture by day and restarts at night"
+        ],
+        [
+          "16 AWG"
+        ]
+      ],
+      "slot_labels": [
+        "Total current at night, in A",
+        "Smallest supply that is loaded to no more than 80%, in A",
+        "Voltage lost in the cable to the farthest camera at night, in V",
+        "Voltage at that camera at night, in V",
+        "What its owner will see",
+        "Thinnest of these wires that is good enough at night"
+      ],
+      "slot_units": [
+        "A",
+        "A",
+        "V",
+        "V",
+        null,
+        null
+      ],
+      "slot_options": [
+        null,
+        null,
+        null,
+        null,
+        [
+          "It never gives a picture",
+          "It gives a picture by day and restarts at night",
+          "It always gives a picture",
+          "It gives a picture only at night"
+        ],
+        [
+          "22 AWG",
+          "20 AWG",
+          "18 AWG",
+          "16 AWG"
+        ]
+      ],
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+    "revisit": "Which current to plan with, why the distance counts twice, and what is left for the camera",
+    "hints": [
+      "Use the night current for everything except the question about what the owner sees. For that one, work out the day as well.",
+      "The current travels to the camera and back. For the last blank, try the gauges one after the other and compare each result with 10.8 V."
+    ]
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "GENERATIVE",
+    "prompt": "Plan the power for four cameras around a place you know. Pick a night current for them, pace out the distances, and work out the supply and the thinnest wire for each run. Show the voltage at each camera.",
+    "calibration_question": "Which camera decided the most, and how would your plan change if its infrared lights drew twice as much?",
+    "accessible_equivalent": "Say the plan aloud, camera by camera, with the sums."
+  },
+  "drills": [
+    {
+      "id": "volta.cctv.power.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 90,
+      "pass_threshold": {
+        "min_correct": 4,
+        "item_count": 4
+      },
+      "prompt": "Complete each statement about a 12 V camera.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "at night"
+          ],
+          [
+            "200 ft"
+          ],
+          [
+            "lower"
+          ],
+          [
+            "80%"
+          ]
+        ],
+        "slot_labels": [
+          "Plan with the current it draws",
+          "For a camera 100 ft away, count this much wire",
+          "A wire that loses less voltage has a gauge number that is",
+          "Load a supply to no more than"
+        ],
+        "slot_options": [
+          [
+            "by day",
+            "at night",
+            "when switched off"
+          ],
+          [
+            "50 ft",
+            "100 ft",
+            "200 ft"
+          ],
+          [
+            "higher",
+            "lower"
+          ],
+          [
+            "50%",
+            "80%",
+            "100%"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+      "explanation": "The infrared lights raise the current at night. The current goes out and back, so the distance counts twice. A lower gauge number is a thicker wire. Keep a supply at 80% or less."
+    },
+    {
+      "id": "volta.cctv.power.d7.set",
+      "type": "CONSTRUCT_SET",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 240,
+      "pass_threshold": {
+        "ratio": 1.0
+      },
+      "prompt": "A 12 V camera draws 0.4 A at night. It is 250 ft from its supply on 18 AWG wire, at 6.4 Ω per 1,000 ft. Select the three true statements.",
+      "validation_payload": {
+        "accuracy_metric": "set_f1",
+        "correct_set": [
+          "The cable loses 1.28 V at night",
+          "The camera gets 10.72 V at night, which is under 10.8 V",
+          "The supply at half the distance would cure it"
+        ],
+        "distractors": [
+          "The cable loses 0.64 V at night",
+          "The camera gets 11.36 V at night",
+          "20 AWG wire would cure it",
+          "A supply rated for more amps would cure it",
+          "12 V at the end of the unconnected cable proves that the cable is good"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A labelled checkbox list; scored the same way.",
+      "explanation": "2 × 250 ÷ 1,000 × 6.4 × 0.4 = 1.28 V, so 10.72 V arrives. Half the distance loses only 0.64 V. A supply with more amps still gives 12 V, and 20 AWG is thinner."
+    },
+    {
+      "id": "volta.cctv.power.d30.recall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 7
+      },
+      "prompt": "Without notes: how do you choose the supply and the wire for a group of 12 V cameras, and what are the cures if the farthest one restarts at night?",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "night",
+          "80%",
+          "twice",
+          "resistance",
+          "10.8",
+          "thicker",
+          "closer"
+        ],
+        "keyword_synonyms": {
+          "night": [
+            "infrared",
+            "maximum",
+            "dark"
+          ],
+          "80%": [
+            "80",
+            "0.8",
+            "room",
+            "headroom"
+          ],
+          "twice": [
+            "both ways",
+            "out and back",
+            "double",
+            "two times"
+          ],
+          "resistance": [
+            "ohms",
+            "gauge",
+            "awg"
+          ],
+          "10.8": [
+            "10%",
+            "10 percent",
+            "voltage drop",
+            "voltage lost"
+          ],
+          "thicker": [
+            "lower gauge",
+            "larger wire",
+            "heavier wire"
+          ],
+          "closer": [
+            "shorter",
+            "own supply",
+            "nearby"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A spoken answer turned into text by the device; scored the same way.",
+      "explanation": "Add up the night currents and load the supply to no more than 80%. For the wire, count the distance twice, multiply by the resistance and the current, and check that at least 10.8 V arrives. If not, use thicker wire or bring a supply closer."
+    }
+  ]
+}

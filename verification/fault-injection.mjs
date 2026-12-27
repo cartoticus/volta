@@ -7,7 +7,7 @@ import { join } from 'node:path';
 import { spawn } from 'node:child_process';
 
 const ROOT = new URL('..', import.meta.url).pathname;
-const U = 'unit', B = 'browser', G = 'guess-status', C = 'car', CB = 'car-browser', T = 'theory', TB = 'theory-browser', BT = 'build', BB = 'build-browser', R = 'repair', RB = 'repair-browser', A = 'ac', AB = 'ac-browser', M = 'master', MB = 'master-browser', E = 'editions', EB = 'editions-browser', Q = 'equipment', QB = 'equipment-browser';
+const V = 'cctv', VB = 'cctv-browser', U = 'unit', B = 'browser', G = 'guess-status', C = 'car', CB = 'car-browser', T = 'theory', TB = 'theory-browser', BT = 'build', BB = 'build-browser', R = 'repair', RB = 'repair-browser', A = 'ac', AB = 'ac-browser', M = 'master', MB = 'master-browser', E = 'editions', EB = 'editions-browser', Q = 'equipment', QB = 'equipment-browser';
 const CASES = [
   ['hints forgotten on reopen', 'js/arc.mjs', 'if (a && Date.now() - a.started < ATTEMPT_LIFE) return a;', '', B, 'skill gate'],
   ['confidence not required', 'js/arc.mjs', "return { error: 'Record your confidence first.' }", '{}', B, 'unfinished or unreadable'],
@@ -214,6 +214,15 @@ const CASES = [
   ['a starter fault in the wrong group', 'modules/m6-24-motor-control.arc-module.json', 'The Start button is stuck in"', 'The Start button is worn"', Q, 'motor control'],
   ['the voltage scrolls out of view', 'css/app.css', '.lab-danger{position:sticky', '.lab-danger{position:static', QB, 'highest voltage stays'],
   ['the banner names a lower voltage', 'js/labs.mjs', "danger: '7,200 V'", "danger: '240 V'", M, '35 lessons'],
+  ['pixels shared over the wrong width', 'js/cctv.mjs', 'feet * CHIP / lens', 'feet * lens / CHIP', V, 'placing: a place'],
+  ['a view into the fitting rooms not noticed', 'js/cctv.mjs', '<= half) };', '<= 0) };', V, 'placing: the gate'],
+  ['the gate drawing mislabeled', 'js/cctv-art.mjs', "A: 'frontRight', B: 'back'", "A: 'back', B: 'frontRight'", V, 'placing: the gate'],
+  ['a network run with no limit', 'js/cctv.mjs', 'run > REACH.net ?', 'false ?', V, 'cable: of every way'],
+  ['the wire back forgotten', 'js/cctv.mjs', '2 * feet / 1000', 'feet / 1000', V, 'power: the gate'],
+  ['a wrong camera supply', 'modules/c7-02-power.arc-module.json', '"2.75"', '"1.76"', V, 'power: the gate'],
+  ['a dead input that looks like broken coax', 'js/cctv.mjs', "s.fault !== 'input' || s.other", "s.fault !== 'input' || s.lead", V, 'fault: the gate'],
+  ['the camera warning left out', 'js/app.mjs', "m.dag_branch === 'ee.cctv' ? CCTV_DANGER", "false ? CCTV_DANGER", VB, 'every camera lesson'],
+  ['the answer on the screen', 'js/cctv-view.mjs', "s.ask ? 'The width", "false ? 'The width", VB, 'place a camera'],
   ['prefixes ignored', 'js/numeric.mjs', 'm: 1e-3', 'm: 1', U, 'numbers are tidied'],
 ];
 const run = (dir, suite, name) => new Promise(done => {

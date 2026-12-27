@@ -1,6 +1,6 @@
 /* The lab screen: a board the learner wires by tapping terminals, a meter, and one step at a
    time. The simulation is in board.mjs and the labs themselves in labs.mjs. */
-import { $, $$, esc, announce, toast, DANGER } from './ui.mjs';
+import { $, $$, esc, announce, toast, DANGER, POE_DANGER } from './ui.mjs';
 import { SYMBOL, BAND, figure } from './figures.mjs';
 import { formatOhms } from './circuit.mjs';
 import { tidyNumber } from './numeric.mjs';
@@ -12,6 +12,7 @@ import { mountSolder } from './solder-view.mjs';
 import { mountHouse, mountScope, mountSupply } from './ac-view.mjs';
 import { mountMatch, mountPath, mountSplit, mountThree } from './master-view.mjs';
 import { mountLockout, mountStarter, mountTransfer } from './equipment-view.mjs';
+import { mountLink, mountRun, mountSite, mountSystem } from './cctv-view.mjs';
 import { holeName, stripOf } from './breadboard.mjs';
 import { NAME, advance, findWire, glow, hot, jackFor, partOf, replacePart, shortPath, stillBlows, stillShort, stress, terminalName, terminals } from './board.mjs';
 
@@ -32,12 +33,14 @@ const MODEL = { solder: 'The joint is a simplified model. Real heating times dep
   house: 'The circuit is a simplified model. Real currents depend on the wiring, the skin and the shoes, and real devices take a little time to act.', supply: 'The parts are simplified models. A real transformer and real diodes lose a little more voltage under load.',
   split: 'The loads are plain resistances. Real lamps, motors and electronics behave less evenly, and fail.', path: 'The wires are plain resistances with typical values. Real currents depend on their length and size, and on the soil.',
   three: 'The voltages are exact. Real supplies are a few percent higher or lower.', match: 'Real breakers and wires heat up over time. The wire ratings here already include every correction.',
-  lock: 'The steps are one example. A real machine has its own written steps, and only trained people follow them.', starter: 'The readings are ideal. On real equipment a broken wire can give a misleading voltage.', transfer: 'The model shows what is joined to what. A real generator would often stall or trip on such a load, but nobody can count on that.' };
+  lock: 'The steps are one example. A real machine has its own written steps, and only trained people follow them.', starter: 'The readings are ideal. On real equipment a broken wire can give a misleading voltage.', transfer: 'The model shows what is joined to what. A real generator would often stall or trip on such a load, but nobody can count on that.',
+  site: 'The view is worked out for a flat plan and a perfect lens. Real lenses bend the picture at its edges.', link: 'The distances are typical figures for HD cameras. Real ones depend on the camera, the cable and the plugs.',
+  run: 'The camera draws a steady current. Many real ones draw more when their voltage falls.', system: 'Each part is either good or bad. Real faults can come and go.' };
 const TOOLS = { ncv: ['Tester tip', ''], clamp: ['Clamp', 'Second wire'] };      // what the probe buttons are called on these settings
 
 export function labCards(labs) {
   const done = labsDone();
-  return labs.map(l => `<article class="mod"><div><h3>${esc(l.title)}</h3><p>${esc(l.goal)}</p>${l.theory ? '<p class="st danger"><b>Dangerous voltage, on screen only.</b></p>' : ''}<p class="st${done[l.id] ? '' : ' wait'}">${done[l.id] ? 'Practiced. Values change each time.' : l.time ? `About ${l.time} minutes` : 'No time limit, no steps'}</p></div>
+  return labs.map(l => `<article class="mod"><div><h3>${esc(l.title)}</h3><p>${esc(l.goal)}</p>${l.theory ? `<p class="st danger"><b>${l.poe ? 'Above 24 V' : 'Dangerous voltage'}, on screen only.</b></p>` : ''}<p class="st${done[l.id] ? '' : ' wait'}">${done[l.id] ? 'Practiced. Values change each time.' : l.time ? `About ${l.time} minutes` : 'No time limit, no steps'}</p></div>
     <button class="btn${done[l.id] ? ' quiet' : ''}" data-lab="${esc(l.id)}">${l.steps.length ? (done[l.id] ? 'Practice again' : 'Start lab') : 'Open board'}<span class="sr">: ${esc(l.title)}</span></button></article>`).join('');
 }
 
@@ -45,7 +48,7 @@ export function labCards(labs) {
 export function mountLab(root, lab, opts) {
   const measured = new Set(), modes = lab.modes || ['volts', 'amps', 'ohms'], guide = !!lab.guide, ring = modes.every(m => RING.includes(m)) ? RING : modes, live = ring === RING ? RING.filter(m => m === 'off' || modes.includes(m)) : modes, free = !lab.steps.length, done = new Set();
   const onBread = !!lab.bread;      // a breadboard, in place of loose parts and wires
-  const own = { solder: mountSolder, scope: mountScope, house: mountHouse, supply: mountSupply, split: mountSplit, path: mountPath, three: mountThree, match: mountMatch, lock: mountLockout, starter: mountStarter, transfer: mountTransfer }[lab.bench];      // a bench of its own, in place of a circuit: no wires and no meter
+  const own = { solder: mountSolder, scope: mountScope, house: mountHouse, supply: mountSupply, split: mountSplit, path: mountPath, three: mountThree, match: mountMatch, lock: mountLockout, starter: mountStarter, transfer: mountTransfer, site: mountSite, link: mountLink, run: mountRun, system: mountSystem }[lab.bench];      // a bench of its own, in place of a circuit: no wires and no meter
   let bread, bench, board, at, station = 0, tool, from = null, step = 0, misses = 0, undo = null, ctx, spoken = '', speakTimer;
   const has = type => board.parts.some(p => p.type === type);
   /** Puts a board on the bench. The meter stays as the learner left it, apart from the probes. */
@@ -62,7 +65,7 @@ export function mountLab(root, lab, opts) {
   root.innerHTML = `<div class="lab" data-lab-open="${esc(lab.id)}">
     <button class="btn quiet" id="labBack">All labs</button>
     <div class="view-head"><h1>${esc(lab.title)}</h1><p>${esc(lab.goal)}</p></div>
-    ${lab.danger ? `<p class="lab-danger"><b>DANGER: ${esc(lab.danger)}.</b> On screen only. Never do this for real.</p>` : ''}${lab.theory ? DANGER : ''}<div class="note ai-notice"><b>Reviewed by AI only.</b> No qualified person has checked this lab, so it may contain mistakes.${free ? '' : ' Its sources are listed at the end.'}</div>
+    ${lab.danger ? `<p class="lab-danger">${lab.poe ? `<b>ABOVE 24 V: ${esc(lab.danger)}.</b> On screen only.` : `<b>DANGER: ${esc(lab.danger)}.</b> On screen only. Never do this for real.`}</p>` : ''}${lab.poe ? POE_DANGER : lab.theory ? DANGER : ''}<div class="note ai-notice"><b>Reviewed by AI only.</b> No qualified person has checked this lab, so it may contain mistakes.${free ? '' : ' Its sources are listed at the end.'}</div>
     <div class="lab-grid">
       <section id="labStep" class="lab-step" aria-label="Current step"${free ? ' hidden' : ''}></section>
       <section class="bench" aria-label="Lab board">
@@ -91,7 +94,7 @@ export function mountLab(root, lab, opts) {
     ${lab.real ? `<details class="lab-real"><summary>Do it with real parts (optional)</summary>
       <div class="note bad"><h3>Before you start</h3><p>${esc(lab.real.care || REAL_CARE)}</p><p>${esc(lab.real.note)}</p><p><b>Only AI has reviewed these steps.</b> If you are unsure about any of them, stay with the simulation or ask a qualified person.</p></div>
       <div class="read"><h3>What you need</h3><ul>${lab.real.need.map(x => `<li>${esc(x)}</li>`).join('')}</ul><h3>What to do</h3><ol>${lab.real.steps.map(x => `<li>${esc(x)}</li>`).join('')}</ol></div></details>` : ''}
-    ${lab.theory ? '<p class="note"><b>There is no real-parts version of this lab.</b> Work at this voltage is for licensed electricians and other qualified workers.</p>' : lab.real || free ? '' : '<p class="note"><b>This lab is on the screen only.</b> Hands-on work in VOLTA uses DC.</p>'}
+    ${lab.theory ? `<p class="note"><b>There is no real-parts version of this lab.</b> ${lab.poe ? 'Power over Ethernet is above the 24 V limit for practice here.' : 'Work at this voltage is for licensed electricians and other qualified workers.'}</p>` : lab.real || free ? '' : `<p class="note"><b>This lab is on the screen only.</b>${lab.bench === 'scope' ? ' Hands-on work in VOLTA uses DC.' : ''}</p>`}
     ${free ? '' : `<div class="read sources"><h3>Sources</h3><p class="small muted">These cover the ideas in this lab. The lab steps and part values are VOLTA's own.</p>${opts.sources}</div>`}
   </div>`;
   const banner = $('.lab-danger', root); if (banner) banner.style.setProperty('--head', `${document.querySelector('header.top')?.offsetHeight || 0}px`);      // it stays in view right under the page header

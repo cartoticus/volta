@@ -1,0 +1,256 @@
+{
+  "id": "volta.cctv.cable",
+  "version": "1.0.0",
+  "domain": "VOLTA Security Cameras",
+  "dag_branch": "ee.cctv",
+  "profile": "CONCEPT",
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "agent",
+    "generator_id": "claude-volta-cctv/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "ccp-distance",
+      "ccp-coax",
+      "ccw-balun",
+      "reolink-cable",
+      "fluke-cca",
+      "digikey-poe",
+      "ccp-nopicture"
+    ]
+  },
+  "prerequisites": [
+    "volta.cctv.placing"
+  ],
+  "content": {
+    "title": "Camera Cable and Connectors",
+    "prequestion": {
+      "prompt": "Before reading: a power source for network cameras is built to send about 48 V down the network cable. What does it do when an ordinary laptop is plugged in instead?",
+      "options": [
+        "It sends the 48 V anyway",
+        "It checks first, and sends no power",
+        "It sends 12 V to be safe",
+        "Not sure"
+      ],
+      "answer": 1,
+      "why": "A source that follows the standard first tests with a very low voltage. It sends power only if the device at the other end shows that it was made for it.",
+      "why_not": [
+        "That would damage many devices, so the standard requires a check first.",
+        null,
+        "It does not try a lower supply. It either finds a device made for this power, or sends none.",
+        null
+      ]
+    },
+    "reading_markdown": "## Two families\n\nLook at the jack on the camera and at the box it reports to. They must belong to the same family.\n\n- **Coax cameras** send their picture over coax to a **DVR**. The jack is a round **BNC**. Newer ones send HD pictures under names such as HD-TVI, HD-CVI and AHD, and the recorder has to accept the same kind.\n- **Network cameras** (IP cameras) send digital video over a network cable to a switch, and an **NVR** records it. The jack is a square **RJ45**.\n\n![fig:camera-cables]\n\n## Coax\n\nCamera coax has a **75 Ω** rating. That number describes how it carries a signal, and a meter will not show it. **RG-59** is the usual size. **RG-6** is thicker and reaches farther.\n\nChoose a **solid copper** center and a copper braid. Coax for cable TV often has a steel center with a thin copper skin. It suits TV signals, but it loses too much of a camera's.\n\nHow far it reaches depends on the kind of camera. One supplier gives about **1,000 ft** of RG-59 for HD-CVI and AHD. Check your maker's figure.\n\nA **BNC** plug pushes on and locks with a quarter turn. Most lost pictures start at a plug, for example with one hair of the braid touching the center.\n\n## Power for coax cameras\n\nMost of them run on **12 V DC**, on a separate pair of wires. **Siamese** cable holds both: coax, and beside it a red and black pair, usually 18 AWG. The pair often ends in a round **barrel plug**.\n\nDC has a **polarity**. Swap plus and minus, and the camera stays dark or is damaged. Check with a meter before you plug it in. Some cameras need 24 V AC instead, and 24 V AC destroys a 12 V DC camera, so read both labels.\n\n## Network cable\n\nUse **Cat5e or better**, with four twisted pairs of **solid copper**. Both ends get the same color order, usually the one called **T568B**. One run may be **328 ft (100 m)** at most. Farther than that, put a switch in between.\n\nAvoid **copper-clad aluminum**, often sold as CCA. It has more resistance than copper and does not meet the standard.\n\n## Power on the network cable: for study only\n\nWith **Power over Ethernet** (PoE), the same pairs carry the pictures and the power. The source puts out **44 to 57 V DC**. That is above VOLTA's limit of 24 V for practice, so nothing here asks you to open, cut or measure such a cable.\n\n- The source **tests the other end first**, and sends power only to a device made for it. Cheap \"passive\" injectors skip this test.\n- The first PoE standard gives out **15.4 W** and promises the camera **12.95 W**. The next one promises **25.5 W**. The rest is lost as heat in the cable.\n\nA network camera with a 12 V jack can do without PoE. It then needs a power pair of its own.\n\n## Old walls, wrong cable\n\nIf only network cable is in the wall and the camera is coax, a **balun** at each end can carry the picture over one twisted pair. It reaches less far than coax, about 650 to 800 ft for a 1080p camera.\n\n## Keep apart, keep dry\n\nKeep camera cable away from household wiring, and never in the same box or pipe. Outdoors, use cable and plugs made for it, and let the cable hang in a small loop before it enters the wall, so that water drips off.\n\n## Worked example\n\nSam has a warehouse with old coax in the walls and wants one more camera at a new gate.\n\n- **Inside, 420 ft of RG-59 to a DVR:** Sam keeps the coax, buys HD-CVI cameras, and checks that the DVR accepts HD-CVI. 420 ft is well under 1,000 ft.\n- **New gate, 260 ft from the office:** there is no cable yet. Sam runs one Cat5e cable for a network camera. 260 ft is under 328 ft.\n- **What Sam does not buy:** a cheap roll marked CCA, and leftover TV coax from the garage."
+  },
+  "gate": {
+    "type": "CLASSIFY",
+    "scoring_class": "B",
+    "expected_duration_s": 600,
+    "pass_threshold": {
+      "min_correct": 11,
+      "item_count": 12
+    },
+    "prompt": "Sort each line by what it describes. The coax cameras here run on 12 V DC. You need 11 of 12.",
+    "validation_payload": {
+      "accuracy_metric": "bucket_assignment",
+      "buckets": {
+        "Coax with BNC plugs": [
+          "Carries the picture from an HD-TVI camera to its DVR, 600 ft away",
+          "Already in the wall, and ready for a new HD-CVI camera at the same spot",
+          "Locks onto the camera with a quarter turn"
+        ],
+        "Network cable with RJ45 plugs": [
+          "Reaches a camera 300 ft from its switch, with nothing in between",
+          "Pictures and power share the same copper pairs",
+          "Both ends must have their eight wires in the same color order"
+        ],
+        "Power pair for 12 V DC": [
+          "Lies beside the coax in a siamese cable",
+          "Leaves the camera dark if its two wires are swapped",
+          "Often ends in a round barrel plug"
+        ],
+        "Wrong choice": [
+          "TV coax with a steel center, for a camera 500 ft away",
+          "One network cable of 450 ft to a camera, with nothing in between",
+          "A coax camera joined straight to a port on a network switch"
+        ]
+      },
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "A keyboard-operated list with a labelled choice for each line; scored the same way.",
+    "revisit": "Which jack each family of cameras has, what travels on which wires, and how far each cable reaches",
+    "hints": [
+      "Ask what the wires carry: a picture only, power only, or both together.",
+      "Then check for a mismatch: the wrong metal, too great a distance, or two ends from different families."
+    ]
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "GENERATIVE",
+    "prompt": "Look at any camera system you can see without touching it, or at pictures of one in a shop. Name its family from the jack or the recorder. Then list each cable and plug it needs from the camera to the monitor, with the greatest distance for each.",
+    "calibration_question": "Which one detail did you use to tell the family, and could it have misled you?",
+    "accessible_equivalent": "Describe the system and the list aloud."
+  },
+  "drills": [
+    {
+      "id": "volta.cctv.cable.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 90,
+      "pass_threshold": {
+        "min_correct": 4,
+        "item_count": 4
+      },
+      "prompt": "Complete each statement.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "RJ45"
+          ],
+          [
+            "BNC"
+          ],
+          [
+            "328 ft"
+          ],
+          [
+            "solid copper"
+          ]
+        ],
+        "slot_labels": [
+          "A network camera has this jack",
+          "A coax camera sends its picture through this jack",
+          "The longest single run of network cable",
+          "The center of good camera coax is made of"
+        ],
+        "slot_options": [
+          [
+            "BNC",
+            "RJ45",
+            "barrel"
+          ],
+          [
+            "BNC",
+            "RJ45",
+            "barrel"
+          ],
+          [
+            "100 ft",
+            "328 ft",
+            "1,000 ft"
+          ],
+          [
+            "steel with a copper skin",
+            "aluminum with a copper skin",
+            "solid copper"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+      "explanation": "Network cameras use RJ45, and coax cameras use BNC. One run of network cable may be 100 m, which is 328 ft. Solid copper has the least resistance of the three."
+    },
+    {
+      "id": "volta.cctv.cable.d7.set",
+      "type": "CONSTRUCT_SET",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 150,
+      "pass_threshold": {
+        "ratio": 1.0
+      },
+      "prompt": "A house has Cat5e of solid copper in the walls. The owner has two coax cameras on 12 V DC, a DVR, and one network camera. Select the three statements that are true.",
+      "validation_payload": {
+        "accuracy_metric": "set_f1",
+        "correct_set": [
+          "Baluns can carry a coax camera's picture over a twisted pair",
+          "The network camera needs a switch or an NVR, not a BNC input of the DVR",
+          "The coax cameras still need 12 V DC from somewhere"
+        ],
+        "distractors": [
+          "A coax camera works on a network switch once an RJ45 plug is fitted",
+          "PoE feeds a coax camera without any other part",
+          "A balun at one end is enough",
+          "Cat5e carries a network camera's picture 600 ft without a stop",
+          "The two camera families can share one input"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A labelled checkbox list; scored the same way.",
+      "explanation": "A balun at each end fits a coax camera to a twisted pair. It carries the picture, so the 12 V still has to come on other wires. A network camera speaks another language than the BNC inputs of a DVR."
+    },
+    {
+      "id": "volta.cctv.cable.d30.recall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 150,
+      "pass_threshold": {
+        "min_correct": 6,
+        "item_count": 8
+      },
+      "prompt": "Without notes: name the two families of cameras. For each, give the cable, the plug, the recorder and how the camera gets its power.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "coax",
+          "bnc",
+          "dvr",
+          "12 v",
+          "network",
+          "rj45",
+          "nvr",
+          "poe"
+        ],
+        "keyword_synonyms": {
+          "coax": [
+            "rg-59",
+            "rg59",
+            "rg-6"
+          ],
+          "bnc": [
+            "quarter turn"
+          ],
+          "dvr": [
+            "digital video recorder"
+          ],
+          "12 v": [
+            "12v",
+            "12 volts",
+            "siamese",
+            "barrel"
+          ],
+          "network": [
+            "ip camera",
+            "cat5e",
+            "ethernet"
+          ],
+          "rj45": [
+            "rj-45"
+          ],
+          "nvr": [
+            "switch",
+            "network video recorder"
+          ],
+          "poe": [
+            "power over ethernet"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A spoken answer turned into text by the device; scored the same way.",
+      "explanation": "Coax cameras use RG-59 coax with BNC plugs to a DVR, and get 12 V DC on a separate pair. Network cameras use Cat5e with RJ45 plugs to a switch and an NVR, and often get their power over the same cable, which is called PoE."
+    }
+  ]
+}
