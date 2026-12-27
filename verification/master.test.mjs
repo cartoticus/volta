@@ -129,9 +129,9 @@ test('breaker and wire model: every pair for every load, against the rule writte
   assert.equal(dayOf(makeMatch(0, 38, { wire: 0, breaker: 50 })), 'hot'); assert.equal(dayOf(makeMatch(0, 38, { wire: 0, breaker: 30 })), 'trips'); assert.equal(dayOf(makeMatch(40, 0, { wire: 1, breaker: 45 })), 'warm');
 });
 /* Wayne's rule, 2026-12-22: master electrician topics are theory, with a prominent warning and no hands-on project. */
-test('21 lessons, study only: the warning, no real-parts lab, no review claimed, sources for each, and every gate picture also in words', () => {
-  assert.equal(lessons.length, 21); for (const re of [/can kill|that kill/, /2023 National Electrical Code/, /not a project to try/, /licensed electricians/, /24 V DC or below/]) assert.match(masterDanger('2023'), re);
-  const mine = LABS.filter(l => l.module?.startsWith('volta.master.')); assert.equal(mine.length, 4); for (const l of mine) { assert.equal(l.theory, true, l.id); assert.equal(l.real, undefined, l.id); }
+test('35 lessons, study only: the warning, no real-parts lab, no review claimed, sources for each, and every gate picture also in words', () => {
+  assert.equal(lessons.length, 35); for (const re of [/can kill|that kill/, /2023 National Electrical Code/, /not a project to try/, /licensed electricians/, /24 V DC or below/]) assert.match(masterDanger('2023'), re);
+  const mine = LABS.filter(l => l.module?.startsWith('volta.master.')); assert.equal(mine.length, 7); for (const l of mine) { assert.equal(l.theory, true, l.id); assert.equal(l.real, undefined, l.id); assert.ok(l.danger.includes(`${Math.max(...l.steps.flatMap(s => (s.board ? [s.board(() => 0.5).volts] : []))).toLocaleString('en-US')} V`), `${l.id}: the banner names the highest voltage`); }
   const reg = json('docs/sources-registry.json');
   for (const m of lessons) {
     assert.equal(m.dag_branch, 'ee.master'); assert.equal(m.provenance.reviewed_by, null, `${m.id}: only a person signs this`); assert.ok(reg.reading[m.id].links.length >= 2 && reg.reading[m.id].not_covered, m.id); assert.deepEqual(index.find(x => x.id === m.id).prerequisites, m.prerequisites);

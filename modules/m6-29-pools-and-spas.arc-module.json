@@ -1,0 +1,305 @@
+{
+  "id": "volta.master.pools",
+  "version": "1.0.0",
+  "domain": "VOLTA Master Electrician Theory",
+  "dag_branch": "ee.master",
+  "profile": "CONCEPT",
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "agent",
+    "generator_id": "claude-volta-master/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "ecm-pools-1",
+      "ecm-pools-2",
+      "ecm-pool-bonding",
+      "cpsc-pools",
+      "mn-faq",
+      "osha-1910-306",
+      "nkyei-68026"
+    ]
+  },
+  "prerequisites": [
+    "volta.master.bonding"
+  ],
+  "content": {
+    "title": "Pools, Spas and Fountains",
+    "prequestion": {
+      "prompt": "Before reading: the metal ladder of a pool is joined to the pump and to the steel in the deck by a thick copper wire. What is the wire for?",
+      "options": [
+        "To trip the breaker",
+        "To keep everything a swimmer can touch at the same voltage",
+        "To lead lightning away",
+        "Not sure"
+      ],
+      "answer": 1,
+      "why": "A shock needs a voltage between two points. If the ladder, the water and the deck are all at the same voltage, no current is pushed through a swimmer who touches two of them.",
+      "why_not": [
+        "The ground wires do that. This wire does not even have to reach the panel.",
+        null,
+        "It is not made for lightning. Everyone should be out of the water long before a storm.",
+        null
+      ]
+    },
+    "reading_markdown": "## Why water changes everything\n\nWet skin has little resistance, and a swimmer touches water and metal with the whole body. A few volts between the water and a ladder can cramp the muscles, so that a good swimmer goes under. That is why pools have three layers of protection: **distance**, **GFCI** and **bonding**.\n\n## Distance\n\nAll distances are measured from the **inside wall** of the pool:\n\n- **Receptacles:** at least **6 ft** away.\n- **Switches:** at least **5 ft** away, unless a wall or a fence is in between.\n- **Lights** over the pool, or within **5 ft** of it, must be at least **12 ft** above the water in a new outdoor pool.\n- **A switch that shuts off the equipment** must be within sight, and at least 5 ft away.\n\nA cord of ordinary length then cannot bring a radio to the edge.\n\n## GFCI\n\n- Receptacles of 15 A and 20 A within **20 ft** need GFCI protection.\n- So do the outlets for the **pump motors**, wherever they are.\n\n## Bonding: the same voltage everywhere\n\n**Equipotential** means having the same voltage. A solid copper wire, **8 AWG or larger**, joins:\n\n- the steel in the pool's shell, and metal ladders and rails\n- the pump motor and other metal equipment of the pool\n- **fixed metal** within **5 ft** of the pool across, and up to 12 ft above, such as a fence or a door frame\n- the water itself, through a metal part that it touches\n- the **deck**: the surface for **3 ft** around the pool\n\nThis wire does **not** have to run back to the panel. Its job is not to trip a breaker. Its job is to leave no voltage between things. The ground wires, which do trip the breaker, are needed as well.\n\nFor the deck, the 2026 edition wants the steel in the concrete, a steel mesh or a copper grid under those 3 ft. One copper wire laid in a ring is no longer enough in most cases.\n\n## Spas\n\nA spa that is not at a one-family home needs an **emergency switch**, at least 5 ft away and in sight, that stops the motors. Suction can hold a person under water.\n\n## Worked example\n\nA new pool. A receptacle is 9 ft from the edge, with no GFCI. A steel fence post is 4 ft from the edge, and nothing is joined to it. A switch for the garden lights is 12 ft away.\n\n- **Receptacle:** 9 ft is more than 6 ft, so the place is fine. It is within 20 ft, so it **needs GFCI protection**.\n- **Fence post:** within 5 ft, so it **needs bonding**.\n- **Switch:** more than 5 ft away. Nothing is wrong."
+  },
+  "gate": {
+    "type": "CLOZE",
+    "scoring_class": "B",
+    "expected_duration_s": 900,
+    "pass_threshold": {
+      "min_correct": 7,
+      "item_count": 8
+    },
+    "prompt": "The drawing shows a new outdoor pool at a house, seen from above. The dashed line is the bonding wire. Take everything that is not shown as right. What is wrong at each letter, if anything? You need 7 of 8.",
+    "diagram": "gate-pool",
+    "validation_payload": {
+      "accuracy_metric": "correct_slot_ratio",
+      "accept": [
+        [
+          "Too close to the water"
+        ],
+        [
+          "Nothing is wrong"
+        ],
+        [
+          "Needs GFCI protection"
+        ],
+        [
+          "Needs bonding"
+        ],
+        [
+          "Too close to the water"
+        ],
+        [
+          "Needs GFCI protection"
+        ],
+        [
+          "Nothing is wrong"
+        ],
+        [
+          "Needs bonding"
+        ]
+      ],
+      "slot_labels": [
+        "At A",
+        "At B",
+        "At C",
+        "At D",
+        "At E",
+        "At F",
+        "At G",
+        "At H"
+      ],
+      "slot_options": [
+        [
+          "Nothing is wrong",
+          "Too close to the water",
+          "Needs GFCI protection",
+          "Needs bonding"
+        ],
+        [
+          "Nothing is wrong",
+          "Too close to the water",
+          "Needs GFCI protection",
+          "Needs bonding"
+        ],
+        [
+          "Nothing is wrong",
+          "Too close to the water",
+          "Needs GFCI protection",
+          "Needs bonding"
+        ],
+        [
+          "Nothing is wrong",
+          "Too close to the water",
+          "Needs GFCI protection",
+          "Needs bonding"
+        ],
+        [
+          "Nothing is wrong",
+          "Too close to the water",
+          "Needs GFCI protection",
+          "Needs bonding"
+        ],
+        [
+          "Nothing is wrong",
+          "Too close to the water",
+          "Needs GFCI protection",
+          "Needs bonding"
+        ],
+        [
+          "Nothing is wrong",
+          "Too close to the water",
+          "Needs GFCI protection",
+          "Needs bonding"
+        ],
+        [
+          "Nothing is wrong",
+          "Too close to the water",
+          "Needs GFCI protection",
+          "Needs bonding"
+        ]
+      ],
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+    "revisit": "The three distances, how far GFCI protection reaches, and which metal has to be joined",
+    "hints": [
+      "Go through three questions for each letter: is it far enough away, does it need GFCI, is it metal within reach?",
+      "Metal that is far enough away does not need the bonding wire."
+    ]
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "GENERATIVE",
+    "prompt": "Draw a pool from above on paper. Add rings at 5 ft, 6 ft and 20 ft. Place a pump, a fence, a light and two receptacles so that everything is right, and write down why.",
+    "calibration_question": "Why would a breaker that works perfectly not protect a swimmer from a few volts between the water and a ladder?",
+    "accessible_equivalent": "Describe your pool aloud, with the distance of each item, and say why it is right."
+  },
+  "drills": [
+    {
+      "id": "volta.master.pools.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 90,
+      "pass_threshold": {
+        "min_correct": 3,
+        "item_count": 3
+      },
+      "prompt": "Match each protection to what it does.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "leaves no voltage between two things"
+          ],
+          [
+            "cuts the power when current leaks"
+          ],
+          [
+            "keeps cords from reaching the water"
+          ]
+        ],
+        "slot_labels": [
+          "Bonding",
+          "GFCI",
+          "Distance"
+        ],
+        "slot_options": [
+          [
+            "cuts the power when current leaks",
+            "keeps cords from reaching the water",
+            "leaves no voltage between two things"
+          ],
+          [
+            "cuts the power when current leaks",
+            "keeps cords from reaching the water",
+            "leaves no voltage between two things"
+          ],
+          [
+            "cuts the power when current leaks",
+            "keeps cords from reaching the water",
+            "leaves no voltage between two things"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+      "explanation": "Bonding removes the voltage, GFCI cuts off a leak, and distance keeps ordinary things away from the water."
+    },
+    {
+      "id": "volta.master.pools.d7.set",
+      "type": "CONSTRUCT_SET",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "ratio": 1
+      },
+      "prompt": "Select the three true statements.",
+      "validation_payload": {
+        "accuracy_metric": "set_f1",
+        "correct_set": [
+          "The bonding wire of a pool does not have to run back to the panel",
+          "A pump motor's outlet needs GFCI protection",
+          "Metal within 5 ft of the pool has to be bonded"
+        ],
+        "distractors": [
+          "Bonding is there to trip the breaker",
+          "A receptacle may be 4 ft from the pool if it has GFCI",
+          "Distances are measured from the edge of the deck",
+          "Bonded metal parts need no ground wire",
+          "A copper bonding wire may be as thin as 14 AWG"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A labelled checkbox list; scored the same way.",
+      "explanation": "Bonding removes voltage between parts, and so it need not reach the panel. GFCI does not make up for a distance that is too short. The ground wires are still needed."
+    },
+    {
+      "id": "volta.master.pools.d30.recall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 7
+      },
+      "prompt": "Without notes: explain the three kinds of protection around a pool, with the main distances, and why bonding is not the same as grounding.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "distance",
+          "gfci",
+          "bonding",
+          "voltage",
+          "water",
+          "deck",
+          "breaker"
+        ],
+        "keyword_synonyms": {
+          "distance": [
+            "6 ft",
+            "far"
+          ],
+          "gfci": [
+            "leak",
+            "leaks"
+          ],
+          "bonding": [
+            "bonded",
+            "joins"
+          ],
+          "voltage": [
+            "equipotential"
+          ],
+          "water": [
+            "swimmer"
+          ],
+          "deck": [
+            "ladder",
+            "fence"
+          ],
+          "breaker": [
+            "panel",
+            "trip"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A spoken answer turned into text by the device; scored the same way.",
+      "explanation": "Distance keeps receptacles at least 6 ft from the water. GFCI cuts the power when current leaks. Bonding joins the metal parts, the water and the deck with a thick copper wire, so that there is no voltage between them. Grounding is different: it leads fault current back to the panel so that the breaker trips. A pool needs both."
+    }
+  ]
+}

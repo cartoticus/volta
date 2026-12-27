@@ -8,6 +8,7 @@ import { act } from '../js/solder.mjs';
 import { LABS, labById, context } from '../js/labs.mjs';
 import { EVENTS, runEvent, settle } from '../js/house.mjs';
 import { settlePath, smallest } from '../js/master.mjs';
+import { flipTransfer, lockStep, settleStarter, testPoint } from '../js/equipment.mjs';
 import { turnKnob } from '../js/scope.mjs';
 import { decodeBands } from '../js/circuit.mjs';
 import { tidyNumber } from '../js/numeric.mjs';
@@ -97,6 +98,9 @@ const solder = (b, does) => does.split(' ').forEach(d => act(b.joint, d));
 const set = (b, change) => { Object.assign(b.house, change); settle(b.house); };
 const event = (b, id, fit = {}) => { Object.assign(b.house, fit); assert.ok(EVENTS[id]); runEvent(b.house, id); };
 const path = (b, change) => { Object.assign(b.path, change); settlePath(b.path); };
+const lock = (b, ...steps) => steps.forEach(x => (x.startsWith('test:') ? testPoint(b.lock, x.slice(5)) : assert.equal(lockStep(b.lock, x).ok, true, x))), PROVE = ['proof', 'motor', 'drive', 'control', 'proof'].map(p => `test:${p}`);
+const press = (b, ...buttons) => buttons.forEach(k => { for (const held of [true, false]) { b.starter[k] = held; settleStarter(b.starter); } });
+const flipAll = (b, ...keys) => keys.forEach(k => flipTransfer(b.transfer, k));
 /* One move per "do" step, as the step text describes it. */
 const MOVES = {
   'light-a-lamp': [b => { wire(b, 'BAT1.a S1.a', 'S1.b L1.a', 'L1.b BAT1.b'); b.closed = true; }, b => put(b, 'volts', 'L1.a', 'L1.b'), b => { b.closed = false; put(b, 'volts', 'S1.a', 'S1.b'); }],
@@ -126,6 +130,9 @@ const MOVES = {
   'load-breaker-wire': [b => Object.assign(b.match, smallest(b.match), { ran: true }), b => Object.assign(b.match, { breaker: 50, ran: true }), b => Object.assign(b.match, smallest(b.match), { ran: true })],
   'open-neutral': [b => { b.split.neutral = false; }, b => { b.split.heater = true; }],
   'fault-path': [b => path(b, { touch: true }), b => path(b, { touch: true }), b => path(b, { rod: true }), b => path(b, { ground: true }), b => path(b, { touch: true })],
+  'lockout-sequence': [b => lock(b, 'trace', 'stop'), b => lock(b, 'switch:main', 'switch:control', 'lock'), b => lock(b, 'wait', 'try'), b => lock(b, ...PROVE), b => lock(b, 'trace', 'switch:control', 'lock', ...PROVE)],
+  'starter-fault': [b => press(b, 'start'), b => press(b, 'stop')],
+  'transfer-backfeed': [b => flipAll(b, 'gen'), b => flipAll(b, 'main'), b => flipAll(b, 'utility', 'main'), b => flipAll(b, 'gen', 'pos:generator'), b => flipAll(b, 'utility', 'pos:utility', 'gen'), b => flipAll(b, 'main', 'inlet', 'gen')],
   'every-setting': [b => dial(b, 'volts', 'V', 'BAT1.a', 'BAT1.b'), b => dial(b, 'mv', 'V', 'F1.a', 'F1.b'), b => dial(b, 'ohms', 'V', 'R1.a', 'R1.b'),
     (b, look4) => ['F1', 'F2'].forEach(id => { dial(b, 'cont', 'V', `${id}.a`, `${id}.b`); look4(); }), b => dial(b, 'diode', 'V', 'D1.a', 'D1.b'), b => dial(b, 'diode', 'V', 'D1.b', 'D1.a'),
     b => { wire(b, 'C1.a R1.a', 'C1.b R1.b'); for (let i = 0; i < 20; i++) advance(b, 0.1); cut(b, 'C1.a R1.a'); dial(b, 'cap', 'V', 'C1.a', 'C1.b'); }, b => dial(b, 'temp', 'V', 'TC1.a', 'TC1.b'),

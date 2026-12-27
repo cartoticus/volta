@@ -1,9 +1,9 @@
-/* Master electrician theory on screen: the switch that hides it until it is reviewed, the warning, and the four labs. */
+/* Master electrician theory on screen: the switch that hides it until it is reviewed, the warning, and the labs. */
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { gate, HOUR, mods, openMod, openPage, phaseOf, phases, saved, T0, toLesson } from './browser-kit.mjs';
 
-const mine = mods.filter(m => m.id.startsWith('volta.master.')), rest = mods.filter(m => !mine.includes(m)), LABS = ['which-system', 'load-breaker-wire', 'open-neutral', 'fault-path'];
+const mine = mods.filter(m => m.id.startsWith('volta.master.')), rest = mods.filter(m => !mine.includes(m)), LABS = ['which-system', 'load-breaker-wire', 'open-neutral', 'fault-path', 'lockout-sequence', 'starter-fault', 'transfer-backfeed'];
 const done = async page => { assert.deepEqual(page.errors, []); await page.context().close(); };
 const go = (page, h) => page.evaluate(x => { location.hash = x; }, h), openLab = async (page, id) => { await go(page, `labs/${id}`); await page.waitForSelector(`[data-lab-open="${id}"]`); };
 const step = page => page.locator('#labStep').textContent(), words = page => page.locator('.hs-words').textContent(), fits = page => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
@@ -12,15 +12,15 @@ const listed = async page => (await page.locator('[data-read]').evaluateAll(b =>
 
 test('hide until reviewed: lessons, labs and Home all follow the switch, it is remembered, and showing them again loses nothing', async () => {
   const page = await openPage({ width: 320, state: phases({ [mine[0].id]: 'PHASE_4_SPACED_QUEUE' }) }), before = (await saved(page)).fsm;
-  assert.equal(await page.locator('.trace li').count(), mods.length); await page.click('[data-view=modules]'); assert.equal(await listed(page), 21, 'shown until the learner says otherwise');
-  assert.match(await page.locator('#masterCard').textContent(), /21 lessons not yet reviewed by an electrician/); await page.click('#masterHide');
-  assert.equal(await listed(page), 0); assert.equal(await page.locator('[data-read]').count(), rest.length); assert.match(await page.locator('#masterCard').textContent(), /21 lessons hidden on this device/); assert.equal(await page.evaluate(() => document.activeElement.id), 'masterHide'); assert.ok(await fits(page));
+  assert.equal(await page.locator('.trace li').count(), mods.length); await page.click('[data-view=modules]'); assert.equal(await listed(page), mine.length, 'shown until the learner says otherwise');
+  assert.match(await page.locator('#masterCard').textContent(), /35 lessons not yet reviewed by an electrician/); await page.click('#masterHide');
+  assert.equal(await listed(page), 0); assert.equal(await page.locator('[data-read]').count(), rest.length); assert.match(await page.locator('#masterCard').textContent(), /35 lessons hidden on this device/); assert.equal(await page.evaluate(() => document.activeElement.id), 'masterHide'); assert.ok(await fits(page));
   await page.reload(); await page.waitForSelector('#masterCard'); assert.equal(await listed(page), 0, 'remembered');
   await page.click('[data-view=home]'); assert.equal(await page.locator('.trace li').count(), rest.length); assert.match(await page.locator('.meters').textContent(), new RegExp(`of ${rest.length}`));
   await page.click('[data-view=bench]'); for (const id of LABS) assert.equal(await page.locator(`.labs [data-lab=${id}]`).count(), 0, id); assert.doesNotMatch(await page.locator('.labs').textContent(), /master electrician/i);
   await go(page, 'labs/open-neutral'); await page.waitForFunction(() => location.hash === '#bench'); assert.equal(await page.locator('[data-lab-open]').count(), 0, 'nor by a saved link');
   await go(page, 'tracks'); await page.waitForSelector('#masterPath'); assert.match(await page.locator('#masterPath').textContent(), /Hidden on this device.*Other people, and your other devices, still see them/s); assert.ok(await fits(page));
-  await page.click('#masterHide'); assert.match(await page.locator('#masterPath').textContent(), /On your path/); await page.click('[data-view=modules]'); assert.equal(await listed(page), 21); assert.deepEqual((await saved(page)).fsm, before); await done(page);
+  await page.click('#masterHide'); assert.match(await page.locator('#masterPath').textContent(), /On your path/); await page.click('[data-view=modules]'); assert.equal(await listed(page), mine.length); assert.deepEqual((await saved(page)).fsm, before); await done(page);
 });
 test('hidden lessons ask for no reviews and do not hold up new ones; shown again, the reviews are back', async () => {
   const late = Object.fromEntries(mine.slice(0, 4).map(m => [m.id, 'PHASE_4_SPACED_QUEUE'])), page = await openPage({ state: { ...phases(late, T0 - 100 * HOUR), hideUnreviewed: true } });
@@ -28,7 +28,7 @@ test('hidden lessons ask for no reviews and do not hold up new ones; shown again
   await go(page, 'tracks'); await page.click('#masterHide'); await page.click('[data-view=home]'); assert.match(await page.locator('.today').textContent(), /4 reviews ready/); await done(page);
 });
 test('a lesson comes back by itself once a reviewer is recorded, and the switch goes when none are left', async () => {
-  for (const [n, left] of [[1, 20], [21, 0]]) {
+  for (const [n, left] of [[1, 34], [35, 0]]) {
     const page = await openPage({ state: { hideUnreviewed: true } });
     await page.route('**/modules/m6-*.json', async r => { const m = await (await r.fetch()).json(); if (mine.findIndex(x => x.id === m.id) < n) Object.assign(m.provenance, { reviewed_by: 'A. Tester, licensed electrician', reviewed_at: '2027-01-01' }); await r.fulfill({ json: m }); });
     await page.reload(); await page.waitForSelector('.today'); await page.click('[data-view=modules]'); assert.equal(await listed(page), n);
@@ -42,11 +42,11 @@ test('every master electrician lesson, and no other, carries the study-only warn
     await toLesson(page, page.locator(`[data-read="${m.id}"]`)); const note = page.locator('#overlay .master-danger'); assert.equal(await note.count(), mine.includes(m) ? 1 : 0, m.id);
     if (mine.includes(m)) { assert.match(await note.textContent(), /Study only.*not a project to try.*2026.*licensed electricians/s); assert.equal(await page.locator('#overlay .ai-notice').count(), 1); assert.ok(await page.locator('.read p').count() >= 5, m.id); } assert.ok(await fits(page), m.id); await page.keyboard.press('Escape');
   }
-  for (const id of LABS) { await openLab(page, id); assert.ok(await fits(page), id); assert.equal(await page.locator('.lab .danger').count(), 1, id); assert.equal(await page.locator('.lab-real').count(), 0, id); assert.equal(await page.locator('.lab-meter').isVisible(), false); }
+  for (const id of LABS) { await openLab(page, id); assert.ok(await fits(page), id); assert.equal(await page.locator('.lab .danger').count(), 1, id); assert.match(await page.locator('.lab-danger').textContent(), /DANGER: [\d,]+ V.*On screen only/, id); assert.equal(await page.locator('.lab-real').count(), 0, id); assert.equal(await page.locator('.lab-meter').isVisible(), false); }
   await page.click('[data-view=modules]'); await page.click('[data-focus=automotive]'); assert.equal(await listed(page), 0); assert.equal(await page.locator('#masterCard').count(), 0, 'no switch where there is nothing to hide'); await done(page);
 });
 test('gates open on the screen, with their pictures, and pass with units typed in', async () => {
-  for (const slug of ['plans', 'service', 'house-load', 'conduit-fill', 'box-fill', 'panelboards']) {
+  for (const slug of ['plans', 'service', 'house-load', 'conduit-fill', 'box-fill', 'panelboards', 'appliances', 'lockout', 'pools', 'solar', 'ev']) {
     const m = mine.find(x => x.id.endsWith('.' + slug)), page = await openPage({ width: 320, state: phases({ ...Object.fromEntries(m.prerequisites.map(p => [p, 'PHASE_4_SPACED_QUEUE'])), [m.id]: 'PHASE_2_GATE' }, T0 + 9e9) });
     await openMod(page, m.id); assert.equal(await page.locator('#sheetBody .fig svg').count(), m.gate.diagram ? 1 : 0); assert.ok(await fits(page), slug); await gate(page, m, true); assert.equal(await phaseOf(page, m.id), 'PHASE_3_SYNTHESIS', slug); await done(page);
   }

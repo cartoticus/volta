@@ -1,0 +1,236 @@
+{
+  "id": "volta.master.signaling",
+  "version": "1.0.0",
+  "domain": "VOLTA Master Electrician Theory",
+  "dag_branch": "ee.master",
+  "profile": "CONCEPT",
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "agent",
+    "generator_id": "claude-volta-master/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "fire-literacy",
+      "study-nicet",
+      "osha-1910-308",
+      "ecmag-ch58-2026"
+    ]
+  },
+  "prerequisites": [
+    "volta.ee.fault-finding",
+    "volta.master.code"
+  ],
+  "content": {
+    "title": "Fire Alarm, Signaling and Data Circuits",
+    "prequestion": {
+      "prompt": "Before reading: a wire to a smoke detector breaks inside a wall. Nobody sees it. How does the fire alarm panel find out?",
+      "options": [
+        "It does not, until the yearly test",
+        "A tiny current that always flows through the circuit stops",
+        "The detector sends a message by radio",
+        "Not sure"
+      ],
+      "answer": 1,
+      "why": "The panel sends a small current out and back all the time. If it stops, a wire is broken. The panel reports trouble long before there is a fire.",
+      "why_not": [
+        "An ordinary doorbell circuit would fail that way. A fire alarm may not.",
+        null,
+        "Some systems are wireless, but in a wired one the wire itself is watched.",
+        null
+      ]
+    },
+    "reading_markdown": "## A circuit that watches itself\n\nA lamp that does not work is noticed at once. A smoke detector that does not work is noticed on the worst day. So a fire alarm circuit is **supervised**.\n\n![fig:end-of-line]\n\nAt the far end of the two wires sits an **end-of-line resistor**. A small current flows out, through it, and back, day and night. The panel compares what it measures with what it expects:\n\n- **the expected current:** all is well\n- **no current:** a wire is off or broken\n- **much more current:** a detector has closed its contact, and that means an alarm\n\n## Three signals, three answers\n\n- **Alarm:** there is a fire, or something that looks like one. People **leave**.\n- **Trouble:** the **alarm system itself** has a fault, such as a broken wire, a wire that touches ground, or a lost power supply. Someone **repairs** it, soon.\n- **Supervisory:** the alarm system is fine, but **another fire system** it watches is not ready. Someone **checks** it.\n\nMixing them up is dangerous both ways. An alarm that is taken for a fault costs lives. Too many false alarms teach people to stay in their seats.\n\n## One way or a loop\n\n- **Class B:** the two wires end at the last device. If a wire breaks, the devices beyond the break are lost, and the panel shows trouble.\n- **Class A:** the wires return to the panel by another route. After one break, all devices still work, because each can be reached from the other side.\n\n## Small power, separate paths\n\nFire alarm, doorbell, thermostat, phone and data wiring are **limited-energy** circuits. Their supply is so weak that it can hardly start a fire or give a shock. In return, the code allows thinner wires and simpler methods.\n\nThere is one strict condition: they are **kept apart from power wires**. They do not share a raceway or a box with 120 V circuits, unless there is a barrier. If a 120 V wire touched a data wire, every phone and keyboard on it would be live.\n\nThe 2026 edition gathers these rules in a new set of articles in Chapter 7. In older books they are spread over Articles 725, 760 and 800, and others.\n\n## Worked example\n\nA panel sends 24 V through a circuit with a **4.7 kΩ** end-of-line resistor.\n\n- **Normal current:** 24 ÷ 4,700 = 0.0051 A, or **5.1 mA**.\n- **A heat detector closes its contact.** It sits across the two wires ahead of the resistor. With a 470 Ω resistor of its own, it adds 24 ÷ 470 = **51 mA**. The panel sees about ten times the normal current: **alarm**.\n- **A mouse bites through one wire.** The current drops to **0**: trouble. Detectors beyond the bite cannot report, and until the repair someone may have to walk the building and look for fire."
+  },
+  "gate": {
+    "type": "CLASSIFY",
+    "scoring_class": "B",
+    "expected_duration_s": 600,
+    "pass_threshold": {
+      "min_correct": 11,
+      "item_count": 12
+    },
+    "prompt": "What does the fire alarm panel report in each case? You need 11 of 12.",
+    "validation_payload": {
+      "accuracy_metric": "bucket_assignment",
+      "buckets": {
+        "Normal": [
+          "The usual small current flows through the last resistor",
+          "The sprinkler valve is fully open",
+          "Its power is on, and its battery is charged"
+        ],
+        "Trouble": [
+          "A wire has come off a detector's screw",
+          "Someone has unplugged the panel's battery",
+          "A detector's wire touches a grounded pipe"
+        ],
+        "Alarm": [
+          "Someone pulls the handle of a pull station",
+          "Smoke reaches a detector in the hall",
+          "Water rushes through the sprinkler pipe"
+        ],
+        "Supervisory": [
+          "Someone has shut the sprinkler valve",
+          "The tank that feeds the sprinklers is almost empty",
+          "The air pressure in a dry sprinkler pipe is falling"
+        ]
+      },
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "The same items as a labelled list with a menu for each; scored the same way.",
+    "revisit": "Which of the three signals is about a fire, which about the alarm system, and which about the systems that it watches",
+    "hints": [
+      "Ask where the problem is: in the building, in the alarm system, or in the sprinklers.",
+      "The sprinklers can be at rest, at work or out of order. Each gives a different answer."
+    ]
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "GENERATIVE",
+    "prompt": "Draw a panel, two wires, three detectors and an end-of-line resistor. Mark a break between the second and third detector, and write down which detectors still work. Then draw it again as a loop.",
+    "calibration_question": "Would you rather have too many trouble signals or too few? What happens in each case?",
+    "accessible_equivalent": "Describe the circuit aloud, and say which detectors still work after the break."
+  },
+  "drills": [
+    {
+      "id": "volta.master.signaling.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 90,
+      "pass_threshold": {
+        "min_correct": 3,
+        "item_count": 3
+      },
+      "prompt": "Match each signal to the right response.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "people leave"
+          ],
+          [
+            "someone repairs the alarm system"
+          ],
+          [
+            "someone checks the sprinklers"
+          ]
+        ],
+        "slot_labels": [
+          "Alarm",
+          "Trouble",
+          "Supervisory"
+        ],
+        "slot_options": [
+          [
+            "people leave",
+            "someone checks the sprinklers",
+            "someone repairs the alarm system"
+          ],
+          [
+            "people leave",
+            "someone checks the sprinklers",
+            "someone repairs the alarm system"
+          ],
+          [
+            "people leave",
+            "someone checks the sprinklers",
+            "someone repairs the alarm system"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+      "explanation": "An alarm is about a fire. Trouble is about the alarm system. Supervisory is about another fire system that it watches."
+    },
+    {
+      "id": "volta.master.signaling.d7.set",
+      "type": "CONSTRUCT_SET",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "ratio": 1
+      },
+      "prompt": "Select the three true statements.",
+      "validation_payload": {
+        "accuracy_metric": "set_f1",
+        "correct_set": [
+          "The end-of-line resistor lets the panel notice a broken wire",
+          "A Class A circuit still reaches every device after one break",
+          "Data wires are kept apart from power wires"
+        ],
+        "distractors": [
+          "Trouble means that people should leave the building",
+          "A shut sprinkler valve sets off the alarm",
+          "Class B circuits return to the panel by another route",
+          "A limited-energy wire may share a conduit with 120 V wires if it is short",
+          "No current in a fire alarm circuit is the normal state"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A labelled checkbox list; scored the same way.",
+      "explanation": "A small current is always flowing, so its loss is noticed. A loop can be reached from both ends. Power wires could make thin signal wires live."
+    },
+    {
+      "id": "volta.master.signaling.d30.recall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 7
+      },
+      "prompt": "Without notes: explain how a fire alarm circuit watches itself, what the three signals mean, and why limited-energy wires are kept away from power wires.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "resistor",
+          "current",
+          "trouble",
+          "alarm",
+          "supervisory",
+          "apart",
+          "loop"
+        ],
+        "keyword_synonyms": {
+          "resistor": [
+            "end-of-line"
+          ],
+          "current": [
+            "currents"
+          ],
+          "trouble": [
+            "broken",
+            "fault"
+          ],
+          "alarm": [
+            "fire"
+          ],
+          "supervisory": [
+            "sprinkler",
+            "valve"
+          ],
+          "apart": [
+            "separate"
+          ],
+          "loop": [
+            "class a",
+            "class b"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A spoken answer turned into text by the device; scored the same way.",
+      "explanation": "A small current always flows through an end-of-line resistor. If it stops, a wire is broken and the panel shows trouble. Much more current means an alarm. A supervisory signal means another system is not ready, such as a shut sprinkler valve. A Class A circuit is a loop and survives one break. Limited-energy wires are kept apart from power wires, which could make them live."
+    }
+  ]
+}

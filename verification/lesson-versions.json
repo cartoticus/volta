@@ -211,6 +211,62 @@
     "version": "1.0.0",
     "print": "58e51f0ce1c9eb8a"
   },
+  "volta.master.devices": {
+    "version": "1.0.0",
+    "print": "d650a714c7d93afb"
+  },
+  "volta.master.appliances": {
+    "version": "1.0.0",
+    "print": "bfafe676b4ef4f92"
+  },
+  "volta.master.lockout": {
+    "version": "1.0.0",
+    "print": "cf9021f29274c196"
+  },
+  "volta.master.motor-control": {
+    "version": "1.0.0",
+    "print": "618ab0cfceaff048"
+  },
+  "volta.master.motor-circuits": {
+    "version": "1.0.0",
+    "print": "c0021a48a1c4fbe7"
+  },
+  "volta.master.transfer": {
+    "version": "1.0.0",
+    "print": "05b30beca245b950"
+  },
+  "volta.master.hazardous": {
+    "version": "1.0.0",
+    "print": "15fb65ffdd4af096"
+  },
+  "volta.master.special-buildings": {
+    "version": "1.0.0",
+    "print": "bef949ff2df3853c"
+  },
+  "volta.master.pools": {
+    "version": "1.0.0",
+    "print": "06fcba1fd9a58ffc"
+  },
+  "volta.master.sites": {
+    "version": "1.0.0",
+    "print": "fe0798250976b9bd"
+  },
+  "volta.master.emergency": {
+    "version": "1.0.0",
+    "print": "71eab4569da9982d"
+  },
+  "volta.master.signaling": {
+    "version": "1.0.0",
+    "print": "2b6d9d35c35bb463"
+  },
+  "volta.master.solar": {
+    "version": "1.0.0",
+    "print": "ba7a0dbf069a119c"
+  },
+  "volta.master.ev": {
+    "version": "1.0.0",
+    "print": "8e6760a636d17e2e"
+  },
   "volta.theory.kirchhoff": {
     "version": "1.0.0",
     "print": "c4444e05c7c4267b"

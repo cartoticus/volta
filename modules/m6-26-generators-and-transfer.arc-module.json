@@ -1,0 +1,236 @@
+{
+  "id": "volta.master.transfer",
+  "version": "1.0.0",
+  "domain": "VOLTA Master Electrician Theory",
+  "dag_branch": "ee.master",
+  "profile": "CONCEPT",
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "agent",
+    "generator_id": "claude-volta-master/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "mn-faq",
+      "ecm-emergency",
+      "ecmag-gen-ground",
+      "ufc-generators"
+    ]
+  },
+  "prerequisites": [
+    "volta.master.bonding",
+    "volta.master.lockout"
+  ],
+  "content": {
+    "title": "Generators and Transfer Switches",
+    "prequestion": {
+      "prompt": "Before reading: the power is out. A neighbor plugs a generator into the dryer outlet, and the lights in the house come on. What is the danger?",
+      "options": [
+        "The dryer will be damaged",
+        "Power also flows out to the street, at thousands of volts",
+        "There is no danger, the utility is off",
+        "Not sure"
+      ],
+      "answer": 1,
+      "why": "The outlet is joined to the panel, and the panel to the street. The utility's transformer works in both directions. It turns 240 V back into thousands of volts, on wires that a line crew believes are dead.",
+      "why_not": [
+        "The dryer is not the problem. The people on the pole are.",
+        null,
+        "The utility being off is what makes it so dangerous. Crews are at work on those wires.",
+        null
+      ]
+    },
+    "reading_markdown": "## Two sources must never meet\n\nA generator that feeds a house has to be kept apart from the utility **at every moment**, for two reasons:\n\n- **Outward:** a transformer works both ways. The one on the pole turns 240 V back into about **7,200 V**. This is **backfeed**, and it can kill a line worker blocks away.\n- **Inward:** when the utility comes back, two sources that are not in step are joined. The generator can be destroyed, and it can burn.\n\nA promise to remember the main breaker is not enough. The separation has to be **mechanical**, so that a mistake is impossible.\n\n## Transfer equipment\n\n![fig:transfer]\n\n- A **transfer switch** has one output and two inputs. It connects the house to one **or** the other, and never to both. It can be moved by hand, or by a motor when it senses that the utility has failed.\n- An **interlock** is a listed metal slide on the panel. It blocks the generator breaker unless the main breaker is off.\n\nSome switches also have a middle position in which neither source is connected. The code asks for equipment that is **listed** and that prevents backfeed. A cord with a plug at **both** ends is never acceptable. Its bare blades are live as soon as one end is plugged in.\n\n## What about the neutral?\n\nThe earlier lesson said: join neutral and ground **once**. With a generator, the question is where. It depends on the transfer switch:\n\n- **The switch leaves the neutral connected.** The neutral still reaches the service, where it is already joined to ground. So it is **not** joined again at the generator.\n- **The switch also switches the neutral.** Then the generator is on its own, a **separately derived system**. Neutral and ground are joined **at the generator**.\n\nIf this is done wrong, the neutral current uses the ground wires, or a ground fault cannot find its way back.\n\n## Size and place\n\nA standby system that starts **by itself** must be able to carry everything it picks up, or shed loads. If people choose the loads by hand, they can keep within the rating. Exhaust gas kills as well. A generator runs outdoors, well away from doors and windows.\n\n## Worked example\n\nA house has a 9,600 W portable generator with an inlet box outside and an interlock on the panel. The interlock does not touch the neutral.\n\n- **Largest current at 240 V:** 9,600 ÷ 240 = **40 A**. The people in the house turn on only what fits.\n- **Neutral:** it stays connected all the time, so it is joined to ground **only at the service**.\n- **Before the generator breaker can close,** the slide makes someone turn off the main. The street is cut off first, every time."
+  },
+  "gate": {
+    "type": "CLASSIFY",
+    "scoring_class": "B",
+    "expected_duration_s": 600,
+    "pass_threshold": {
+      "min_correct": 11,
+      "item_count": 12
+    },
+    "prompt": "In each case, what feeds the house? If the generator reaches the street, choose that answer, whatever else it feeds. You need 11 of 12.",
+    "validation_payload": {
+      "accuracy_metric": "bucket_assignment",
+      "buckets": {
+        "The utility feeds the house": [
+          "The utility is on, and the transfer switch is on the utility side",
+          "The generator runs for its weekly test, with the utility on and the switch on the utility side",
+          "The utility has returned, an automatic switch has moved back to it, and the generator cools down"
+        ],
+        "The generator feeds the house": [
+          "The utility is out, the generator runs, and the switch is on the generator side",
+          "The utility has returned, but a hand switch was left on the side of the running generator",
+          "The utility is out, the interlock has the main off, and the running generator's breaker is on"
+        ],
+        "Nothing feeds the house": [
+          "The utility is out, the generator runs, and the switch is still on the utility side",
+          "The utility is on, the generator is off, and the switch is on the generator side",
+          "Both sources are ready, and the switch is in its middle position"
+        ],
+        "Danger: the generator reaches the street": [
+          "The main breaker is on, and a running generator is plugged into the dryer outlet",
+          "A running generator feeds the panel through a plain breaker with no interlock, and the main is on",
+          "A broken transfer switch joins both inputs while the generator runs"
+        ]
+      },
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "The same items as a labelled list with a menu for each; scored the same way.",
+    "revisit": "What a transfer switch joins in each position, and what a plain breaker does not prevent",
+    "hints": [
+      "Say first which side the switch is on. Then ask whether that side has power.",
+      "The danger needs two things: a running generator, and an unbroken path from it to the pole."
+    ]
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "GENERATIVE",
+    "prompt": "Draw a house, a utility pole and a generator, with a transfer switch between them. Mark the live wires in one color for each position of the switch. Then draw the same house with a cord to the dryer outlet, and mark what becomes live.",
+    "calibration_question": "Why is a rule such as 'always turn off the main first' not good enough here?",
+    "accessible_equivalent": "Describe each position aloud, and say which wires are live."
+  },
+  "drills": [
+    {
+      "id": "volta.master.transfer.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 90,
+      "pass_threshold": {
+        "min_correct": 3,
+        "item_count": 3
+      },
+      "prompt": "Match each item to what it does.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "joins the house to one source or the other"
+          ],
+          [
+            "blocks one breaker until the other is off"
+          ],
+          [
+            "only if the switch also switches the neutral"
+          ]
+        ],
+        "slot_labels": [
+          "Transfer switch",
+          "Interlock",
+          "Neutral joined at the generator"
+        ],
+        "slot_options": [
+          [
+            "blocks one breaker until the other is off",
+            "joins the house to one source or the other",
+            "only if the switch also switches the neutral"
+          ],
+          [
+            "blocks one breaker until the other is off",
+            "joins the house to one source or the other",
+            "only if the switch also switches the neutral"
+          ],
+          [
+            "blocks one breaker until the other is off",
+            "joins the house to one source or the other",
+            "only if the switch also switches the neutral"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+      "explanation": "Both devices make it impossible to join two sources. The neutral is joined to ground once, and the kind of switch decides where."
+    },
+    {
+      "id": "volta.master.transfer.d7.set",
+      "type": "CONSTRUCT_SET",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "ratio": 1
+      },
+      "prompt": "Select the three true statements.",
+      "validation_payload": {
+        "accuracy_metric": "set_f1",
+        "correct_set": [
+          "A transformer on a pole can raise a generator's voltage to thousands of volts",
+          "An interlock must be listed for its panel",
+          "If the neutral is not switched, it is not joined to ground at the generator"
+        ],
+        "distractors": [
+          "Turning off the main by habit is as good as an interlock",
+          "Backfeed is harmless while the utility is off",
+          "A cord with two plugs is safe if the generator is small",
+          "Neutral and ground are always joined at the generator",
+          "A transfer switch joins both sources for extra power"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A labelled checkbox list; scored the same way.",
+      "explanation": "A transformer works in both directions, so the street becomes live. The separation must be mechanical. The neutral keeps its one joining, at the service, unless the switch cuts it."
+    },
+    {
+      "id": "volta.master.transfer.d30.recall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 7
+      },
+      "prompt": "Without notes: explain what backfeed is, how transfer equipment prevents it, and where the neutral is joined to ground when a generator is used.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "transformer",
+          "street",
+          "transfer switch",
+          "interlock",
+          "neutral",
+          "service",
+          "separately derived"
+        ],
+        "keyword_synonyms": {
+          "transformer": [
+            "transformers"
+          ],
+          "street": [
+            "line worker",
+            "utility",
+            "pole"
+          ],
+          "transfer switch": [
+            "transfer"
+          ],
+          "interlock": [
+            "slide"
+          ],
+          "neutral": [
+            "neutrals"
+          ],
+          "service": [
+            "once"
+          ],
+          "separately derived": [
+            "switched",
+            "switches"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A spoken answer turned into text by the device; scored the same way.",
+      "explanation": "Backfeed is power that flows from a generator out through the transformer to the street, at thousands of volts. It can kill a line worker. A transfer switch or an interlock makes it impossible to join both sources. If the neutral stays connected, it is joined to ground only at the service. If the switch also switches the neutral, the generator is separately derived, and the joining is at the generator."
+    }
+  ]
+}

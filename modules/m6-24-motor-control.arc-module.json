@@ -1,0 +1,231 @@
+{
+  "id": "volta.master.motor-control",
+  "version": "1.0.0",
+  "domain": "VOLTA Master Electrician Theory",
+  "dag_branch": "ee.master",
+  "profile": "CONCEPT",
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "agent",
+    "generator_id": "claude-volta-master/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "bc-motor-control",
+      "eepower-3wire",
+      "osha-1910-305"
+    ]
+  },
+  "prerequisites": [
+    "volta.auto.relays",
+    "volta.master.lockout"
+  ],
+  "content": {
+    "title": "Motor Control and Starters",
+    "prequestion": {
+      "prompt": "Before reading: the power fails while a big saw is running. It comes back a minute later. With an ordinary magnetic starter, what does the saw do?",
+      "options": [
+        "It starts again by itself",
+        "It stays off until someone presses Start",
+        "It runs at half speed",
+        "Not sure"
+      ],
+      "answer": 1,
+      "why": "The starter holds itself in with its own current. When the power fails, it lets go. When the power returns, nothing tells it to close, so the saw waits for a person.",
+      "why_not": [
+        "That is what a plain on-off switch would do. The starter is used to prevent it.",
+        null,
+        "The contacts of a starter are open or closed. There is no halfway.",
+        null
+      ]
+    },
+    "reading_markdown": "## A relay for a big motor\n\nA **magnetic starter** is a large relay with a guard for the motor. It has two circuits:\n\n- The **power circuit**, often 480 V, runs through three **main contacts** to the motor.\n- The **control circuit**, often 120 V, runs through the buttons and the **coil** that pulls the contacts closed.\n\nA **contactor** is the relay alone. Add an **overload relay** and it is a **starter**.\n\n## The control circuit\n\n![fig:starter-ladder]\n\nFollow it from left to right:\n\n- **Fuse:** protects the small control wires.\n- **Stop:** normally **closed**. Pressing it opens the line.\n- **Start:** normally **open**. Pressing it closes the line.\n- **Seal-in contact:** a small extra contact on the starter, **in parallel with Start**. It closes when the coil pulls in, so the coil keeps itself fed after your finger leaves the button.\n- **Coil:** M in the drawing.\n- **Overload contact:** normally closed. It opens when the motor has drawn too much current for too long.\n\nThis is called **three-wire control**. If the power fails, the coil lets go and the seal-in contact opens. When power returns the motor **stays off**. That protects people.\n\n**Two-wire control** uses one contact that stays closed, such as a float switch. The motor then starts again by itself. That suits a drain pump, and it is dangerous on a saw.\n\n## What the overload relay is for\n\nIt protects the motor from a slow overload, such as a jammed belt. It is **not** for short circuits. The breaker or fuse does that. After it trips, someone has to **reset** it, and should ask why it tripped.\n\n## Reasoning with a meter reading\n\nIn a control circuit that ought to be complete, look for the place where the voltage is lost. **A closed contact has 0 V across it. An open one has the full 120 V across it.** This is on-screen reasoning. A live starter is for qualified people only.\n\n## Worked example\n\nA motor does not start. In a simulation, Start is held down, and the readings are taken from the neutral side to each point:\n\n- after the fuse: **120 V**\n- after Stop, which nobody is pressing: **0 V**\n\nThe voltage gets as far as the Stop button and not past it. Stop should be closed, so **its contact is open or a wire there is off**. The coil, the overload and the Start button are not to blame. Nothing reaches them."
+  },
+  "gate": {
+    "type": "CLASSIFY",
+    "scoring_class": "B",
+    "expected_duration_s": 600,
+    "pass_threshold": {
+      "min_correct": 11,
+      "item_count": 12
+    },
+    "prompt": "Each starter worked well until one fault appeared. Someone presses Start and lets go, and if the motor runs, later holds Stop down and lets go again. What does the motor do? You need 11 of 12.",
+    "validation_payload": {
+      "accuracy_metric": "bucket_assignment",
+      "buckets": {
+        "It does not run at all": [
+          "The coil has a broken wire",
+          "The overload relay has tripped, and nobody has reset it",
+          "The control fuse has blown"
+        ],
+        "It runs only while Start is held": [
+          "The seal-in contact is dirty and does not conduct",
+          "A wire has come off the seal-in contact",
+          "A new starter was fitted, and its small extra contact was left unwired"
+        ],
+        "It keeps running while Stop is held": [
+          "The main contacts have melted together",
+          "A stray strand of wire joins the two sides of the Stop button",
+          "The moving part of the starter is jammed in the closed position"
+        ],
+        "It stops while Stop is held, then starts by itself": [
+          "The Start button is stuck in",
+          "A stray strand of wire bridges the seal-in contact",
+          "Someone has replaced Start with a switch that stays on"
+        ]
+      },
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "The same items as a labelled list with a menu for each; scored the same way.",
+    "revisit": "What each part of the control circuit does, and which two parts sit side by side",
+    "hints": [
+      "Trace the line from left to right for each fault, once with Stop closed and once with Stop open.",
+      "A path beside Start that never opens acts like a finger that never leaves the button. Stop is still in series with it."
+    ]
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "GENERATIVE",
+    "prompt": "Draw the control circuit from memory on paper: the fuse, Stop, Start with its seal-in contact, the coil and the overload contact. Then mark which contacts are closed while the motor runs.",
+    "calibration_question": "Which part would you forget first, and what would the motor do without it?",
+    "accessible_equivalent": "Say the parts in order from left to right, and which are closed while the motor runs."
+  },
+  "drills": [
+    {
+      "id": "volta.master.motor-control.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 90,
+      "pass_threshold": {
+        "min_correct": 3,
+        "item_count": 3
+      },
+      "prompt": "Match each part to its job.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "keeps the coil fed after Start is let go"
+          ],
+          [
+            "opens after too much current for too long"
+          ],
+          [
+            "protects the small control wires"
+          ]
+        ],
+        "slot_labels": [
+          "Seal-in contact",
+          "Overload relay",
+          "Control fuse"
+        ],
+        "slot_options": [
+          [
+            "keeps the coil fed after Start is let go",
+            "opens after too much current for too long",
+            "protects the small control wires"
+          ],
+          [
+            "keeps the coil fed after Start is let go",
+            "opens after too much current for too long",
+            "protects the small control wires"
+          ],
+          [
+            "keeps the coil fed after Start is let go",
+            "opens after too much current for too long",
+            "protects the small control wires"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+      "explanation": "The seal-in contact holds the starter in. The overload relay looks after the motor. The fuse looks after the control wiring."
+    },
+    {
+      "id": "volta.master.motor-control.d7.set",
+      "type": "CONSTRUCT_SET",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "ratio": 1
+      },
+      "prompt": "Select the three true statements about three-wire control.",
+      "validation_payload": {
+        "accuracy_metric": "set_f1",
+        "correct_set": [
+          "After a power failure the motor stays off until Start is pressed",
+          "Stop is in series with everything after it",
+          "The seal-in contact is in parallel with Start"
+        ],
+        "distractors": [
+          "The overload relay protects against short circuits",
+          "Start is normally closed",
+          "Welded main contacts can be opened with the Stop button",
+          "A closed contact has the full voltage across it",
+          "A float switch that starts a pump is three-wire control"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A labelled checkbox list; scored the same way.",
+      "explanation": "The coil feeds itself through the seal-in contact, so a power failure lets it go. Stop is in series, so it can always break the control circuit. It cannot free contacts that have welded."
+    },
+    {
+      "id": "volta.master.motor-control.d30.recall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 7
+      },
+      "prompt": "Without notes: describe the control circuit of a magnetic starter, how it holds itself in, and what happens when Stop is pressed, when the power fails and when the motor is overloaded.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "coil",
+          "stop",
+          "start",
+          "seal",
+          "parallel",
+          "overload",
+          "power"
+        ],
+        "keyword_synonyms": {
+          "coil": [
+            "coils"
+          ],
+          "stop": [],
+          "start": [],
+          "seal": [
+            "seal-in",
+            "holding",
+            "auxiliary"
+          ],
+          "parallel": [
+            "beside"
+          ],
+          "overload": [
+            "overloads"
+          ],
+          "power": [
+            "restart",
+            "returns"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A spoken answer turned into text by the device; scored the same way.",
+      "explanation": "Current runs through the fuse, the closed Stop button and the open Start button to the coil, and then through the overload contact. Pressing Start feeds the coil, which closes the main contacts. A seal-in contact in parallel with Start keeps it fed. Pressing Stop breaks the line and the coil lets go. If the power fails it also lets go, and the motor stays off. A long overload opens the overload contact."
+    }
+  ]
+}

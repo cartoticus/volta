@@ -1,0 +1,277 @@
+{
+  "id": "volta.master.motor-circuits",
+  "version": "1.0.0",
+  "domain": "VOLTA Master Electrician Theory",
+  "dag_branch": "ee.master",
+  "profile": "SKILL",
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "agent",
+    "generator_id": "claude-volta-master/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "ecm-motors",
+      "ecm-motors-2",
+      "ecmag-ch4-2026",
+      "ecm-ch4-2026"
+    ]
+  },
+  "prerequisites": [
+    "volta.master.three-phase",
+    "volta.master.overcurrent"
+  ],
+  "content": {
+    "title": "Motor Circuits: Wire, Breaker and Overload",
+    "prequestion": {
+      "prompt": "Before reading: a motor draws 20 A when it runs. Its breaker is 60 A. Is something wrong?",
+      "options": [
+        "Yes, the breaker should be 20 A or 25 A",
+        "Not by itself, another device guards against a long overload",
+        "Yes, the wire will burn",
+        "Not sure"
+      ],
+      "answer": 1,
+      "why": "The breaker is there for short circuits, and it has to let the start through. A separate overload device watches the running current. The two jobs are split.",
+      "why_not": [
+        "A breaker of that size would trip at nearly every start.",
+        null,
+        "The overload device opens the circuit long before the wire gets too hot, so the wire is protected.",
+        null
+      ]
+    },
+    "reading_markdown": "## Three jobs, three sizes\n\nA motor draws about **six times** its normal current when it starts. No single device can let that through and also catch a slow overload. So the jobs are split:\n\n- the **wire** carries the running current, with a margin\n- the **breaker or fuse** opens on a **short circuit or a ground fault**\n- the **overload device** opens when the motor works too hard for too long\n\n## Two currents, and which to use\n\n- The **table current** comes from the code book. You look it up by horsepower and voltage. Use it for the **wire** and the **breaker**. Then the circuit still suits the motor when it is replaced by another make.\n- The **nameplate current** is printed on this one motor. Use it for the **overload device**, which has to fit this motor exactly.\n\n## The rules for one motor\n\n- **Wire:** at least **125%** of the table current.\n- **Ordinary breaker** (the inverse-time kind): up to **250%** of the table current. If that is not a standard size, the next size **up** is allowed.\n- **Overload device:** up to **125%** of the nameplate current if the motor has a **service factor of 1.15 or more**, or a temperature rise of **40 °C or less**. For every other motor it is **115%**.\n\nThe **service factor** says how much more than its rated power the motor can give. A motor with 1.15 has some room, and so its overload device may be set higher.\n\n## Several motors on one feeder\n\n- **Wire:** 125% of the table current of the **largest** motor, plus **100%** of the others.\n- **Breaker:** the largest breaker of any one motor, plus the table currents of the **others**. Here you round **down**. There is no next size up.\n\nWhy down? The branch circuits have already been rounded up once. The feeder only has to let **one** motor start while the rest are running.\n\n## Worked example\n\nTwo motors on one feeder. The first has a table current of **22 A**, a nameplate current of **20 A** and a service factor of 1.15. The second has a table current of **10 A**.\n\n- Wire for the first: 22 × 1.25 = **27.5 A**\n- Its breaker: 22 × 2.5 = 55 A, so up to **60 A**\n- Its overload device: 20 × 1.25 = **25 A**\n- Feeder wire: 27.5 + 10 = **37.5 A**\n- Feeder breaker: 60 + 10 = **70 A**, which is a standard size\n\nA 60 A breaker on a wire for 27.5 A would be forbidden for lighting. It is right here, because the overload device protects the wire as well."
+  },
+  "gate": {
+    "type": "CLOZE",
+    "scoring_class": "B",
+    "expected_duration_s": 900,
+    "pass_threshold": {
+      "min_correct": 7,
+      "item_count": 7
+    },
+    "prompt": "Motor 1 has a table current of 21 A, a nameplate current of 19.4 A and a service factor of 1.15. Motor 2 has a table current of 14 A, a nameplate current of 13 A, a service factor of 1.0 and a temperature rise of 50 °C. Each has an ordinary breaker of the largest size allowed. Motor 1 has the larger breaker.",
+    "validation_payload": {
+      "accuracy_metric": "correct_slot_ratio",
+      "accept": [
+        [
+          "26.25",
+          "26.3",
+          "26.2"
+        ],
+        [
+          "60"
+        ],
+        [
+          "24.25",
+          "24.3",
+          "24.2"
+        ],
+        [
+          "14.95",
+          "15",
+          "14.9"
+        ],
+        [
+          "40.25",
+          "40.3",
+          "40.2"
+        ],
+        [
+          "70"
+        ],
+        [
+          "The overload device"
+        ]
+      ],
+      "slot_labels": [
+        "Least ampacity for the wire of motor 1, in A",
+        "Largest standard breaker for motor 1, in A",
+        "Highest overload setting for motor 1, in A",
+        "Highest overload setting for motor 2, in A",
+        "Least ampacity for a feeder to both motors, in A",
+        "Largest standard breaker for that feeder, in A",
+        "A belt jams, and motor 1 draws 35 A for minutes. What should open?"
+      ],
+      "slot_units": [
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        null
+      ],
+      "slot_options": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        [
+          "The branch breaker",
+          "The feeder breaker",
+          "The overload device",
+          "Nothing, 35 A is normal"
+        ]
+      ],
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+    "revisit": "Which of the two currents each job uses, and when the size is rounded up or down",
+    "hints": [
+      "Two of the three jobs use the current from the table. Only one uses the nameplate.",
+      "For the feeder, only the largest motor gets something extra. The rest are simply added."
+    ]
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "GENERATIVE",
+    "prompt": "Do the calculation for one motor of your own invention: choose a table current, a nameplate current and a service factor. Write down the wire, the breaker and the overload setting, and say which job each one does.",
+    "calibration_question": "Which of the two currents did you have to stop and think about, and how will you remember it?",
+    "accessible_equivalent": "Say the three numbers and the job of each aloud."
+  },
+  "drills": [
+    {
+      "id": "volta.master.motor-circuits.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 90,
+      "pass_threshold": {
+        "min_correct": 3,
+        "item_count": 3
+      },
+      "prompt": "Match each job to the current it is sized from.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "125% of the table current"
+          ],
+          [
+            "up to 250% of the table current"
+          ],
+          [
+            "up to 125% or 115% of the nameplate current"
+          ]
+        ],
+        "slot_labels": [
+          "Wire",
+          "Ordinary breaker",
+          "Overload device"
+        ],
+        "slot_options": [
+          [
+            "125% of the table current",
+            "up to 125% or 115% of the nameplate current",
+            "up to 250% of the table current"
+          ],
+          [
+            "125% of the table current",
+            "up to 125% or 115% of the nameplate current",
+            "up to 250% of the table current"
+          ],
+          [
+            "125% of the table current",
+            "up to 125% or 115% of the nameplate current",
+            "up to 250% of the table current"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+      "explanation": "The circuit follows the table, so that a new motor still fits. The overload device follows this one motor."
+    },
+    {
+      "id": "volta.master.motor-circuits.d7.set",
+      "type": "CONSTRUCT_SET",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "ratio": 1
+      },
+      "prompt": "Select the three true statements.",
+      "validation_payload": {
+        "accuracy_metric": "set_f1",
+        "correct_set": [
+          "The breaker of a motor circuit is there for short circuits and ground faults",
+          "The overload device is set from the nameplate",
+          "The breaker of a motor feeder is rounded down"
+        ],
+        "distractors": [
+          "The wire is sized from the nameplate",
+          "A motor's breaker may never exceed the ampacity of its wire",
+          "The overload device must let six times the current through for hours",
+          "On a feeder, every motor gets a quarter extra",
+          "A service factor of 1.0 allows the higher overload setting"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A labelled checkbox list; scored the same way.",
+      "explanation": "The breaker looks after short circuits, and the overload device looks after the motor and its wire. The feeder rule has no next size up, and only the largest motor gets the margin."
+    },
+    {
+      "id": "volta.master.motor-circuits.d30.recall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 7
+      },
+      "prompt": "Without notes: explain why a motor circuit splits its protection, which current each part is sized from, and how a feeder for several motors is sized.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "start",
+          "short circuit",
+          "overload",
+          "table",
+          "nameplate",
+          "largest",
+          "down"
+        ],
+        "keyword_synonyms": {
+          "start": [
+            "starting",
+            "starts"
+          ],
+          "short circuit": [
+            "short circuits",
+            "ground fault"
+          ],
+          "overload": [
+            "overloads"
+          ],
+          "table": [
+            "code book"
+          ],
+          "nameplate": [
+            "label"
+          ],
+          "largest": [
+            "biggest"
+          ],
+          "down": [
+            "250",
+            "125"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A spoken answer turned into text by the device; scored the same way.",
+      "explanation": "A motor draws about six times its current at the start, so its breaker must be large and only guards against a short circuit. The overload device guards against working too hard. The wire and the breaker use the table current. The overload device uses the nameplate. A feeder gets 125% of the largest motor plus the others, and its breaker is rounded down."
+    }
+  ]
+}

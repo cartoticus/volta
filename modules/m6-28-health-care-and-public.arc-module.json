@@ -1,0 +1,238 @@
+{
+  "id": "volta.master.special-buildings",
+  "version": "1.0.0",
+  "domain": "VOLTA Master Electrician Theory",
+  "dag_branch": "ee.master",
+  "profile": "CONCEPT",
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "agent",
+    "generator_id": "claude-volta-master/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "holt-517",
+      "ecm-health",
+      "nih-health",
+      "ecmag-518",
+      "study-518"
+    ]
+  },
+  "prerequisites": [
+    "volta.master.bonding",
+    "volta.master.raceways"
+  ],
+  "content": {
+    "title": "Health Care and Public Buildings",
+    "prequestion": {
+      "prompt": "Before reading: a patient has a wire that leads into the heart. Why do the rules for that room go so far?",
+      "options": [
+        "Hospitals use a higher voltage",
+        "A current far too small to feel could stop the heart",
+        "The equipment is expensive",
+        "Not sure"
+      ],
+      "answer": 1,
+      "why": "Dry skin protects us from small voltages. A wire inside the body goes past it. A leakage that nobody could feel becomes dangerous.",
+      "why_not": [
+        "The receptacles have the usual 120 V. The difference is in the patient.",
+        null,
+        "Cost is not the reason. The rules are there for the person in the bed.",
+        null
+      ]
+    },
+    "reading_markdown": "## Where patients are cared for\n\nIn a **patient care space** people may be weak, wet or asleep, and they may be attached to machines. This includes patient rooms and **exam rooms**. It does not include offices, corridors, lounges and waiting rooms.\n\nCircuits there need **two separate ground paths**:\n\n- a **metal** raceway, or a cable whose metal covering is itself approved as a ground path\n- **and** an **insulated copper** ground wire inside it\n\nIf one path is broken, the other still trips the breaker and keeps metal parts at the same voltage. Ordinary metal-clad cable does not qualify, because its covering is not a ground path of its own.\n\nAt a **patient bed**, the receptacles must be **hospital grade**. They have a green dot, and they grip the plug harder and survive rough use.\n\n## Three kinds of backup power\n\nA hospital has an **essential electrical system** with generators. It is split into branches, so that trouble on one does not take down the others:\n\n- **Life safety branch:** what people need to get out and to be warned. Exit lights, light on the escape routes, alarms.\n- **Critical branch:** what the care of patients needs. Task lighting, selected receptacles at the beds, nurse call.\n- **Equipment branch:** large machines, such as heating and ventilation.\n\nThe first two must be back within **10 seconds**. Only the listed loads may be on the life safety branch. Fewer loads mean fewer faults.\n\n## Halls and other public buildings\n\nA space for **100 or more people** to gather is an **assembly occupancy**: a church, a dance hall, a large restaurant. In a panic, smoke and fire in the walls would be deadly. So where the building has to be of **fire-rated construction**, the wiring must be in **metal raceways**, or in suitable metal-covered cable. Nonmetallic raceways are allowed if they are buried in **concrete**.\n\nHouse cable, the plastic-covered kind, and exposed plastic conduit are not allowed there. In parts of the building that are **not** required to be fire-rated, more methods are allowed. Theaters and stages have an article of their own.\n\n## Worked example\n\nA clinic is being planned. It has four exam rooms, an office and a lecture hall for 140 people in fire-rated construction.\n\n- **Exam rooms:** patient care spaces. Metal conduit with an insulated copper ground wire inside.\n- **Office:** no patients are treated there. The ordinary rules are enough.\n- **Lecture hall:** 140 is more than 100, so it is an assembly occupancy. Metal raceways, and no house cable.\n- **Exit lights** go on the life safety branch, if the clinic has an essential system. Its air conditioning does not."
+  },
+  "gate": {
+    "type": "CLASSIFY",
+    "scoring_class": "B",
+    "expected_duration_s": 600,
+    "pass_threshold": {
+      "min_correct": 11,
+      "item_count": 12
+    },
+    "prompt": "Take everything that is not mentioned as right. Which rule is broken in each case, if any? You need 11 of 12.",
+    "validation_payload": {
+      "accuracy_metric": "bucket_assignment",
+      "buckets": {
+        "A rule for patient care spaces": [
+          "A patient room is wired in plastic conduit with a green ground wire",
+          "An exam room has metal conduit, but no ground wire inside it",
+          "A bed in a hospital has ordinary receptacles without the green dot"
+        ],
+        "A rule for places of assembly": [
+          "House cable runs in the fire-rated wall of a dance hall for 300",
+          "Plastic conduit is mounted on the fire-rated wall of a church for 200",
+          "House cable runs above the fire-rated ceiling of a banquet room for 150"
+        ],
+        "On the wrong hospital branch": [
+          "Exit signs are fed from the equipment branch",
+          "The nurse call system is fed from the life safety branch",
+          "A large ventilation fan is fed from the life safety branch"
+        ],
+        "Nothing is wrong": [
+          "A patient room has metal conduit with an insulated copper ground wire",
+          "A hospital office has receptacles without the green dot",
+          "House cable is used in a meeting room for 30, in a building with no fire rating"
+        ]
+      },
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "The same items as a labelled list with a menu for each; scored the same way.",
+    "revisit": "What two paths a patient's circuit needs, which loads are for escape and which are for care, and the number of people that makes a hall",
+    "hints": [
+      "First ask whether patients are treated there. Then count the people. Then look for a branch.",
+      "For a hospital branch, ask whether the load gets people out, cares for them, or runs the building."
+    ]
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "GENERATIVE",
+    "prompt": "Think of a public hall that you know. Write down how many people it holds, and which of the rules in this lesson would apply. Sketch the ways out, and mark what has to stay lit.",
+    "calibration_question": "Why do hospitals want two ground paths when a house does well with one?",
+    "accessible_equivalent": "Say aloud what the hall is like, and which rules would apply."
+  },
+  "drills": [
+    {
+      "id": "volta.master.special-buildings.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 90,
+      "pass_threshold": {
+        "min_correct": 3,
+        "item_count": 3
+      },
+      "prompt": "Match each load to its branch.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "life safety branch"
+          ],
+          [
+            "critical branch"
+          ],
+          [
+            "equipment branch"
+          ]
+        ],
+        "slot_labels": [
+          "Light on the escape route",
+          "Task light over a patient",
+          "Building ventilation"
+        ],
+        "slot_options": [
+          [
+            "critical branch",
+            "equipment branch",
+            "life safety branch"
+          ],
+          [
+            "critical branch",
+            "equipment branch",
+            "life safety branch"
+          ],
+          [
+            "critical branch",
+            "equipment branch",
+            "life safety branch"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+      "explanation": "Escape and warning are life safety. Care is critical. Large machines are on the equipment branch."
+    },
+    {
+      "id": "volta.master.special-buildings.d7.set",
+      "type": "CONSTRUCT_SET",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "ratio": 1
+      },
+      "prompt": "Select the three true statements.",
+      "validation_payload": {
+        "accuracy_metric": "set_f1",
+        "correct_set": [
+          "A patient care circuit has two separate ground paths",
+          "A space for 100 or more people counts as a place of assembly",
+          "Only listed loads may be on the life safety branch"
+        ],
+        "distractors": [
+          "Every receptacle in a hospital must be hospital grade",
+          "Plastic conduit is best for patient rooms because it does not conduct",
+          "The equipment branch feeds the exit signs",
+          "Any metal-clad cable will do in a patient room",
+          "A hall for 60 people follows the rules for assembly"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A labelled checkbox list; scored the same way.",
+      "explanation": "Metal raceway and an insulated copper wire are the two paths, so plastic cannot do it. Assembly starts at 100 people. The life safety branch is kept small on purpose."
+    },
+    {
+      "id": "volta.master.special-buildings.d30.recall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 7
+      },
+      "prompt": "Without notes: explain the ground paths in a patient room, the three branches of a hospital's backup system, and the wiring rule for a large hall.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "metal",
+          "insulated",
+          "life safety",
+          "critical",
+          "equipment",
+          "100",
+          "fire"
+        ],
+        "keyword_synonyms": {
+          "metal": [
+            "raceway",
+            "conduit"
+          ],
+          "insulated": [
+            "copper",
+            "ground wire"
+          ],
+          "life safety": [
+            "exit"
+          ],
+          "critical": [
+            "patient care",
+            "nurse"
+          ],
+          "equipment": [
+            "ventilation"
+          ],
+          "100": [
+            "hundred",
+            "assembly"
+          ],
+          "fire": [
+            "fire-rated"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A spoken answer turned into text by the device; scored the same way.",
+      "explanation": "A patient care circuit has two ground paths: a metal raceway and an insulated copper wire. The life safety branch feeds exit lights and alarms. The critical branch feeds patient care, such as task lights and nurse call. The equipment branch feeds large machines. A hall for 100 or more people in fire-rated construction needs metal raceways, and house cable is not allowed."
+    }
+  ]
+}
