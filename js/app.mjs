@@ -97,8 +97,8 @@ function today() {
   if (due.length) return { h: `${plural(due.length, 'review')} ready`, p: `Start with ${title(due[0].id)}. Recalling it now, just as it begins to fade, is what makes it last.`, id: due[0].id, cta: 'Review now' };
   const mid = shown().find(m => /^PHASE_[0-3]_|NEEDS/.test(arc.phase(m.id)));
   if (mid) return { h: 'Pick up where you left off', p: `${title(mid.id)} is part-way through.`, id: mid.id, cta: 'Resume' };
-  // Among everything, the mechanical set is an offer beside the main path until the learner has started it.
-  const ready = m => arc.phase(m.id) === 'LOCKED' && !arc.missingPrereqs(m.id).length, aside = focus() !== 'mechanical' && !arc.modules.some(m => isMech(m) && arc.phase(m.id) !== 'LOCKED');
+  // Among everything, the mechanical set is an offer beside the other lessons, until the learner has started it or has no other lesson left to start.
+  const ready = m => arc.phase(m.id) === 'LOCKED' && !arc.missingPrereqs(m.id).length, aside = focus() !== 'mechanical' && !arc.modules.some(m => isMech(m) && arc.phase(m.id) !== 'LOCKED') && shown().some(m => !isMech(m) && arc.phase(m.id) === 'LOCKED');
   const next = shown().find(m => ready(m) && !(aside && isMech(m))), mech = aside && shown().find(m => isMech(m) && ready(m));
   if (next) {
     const first = !arc.meters().passed, own = isMech(next), core = shown().filter(m => !isTheory(m) && !isMaster(m) && isMech(m) === own);
