@@ -126,6 +126,10 @@ const MOVES = {
   'three-wires': [b => set(b, { on: true }), b => set(b, { neutral: false }), b => set(b, { neutral: true, touch: true }), b => set(b, { ground: false, tripped: null }), b => set(b, { person: 'case' })],
   'what-trips': [b => event(b, 'overload'), b => event(b, 'solid'), b => event(b, 'earth'), b => event(b, 'earth', { gfci: true }), b => event(b, 'arc'), b => event(b, 'arc', { afci: true }), b => event(b, 'across')],
   'inside-an-adapter': [b => b.supply.seen.push('B', 'C', 'D'), b => { b.supply.farads = 4700e-6; }],
+  'place-a-camera': [b => { b.site.lens = 6; }, b => { b.site.place = 'frontLeft'; }],
+  'cable-and-plugs': [b => Object.assign(b.link, { cable: 'coax', ends: 'bnc' }), b => { b.link.ends = 'balun'; }, b => { b.link.middle = true; }, b => { b.link.cable = 'cat'; }],
+  'power-the-far-camera': [b => { b.run.dark = true; }, b => { b.run.awg = 16; }, b => { b.run.feet = 100; }],
+  'no-picture': [b => Object.assign(b.system, { at: 'camera', dark: true })],
   'which-system': [b => Object.assign(b.three, { one: 'A', two: 'B' }), b => Object.assign(b.three, { two: 'N' }), b => Object.assign(b.three, { one: b.three.high, two: 'N' })],
   'load-breaker-wire': [b => Object.assign(b.match, smallest(b.match), { ran: true }), b => Object.assign(b.match, { breaker: 50, ran: true }), b => Object.assign(b.match, smallest(b.match), { ran: true })],
   'open-neutral': [b => { b.split.neutral = false; }, b => { b.split.heater = true; }],
@@ -158,7 +162,7 @@ for (const lab of LABS.filter(l => l.steps.length)) test(`lab can be finished, a
         assert.equal(s.test(context(board, measured)), true, where);
       } else if (s.kind === 'answer') {
         const want = s.want(board); assert.ok(want > 0, where);
-        const shown = s.work(board).match(/([\d.]+) (?:V|A|mA|mW|Ω|kΩ|ms|Hz)(?!.*[\d.]+ (?:V|A|mA|mW|Ω|kΩ|ms|Hz))/);
+        const shown = s.work(board).match(/([\d.]+) (?:V|A|mA|mW|Ω|kΩ|ms|Hz|ft)(?!.*[\d.]+ (?:V|A|mA|mW|Ω|kΩ|ms|Hz|ft))/);
         assert.ok(shown || lab.id === 'odd-one-out', where);
         close(Number(tidyNumber(String(want), s.unit).text), want, s.tol);
       } else { assert.ok(s.options(board).includes(s.want(board)), where); assert.equal(new Set(s.options(board)).size, s.options(board).length); }
@@ -196,7 +200,7 @@ test('find and fix: every fault shows on the meter and is cured only by replacin
 /* Wayne's rule, 2026-12-22: hands-on practice stays at 24 V DC or below. A lab above that may only
    be theory on the screen: no real-parts section, and a prominent voltage warning. */
 test('every basics and circuit-building lesson has one lab, and no lab goes over 24 V DC unless it is theory with no real parts', () => {
-  assert.deepEqual(LABS.map(l => l.module).filter(id => id && !id.startsWith('volta.master.')).sort(), index.modules.map(m => m.id).filter(id => /^volta\.(ee|build|repair|ac)\./.test(id)).sort());
+  assert.deepEqual(LABS.map(l => l.module).filter(id => id && !id.startsWith('volta.master.')).sort(), index.modules.map(m => m.id).filter(id => /^volta\.(ee|build|repair|ac|cctv)\./.test(id)).sort());
   for (const l of LABS) {
     const most = Math.max(0, ...[l.setup, ...l.steps.map(s => s.board).filter(Boolean)].flatMap(f => { const b = f(seeded(5)); return [b.volts || 0, b.scope?.peak || 0, ...b.parts.map(p => p.volts || 0)]; }));
     if (l.theory) { assert.ok(most > 24, `${l.id} is marked as theory`); assert.equal(l.real, undefined, `${l.id} must not have real-parts steps`); } else assert.ok(most <= 24, l.id);

@@ -246,6 +246,11 @@ svg .hs-person circle,svg .hs-person path{fill:none;stroke:#ffd34d;stroke-width:
 .hs-tools+p,.mv-side{margin-top:14px} svg .mv-hot{fill:#c0392b;stroke:#ff5a46;stroke-width:3} .mv-seen{min-height:3em} .hs-svg+.hs-words+.slot{margin-top:0}
 /* the highest voltage in a lab stays in view under the page header */
 .lab-danger{position:sticky;top:var(--head, 97px);z-index:10;margin:0 0 12px;padding:8px 12px;background:#4a1512;border:2px solid var(--bad);border-radius:8px;color:#fff;font-size:14px;line-height:1.35} .lab-danger b{color:#ffb4a8}
+/* Security cameras: the shop, the cables and the system */
+svg .cc-view{fill:#6fd3a4;fill-opacity:.16;stroke:#6fd3a4;stroke-width:1} svg .cc-view.bad{fill:#ff8a7a;fill-opacity:.2;stroke:#ff8a7a} svg .cc-private{fill:#5a2a2a;fill-opacity:.7;stroke:#ff8a7a;stroke-dasharray:4 3} svg .cc-glass{fill:none;stroke:#ffe9a0;stroke-width:4} svg .cc-cam{fill:#e8935a;stroke:#1b0f06;stroke-width:1}
+svg .cc-coax,svg .cc-lead{fill:none;stroke:#b98b62;stroke-width:5;stroke-linejoin:round} svg .cc-lead{stroke:#7fb2ff} svg .cc-pair{fill:none;stroke:#e8935a;stroke-width:2.4} svg .cc-pair.two{stroke:#7fb2ff} svg .cc-pic{fill:#6fd3a4} svg .cc-moon{fill:#cfe3d9}
+.cc-face{display:flex;gap:12px;align-items:center;margin:0 0 12px} .cc-face canvas{width:96px;height:96px;border-radius:6px;border:1px solid var(--line);flex:none} .cc-face p{margin:0}
+.hs-set .seg button{font-size:14.5px}
 /* the 2023 and 2026 code */
 #editionCard .seg{max-width:420px;margin:12px 0} #editionCard .check{margin:0 0 8px} .path .seg{max-width:420px;margin:0 0 14px}
 .changes{border:1px solid var(--line);border-radius:9px;padding:0 16px;margin:0 0 18px} .changes summary{cursor:pointer;padding:13px 0;font-weight:600} .changes[open]{padding-bottom:6px}

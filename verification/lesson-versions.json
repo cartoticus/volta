@@ -115,6 +115,22 @@
     "version": "1.0.0",
     "print": "401e85660ffae87c"
   },
+  "volta.cctv.placing": {
+    "version": "1.0.0",
+    "print": "4f20be9c0b620de9"
+  },
+  "volta.cctv.cable": {
+    "version": "1.0.0",
+    "print": "75fc1f13c5706f5a"
+  },
+  "volta.cctv.power": {
+    "version": "1.0.0",
+    "print": "1a0865a59504799e"
+  },
+  "volta.cctv.fault": {
+    "version": "1.0.0",
+    "print": "455bf0048f343f5d"
+  },
   "volta.master.code": {
     "version": "1.0.0",
     "print": "051f5a6aedca54e9"

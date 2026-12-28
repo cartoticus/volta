@@ -1,0 +1,320 @@
+{
+  "id": "volta.cctv.placing",
+  "version": "1.0.0",
+  "domain": "VOLTA Security Cameras",
+  "dag_branch": "ee.cctv",
+  "profile": "CONCEPT",
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "agent",
+    "generator_id": "claude-volta-cctv/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "axis-dori",
+      "axis-2025",
+      "scantips-fov",
+      "axis-wdr",
+      "ccw-image",
+      "usc-1801",
+      "usc-2511",
+      "rcfp-recording",
+      "ftc-ipcam"
+    ]
+  },
+  "prerequisites": [
+    "volta.ee.basics"
+  ],
+  "content": {
+    "title": "Choosing and Placing Cameras",
+    "prequestion": {
+      "prompt": "Before reading: two cameras have the same number of pixels and stand at the same distance. One has a wider view. Which one shows a face in more detail?",
+      "options": [
+        "The one with the wider view",
+        "The one with the narrower view",
+        "Both the same",
+        "Not sure"
+      ],
+      "answer": 1,
+      "why": "Both have the same number of pixels to share out. A narrow view spreads them over fewer feet, so more of them land on the face.",
+      "why_not": [
+        "A wider view shows more of the place, but it spreads the same pixels over more feet.",
+        null,
+        "The number of pixels is the same, but the width they are spread over is not.",
+        null
+      ]
+    },
+    "reading_markdown": "## Start with the question\n\nA camera is good or bad only for a job. So first finish this sentence: **\"I need this camera to show me...\"** Whether the gate is open, whether someone is in the yard, or who came in at the door. Each one asks for a different view.\n\n## Pixels on the face decide\n\nA 1080p picture is 1,920 pixels across, whatever it looks at. What counts is how many of them land on each foot of the scene, at the distance of the face.\n\n- **pixels per foot = pixels across the picture ÷ width of the view in feet**\n\nA common guide gives these levels, rounded:\n\n- about **8**: you notice that someone is there\n- about **20**: you see what someone is wearing\n- about **40**: you recognize someone you already know\n- about **80**: you can identify a stranger\n\nThey hold for good light and a face turned to the camera. Poor light or heavy compression needs more. The standard behind them was revised in 2025 and uses new names and more steps, so newer data sheets may look different.\n\n## The lens sets the width\n\nA lens is named by its **focal length** in millimeters. A **short** one sees wide, and a **long** one sees narrow and far. The other half is the sensor, the chip behind the lens.\n\n- **width of the view = distance × sensor width ÷ focal length**\n\n![fig:lens-width]\n\nTwice the distance gives twice the width, and half the pixels on the face. That is why one camera cannot both watch a whole yard and identify a face at its far end. Use two, or choose.\n\nA **varifocal** lens can be adjusted after mounting. A **fixed** lens cannot, so work it out first. Outdoors, the housing must be rated for weather.\n\n## The light sets the rest\n\n- **Do not look into the light.** Someone in front of a bright door or window turns into a dark shape. Look along the wall instead, or place the camera so the light is behind it. A camera with **wide dynamic range** helps, but a better place helps more.\n- **At night,** many cameras light the scene with **infrared**. A wall, a roof edge or a spider web close to the lens throws it back, and the rest goes dark.\n- **Height is a trade.** High up is hard to reach, but you mostly see hats. To identify faces, stay closer to face height.\n\n## What a camera must not see\n\n- **Never where people undress or expect to be alone:** toilets, changing rooms, bedrooms of others. No reason makes that acceptable, and it can be a crime.\n- **Not into a neighbor's home.** Turn the camera, or use its privacy mask to black out that part.\n- **Sound has its own law.** US federal law forbids recording other people's talk unless at least one person in it agrees. About eleven states mostly ask for **everyone's** consent. A camera on a wall is nobody's consent, so turn its microphone off until you have checked.\n- **Tell people.** Put up a sign. Some places require one, and workplaces have more rules.\n- **Guard the recordings.** Change the camera's default password, install its updates, and decide who may watch and when recordings are deleted.\n\nLaws differ from place to place. This is a starting point, not legal advice.\n\n## Worked example\n\nAna wants to know who comes in at a side gate. The camera would hang 25 ft away. It has 1,920 pixels across, a sensor 4.8 mm wide and a 4 mm lens.\n\n- Width at the gate: 25 × 4.8 ÷ 4 = **30 ft**.\n- Pixels per foot: 1,920 ÷ 30 = **64**. Ana would recognize a friend, but could not identify a stranger.\n- For 80 pixels per foot, the view may be 1,920 ÷ 80 = **24 ft** wide at most.\n- With a 6 mm lens: 25 × 4.8 ÷ 6 = **20 ft**, and 1,920 ÷ 20 = **96**. That is enough.\n\nAt noon the sun stands behind the gate, so Ana moves the camera to the side wall. Then Ana checks the picture for the neighbor's window, and finds none."
+  },
+  "gate": {
+    "type": "CLOZE",
+    "scoring_class": "B",
+    "expected_duration_s": 900,
+    "workspace": "diagram",
+    "diagram": "gate-site",
+    "pass_threshold": {
+      "min_correct": 6,
+      "item_count": 7
+    },
+    "prompt": "A clothes shop wants two cameras, each with 1,920 pixels across and a sensor 4.8 mm wide. Camera 1 hangs 40 ft from the counter and has a 6 mm lens. Camera 2 has to show the faces of people who come in at the door, by day, while the street outside is bright. The drawing shows four places for camera 2. The cameras also have microphones. You need 6 of 7.",
+    "validation_payload": {
+      "accuracy_metric": "correct_slot_ratio",
+      "accept": [
+        [
+          "32"
+        ],
+        [
+          "60"
+        ],
+        [
+          "Recognizing someone you already know"
+        ],
+        [
+          "12 mm"
+        ],
+        [
+          "C"
+        ],
+        [
+          "A"
+        ],
+        [
+          "Leave the microphones off until the recording law is checked"
+        ]
+      ],
+      "slot_labels": [
+        "Camera 1: width of its view at the counter, in ft",
+        "Camera 1: pixels per foot at the counter",
+        "Camera 1: the most that this is enough for, in good light",
+        "Camera 1: shortest of these lenses that would identify a stranger at the counter",
+        "Camera 2: the best place",
+        "Camera 2: one place gives well-lit faces and still has to be refused. Which?",
+        "The owner wants to record what customers say to each other. What should happen first?"
+      ],
+      "slot_units": [
+        "ft",
+        "1",
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "slot_options": [
+        null,
+        null,
+        [
+          "Only noticing that someone is there",
+          "Recognizing someone you already know",
+          "Identifying a stranger"
+        ],
+        [
+          "2.8 mm",
+          "4 mm",
+          "6 mm",
+          "12 mm"
+        ],
+        [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        [
+          "Leave the microphones off until the recording law is checked",
+          "Turn them on, because a shop is open to the public",
+          "Turn them on, but only at night",
+          "Hide the microphones, so that nobody is disturbed"
+        ]
+      ],
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+    "revisit": "How distance and lens set the width of the view, how the width sets the detail, and what light and privacy rule out",
+    "hints": [
+      "Work out the width of the view first, then share the pixels out over it.",
+      "For each place in the drawing, carry the camera's line on past the door. What is behind the face, and what else is in the picture?"
+    ]
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "GENERATIVE",
+    "prompt": "Choose a real place you know, such as a front door. Write down what a camera there has to show. Pick a spot, measure or pace the distance, and work out the lens for it. Then list everything else that would be in the picture, and say what you would do about it.",
+    "calibration_question": "What did you give up to get enough detail, and is there anyone who would object to the view?",
+    "accessible_equivalent": "Describe the place, the spot, the sum and the list aloud."
+  },
+  "drills": [
+    {
+      "id": "volta.cctv.placing.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 90,
+      "pass_threshold": {
+        "min_correct": 4,
+        "item_count": 4
+      },
+      "prompt": "Complete each statement. The picture always has 1,920 pixels across.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "narrower"
+          ],
+          [
+            "half as many"
+          ],
+          [
+            "dark"
+          ],
+          [
+            "80"
+          ]
+        ],
+        "slot_labels": [
+          "A longer focal length makes the view",
+          "Moving the camera twice as far away makes the pixels per foot",
+          "A person in front of a bright window looks",
+          "Enough pixels per foot to identify a stranger"
+        ],
+        "slot_options": [
+          [
+            "narrower",
+            "wider"
+          ],
+          [
+            "twice as many",
+            "half as many",
+            "the same"
+          ],
+          [
+            "dark",
+            "washed out",
+            "normal"
+          ],
+          [
+            "8",
+            "20",
+            "40",
+            "80"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+      "explanation": "A long lens looks narrow and far. Twice the distance is twice the width, so the pixels are spread twice as thin. Light behind a face makes the face dark. About 80 pixels per foot are enough to identify a stranger."
+    },
+    {
+      "id": "volta.cctv.placing.d7.set",
+      "type": "CONSTRUCT_SET",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "ratio": 1.0
+      },
+      "prompt": "A camera with 1,920 pixels across and a sensor 4.8 mm wide hangs 50 ft from a gate, with a 12 mm lens. A bedroom window of the house next door is in the picture. Select the three true statements.",
+      "validation_payload": {
+        "accuracy_metric": "set_f1",
+        "correct_set": [
+          "The view is 20 ft wide at the gate",
+          "There are 96 pixels per foot at the gate",
+          "The window has to be masked, or the camera turned"
+        ],
+        "distractors": [
+          "The view is 125 ft wide at the gate",
+          "There are 38 pixels per foot at the gate",
+          "A 6 mm lens there would still identify a stranger",
+          "The window may stay in the picture, because it is outdoors",
+          "A second microphone would make up for the distance"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A labelled checkbox list; scored the same way.",
+      "explanation": "50 × 4.8 ÷ 12 = 20 ft, and 1,920 ÷ 20 = 96 pixels per foot. A 6 mm lens would halve that to 48, which is too few to identify a stranger. Nobody may be watched in a bedroom, wherever the camera hangs."
+    },
+    {
+      "id": "volta.cctv.placing.d30.recall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 7
+      },
+      "prompt": "Without notes: how do you choose the lens and the place for a camera that has to identify faces, and what must it never see or record?",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "distance",
+          "width",
+          "focal length",
+          "pixels",
+          "light",
+          "private",
+          "sound"
+        ],
+        "keyword_synonyms": {
+          "distance": [
+            "far",
+            "feet",
+            "how close"
+          ],
+          "width": [
+            "wide",
+            "narrow",
+            "view"
+          ],
+          "focal length": [
+            "lens",
+            "mm",
+            "millimeters"
+          ],
+          "pixels": [
+            "pixel",
+            "resolution",
+            "detail"
+          ],
+          "light": [
+            "bright",
+            "window",
+            "sun",
+            "infrared"
+          ],
+          "private": [
+            "privacy",
+            "undress",
+            "toilets",
+            "changing rooms",
+            "bedrooms",
+            "neighbor"
+          ],
+          "sound": [
+            "audio",
+            "microphone",
+            "microphones",
+            "talk",
+            "consent"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A spoken answer turned into text by the device; scored the same way.",
+      "explanation": "Measure the distance, then find a focal length that makes the view narrow enough for about 80 pixels per foot. Do not look into bright light. Never show a private place, such as where people undress or a neighbor's home, and leave sound off until the law is checked."
+    }
+  ]
+}

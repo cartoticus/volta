@@ -1,0 +1,297 @@
+{
+  "id": "volta.cctv.fault",
+  "version": "1.0.0",
+  "domain": "VOLTA Security Cameras",
+  "dag_branch": "ee.cctv",
+  "profile": "CONCEPT",
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "agent",
+    "generator_id": "claude-volta-cctv/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "siw-utp",
+      "ccp-nopicture",
+      "dw-loss",
+      "speco-loop",
+      "ccw-image",
+      "swann-long",
+      "kuphaldt-ref"
+    ]
+  },
+  "prerequisites": [
+    "volta.cctv.power",
+    "volta.ee.fault-finding"
+  ],
+  "content": {
+    "title": "Finding a Camera Fault",
+    "prequestion": {
+      "prompt": "Before reading: a camera has no picture. The meter shows exactly the right voltage at the camera, with everything connected. What have you learned?",
+      "options": [
+        "The camera is fine",
+        "The power path is fine, and the fault is somewhere else",
+        "Nothing, because the camera may be off",
+        "Not sure"
+      ],
+      "answer": 1,
+      "why": "Good voltage under load clears everything from the wall to the camera's plug in one reading. The camera itself, its video cable and the recorder are still in question.",
+      "why_not": [
+        "The camera has its power, but it may still have failed.",
+        null,
+        "The reading is worth a lot: it clears half of the system at once.",
+        null
+      ]
+    },
+    "reading_markdown": "## Two paths, one picture\n\nA camera needs **power in** and **picture out**. A fault on either path looks the same on the monitor: no picture. So do not start by swapping parts. Find out which path is broken.\n\n![fig:picture-chain]\n\n## First look, then touch\n\n- **One camera or all of them?** If all have gone, look at what they share: the supply, the recorder, the monitor. If only one has gone, look at its own cable, fuse, camera and input.\n- **What exactly do you see?** The recorder may show \"no video\", or a bad picture. A bad picture is a clue.\n- **When does it happen?** Only at night points to power. Only in rain points to a wet plug.\n- **What changed?** A new part, a drill, a moved shelf.\n\n## The one reading that splits it\n\nSet the meter to DC volts. Measure **at the camera, with everything connected**. By day and at night.\n\n- **About 12 V, and steady:** the power path is good. Go to the picture path.\n- **0 V:** go to the supply box. If its output is 0 V too, suspect the **fuse**. If the box gives 12 V, a **power wire** is broken.\n- **Good by day, low at night:** something in the power path has too much resistance. It is a **bad joint**, or wire that is too thin for the distance.\n- **A minus sign:** the wires are **swapped**, or your probes are. Check the probes on the box first.\n\nA fuse blows for a reason. Find the short before you fit a new one, and use the same size.\n\n## The picture path: change one thing\n\nNow swap one part at a time for one you know is good, and put it back if nothing changes.\n\n1. Move the coax to an **input that works**. If the picture appears, the old input has failed.\n2. Join the camera to the recorder with a **short test cable**. If the picture appears, the coax or one of its plugs is bad.\n3. Put a **good camera** in its place. If the picture appears, the camera has failed.\n\nIf you change two things at once, you will never know which one it was.\n\n## Pictures that tell you something\n\n- **Bars that roll slowly up or down:** often a **ground loop**. The camera and the recorder stand on grounds with slightly different voltages, and current flows along the coax. Keep the camera off bare metal, or fit an isolator.\n- **A white glow at night, and black behind it:** infrared light thrown back by a wall, a web or dirty glass.\n- **A face like a shadow by day:** bright light behind it. Nothing is broken.\n\n## Network cameras\n\nThe same idea works without a meter. Is the light on at the switch's port? Does the camera run on a **short cable you know is good**? On **another port**? VOLTA does not measure on PoE, because it runs at up to 57 V.\n\n## Stay out of trouble\n\nThe supply box has household voltage inside. Measure only at its 12 V outputs, and leave its cover and its wall side to an electrician. On a ladder, have someone hold it, and do not lean out. Before you drill, make sure that no cable or pipe is behind the wall.\n\n## Prove it, then report it\n\nA repair is proved under the conditions of the fault. If it failed at night, **check it at night**. Then write down four things: what was seen, what was measured, what was done, and what was measured afterwards.\n\n## Worked example\n\nKim's yard camera shows no picture. The other five work, so the monitor and the wall side of the supply are fine.\n\n- At the camera, connected: 0 V. At the box output for this camera: 12.0 V.\n- So the box and its fuse are good, and the power never arrives. A **wire is broken** in between.\n- Kim finds the cable cut by a new fence post, joins it in a dry box, and measures again: 11.7 V at night, with a picture.\n- Kim's report: \"Yard camera dead. 12.0 V at box, 0 V at camera. Cable cut at fence, repaired. 11.7 V at camera at night, picture good.\""
+  },
+  "gate": {
+    "type": "CLOZE",
+    "scoring_class": "B",
+    "expected_duration_s": 900,
+    "workspace": "cctv-bench",
+    "pass_threshold": {
+      "min_correct": 6,
+      "item_count": 6
+    },
+    "prompt": "Camera 4 of a shop has a complaint against it: \"The picture goes away.\" The other cameras are fine. This camera draws 0.2 A by day and 0.6 A at night, and needs at least 10.8 V. Use the bench to find out what is wrong, then report it. Only your report is scored, not your tests. You need all 6.",
+    "validation_payload": {
+      "accuracy_metric": "correct_slot_ratio",
+      "accept": [
+        [
+          "12"
+        ],
+        [
+          "11.2"
+        ],
+        [
+          "9.6"
+        ],
+        [
+          "4"
+        ],
+        [
+          "A bad joint in the power cable"
+        ],
+        [
+          "The voltage at the camera at night, with the picture on"
+        ]
+      ],
+      "slot_labels": [
+        "Voltage at the box end at night, in V",
+        "Voltage at the camera end by day, in V",
+        "Voltage at the camera end at night, in V",
+        "Resistance of the power cable, both wires and every joint together, in Ω",
+        "What has failed?",
+        "What proves that the repair worked?"
+      ],
+      "slot_units": [
+        "V",
+        "V",
+        "V",
+        "Ω",
+        null,
+        null
+      ],
+      "slot_options": [
+        null,
+        null,
+        null,
+        null,
+        [
+          "The fuse in the supply box has blown",
+          "A power wire is broken",
+          "A bad joint in the power cable",
+          "The power wires are swapped at the camera",
+          "The camera has failed",
+          "The coax is broken",
+          "The recorder input has failed"
+        ],
+        [
+          "The voltage at the box by day",
+          "The voltage at the end of the cable with the camera unplugged",
+          "The voltage at the camera at night, with the picture on",
+          "A new fuse that does not blow"
+        ]
+      ],
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+    "revisit": "What one reading at the camera rules out, why the time of day matters, and how a loss of voltage gives a resistance",
+    "hints": [
+      "Do not trust the first picture you see. Change the time of day and compare.",
+      "The box and the camera are joined by one cable. What it loses, divided by the current at that moment, is its resistance."
+    ]
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "GENERATIVE",
+    "prompt": "Choose two faults from this lesson. For each, write the full report that you would hand to the owner: what was seen, what you measured, what you did, and how you proved it.",
+    "calibration_question": "Which measurement in each report would have come out the same with a different fault, and which one settled it?",
+    "accessible_equivalent": "Say both reports aloud as if to the owner."
+  },
+  "drills": [
+    {
+      "id": "volta.cctv.fault.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 90,
+      "pass_threshold": {
+        "min_correct": 3,
+        "item_count": 3
+      },
+      "prompt": "One camera has no picture. Name the suspect from the readings, taken with everything connected.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "fuse"
+          ],
+          [
+            "power wire"
+          ],
+          [
+            "camera or picture path"
+          ]
+        ],
+        "slot_labels": [
+          "0 V at the box end and 0 V at the camera end",
+          "12 V at the box end and 0 V at the camera end",
+          "12 V at the box end and 11.8 V at the camera end"
+        ],
+        "slot_options": [
+          [
+            "fuse",
+            "power wire",
+            "camera or picture path"
+          ],
+          [
+            "fuse",
+            "power wire",
+            "camera or picture path"
+          ],
+          [
+            "fuse",
+            "power wire",
+            "camera or picture path"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+      "explanation": "Follow the voltage. Where it stops, the part just before is the suspect. If it reaches the camera, the power path is cleared."
+    },
+    {
+      "id": "volta.cctv.fault.d7.classify",
+      "type": "CLASSIFY",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 150,
+      "pass_threshold": {
+        "min_correct": 8,
+        "item_count": 8
+      },
+      "prompt": "Where would you look first? Sort each report.",
+      "validation_payload": {
+        "accuracy_metric": "bucket_assignment",
+        "buckets": {
+          "Power path to one camera": [
+            "One camera restarts every evening",
+            "One camera is dead, and its fuse is open"
+          ],
+          "Picture path of one camera": [
+            "One camera has good voltage, and works on a short test cable",
+            "One camera's picture comes back when its coax is moved to another input"
+          ],
+          "Something all cameras share": [
+            "All cameras went dark at the same moment",
+            "The recorder shows every camera, but the monitor stays black"
+          ],
+          "The scene or the light": [
+            "Faces at the door are black at noon and fine in the evening",
+            "A white glow covers the picture at night, and a web hangs on the camera"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A keyboard-operated list with a labelled choice for each line; scored the same way.",
+      "explanation": "A fault in one camera is on its own path, and one test tells power from picture. What hits all of them at once is shared. If the picture follows the sun or the infrared light, nothing is broken."
+    },
+    {
+      "id": "volta.cctv.fault.d30.recall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 6,
+        "item_count": 8
+      },
+      "prompt": "Without notes: a camera has no picture. Describe how you find out what has failed, step by step, and how you prove the repair.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "one or all",
+          "voltage",
+          "connected",
+          "night",
+          "fuse",
+          "swap",
+          "input",
+          "report"
+        ],
+        "keyword_synonyms": {
+          "one or all": [
+            "all cameras",
+            "only one",
+            "the others"
+          ],
+          "voltage": [
+            "volts",
+            "meter",
+            "12 v"
+          ],
+          "connected": [
+            "under load",
+            "running"
+          ],
+          "night": [
+            "dark",
+            "infrared"
+          ],
+          "fuse": [
+            "supply box",
+            "box"
+          ],
+          "swap": [
+            "swapping",
+            "change one",
+            "replace",
+            "good camera",
+            "test cable"
+          ],
+          "input": [
+            "recorder",
+            "dvr"
+          ],
+          "report": [
+            "write down",
+            "prove",
+            "again"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A spoken answer turned into text by the device; scored the same way.",
+      "explanation": "First ask whether it is one camera or all. Measure the voltage at the camera with everything connected, by day and at night. If it is missing, go back to the fuse in the supply box. If it is good, swap one thing at a time: the input, a test cable, the camera. Then prove it under the same conditions and write a report."
+    }
+  ]
+}

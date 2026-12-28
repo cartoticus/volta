@@ -18,6 +18,11 @@ export const REPAIR_DANGER = '<p class="danger repair-danger"><b>Small battery-p
 /* On every AC basics lesson. */
 export const AC_DANGER = '<p class="danger ac-danger"><b>Dangerous voltage. Study only.</b> These lessons explain household electricity, which can kill. They never ask you to open, test or repair an outlet, a switch, a panel or anything that plugs into the wall, even with the breaker off. That is work for licensed electricians and other qualified workers. Hands-on practice in VOLTA stays at 24 V DC or below.</p>';
 
+/* On every security camera lesson. */
+export const CCTV_DANGER = '<p class="danger cctv-danger"><b>12 V DC is for practice. The rest is for study.</b> A camera supply plugs into the wall, and its wall side can kill: never open it. Power over Ethernet runs at 44 to 57 V DC, above the 24 V limit here, so VOLTA never asks you to cut, open or measure such a cable. A fall from a ladder, or a drill that hits a hidden cable, is the other danger of this work.</p>';
+/* On a lab that shows Power over Ethernet. */
+export const POE_DANGER = '<p class="danger poe-danger"><b>Above 24 V. Study only.</b> This lab shows Power over Ethernet, at 44 to 57 V DC. Do not cut, open or measure such a cable to try it. Hands-on practice in VOLTA stays at 24 V DC or below.</p>';
+
 /* On every master electrician theory lesson. */
 export const masterDanger = edition => `<p class="danger master-danger"><b>Dangerous voltage. Study only.</b> These lessons cover master electrician exam topics, at voltages that kill. They are not instructions for a job, not a project to try, and not a license. The rules follow the ${edition} National Electrical Code, told in our own words, and your area may use another edition or its own changes. Check the code itself, and leave the work to licensed electricians. Hands-on practice in VOLTA stays at 24 V DC or below.</p>`;
 

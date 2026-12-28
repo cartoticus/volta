@@ -124,7 +124,7 @@ test('tools and materials: every entry is complete and sourced, and the lab link
   }
   for (const s of Object.values(sources)) assert.match(s.url, /^https:/);
   const count = id => labsUsing(items.find(i => i.id === id), LABS).length, real = LABS.filter(l => l.real);
-  assert.equal(count('multimeter'), real.length); assert.ok(count('leds') >= 2 && count('leds') < real.length);
+  assert.equal(count('multimeter'), real.filter(l => l.id !== 'place-a-camera').length, 'every bench needs a meter; a camera view needs a tape measure'); assert.ok(count('leds') >= 2 && count('leds') < real.length);
   for (const f of ['electrical', 'automotive', 'mechanical']) for (const kind of ['tools', 'materials'])
     assert.ok(items.some(i => inFocus(i, f) && groups.find(g => g.id === i.group).kind === kind), `${f} ${kind}`);
 });
