@@ -17,12 +17,21 @@ const FAMILY = {
   '°': /^(?:°|deg|degrees?)$/i,
   1: /^(?:1|x|×|times|v\/v)$/i,              // a plain number: a gain or a power factor
   '%': /^(?:%|percent)$/i,
+  N: /^(?:n|newtons?)$/i,
+  lb: /^(?:lbs?|lbf|pounds?)\.?$/i,                 // a force in this course
+  'N·m': /^(?:n|newtons?)[\s·⋅.*-]*(?:m|met(?:er|re)s?)$/i,
+  'ft·lb': /^(?:(?:ft|foot|feet)[\s·⋅.*-]*(?:lbs?|lbf|pounds?)|(?:lbs?|lbf|pounds?)[\s·⋅.*-]*(?:ft|foot|feet))$/i,
+  g: /^(?:gs?|grams?)$/i,
+  psi: /^(?:psi|(?:lbs?|pounds) per square inch)$/i,
+  Pa: /^(?:pa|pascals?)$/i,
+  mm: /^mm(?:et(?:er|re)s?)?$/i,                    // as WORDS leaves "millimeters"
+  rpm: /^(?:rpm|rev(?:olution)?s?(?: per |\/)min(?:ute)?)$/i,
   ft: /^(?:ft\.?|foot|feet|['′])$/i,
   in: /^(?:in\.?|inch|inches|["″])$/i,
   'in²': /^(?:in\.?\s*(?:²|\^?2)|sq(?:uare|\.)?\s*in(?:\.|ch|ches)?)$/i,
   'in³': /^(?:in\.?\s*(?:³|\^?3)|cu(?:bic|\.)?\s*in(?:\.|ch|ches)?)$/i,
 };
-const WORDS = [[/^milli\s*/i, 'm'], [/^kilo\s*/i, 'k'], [/^mega\s*/i, 'M'], [/^meg\s*(?=o|Ω|Ω|$)/i, 'M'], [/^micro\s*/i, 'u']];
+const WORDS = [[/^kilos$/i, 'kg'], [/^ksi$/i, 'kpsi'], [/^milli\s*/i, 'm'], [/^kilo\s*/i, 'k'], [/^mega\s*/i, 'M'], [/^meg\s*(?=o|Ω|Ω|$)/i, 'M'], [/^micro\s*/i, 'u']];
 
 /** arc-core looks for exact keywords. A learner who writes "battery" where the key says
     "supply" is right, so each synonym found adds its keyword to the text being scored. */
@@ -41,9 +50,9 @@ export function parseUnit(text) {
   const p = t[0], rest = t.slice(1).trim();
   if (p in PREFIX) {
     for (const [family, re] of Object.entries(FAMILY)) {
-      if (['%', 'h', '°', '1', 'ft', 'in', 'in²', 'in³'].includes(family) || !re.test(rest)) continue;
-      // Phone keyboards capitalise. "MA" is milliamps in this course; "M" is mega only for ohms and hertz.
-      const sym = p === 'M' && !['Ω', 'Hz'].includes(family) ? 'm' : p;
+      if (['%', 'h', '°', '1', 'ft', 'in', 'in²', 'in³', 'lb', 'N·m', 'ft·lb', 'mm', 'rpm'].includes(family) || !re.test(rest)) continue;
+      // Phone keyboards capitalise. "MA" is milliamps in this course; "M" is mega only for ohms, hertz and pascals, and nobody means a millipascal.
+      const sym = p === 'M' && !['Ω', 'Hz', 'Pa'].includes(family) ? 'm' : p === 'm' && family === 'Pa' ? 'M' : p;
       return { scale: PREFIX[sym], family };
     }
     // "4.7k" and "1M" with the ohms left off, as printed on parts and schematics

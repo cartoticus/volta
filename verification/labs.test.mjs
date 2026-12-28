@@ -2,6 +2,7 @@
    lab from start to finish with real wiring moves. */
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { SCENES } from '../js/mech.mjs';
 import { readFileSync } from 'node:fs';
 import { makeBoard, look, stress, advance, replacePart, findWire, partOf, hot, glow } from '../js/board.mjs';
 import { act } from '../js/solder.mjs';
@@ -129,6 +130,14 @@ const MOVES = {
   'place-a-camera': [b => { b.site.lens = 6; }, b => { b.site.place = 'frontLeft'; }],
   'cable-and-plugs': [b => Object.assign(b.link, { cable: 'coax', ends: 'bnc' }), b => { b.link.ends = 'balun'; }, b => { b.link.middle = true; }, b => { b.link.cable = 'cat'; }],
   'power-the-far-camera': [b => { b.run.dark = true; }, b => { b.run.awg = 16; }, b => { b.run.feet = 100; }],
+  'weigh-it': [b => { b.scale.place = 'moon'; }, b => { b.scale.tool = 'balance'; }],
+  'draw-the-forces': ['lamp', 'crate', 'magnet', 'sled'].map(id => b => Object.assign(b.scene, { on: Object.keys(SCENES[id].forces).filter(f => SCENES[id].forces[f][1]), checked: true })),
+  'balance-the-beam': [b => { b.beam.mark = b.beam.leftCoins * b.beam.leftMark / b.beam.coins; }, b => { b.beam.coins = b.beam.leftCoins * b.beam.leftMark / b.beam.mark; }, b => { b.beam.at = 450; }],
+  'trade-force': [b => { b.machine.pivot = 0.4; }, b => { b.machine.driven = 36; }, b => { b.machine.idler = true; }],
+  'stretch-a-bar': [b => { b.bar.load = 6000; }, b => Object.assign(b.bar, { load: 0, worst: 40000 }), b => { b.bar.area = 0.6; }],
+  'pick-the-material': ['stainless', 'aluminum', 'nylon', 'spruce'].map(m => b => { b.job.pick = m; }),
+  'tighten-a-joint': [b => { b.bolt.torque = 75; }, b => { b.bolt.torque = 50; }, b => { b.bolt.grade = 5; }],
+  'accept-or-reject': [b => { b.gauge.at = 'hole'; }],
   'no-picture': [b => Object.assign(b.system, { at: 'camera', dark: true })],
   'which-system': [b => Object.assign(b.three, { one: 'A', two: 'B' }), b => Object.assign(b.three, { two: 'N' }), b => Object.assign(b.three, { one: b.three.high, two: 'N' })],
   'load-breaker-wire': [b => Object.assign(b.match, smallest(b.match), { ran: true }), b => Object.assign(b.match, { breaker: 50, ran: true }), b => Object.assign(b.match, smallest(b.match), { ran: true })],
@@ -162,7 +171,7 @@ for (const lab of LABS.filter(l => l.steps.length)) test(`lab can be finished, a
         assert.equal(s.test(context(board, measured)), true, where);
       } else if (s.kind === 'answer') {
         const want = s.want(board); assert.ok(want > 0, where);
-        const shown = s.work(board).match(/([\d.]+) (?:V|A|mA|mW|Ω|kΩ|ms|Hz|ft)(?!.*[\d.]+ (?:V|A|mA|mW|Ω|kΩ|ms|Hz|ft))/);
+        const shown = s.work(board).match(/([\d.]+) (?:V|A|mA|mW|Ω|kΩ|ms|Hz|ft|N|lb|kg|psi|in|mm|rpm)(?!.*[\d.]+ (?:V|A|mA|mW|Ω|kΩ|ms|Hz|ft|N|lb|kg|psi|in|mm|rpm))/);
         assert.ok(shown || lab.id === 'odd-one-out', where);
         close(Number(tidyNumber(String(want), s.unit).text), want, s.tol);
       } else { assert.ok(s.options(board).includes(s.want(board)), where); assert.equal(new Set(s.options(board)).size, s.options(board).length); }
@@ -200,7 +209,7 @@ test('find and fix: every fault shows on the meter and is cured only by replacin
 /* Wayne's rule, 2026-12-22: hands-on practice stays at 24 V DC or below. A lab above that may only
    be theory on the screen: no real-parts section, and a prominent voltage warning. */
 test('every basics and circuit-building lesson has one lab, and no lab goes over 24 V DC unless it is theory with no real parts', () => {
-  assert.deepEqual(LABS.map(l => l.module).filter(id => id && !id.startsWith('volta.master.')).sort(), index.modules.map(m => m.id).filter(id => /^volta\.(ee|build|repair|ac|cctv)\./.test(id)).sort());
+  assert.deepEqual(LABS.map(l => l.module).filter(id => id && !id.startsWith('volta.master.')).sort(), index.modules.map(m => m.id).filter(id => /^volta\.(ee|build|repair|ac|cctv|mech)\./.test(id)).sort());
   for (const l of LABS) {
     const most = Math.max(0, ...[l.setup, ...l.steps.map(s => s.board).filter(Boolean)].flatMap(f => { const b = f(seeded(5)); return [b.volts || 0, b.scope?.peak || 0, ...b.parts.map(p => p.volts || 0)]; }));
     if (l.theory) { assert.ok(most > 24, `${l.id} is marked as theory`); assert.equal(l.real, undefined, `${l.id} must not have real-parts steps`); } else assert.ok(most <= 24, l.id);

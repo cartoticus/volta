@@ -1,0 +1,281 @@
+{
+  "id": "volta.mech.machines",
+  "version": "1.0.0",
+  "domain": "VOLTA Mechanical Engineering",
+  "dag_branch": "me.machines",
+  "profile": "SKILL",
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "agent",
+    "generator_id": "claude-volta-mech/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "navy-machines",
+      "nasa-torque"
+    ]
+  },
+  "prerequisites": [
+    "volta.mech.torque"
+  ],
+  "content": {
+    "title": "Levers, Pulleys and Gears",
+    "prequestion": {
+      "prompt": "Before reading: in a low gear, a bicycle is easy to pedal up a hill. What do you give up for that?",
+      "options": [
+        "You have to turn the pedals more times",
+        "The bicycle becomes heavier",
+        "Nothing, the gear makes the extra force for free",
+        "Not sure"
+      ],
+      "answer": 0,
+      "why": "A machine can trade, but it cannot give anything away. Less force on the pedals means more turns for the same hill.",
+      "why_not": [
+        null,
+        "The weight does not change with the gear.",
+        "If it were free, everybody would stay in the lowest gear. Count the turns of your feet.",
+        null
+      ]
+    },
+    "reading_markdown": "## Every machine trades\n\nA simple machine lets a small force move a large load. It never does that for free. What you gain in force, you pay in distance.\n\n- **force in × distance in = force out × distance out**\n\nThat is for a perfect machine. A real one also loses some to **friction**, so you put in a bit more than the sum says.\n\n**Mechanical advantage** is the force you get divided by the force you give. An advantage of 5 lifts 50 N with 10 N, and your hand moves five times as far as the load.\n\n## Levers\n\nA lever is a bar on a pivot. You know the rule already: the torques are equal.\n\n- **effort × its distance = load × its distance**, both measured from the pivot\n\nThe load may sit on the far side of the pivot, as on a pry bar. It may sit on the same side as your hands, as on a wheelbarrow, where the wheel is the pivot. The rule is the same. **Always measure from the pivot**, not from the load.\n\nIf the effort is nearer to the pivot than the load, you lose force and gain speed. Your forearm works like that.\n\n## Pulleys\n\nOne pulley fixed to the ceiling gives no gain. It only lets you pull **down** to lift up. The gain starts when a pulley **moves with the load**. Then several parts of the rope hold the load together.\n\n- **pull = load ÷ number of rope parts that hold the moving pulley**\n- **rope to pull in = height × the same number**\n\n![fig:mech-machines]\n\n## Gears\n\nTwo gears that touch turn in opposite directions. Their teeth pass one by one, so the small gear has to turn more often. The gear with the motor is the **driver**, and the other is the **driven** gear.\n\n- **ratio = teeth on the driven gear ÷ teeth on the driver**\n- **speed out = speed in ÷ ratio**\n- **torque out = torque in × ratio**\n\nA large driven gear turns slowly, with more torque. A small one turns fast, with less.\n\nA gear **between** the two is called an **idler**. It passes the teeth along one by one. It changes the **direction** of the last gear. It changes neither its speed nor its torque.\n\n## Which way does it go?\n\nBefore any sum, say what you expect: more force or less, slower or faster. Then calculate. If the result disagrees, you have probably turned a fraction upside down.\n\n## Worked example\n\nThree small jobs in one workshop, with friction left out:\n\n- **Lever.** A lid needs 400 N, 0.1 m from the pivot of a pry bar. Kai pushes 0.8 m from the pivot. Effort: 400 × 0.1 ÷ 0.8 = **50 N**.\n- **Pulley.** Three rope parts hold a load of 90 lb. Pull: 90 ÷ 3 = **30 lb**. To raise it 1 ft, Kai pulls in **3 ft** of rope.\n- **Gears.** A motor with a gear of 20 teeth drives one of 50 teeth. Ratio: 50 ÷ 20 = 2.5. At 1,000 rpm and 2 N·m in, out come 1,000 ÷ 2.5 = **400 rpm** and 2 × 2.5 = **5 N·m**."
+  },
+  "gate": {
+    "type": "CLOZE",
+    "scoring_class": "B",
+    "expected_duration_s": 900,
+    "pass_threshold": {
+      "min_correct": 7,
+      "item_count": 7
+    },
+    "prompt": "Work these out for perfect machines, with friction left out. Wheelbarrow: the load is 480 N, and its center is 0.4 m from the wheel's axle. The hands hold it 1.2 m from the axle. Pulleys: 4 rope parts hold a load of 200 lb. Gears: a motor gear with 15 teeth turns at 900 rpm with 4 N·m, and drives a gear with 45 teeth. You need all 7.",
+    "validation_payload": {
+      "accuracy_metric": "correct_slot_ratio",
+      "accept": [
+        [
+          "160"
+        ],
+        [
+          "50"
+        ],
+        [
+          "8"
+        ],
+        [
+          "300"
+        ],
+        [
+          "12"
+        ],
+        [
+          "Only its direction"
+        ],
+        [
+          "more than the sum says"
+        ]
+      ],
+      "slot_labels": [
+        "Wheelbarrow: force to lift the handles, in N",
+        "Pulleys: pull on the rope, in lb",
+        "Pulleys: rope to pull in, to raise the load 2 ft, in ft",
+        "Gears: speed of the 45-tooth gear, in rpm",
+        "Gears: torque of the 45-tooth gear, in N·m",
+        "Gears: an idler with 30 teeth is put between the two. What changes for the 45-tooth gear?",
+        "Real pulleys have friction. The real pull is"
+      ],
+      "slot_units": [
+        "N",
+        "lb",
+        "ft",
+        "rpm",
+        "N·m",
+        null,
+        null
+      ],
+      "slot_options": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        [
+          "Only its direction",
+          "It turns half as fast",
+          "Its torque doubles",
+          "Nothing at all"
+        ],
+        [
+          "less than the sum says",
+          "the same as the sum says",
+          "more than the sum says"
+        ]
+      ],
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+    "revisit": "Where to measure from on a lever, what the number of rope parts decides, and which way speed and torque go in a pair of gears",
+    "hints": [
+      "For the wheelbarrow, both distances start at the axle. For the pulleys, what you save in pull you pay in rope.",
+      "The larger gear turns more slowly. Its torque changes by the same number, the other way."
+    ]
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "GENERATIVE",
+    "prompt": "Find a lever, a pulley and a pair of gears or sprockets at home or in a store. For each, measure or count, and work out its mechanical advantage.",
+    "calibration_question": "Which one gains force and which one gains speed, and how could you tell before you measured?",
+    "accessible_equivalent": "Describe each machine aloud, with its numbers."
+  },
+  "drills": [
+    {
+      "id": "volta.mech.machines.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 90,
+      "pass_threshold": {
+        "min_correct": 4,
+        "item_count": 4
+      },
+      "prompt": "Complete each statement about perfect machines.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "twice as far"
+          ],
+          [
+            "only the direction of the pull"
+          ],
+          [
+            "slower, with more torque"
+          ],
+          [
+            "pivot"
+          ]
+        ],
+        "slot_labels": [
+          "A machine that halves your force makes your hand move",
+          "One pulley fixed to the ceiling changes",
+          "A small gear drives a large one. The large one turns",
+          "Lever distances are measured from the"
+        ],
+        "slot_options": [
+          [
+            "half as far",
+            "the same distance",
+            "twice as far"
+          ],
+          [
+            "only the direction of the pull",
+            "the size of the pull",
+            "both"
+          ],
+          [
+            "slower, with more torque",
+            "faster, with more torque",
+            "slower, with less torque"
+          ],
+          [
+            "load",
+            "pivot",
+            "end of the bar"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+      "explanation": "Force saved is paid in distance. A fixed pulley only turns the pull around. A larger driven gear is slower and stronger. Every lever distance starts at the pivot."
+    },
+    {
+      "id": "volta.mech.machines.d7.set",
+      "type": "CONSTRUCT_SET",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 240,
+      "pass_threshold": {
+        "ratio": 1.0
+      },
+      "prompt": "A motor gear with 12 teeth turns at 600 rpm with 3 N·m, and drives a gear with 48 teeth. Leave out friction. Select the three true statements.",
+      "validation_payload": {
+        "accuracy_metric": "set_f1",
+        "correct_set": [
+          "The large gear turns at 150 rpm",
+          "The large gear has 12 N·m of torque",
+          "The two gears turn in opposite directions"
+        ],
+        "distractors": [
+          "The large gear turns at 2,400 rpm",
+          "The large gear has 0.75 N·m of torque",
+          "The large gear turns at 600 rpm",
+          "The two gears turn in the same direction",
+          "An idler between them would raise the torque"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A labelled checkbox list; scored the same way.",
+      "explanation": "The ratio is 48 ÷ 12 = 4. The speed is divided by 4 and the torque is multiplied by 4. Gears that touch turn opposite ways, and an idler changes only the direction."
+    },
+    {
+      "id": "volta.mech.machines.d30.recall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 7
+      },
+      "prompt": "Without notes: what do levers, pulleys and gears have in common, and how do you work out what each one gains?",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "distance",
+          "force",
+          "pivot",
+          "rope",
+          "teeth",
+          "torque",
+          "friction"
+        ],
+        "keyword_synonyms": {
+          "distance": [
+            "farther",
+            "further",
+            "more rope"
+          ],
+          "force": [
+            "effort",
+            "pull"
+          ],
+          "pivot": [
+            "fulcrum"
+          ],
+          "rope": [
+            "ropes"
+          ],
+          "teeth": [
+            "tooth",
+            "ratio"
+          ],
+          "torque": [
+            "turning"
+          ],
+          "friction": [
+            "losses",
+            "real"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A spoken answer turned into text by the device; scored the same way.",
+      "explanation": "They trade: less force for more distance, or less speed for more torque. For a lever, use the distances from the pivot. For pulleys, count the rope parts that hold the moving pulley. For gears, divide the teeth of the driven gear by those of the driver. Friction takes some away."
+    }
+  ]
+}

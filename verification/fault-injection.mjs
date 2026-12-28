@@ -7,7 +7,7 @@ import { join } from 'node:path';
 import { spawn } from 'node:child_process';
 
 const ROOT = new URL('..', import.meta.url).pathname;
-const V = 'cctv', VB = 'cctv-browser', U = 'unit', B = 'browser', G = 'guess-status', C = 'car', CB = 'car-browser', T = 'theory', TB = 'theory-browser', BT = 'build', BB = 'build-browser', R = 'repair', RB = 'repair-browser', A = 'ac', AB = 'ac-browser', M = 'master', MB = 'master-browser', E = 'editions', EB = 'editions-browser', Q = 'equipment', QB = 'equipment-browser';
+const X = 'mech', XB = 'mech-browser', V = 'cctv', VB = 'cctv-browser', U = 'unit', B = 'browser', G = 'guess-status', C = 'car', CB = 'car-browser', T = 'theory', TB = 'theory-browser', BT = 'build', BB = 'build-browser', R = 'repair', RB = 'repair-browser', A = 'ac', AB = 'ac-browser', M = 'master', MB = 'master-browser', E = 'editions', EB = 'editions-browser', Q = 'equipment', QB = 'equipment-browser';
 const CASES = [
   ['hints forgotten on reopen', 'js/arc.mjs', 'if (a && Date.now() - a.started < ATTEMPT_LIFE) return a;', '', B, 'skill gate'],
   ['confidence not required', 'js/arc.mjs', "return { error: 'Record your confidence first.' }", '{}', B, 'unfinished or unreadable'],
@@ -223,6 +223,24 @@ const CASES = [
   ['a dead input that looks like broken coax', 'js/cctv.mjs', "s.fault !== 'input' || s.other", "s.fault !== 'input' || s.lead", V, 'fault: the gate'],
   ['the camera warning left out', 'js/app.mjs', "m.dag_branch === 'ee.cctv' ? CCTV_DANGER", "false ? CCTV_DANGER", VB, 'every camera lesson'],
   ['the answer on the screen', 'js/cctv-view.mjs', "s.ask ? 'The width", "false ? 'The width", VB, 'place a camera'],
+  ['the Moon pulls like the Earth', 'js/mech.mjs', 'moon: 1.6', 'moon: 9.8', X, 'force: twelve'],
+  ['a balance fooled by the Moon', 'js/mech.mjs', "s.tool === 'balance' ? { value: s.mass", "s.tool === 'balance' ? { value: weightOf(s)", X, 'force: twelve'],
+  ['motion counted as a force', 'js/mech.mjs', "motion: ['Force of motion, right', false, 'Speed", "motion: ['Force of motion, right', true, 'Speed", X, 'in each lab scene'],
+  ['an arrow missing from the gate drawing', 'js/mech-art.mjs', 'E: [[W, N, L], 0', 'E: [[W, N], 0', X, 'the gate picture'],
+  ['a wrong force on the bar', 'modules/m8-02-torque.arc-module.json', '"20"', '"45"', X, 'torque: the gate'],
+  ['the shelf brackets swapped', 'js/mech.mjs', 'right = load * at / span', 'right = load * (span - at) / span', X, 'torque: the gate'],
+  ['a gear that gives speed and torque', 'js/mech.mjs', 'rpm: m.rpm / ratio', 'rpm: m.rpm * ratio', X, 'machines: the gate'],
+  ['a wrong stretch', 'modules/m8-04-stress.arc-module.json', '"0.12"', '"0.04"', X, 'stress: the gate'],
+  ['a bar that always springs back', 'js/mech.mjs', 'worst - yields) /', 'worst - 1e9) /', X, 'stress: the gate'],
+  ['plain steel that does not rust', 'js/mech.mjs', "yields: 200, rusts: true", 'yields: 200', X, 'materials: the gate'],
+  ['the oil forgotten', 'js/mech.mjs', "K[b.oiled ? 'oiled' : 'dry']", 'K.dry', XB, 'tighten a joint'],
+  ['another tolerance in the drawing', 'js/mech-art.mjs', "'Width: 80 ± 0.5.'", "'Width: 80 ± 0.3.'", X, 'drawings: the gate'],
+  ['a bad part passed', 'js/mech.mjs', '|| p.sizes[id] > high + 1e-9', '', X, 'drawings: the gate'],
+  ['a unit the answer box cannot read', 'js/numeric.mjs', "psi: /^(?:psi|", "psi: /^(?:pxi|", U, 'numbers are tidied'],
+  ['the mechanical warning left out', 'js/app.mjs', 'isMech(m) ? MECH_DANGER', 'false ? MECH_DANGER', XB, 'every mechanical lesson'],
+  ['the clamp force on the screen', 'js/mech-view.mjs', "b.ask ? '' : `The clamp", "false ? '' : `The clamp", XB, 'tighten a joint'],
+  ['the mechanical set pushed at electrical learners', 'js/app.mjs', '&& !(aside && isMech(m))', '', XB, 'home: beside'],
+  ['mechanical lessons listed last', 'js/app.mjs', '[...list.filter(isMech), ...list.filter(m => !isMech(m))]', 'list', XB, 'home: beside'],
   ['prefixes ignored', 'js/numeric.mjs', 'm: 1e-3', 'm: 1', U, 'numbers are tidied'],
 ];
 const run = (dir, suite, name) => new Promise(done => {

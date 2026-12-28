@@ -17,6 +17,9 @@ export const isTheory = m => m.dag_branch.startsWith('ee.theory');
 export const theoryOn = () => state.theory === true;
 export function setTheory(on) { state.theory = on; save(); }
 
+/* The mechanical starter set is a track of its own: a beginner can start there without any electrical lesson. */
+export const isMech = m => m.dag_branch.startsWith('me.');
+
 /* The master electrician lessons are listed unless the learner hides the ones still waiting for a qualified reviewer.
    The switch is saved on this device only, like everything else here. Which lessons it holds back is arc.held(). */
 export const isMaster = m => m.dag_branch === 'ee.master';

@@ -251,6 +251,13 @@ svg .cc-view{fill:#6fd3a4;fill-opacity:.16;stroke:#6fd3a4;stroke-width:1} svg .c
 svg .cc-coax,svg .cc-lead{fill:none;stroke:#b98b62;stroke-width:5;stroke-linejoin:round} svg .cc-lead{stroke:#7fb2ff} svg .cc-pair{fill:none;stroke:#e8935a;stroke-width:2.4} svg .cc-pair.two{stroke:#7fb2ff} svg .cc-pic{fill:#6fd3a4} svg .cc-moon{fill:#cfe3d9}
 .cc-face{display:flex;gap:12px;align-items:center;margin:0 0 12px} .cc-face canvas{width:96px;height:96px;border-radius:6px;border:1px solid var(--line);flex:none} .cc-face p{margin:0}
 .hs-set .seg button{font-size:14.5px}
+/* mechanical lessons and benches */
+svg .me-arrow path{fill:none;stroke:#7fb2ff;stroke-width:3.2} svg .me-arrow .tip{fill:#7fb2ff;stroke:none} svg .me-arrow.load path{stroke:#ffb27d} svg .me-arrow.load .tip{fill:#ffb27d}
+svg .me-dim{fill:none;stroke:#8fa79c;stroke-width:1.2} svg .me-pivot{fill:#e8935a} svg .me-coin{fill:#d9a441;stroke:#5a3f10;stroke-width:1} svg .me-spin{fill:none;stroke:#ffd34d;stroke-width:2.2} svg .me-tip{fill:#ffd34d}
+svg .me-bar{fill:#9fb3bd;stroke:#dfe6e8;stroke-width:1} svg .me-plate{fill:#46544d;stroke:#8fa79c;stroke-width:1.5} svg .me-curve{fill:none;stroke:#6fd3a4;stroke-width:3;stroke-linejoin:round} svg .me-limit{fill:none;stroke:#ffb27d;stroke-width:1.4;stroke-dasharray:5 4}
+svg .me-track{fill:#0e1f19} svg .me-fill{fill:#e8935a} svg .me-fill.two{fill:#7fb2ff} svg .me-yes{fill:#6fd3a4;font-weight:700} svg .me-no{fill:#ff8a7a;font-weight:700} svg .me-cell{fill:none;stroke:#3a5a4c}
+svg .me-edge{fill:none;stroke:#e9eeec;stroke-width:2} svg .me-hidden{fill:none;stroke:#e9eeec;stroke-width:1.5;stroke-dasharray:5 3} svg .me-center{fill:none;stroke:#7fb2ff;stroke-width:1;stroke-dasharray:9 3 2 3} svg .me-tiny{font-size:11.5px;fill:var(--muted)}
+.hs-tools.three{grid-template-columns:repeat(3,1fr)} .hs-set[hidden]{display:none} .hs-set+.row{margin-top:14px}
 /* the 2023 and 2026 code */
 #editionCard .seg{max-width:420px;margin:12px 0} #editionCard .check{margin:0 0 8px} .path .seg{max-width:420px;margin:0 0 14px}
 .changes{border:1px solid var(--line);border-radius:9px;padding:0 16px;margin:0 0 18px} .changes summary{cursor:pointer;padding:13px 0;font-weight:600} .changes[open]{padding-bottom:6px}

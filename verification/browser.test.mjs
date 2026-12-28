@@ -34,7 +34,7 @@ for (const m of mods) test(`full loop: ${m.content.title}`, async () => {
   assert.deepEqual(page.errors, []); await page.context().close();
 });
 
-const withLab = mods.filter(m => /^volta\.(ee|build|repair|ac|cctv)\.|^volta\.master\.(three-phase|overcurrent|service|bonding|lockout|motor-control|transfer)$/.test(m.id));   // the car lessons use the bench, not a lab, and seven master electrician lessons have one
+const withLab = mods.filter(m => /^volta\.(ee|build|repair|ac|cctv|mech)\.|^volta\.master\.(three-phase|overcurrent|service|bonding|lockout|motor-control|transfer)$/.test(m.id));   // the car lessons use the bench, not a lab, and seven master electrician lessons have one
 const ohm = mods.find(m => m.id.endsWith('ohms-law')), atGate = m => phases({ ...Object.fromEntries(m.prerequisites.map(p => [p, 'PHASE_4_SPACED_QUEUE'])), [m.id]: 'PHASE_2_GATE' });
 test('skill gate: a hint or a slow answer cannot clear it, even after closing and reopening', async () => {
   let page = await openPage({ state: atGate(ohm) });
@@ -70,7 +70,7 @@ test('a slipped review returns to the gate, then to the queue a day later', asyn
   const due = Date.parse((await saved(page)).cards[m.id].due) - await page.evaluate(() => Date.now()); assert.ok(due > 0.9 * DAY && due < 1.1 * DAY); await page.context().close();
 });
 test('set questions: right and wrong picks are both shown, in the review result and in the attempts table', async () => {
-  const drills = mods.flatMap(m => m.drills.filter(d => d.validation_payload.correct_set).map(d => [m, d])); assert.equal(drills.length, 70);
+  const drills = mods.flatMap(m => m.drills.filter(d => d.validation_payload.correct_set).map(d => [m, d])); assert.equal(drills.length, 78);
   for (const [m, d] of drills) {
     const { correct_set: good, distractors: bad } = d.validation_payload, n = good.length;
     for (const [picks, want] of [[[...good.slice(1), bad[0]], `${n - 1} of ${n} right, and 1 wrong pick.`], [[...good, ...bad], `${n} of ${n} right, and ${bad.length} wrong picks.`], [good, `${n} of ${n} right.`]]) {
@@ -197,7 +197,7 @@ test('lab: a circuit can be wired and measured with the keyboard alone', async (
 });
 test('labs follow the field switch, open from their lesson, and a bad address falls back to the bench', async () => {
   const page = await openPage(); await page.click('[data-view=bench]'); const all = await page.locator('.labs .mod').count(); assert.equal(all, withLab.length + 3);
-  await page.click('[data-focus=automotive]'); assert.equal(await page.locator('.labs [data-lab=odd-one-out]').count(), 0); assert.equal(await page.locator('.labs .mod').count(), all - 1 - 7 - mods.filter(m => /^volta\.(build|repair|ac|cctv)\./.test(m.id)).length);
+  await page.click('[data-focus=automotive]'); assert.equal(await page.locator('.labs [data-lab=odd-one-out]').count(), 0); assert.equal(await page.locator('.labs .mod').count(), all - 1 - 7 - mods.filter(m => /^volta\.(build|repair|ac|cctv|mech)\./.test(m.id)).length);
   await page.click('[data-focus=all]'); await page.click('[data-view=modules]'); assert.equal(await page.locator('[data-lab]').count(), withLab.length);
   await page.click('[data-lab=odd-one-out]'); assert.match(await page.locator('h1').textContent(), /resistor that lies/);
   await page.reload(); await page.waitForSelector('.lab'); await page.evaluate(() => { location.hash = 'labs/nothing'; }); await page.waitForSelector('.labs');
@@ -365,7 +365,7 @@ test('every lesson says it was reviewed by AI only and links to its sources, lou
 });
 test('field switch, automotive: shared basics stay, bench-only topics go, and nothing about credit changes', async () => {
   const color = 'volta.ee.color-code', page = await openPage({ state: phases({ [color]: 'PHASE_4_SPACED_QUEUE' }, T0 - HOUR) });
-  const before = (await saved(page)).fsm, automotive = mods.length - 1 - mods.filter(m => /^volta\.(theory|build|repair|ac|cctv|master)\./.test(m.id)).length;      // no color code, no theory, no master electrician theory, no cameras, and no circuit building
+  const before = (await saved(page)).fsm, automotive = mods.length - 1 - mods.filter(m => /^volta\.(theory|build|repair|ac|cctv|mech|master)\./.test(m.id)).length;      // no color code, no theory, no master electrician theory, no cameras, no mechanics, and no circuit building
   await page.click('[data-focus=automotive]');
   assert.equal(await page.locator(`.trace [data-status="${color}"]`).count(), 0);
   assert.equal(await page.locator('.trace li').count(), automotive);
@@ -387,10 +387,11 @@ test('field switch, mechanical and electrical: each keeps its own and what they 
   const page = await openPage(), lessons = async () => { await page.click('[data-view=modules]'); return page.locator('[data-read]').count(); };
   await page.click('[data-focus=mechanical]');
   assert.doesNotMatch(await page.locator('.today').textContent(), /finding a fault/, 'does not promise a hidden lesson');
-  assert.match(await page.locator('#focusNote').textContent(), /Mechanical lessons are not built yet/);
-  assert.equal(await lessons(), 3);
+  assert.match(await page.locator('.today').textContent(), /Start with a push and a pull.*8 modules/s);
+  assert.doesNotMatch(await page.locator('#focusNote').textContent(), /not built yet/);
+  assert.equal(await lessons(), 11); assert.match(await page.locator('[data-read]').first().textContent(), /Force, Mass and Units/, 'its own lessons come first');
   await page.click('#toRules'); await page.waitForSelector('.rules'); assert.equal(await page.locator('[data-field=mechanical]').getAttribute('aria-pressed'), 'true');
-  await page.click('[data-view=bench]'); assert.equal(await page.locator('.tool').count(), 1);
+  await page.click('[data-view=bench]'); assert.equal(await page.locator('.tool').count(), 1); assert.equal(await page.locator('.labs [data-lab]').count(), 8 + 3);
   const has = async (q, name) => { await page.click('[data-view=glossary]'); await page.waitForSelector('.gl'); await page.fill('#gQ', q); return (await page.locator('.gl h3').allTextContents()).some(x => x.startsWith(name)); };
   assert.deepEqual([await has('lathe', 'Lathe'), await has('voltage', 'Voltage'), await has('metric prefix', 'Metric prefix'), await has('alternator', 'Alternator')], [true, true, true, false]);
   await page.click('[data-focus=electrical]');

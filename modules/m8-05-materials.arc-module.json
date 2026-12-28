@@ -1,0 +1,312 @@
+{
+  "id": "volta.mech.materials",
+  "version": "1.0.0",
+  "domain": "VOLTA Mechanical Engineering",
+  "dag_branch": "me.materials",
+  "profile": "CONCEPT",
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "agent",
+    "generator_id": "claude-volta-mech/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "roylance-table",
+      "doe-materials",
+      "roylance-elastic",
+      "nih-galvanic"
+    ]
+  },
+  "prerequisites": [
+    "volta.mech.stress"
+  ],
+  "content": {
+    "title": "Choosing a Material",
+    "prequestion": {
+      "prompt": "Before reading: a glass jar and a plastic jar fall off a table. Glass is much stiffer. Why is it the one that breaks?",
+      "options": [
+        "Glass is weaker than plastic in every way",
+        "Glass cannot give, so a crack runs right through it",
+        "Glass falls faster",
+        "Not sure"
+      ],
+      "answer": 1,
+      "why": "The plastic bends and soaks up the blow. Glass has no way to do that, so a tiny crack is enough.",
+      "why_not": [
+        "Glass takes a steady squeeze very well. The trouble is with the sudden blow.",
+        null,
+        "Both fall at nearly the same speed.",
+        null
+      ]
+    },
+    "reading_markdown": "## Start with the job\n\nNobody can say which material is best. Ask what the part has to do, and what could make it fail:\n\n- Would it **bend** too far?\n- Would it **stay bent** or break under the load?\n- Would it **shatter** from a knock?\n- Does its **weight** matter?\n- What is around it: **water, heat, electricity**?\n\nEach question has a property that answers it.\n\n## The properties\n\n- **Stiffness** (E): how little it gives under load.\n- **Yield strength**: how much stress it takes before it stays bent.\n- **Ductility**: how far it can be stretched before it breaks. Ductile metal gives you a warning, because it bends first.\n- **Toughness**: how well it stands a blow or a crack. The opposite is **brittle**.\n- **Density**: how heavy a piece of a given size is.\n- **Resistance to corrosion**, to heat, and to electricity.\n\nNo material wins in all of them.\n\n![fig:mech-materials]\n\n## Families\n\n- **Steel** is stiff, strong, tough and easy to get. It is heavy, and plain steel **rusts**. Stainless steel resists rust.\n- **Aluminum** weighs about a third as much as steel, and is about a third as stiff. Strong grades can be stronger than plain steel. It does not rust, though it can still corrode.\n- **Plastics** are light, do not rust, and block electricity. They are not stiff, and heat softens many of them.\n- **Rubber** can stretch to several times its length and come back.\n- **Glass and ceramics** are stiff and hard, and stand heat. They are brittle.\n- **Wood** is light and quite stiff for its weight. It is much stronger along the grain than across it, and it swells when it gets wet.\n\n## Two traps\n\n**\"Use a stronger one, so that it bends less.\"** Bending under a load is about stiffness. A stronger grade of steel has the same E as a plain one, so it bends just as much. To bend less, change the **shape**, or choose a **stiffer** material.\n\n**\"The lighter metal is weaker.\"** Compare strength **for its weight**. Divide the yield strength by the density. The higher number carries more for each kilogram.\n\n## Then the rest\n\nSeveral materials will usually pass. Then the price, how the part will be made, what is in stock, and what happens at the end of its life decide. Real choices use the data sheet of the **exact grade**. \"Aluminum\" is not one material. Its yield strength can differ by ten times between grades.\n\n## Worked example\n\nMaya wants a ruler for a workshop bench. It gets dropped, it lies in coolant, and it has to stay straight.\n\n- Dropped often: that rules out **glass**, which is brittle.\n- Lies in coolant: that rules out **plain steel**, which rusts, and wood, which swells.\n- Has to stay straight: that rules out soft **plastic**, which is not stiff.\n- What is left: **stainless steel** or aluminum. Weight hardly matters here. Stainless is about three times as stiff, so she takes it.\n\nShe did not look for the best material. She crossed out the ones that would fail."
+  },
+  "gate": {
+    "type": "CLOZE",
+    "scoring_class": "B",
+    "expected_duration_s": 720,
+    "diagram": "gate-materials",
+    "pass_threshold": {
+      "min_correct": 6,
+      "item_count": 7
+    },
+    "prompt": "The table gives five materials, P to T, without their names. Use the table to choose for each job. You need 6 of 7.",
+    "validation_payload": {
+      "accuracy_metric": "correct_slot_ratio",
+      "accept": [
+        [
+          "Q"
+        ],
+        [
+          "P"
+        ],
+        [
+          "R"
+        ],
+        [
+          "T"
+        ],
+        [
+          "S"
+        ],
+        [
+          "About three times as far"
+        ],
+        [
+          "A thicker bar of P"
+        ]
+      ],
+      "slot_labels": [
+        "An arm for a small drone. It must be as light as possible, and must not stay bent",
+        "A bench frame for a dry room. Its bars must give as little as possible under load, and its weight does not matter",
+        "A water jug. The loads are small, and it must be light and survive a fall",
+        "A ring that is squeezed into a gap to seal it, and has to push back",
+        "Which one must never be used where it could be knocked?",
+        "A bar of P is replaced by a bar of Q, with the same size and the same load. How far does it stretch?",
+        "A bar of P gives too much under its load. What would help?"
+      ],
+      "slot_options": [
+        [
+          "P",
+          "Q",
+          "R",
+          "S",
+          "T"
+        ],
+        [
+          "P",
+          "Q",
+          "R",
+          "S",
+          "T"
+        ],
+        [
+          "P",
+          "Q",
+          "R",
+          "S",
+          "T"
+        ],
+        [
+          "P",
+          "Q",
+          "R",
+          "S",
+          "T"
+        ],
+        [
+          "P",
+          "Q",
+          "R",
+          "S",
+          "T"
+        ],
+        [
+          "About a third as far",
+          "The same",
+          "About three times as far"
+        ],
+        [
+          "A stronger grade of P, the same size",
+          "A bar of Q, the same size",
+          "A thicker bar of P"
+        ]
+      ],
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+    "revisit": "Which property answers which question about a job, and why a strong material is not always a stiff one",
+    "hints": [
+      "Put each job into one question first: too heavy, gives too far, stays bent, or shatters?",
+      "For the light arm, divide strength by density. For the last two, look only at stiffness and at size."
+    ]
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "GENERATIVE",
+    "prompt": "Take one product apart in your mind, such as a chair or a pan. Name the material of three of its parts. For each, say which property decided, and which material would have failed.",
+    "calibration_question": "For which part could you swap the material, and what would get worse?",
+    "accessible_equivalent": "Say each part, its material and the reason aloud."
+  },
+  "drills": [
+    {
+      "id": "volta.mech.materials.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 90,
+      "pass_threshold": {
+        "min_correct": 4,
+        "item_count": 4
+      },
+      "prompt": "Complete each statement about materials.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "stiffness"
+          ],
+          [
+            "brittle"
+          ],
+          [
+            "a third as heavy and a third as stiff"
+          ],
+          [
+            "toughness"
+          ]
+        ],
+        "slot_labels": [
+          "How little a material gives under load is its",
+          "A material that breaks without bending first is",
+          "Compared with steel, aluminum is about",
+          "How well it stands a blow is its"
+        ],
+        "slot_options": [
+          [
+            "stiffness",
+            "toughness",
+            "density"
+          ],
+          [
+            "ductile",
+            "brittle",
+            "elastic"
+          ],
+          [
+            "a third as heavy and just as stiff",
+            "just as heavy and a third as stiff",
+            "a third as heavy and a third as stiff"
+          ],
+          [
+            "hardness",
+            "toughness",
+            "density"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+      "explanation": "Stiffness resists stretching and bending. Brittle materials break without a warning. Aluminum has about a third of the weight and a third of the stiffness of steel. Toughness is for blows and cracks."
+    },
+    {
+      "id": "volta.mech.materials.d7.set",
+      "type": "CONSTRUCT_SET",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 240,
+      "pass_threshold": {
+        "ratio": 1.0
+      },
+      "prompt": "A plain steel bracket outdoors has rusted, and it bends too far under its load. Its size cannot change. Select the two changes that would each cure at least one of the two problems.",
+      "validation_payload": {
+        "accuracy_metric": "set_f1",
+        "correct_set": [
+          "Stainless steel, for the rust",
+          "A coat of paint, for the rust"
+        ],
+        "distractors": [
+          "A stronger grade of plain steel, for the bending",
+          "Aluminum, for the bending",
+          "Plastic, for the bending",
+          "Glass, for the bending"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A labelled checkbox list; scored the same way.",
+      "explanation": "Paint and stainless steel both deal with rust. A stronger grade of steel is no stiffer, and aluminum and plastic are less stiff. Glass is less stiff than steel, and brittle. With the size fixed, none of them cures the bending."
+    },
+    {
+      "id": "volta.mech.materials.d30.recall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 7
+      },
+      "prompt": "Without notes: how do you choose a material for a part? Name the properties to compare, and one common mistake.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "job",
+          "stiffness",
+          "strength",
+          "toughness",
+          "density",
+          "corrosion",
+          "grade"
+        ],
+        "keyword_synonyms": {
+          "job": [
+            "what the part",
+            "fail",
+            "load"
+          ],
+          "stiffness": [
+            "stiff",
+            "bends",
+            "bend"
+          ],
+          "strength": [
+            "strong",
+            "stronger",
+            "yield"
+          ],
+          "toughness": [
+            "tough",
+            "brittle",
+            "shatter",
+            "ductile"
+          ],
+          "density": [
+            "weight",
+            "light",
+            "heavy"
+          ],
+          "corrosion": [
+            "rust",
+            "water",
+            "heat"
+          ],
+          "grade": [
+            "data sheet",
+            "shape",
+            "thicker"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A spoken answer turned into text by the device; scored the same way.",
+      "explanation": "Start with the job and ask how the part could fail. Compare stiffness, strength, toughness and density, and look at corrosion and heat. A common mistake is to pick a stronger grade to stop bending. That takes more stiffness or a thicker shape."
+    }
+  ]
+}

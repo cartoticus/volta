@@ -1,0 +1,299 @@
+{
+  "id": "volta.mech.drawings",
+  "version": "1.0.0",
+  "domain": "VOLTA Mechanical Engineering",
+  "dag_branch": "me.design",
+  "profile": "CONCEPT",
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "agent",
+    "generator_id": "claude-volta-mech/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "wistech-tolerance",
+      "machining-views",
+      "oregon-views",
+      "navy-blueprint"
+    ]
+  },
+  "prerequisites": [
+    "volta.mech.force"
+  ],
+  "content": {
+    "title": "Reading a Technical Drawing",
+    "prequestion": {
+      "prompt": "Before reading: why does a drawing say how far a size may be off, and not simply give the exact size?",
+      "options": [
+        "Because no part can be made perfectly exact",
+        "Because drawings are printed badly",
+        "Because workers like to choose the size",
+        "Not sure"
+      ],
+      "answer": 0,
+      "why": "Every machine and every measurement is off by a little. The drawing says how much is still good enough.",
+      "why_not": [
+        null,
+        "The printing has nothing to do with it. The numbers count, not the lines on the paper.",
+        "The choice is not left to the worker. That is what the limits are for.",
+        null
+      ]
+    },
+    "reading_markdown": "## Flat views of a solid part\n\nA technical drawing shows a part from straight ahead, one side at a time. Most parts need two or three **views**:\n\n- the **front view**, which shows the most about the shape\n- the **top view**, drawn straight **above** the front view\n- the **right side view**, drawn straight to the **right** of it\n\nThis layout is usual in North America, and is called **third angle**. In Europe the views usually stand the other way around (**first angle**). A small symbol on the drawing says which one it is.\n\nThe views line up. A hole in the front view stands directly below the same hole in the top view. To picture the part, follow one feature from view to view.\n\n## What the lines mean\n\n- **Thick solid line**: an edge you can see.\n- **Dashed line**: an edge **hidden** behind the surface.\n- **Thin line of long and short dashes**: the **center** of something round.\n- **Thin line with arrows and a number**: a **dimension**, which is a size or a distance.\n\n⌀ in front of a number means a **diameter**.\n\n![fig:mech-drawing]\n\nWork from the **written numbers**. Do not measure the paper. A print may have been shrunk.\n\n## Tolerance\n\nThe size on the drawing is the target. The **tolerance** is how far the real part may be from it.\n\n- **20 ± 0.2** allows 19.8 to 20.2.\n- **20 +0.3 / −0** allows 20.0 to 20.3. It may be larger, but not smaller.\n- **19.8 – 20.2** gives the two limits directly.\n\nA size **on** the limit is still good.\n\nMany dimensions carry no tolerance of their own. For them, the **title block** in the corner gives a general one, such as \"± 0.5 unless noted\". The title block also names the part, the material, the **unit**, the scale and the revision. Read it first.\n\nA tight tolerance costs more to make, so good designers ask for it only where it matters, for example where two parts have to fit.\n\n## Fits\n\nA pin has to go into a hole. Look at the worst cases:\n\n- **tightest: smallest hole − largest pin**\n- **loosest: largest hole − smallest pin**\n\nIf the tightest case is still above zero, any good pin goes into any good hole. That is a **clearance fit**.\n\n## Accept or reject\n\n- Find the dimension, and its unit.\n- Work out both limits.\n- Measure the part.\n- Compare. **Every** size has to be inside its limits. One bad size is enough to reject the part.\n\n\"Nearly\" is a reject. If you think that a part might still work, ask whoever owns the drawing. Do not decide it yourself.\n\n## Worked example\n\nA pin is drawn as ⌀ 12 ± 0.1 mm, and its hole as ⌀ 12.2 +0.1 / −0 mm. A pin measures 11.88 mm.\n\n- Pin limits: 11.9 to 12.1 mm. The measured pin is too small, so **reject** it.\n- Hole limits: 12.2 to 12.3 mm.\n- Tightest fit: 12.2 − 12.1 = **0.1 mm** of room. Loosest: 12.3 − 11.9 = **0.4 mm**.\n- The tightest case is above zero, so every good pin goes into every good hole."
+  },
+  "gate": {
+    "type": "CLOZE",
+    "scoring_class": "B",
+    "expected_duration_s": 900,
+    "diagram": "gate-drawing",
+    "pass_threshold": {
+      "min_correct": 6,
+      "item_count": 7
+    },
+    "prompt": "The drawing shows a plate. Three plates have been measured, all in mm. Plate 1: width 79.6, hole 10.15, thickness 6.05, hole position 25.2. Plate 2: width 80.2, hole 9.95, thickness 6.0, hole position 25.1. Plate 3: width 80.4, hole 10.1, thickness 5.95, hole position 24.6. You need 6 of 7.",
+    "validation_payload": {
+      "accuracy_metric": "correct_slot_ratio",
+      "accept": [
+        [
+          "80.5"
+        ],
+        [
+          "10"
+        ],
+        [
+          "25.3"
+        ],
+        [
+          "Accept"
+        ],
+        [
+          "Reject, for its hole size"
+        ],
+        [
+          "Reject, for its hole position"
+        ],
+        [
+          "the edges of the hole, hidden inside the plate"
+        ]
+      ],
+      "slot_labels": [
+        "Largest width allowed, in mm",
+        "Smallest hole allowed, in mm",
+        "Largest hole position allowed, in mm",
+        "Plate 1",
+        "Plate 2",
+        "Plate 3",
+        "The dashed lines in the right side view show"
+      ],
+      "slot_units": [
+        "mm",
+        "mm",
+        "mm",
+        null,
+        null,
+        null,
+        null
+      ],
+      "slot_options": [
+        null,
+        null,
+        null,
+        [
+          "Accept",
+          "Reject, for its width",
+          "Reject, for its hole size",
+          "Reject, for its thickness",
+          "Reject, for its hole position"
+        ],
+        [
+          "Accept",
+          "Reject, for its width",
+          "Reject, for its hole size",
+          "Reject, for its thickness",
+          "Reject, for its hole position"
+        ],
+        [
+          "Accept",
+          "Reject, for its width",
+          "Reject, for its hole size",
+          "Reject, for its thickness",
+          "Reject, for its hole position"
+        ],
+        [
+          "a groove that you can see on the side",
+          "the edges of the hole, hidden inside the plate",
+          "where to cut the plate in two"
+        ]
+      ],
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+    "revisit": "How to turn a dimension and its tolerance into two limits, where to look when a dimension has none, and what each kind of line shows",
+    "hints": [
+      "One dimension has no tolerance beside it. Look in the title block.",
+      "Write down both limits for all four sizes before you look at a plate. Then check every size of every plate."
+    ]
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "GENERATIVE",
+    "prompt": "Draw three views of a small box or a battery with a ruler. Add the sizes, and give each a tolerance that you could really hold. Then hand it to someone, and ask them to describe the object.",
+    "calibration_question": "What did they get wrong, and which line or number would have prevented it?",
+    "accessible_equivalent": "Describe the three views aloud, with every size and its limits."
+  },
+  "drills": [
+    {
+      "id": "volta.mech.drawings.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 90,
+      "pass_threshold": {
+        "min_correct": 4,
+        "item_count": 4
+      },
+      "prompt": "Complete each statement about drawings.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "a hidden edge"
+          ],
+          [
+            "above the front view"
+          ],
+          [
+            "29.5 to 30.5"
+          ],
+          [
+            "title block"
+          ]
+        ],
+        "slot_labels": [
+          "A dashed line shows",
+          "In North America, the top view is drawn",
+          "30 ± 0.5 allows sizes from",
+          "A dimension without a tolerance takes the one in the"
+        ],
+        "slot_options": [
+          [
+            "a visible edge",
+            "a hidden edge",
+            "a center"
+          ],
+          [
+            "above the front view",
+            "below the front view",
+            "to the left of the front view"
+          ],
+          [
+            "30 to 30.5",
+            "29.5 to 30.5",
+            "29 to 31"
+          ],
+          [
+            "title block",
+            "front view",
+            "nearest dimension"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+      "explanation": "Dashed means hidden. In third angle the top view stands above the front view. ± works both ways. The title block covers every dimension that has no tolerance of its own."
+    },
+    {
+      "id": "volta.mech.drawings.d7.set",
+      "type": "CONSTRUCT_SET",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 240,
+      "pass_threshold": {
+        "ratio": 1.0
+      },
+      "prompt": "A shaft is drawn as ⌀ 16 +0 / −0.2 mm, and its hole as ⌀ 16.1 +0.2 / −0 mm. Select the three true statements.",
+      "validation_payload": {
+        "accuracy_metric": "set_f1",
+        "correct_set": [
+          "A shaft of 15.8 mm is good",
+          "A hole of 16.0 mm is a reject",
+          "Any good shaft goes into any good hole"
+        ],
+        "distractors": [
+          "A shaft of 16.1 mm is good",
+          "A hole of 16.3 mm is a reject",
+          "The tightest fit leaves 0.3 mm of room",
+          "The largest good shaft is 16.2 mm",
+          "The loosest fit leaves 0.1 mm of room"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A labelled checkbox list; scored the same way.",
+      "explanation": "Shaft limits: 15.8 to 16.0. Hole limits: 16.1 to 16.3. A size on the limit is good. The tightest fit is 16.1 − 16.0 = 0.1 mm, and the loosest is 16.3 − 15.8 = 0.5 mm."
+    },
+    {
+      "id": "volta.mech.drawings.d30.recall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 7
+      },
+      "prompt": "Without notes: you get a drawing and a finished part. How do you read the drawing, and how do you decide whether the part is good?",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "views",
+          "title block",
+          "unit",
+          "hidden",
+          "tolerance",
+          "limits",
+          "every"
+        ],
+        "keyword_synonyms": {
+          "views": [
+            "front view",
+            "top view",
+            "view"
+          ],
+          "title block": [
+            "corner"
+          ],
+          "unit": [
+            "units",
+            "mm",
+            "inches"
+          ],
+          "hidden": [
+            "dashed"
+          ],
+          "tolerance": [
+            "tolerances"
+          ],
+          "limits": [
+            "limit",
+            "largest and smallest"
+          ],
+          "every": [
+            "all sizes",
+            "each size",
+            "reject"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A spoken answer turned into text by the device; scored the same way.",
+      "explanation": "Read the title block first, for the unit and the general tolerance. Follow the views to picture the part: solid lines are visible edges, dashed lines are hidden. Turn each tolerance into two limits, measure the part, and compare. Every size has to be inside, or you reject it."
+    }
+  ]
+}

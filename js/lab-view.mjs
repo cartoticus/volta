@@ -13,6 +13,7 @@ import { mountHouse, mountScope, mountSupply } from './ac-view.mjs';
 import { mountMatch, mountPath, mountSplit, mountThree } from './master-view.mjs';
 import { mountLockout, mountStarter, mountTransfer } from './equipment-view.mjs';
 import { mountLink, mountRun, mountSite, mountSystem } from './cctv-view.mjs';
+import { mountBar, mountBeam, mountBolt, mountGauge, mountJob, mountMachine, mountScale, mountScene } from './mech-view.mjs';
 import { holeName, stripOf } from './breadboard.mjs';
 import { NAME, advance, findWire, glow, hot, jackFor, partOf, replacePart, shortPath, stillBlows, stillShort, stress, terminalName, terminals } from './board.mjs';
 
@@ -35,7 +36,10 @@ const MODEL = { solder: 'The joint is a simplified model. Real heating times dep
   three: 'The voltages are exact. Real supplies are a few percent higher or lower.', match: 'Real breakers and wires heat up over time. The wire ratings here already include every correction.',
   lock: 'The steps are one example. A real machine has its own written steps, and only trained people follow them.', starter: 'The readings are ideal. On real equipment a broken wire can give a misleading voltage.', transfer: 'The model shows what is joined to what. A real generator would often stall or trip on such a load, but nobody can count on that.',
   site: 'The view is worked out for a flat plan and a perfect lens. Real lenses bend the picture at its edges.', link: 'The distances are typical figures for HD cameras. Real ones depend on the camera, the cable and the plugs.',
-  run: 'The camera draws a steady current. Many real ones draw more when their voltage falls.', system: 'Each part is either good or bad. Real faults can come and go.' };
+  run: 'The camera draws a steady current. Many real ones draw more when their voltage falls.', system: 'Each part is either good or bad. Real faults can come and go.',
+  scale: 'Gravity is rounded to 9.8 on the Earth and 1.6 on the Moon.', scene: 'The object is a box, and the air is left out. The arrows show direction, not size.', beam: 'The bar has no weight of its own here. A real one does.', machine: 'There is no friction here. A real machine needs more effort.',
+  bar: 'A simplified metal: a straight line up to yield, and a flatter one after it. The stretch is drawn far too large, so that you can see it.', job: 'Typical values for one grade of each material. A real choice uses the data sheet, and the price.',
+  bolt: 'One bolt, one pair of faces and a friction of 0.2 between them. Real clamp force can be off by a quarter. Do not use these numbers for a real joint.', gauge: 'The caliper is perfect here. A real reading is off by a little.' };
 const TOOLS = { ncv: ['Tester tip', ''], clamp: ['Clamp', 'Second wire'] };      // what the probe buttons are called on these settings
 
 export function labCards(labs) {
@@ -48,7 +52,7 @@ export function labCards(labs) {
 export function mountLab(root, lab, opts) {
   const measured = new Set(), modes = lab.modes || ['volts', 'amps', 'ohms'], guide = !!lab.guide, ring = modes.every(m => RING.includes(m)) ? RING : modes, live = ring === RING ? RING.filter(m => m === 'off' || modes.includes(m)) : modes, free = !lab.steps.length, done = new Set();
   const onBread = !!lab.bread;      // a breadboard, in place of loose parts and wires
-  const own = { solder: mountSolder, scope: mountScope, house: mountHouse, supply: mountSupply, split: mountSplit, path: mountPath, three: mountThree, match: mountMatch, lock: mountLockout, starter: mountStarter, transfer: mountTransfer, site: mountSite, link: mountLink, run: mountRun, system: mountSystem }[lab.bench];      // a bench of its own, in place of a circuit: no wires and no meter
+  const own = { solder: mountSolder, scope: mountScope, house: mountHouse, supply: mountSupply, split: mountSplit, path: mountPath, three: mountThree, match: mountMatch, lock: mountLockout, starter: mountStarter, transfer: mountTransfer, site: mountSite, link: mountLink, run: mountRun, system: mountSystem, scale: mountScale, scene: mountScene, beam: mountBeam, machine: mountMachine, bar: mountBar, job: mountJob, bolt: mountBolt, gauge: mountGauge }[lab.bench];      // a bench of its own, in place of a circuit: no wires and no meter
   let bread, bench, board, at, station = 0, tool, from = null, step = 0, misses = 0, undo = null, ctx, spoken = '', speakTimer;
   const has = type => board.parts.some(p => p.type === type);
   /** Puts a board on the bench. The meter stays as the learner left it, apart from the probes. */

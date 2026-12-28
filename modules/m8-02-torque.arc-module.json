@@ -1,0 +1,276 @@
+{
+  "id": "volta.mech.torque",
+  "version": "1.0.0",
+  "domain": "VOLTA Mechanical Engineering",
+  "dag_branch": "me.statics",
+  "profile": "SKILL",
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "agent",
+    "generator_id": "claude-volta-mech/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "mmap-equilibrium",
+      "nasa-torque",
+      "navy-machines",
+      "nist-811-b9"
+    ]
+  },
+  "prerequisites": [
+    "volta.mech.fbd"
+  ],
+  "content": {
+    "title": "Balanced Forces and Torque",
+    "prequestion": {
+      "prompt": "Before reading: why is a door handle on the side away from the hinges?",
+      "options": [
+        "So that a small push is enough to turn the door",
+        "So that the door is lighter",
+        "So that the hinges carry no load",
+        "Not sure"
+      ],
+      "answer": 0,
+      "why": "The farther from the hinge you push, the more turning effect the same push has.",
+      "why_not": [
+        null,
+        "The door weighs the same wherever its handle is.",
+        "The hinges carry the door either way. Something else about the push changes.",
+        null
+      ]
+    },
+    "reading_markdown": "## Two ways to be out of balance\n\nAn object at rest passes two tests:\n\n- **The forces cancel.** As much up as down, as much left as right. If not, it would start to move.\n- **The turning effects cancel.** As much clockwise as counterclockwise. If not, it would start to turn.\n\n## Torque\n\nThe turning effect of a force is called **torque**, or **moment**.\n\n- **torque = force × distance from the pivot**\n\nThe **pivot** is the point that it turns around. The distance is measured **at a right angle to the force**. In this lesson all bars are level and all forces are straight up or down, so it is simply the distance along the bar.\n\n- With newtons and meters, torque is in **N·m**.\n- With pounds and feet, it is in **ft·lb**. 1 ft·lb is about 1.36 N·m.\n\nA push of 50 N at the end of a wrench 0.2 m long gives 50 × 0.2 = 10 N·m. Twice the length gives twice the torque. If you push at a slant, part of the push is wasted.\n\nA force **straight through the pivot** has no distance, so it has no turning effect at all.\n\n## A bar on one pivot\n\nThink of a seesaw. It is level and still when\n\n- **left force × left distance = right force × right distance**\n\nThe pivot pushes up as well. It holds both loads, so its push is the sum of the two. It has no turning effect, because it acts at the pivot itself.\n\n![fig:mech-moments]\n\n## A bar on two supports\n\nA shelf on two brackets does not turn, so you may treat **any** point as the pivot. Choose a clever one: put it **at one bracket**. The push of that bracket then drops out, and only one unknown is left.\n\n- **far bracket's push × whole span = load × its distance from the pivot**\n- The other bracket carries the rest, because the forces up and down must cancel.\n\nA load in the middle is shared equally. Move it toward one bracket, and that bracket takes more. The total never changes.\n\n## Steps\n\n- Draw the free-body diagram, with every distance.\n- Put the pivot where a force you do not know acts.\n- Set the clockwise torques equal to the counterclockwise ones. Solve for the one unknown.\n- Use the forces up and down to find the other.\n- Check: does the nearer support carry more?\n\n## Worked example\n\nA shelf rests on two brackets 900 mm apart. A pot that weighs 60 N stands 300 mm from the left bracket. Leave out the weight of the shelf.\n\n- Pivot at the left bracket. The pot turns the shelf clockwise: 60 × 300 = 18,000 N·mm.\n- The right bracket has to turn it back: push × 900 = 18,000, so its push is **20 N**.\n- Up and down: 60 − 20 = **40 N** at the left bracket.\n- Check: the pot is nearer to the left bracket, and that one carries more. Good.\n\nMillimeters are fine here, because they are on both sides of the sum. Just do not mix them with meters."
+  },
+  "gate": {
+    "type": "CLOZE",
+    "scoring_class": "B",
+    "expected_duration_s": 900,
+    "diagram": "gate-beam",
+    "pass_threshold": {
+      "min_correct": 6,
+      "item_count": 6
+    },
+    "prompt": "The drawing shows two light bars, both level and still. Leave out the weight of the bars. Bar 1 rests on one pivot. Bar 2 rests on a support at each end. You need all 6.",
+    "validation_payload": {
+      "accuracy_metric": "correct_slot_ratio",
+      "accept": [
+        [
+          "20"
+        ],
+        [
+          "50"
+        ],
+        [
+          "30"
+        ],
+        [
+          "90"
+        ],
+        [
+          "60"
+        ],
+        [
+          "None"
+        ]
+      ],
+      "slot_labels": [
+        "Bar 1: the force F that keeps it level, in N",
+        "Bar 1: the push of the pivot, in N",
+        "Bar 2: the push of the right support, in N",
+        "Bar 2: the push of the left support, in N",
+        "Bar 2: the push of the left support if the load moves to the middle, in N",
+        "Bar 2: the turning effect of the left support's push about the left support"
+      ],
+      "slot_units": [
+        "N",
+        "N",
+        "N",
+        "N",
+        "N",
+        null
+      ],
+      "slot_options": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        [
+          "None",
+          "The same as that of the load",
+          "Its push × 2.0 m"
+        ]
+      ],
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+    "revisit": "How a force and its distance make a torque, where to put the pivot, and how two supports share a load",
+    "hints": [
+      "Torque is force × distance from the pivot. For bar 1, make the two sides equal.",
+      "For bar 2, put the pivot at the left support, and find the right one first. Then make up and down equal."
+    ]
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "GENERATIVE",
+    "prompt": "Balance a ruler on a pencil with a different number of coins on each side. Write down the distances, and check that coins × distance is the same on both sides.",
+    "calibration_question": "How far off was your sum, and what could explain the difference?",
+    "accessible_equivalent": "Say the two sides aloud as coins times distance."
+  },
+  "drills": [
+    {
+      "id": "volta.mech.torque.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 90,
+      "pass_threshold": {
+        "min_correct": 4,
+        "item_count": 4
+      },
+      "prompt": "Complete each statement about an object at rest.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "distance from the pivot"
+          ],
+          [
+            "not at all"
+          ],
+          [
+            "more"
+          ],
+          [
+            "the whole load"
+          ]
+        ],
+        "slot_labels": [
+          "Torque is force times",
+          "A force straight through the pivot turns the object",
+          "Two supports carry a load that is nearer to the left one. The left one carries",
+          "The pushes of both supports add up to"
+        ],
+        "slot_options": [
+          [
+            "distance from the pivot",
+            "mass",
+            "time"
+          ],
+          [
+            "not at all",
+            "a little",
+            "the most"
+          ],
+          [
+            "less",
+            "more",
+            "the same"
+          ],
+          [
+            "half the load",
+            "the whole load",
+            "twice the load"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+      "explanation": "Torque is force × distance from the pivot, so a force through the pivot turns nothing. The nearer support carries more, and together they carry the whole load."
+    },
+    {
+      "id": "volta.mech.torque.d7.set",
+      "type": "CONSTRUCT_SET",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 240,
+      "pass_threshold": {
+        "ratio": 1.0
+      },
+      "prompt": "A plank 3 m long rests on a support at each end. A load of 90 N stands 1 m from the right end. Leave out the weight of the plank. Select the three true statements.",
+      "validation_payload": {
+        "accuracy_metric": "set_f1",
+        "correct_set": [
+          "The right support pushes up with 60 N",
+          "The left support pushes up with 30 N",
+          "If the load moves to the middle, each support pushes up with 45 N"
+        ],
+        "distractors": [
+          "The right support pushes up with 30 N",
+          "Each support pushes up with 45 N now",
+          "The left support pushes up with 90 N",
+          "Moving the load changes the sum of the two pushes",
+          "The left support carries nothing"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A labelled checkbox list; scored the same way.",
+      "explanation": "About the left end: 90 × 2 = 180 N·m, and 180 ÷ 3 = 60 N at the right. That leaves 30 N at the left. In the middle, both carry half. The sum is always 90 N."
+    },
+    {
+      "id": "volta.mech.torque.d30.recall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 7
+      },
+      "prompt": "Without notes: a shelf rests on two brackets, with a load nearer to one of them. How do you find what each bracket carries?",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "diagram",
+          "pivot",
+          "distance",
+          "torque",
+          "clockwise",
+          "up",
+          "nearer"
+        ],
+        "keyword_synonyms": {
+          "diagram": [
+            "free-body",
+            "draw"
+          ],
+          "pivot": [
+            "turning point"
+          ],
+          "distance": [
+            "length",
+            "span"
+          ],
+          "torque": [
+            "moment",
+            "turning effect"
+          ],
+          "clockwise": [
+            "turns back",
+            "both ways",
+            "equal"
+          ],
+          "up": [
+            "upward",
+            "add up",
+            "forces cancel"
+          ],
+          "nearer": [
+            "closer",
+            "more"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A spoken answer turned into text by the device; scored the same way.",
+      "explanation": "Draw the free-body diagram with its distances. Put the pivot at one bracket, so that its push has no torque. Set the clockwise torque of the load equal to the torque of the other bracket, and solve. The pushes up must equal the load. The nearer bracket carries more."
+    }
+  ]
+}

@@ -1,0 +1,285 @@
+{
+  "id": "volta.mech.stress",
+  "version": "1.0.0",
+  "domain": "VOLTA Mechanical Engineering",
+  "dag_branch": "me.materials",
+  "profile": "SKILL",
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "agent",
+    "generator_id": "claude-volta-mech/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "doe-materials",
+      "roylance-elastic",
+      "nist-811-b9"
+    ]
+  },
+  "prerequisites": [
+    "volta.mech.torque"
+  ],
+  "content": {
+    "title": "Stress and Strain",
+    "prequestion": {
+      "prompt": "Before reading: two wires of the same steel are equally thick, but one is twice as long. Each holds the same load. In which one is the steel worked harder?",
+      "options": [
+        "In the long one",
+        "In the short one",
+        "It is the same in both",
+        "Not sure"
+      ],
+      "answer": 2,
+      "why": "Every slice across either wire carries the same load over the same area. The long wire does stretch more in total, but no part of it is worked harder.",
+      "why_not": [
+        "The long one stretches more in total. But look at one slice across the wire.",
+        "A short wire is not worked harder. Each slice carries the same load as in the long one.",
+        null,
+        null
+      ]
+    },
+    "reading_markdown": "## Why not just use the load?\n\nA load of 1,000 lb snaps a thin wire. A thick bar does not notice it. To compare them, share the load out over the metal that carries it.\n\n## Stress\n\n- **stress = load ÷ area**\n\nThe area is that of the cut end you would see if you sawed straight across the bar.\n\n- Pounds and square inches give **psi**.\n- Newtons and square millimeters give **MPa**, the megapascal. 1 MPa is about 145 psi.\n\nTwice the area means half the stress. Pulling apart is called **tension**, and squeezing is called **compression**. This lesson is about tension.\n\n## Strain\n\nEverything stretches under load, even steel. **Strain** is the stretch compared with the length it started with.\n\n- **strain = stretch ÷ original length**\n\nIt is a length divided by a length, so it has **no unit**. For metals it is tiny: 0.001 means one thousandth of the length.\n\n## Stiffness joins the two\n\nPull twice as hard, and a metal bar stretches twice as far. That holds up to a point. The number that joins stress and strain is the **modulus of elasticity**, **E**. It says how **stiff** the material is.\n\n- **strain = stress ÷ E**\n- **stretch = strain × original length**\n\nRounded values:\n\n- Steel: 30,000,000 psi, or about 200,000 MPa\n- Aluminum: 10,000,000 psi, or about 70,000 MPa\n\nSo aluminum stretches **three times** as far as steel under the same stress.\n\n![fig:mech-curve]\n\n## The point of no return\n\n- Below the **yield strength**, the bar springs back when you take the load off. This is **elastic**.\n- Above it, some of the stretch stays for good. This is **plastic**.\n- The highest stress it can stand is its **tensile strength**. After that it thins down and breaks.\n\nPlain steel yields somewhere around 30,000 to 40,000 psi. The exact figure depends on the grade, so designers look it up.\n\nA designer stays **well below** yield. The yield strength divided by the real stress is one form of the **safety factor**. A part worked at 10,000 psi that yields at 30,000 psi has a safety factor of 3.\n\n## Stiff is not the same as strong\n\n**Stiffness** is how little it stretches. **Strength** is how much it can take. Most steels have nearly the same E, whether they are soft or very strong. A stronger grade lets you load a bar further. It does not make the bar stretch less.\n\n## Worked example\n\nA flat steel strap is 25 mm wide and 2 mm thick, and 1,500 mm long. It carries 2,000 N. The steel yields at 200 MPa.\n\n- Area: 25 × 2 = 50 mm². Stress: 2,000 ÷ 50 = **40 MPa**.\n- Strain: 40 ÷ 200,000 = **0.0002**.\n- Stretch: 0.0002 × 1,500 = **0.3 mm**.\n- 40 MPa is far below 200 MPa, so it springs back. The safety factor is 200 ÷ 40 = 5."
+  },
+  "gate": {
+    "type": "CLOZE",
+    "scoring_class": "B",
+    "expected_duration_s": 900,
+    "pass_threshold": {
+      "min_correct": 7,
+      "item_count": 7
+    },
+    "prompt": "A steel rod is 80 in long, with an area of 0.2 in². It carries a load of 3,000 lb. This steel has E = 30,000,000 psi and yields at 36,000 psi. Aluminum has E = 10,000,000 psi. You need all 7.",
+    "validation_payload": {
+      "accuracy_metric": "correct_slot_ratio",
+      "accept": [
+        [
+          "15000"
+        ],
+        [
+          "0.0005"
+        ],
+        [
+          "0.04"
+        ],
+        [
+          "0.12"
+        ],
+        [
+          "7500"
+        ],
+        [
+          "go back to 80 in"
+        ],
+        [
+          "about the same"
+        ]
+      ],
+      "slot_labels": [
+        "Stress in the rod, in psi",
+        "Strain in the rod, as a plain number",
+        "Stretch of the rod, in inches",
+        "Stretch of an aluminum rod of the same size under the same load, in inches",
+        "Stress if the steel rod had twice the area, in psi",
+        "The load is taken off the steel rod. It will",
+        "A stronger grade of steel, same size, same load. It will stretch"
+      ],
+      "slot_units": [
+        "psi",
+        "1",
+        "in",
+        "in",
+        "psi",
+        null,
+        null
+      ],
+      "slot_options": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        [
+          "go back to 80 in",
+          "stay a little longer than 80 in",
+          "end up shorter than 80 in"
+        ],
+        [
+          "much less",
+          "about the same",
+          "much more"
+        ]
+      ],
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+    "revisit": "How load and area make stress, how stress, stiffness and length make stretch, and what the yield strength decides",
+    "hints": [
+      "Stress is load ÷ area. Strain is stress ÷ E. Stretch is strain × length. Go in that order.",
+      "For the last two, compare the stress with the yield strength, and remember what E depends on."
+    ]
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "GENERATIVE",
+    "prompt": "Hang a small paper cup from a rubber band. Add coins a few at a time, and note the length each time. Work out the strain for each step.",
+    "calibration_question": "Did each step add the same stretch, and did the band go back to its first length?",
+    "accessible_equivalent": "Say each length and strain aloud as you go."
+  },
+  "drills": [
+    {
+      "id": "volta.mech.stress.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 90,
+      "pass_threshold": {
+        "min_correct": 4,
+        "item_count": 4
+      },
+      "prompt": "Complete each statement about a bar in tension.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "area"
+          ],
+          [
+            "no unit"
+          ],
+          [
+            "stiff the material is"
+          ],
+          [
+            "permanent"
+          ]
+        ],
+        "slot_labels": [
+          "Stress is load divided by",
+          "Strain has",
+          "The number E tells you how",
+          "Past the yield strength, part of the stretch is"
+        ],
+        "slot_options": [
+          [
+            "length",
+            "area",
+            "weight"
+          ],
+          [
+            "the unit psi",
+            "the unit inch",
+            "no unit"
+          ],
+          [
+            "strong the material is",
+            "stiff the material is",
+            "heavy the material is"
+          ],
+          [
+            "permanent",
+            "gone when the load is off",
+            "too small to matter"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+      "explanation": "Stress is load ÷ area. Strain is a length over a length, so it has no unit. E is the stiffness. Past yield, some of the stretch stays."
+    },
+    {
+      "id": "volta.mech.stress.d7.set",
+      "type": "CONSTRUCT_SET",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 240,
+      "pass_threshold": {
+        "ratio": 1.0
+      },
+      "prompt": "An aluminum rod has an area of 0.5 in² and is 50 in long. It carries 4,000 lb. E is 10,000,000 psi, and it yields at 40,000 psi. Select the three true statements.",
+      "validation_payload": {
+        "accuracy_metric": "set_f1",
+        "correct_set": [
+          "The stress is 8,000 psi",
+          "It stretches 0.04 in",
+          "Its safety factor against yielding is 5"
+        ],
+        "distractors": [
+          "The stress is 2,000 psi",
+          "It stretches 0.4 in",
+          "It stays longer when the load is taken off",
+          "A rod twice as long would have twice the stress",
+          "A steel rod of the same size would stretch three times as far"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A labelled checkbox list; scored the same way.",
+      "explanation": "4,000 ÷ 0.5 = 8,000 psi. 8,000 ÷ 10,000,000 = 0.0008, times 50 in = 0.04 in. 40,000 ÷ 8,000 = 5. Length changes the stretch and not the stress. Steel is stiffer, so it stretches less."
+    },
+    {
+      "id": "volta.mech.stress.d30.recall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 7
+      },
+      "prompt": "Without notes: what are stress and strain, how do you get from a load to a stretch, and what does the yield strength tell you?",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "area",
+          "stress",
+          "strain",
+          "modulus",
+          "length",
+          "yield",
+          "permanent"
+        ],
+        "keyword_synonyms": {
+          "area": [
+            "cross section",
+            "cross-section",
+            "square inches"
+          ],
+          "stress": [
+            "psi",
+            "mpa"
+          ],
+          "strain": [
+            "stretch divided by length"
+          ],
+          "modulus": [
+            "stiffness",
+            "stiff",
+            "e"
+          ],
+          "length": [
+            "longer",
+            "original length"
+          ],
+          "yield": [
+            "yields"
+          ],
+          "permanent": [
+            "stays",
+            "spring back",
+            "springs back",
+            "elastic"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A spoken answer turned into text by the device; scored the same way.",
+      "explanation": "Stress is the load divided by the area. Strain is the stretch divided by the original length. Divide the stress by the modulus E to get the strain, and multiply by the length to get the stretch. Below the yield strength the bar springs back. Above it, some stretch is permanent."
+    }
+  ]
+}
