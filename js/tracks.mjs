@@ -1,4 +1,4 @@
-/* Choose your path: the main path is always on, college theory is a track the learner may add, and the
+/* Choose your path: the main path is always on, the mechanical starter set stands beside it, college theory is a track the learner may add, and the
    master electrician lessons can be hidden until a qualified person has reviewed them. */
 import { $, $$, esc, plural } from './ui.mjs';
 import { edition } from './arc.mjs';
@@ -17,12 +17,14 @@ const MATH = [
     link: ['Polar form of complex numbers, OpenStax', 'https://openstax.org/books/precalculus-2e/pages/8-5-polar-form-of-complex-numbers'] },
 ];
 
-/** main, theory and master are module lists. waiting is how many of master nobody qualified has reviewed. */
-export function mountTracks(root, { main, theory, master, waiting, opensAfter, onChange, onHide, onRead, onEdition }) {
+/** main, mech, theory and master are module lists. waiting is how many of master nobody qualified has reviewed. */
+export function mountTracks(root, { main, mech, theory, master, waiting, opensAfter, onChange, onHide, onMech, onRead, onEdition }) {
   const on = theoryOn(), units = [...new Set(theory.map(m => m.unit))], hiding = hidingUnreviewed() && waiting > 0;
-  root.innerHTML = `<div class="view-head"><h1>Choose your path</h1><p>There is one main path, and two parts you can add or hide. You can change your mind at any time, and your progress is always kept.</p></div>
+  root.innerHTML = `<div class="view-head"><h1>Choose your path</h1><p>There is one main path, a starter set for mechanical engineering, and two parts you can add or hide. You can change your mind at any time, and your progress is always kept.</p></div>
     <div class="paths">
       <section class="path on"><p class="phase">Always on</p><h2>Main path</h2><p>${plural(main.length, 'lesson')}, from what voltage is to finding a fault in a car, building a circuit from its diagram, repairing a small board, understanding household power and finding a fault in a camera system. Multiplying and dividing is all the math it needs.</p><p>It is complete without the theory track.</p></section>
+      <section class="path on" id="mechPath"><p class="phase">For complete beginners</p><h2>Mechanical starter set</h2><p>${plural(mech.length, 'lesson')}, from what a force is to reading a technical drawing: forces, torque, simple machines, stress, materials and bolts. Each has a lab.</p><p>You need no electrical lesson first, and your progress stays in this one app. Multiplying and dividing is all the math it needs.</p>
+        <button class="btn quiet" id="mechGo">Show the mechanical lessons</button></section>
       <section class="path${on ? ' on' : ''}" id="theoryPath"><p class="phase">${on ? 'On your path' : 'Optional'}</p><h2>College theory</h2><p>${plural(theory.length, 'lesson')} on working out a circuit before anyone builds it. Pencil and paper only: no labs, and nothing to buy.</p><p>It uses first-year college math. Its gates open after ${esc(opensAfter)}, so you can take it beside the main path.</p>
         <button class="btn${on ? ' quiet' : ''}" id="theoryToggle">${on ? 'Take it off my path' : 'Add it to my path'}</button>
         ${on ? '<p class="small muted">If you take it off, your progress stays, and reviews you have earned still come back when they are due.</p>' : ''}</section>
@@ -36,6 +38,7 @@ export function mountTracks(root, { main, theory, master, waiting, opensAfter, o
     <section class="section"><h2>What is in the track</h2><p>You can read any lesson now, before you decide.</p>
       ${units.map(u => `<h3 class="block-h">${esc(u)}</h3>${theory.filter(m => m.unit === u).map(m => `<article class="mod"><div><h4>${esc(m.content.title)}</h4><p>${esc(m.summary)}</p></div><button class="btn quiet" data-read="${esc(m.id)}">Read<span class="sr">: ${esc(m.content.title)}</span></button></article>`).join('')}`).join('')}</section>`;
   $('#theoryToggle', root).onclick = () => { setTheory(!on); onChange(!on); $('#theoryToggle', root).focus(); };
+  $('#mechGo', root).onclick = onMech;
   mountEditions(root, onEdition);
   if ($('#masterHide', root)) $('#masterHide', root).onclick = onHide;
   $$('[data-read]', root).forEach(b => { b.onclick = () => onRead(b.dataset.read); });

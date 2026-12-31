@@ -20,7 +20,7 @@ test('choose your path: off at first, added and remembered, and every theory les
 test('taking the track off keeps progress, still brings back earned reviews, and suggests no new theory', async () => {
   const page = await openPage({ state: phases({ [ready]: 'PHASE_4_SPACED_QUEUE', [first.id]: 'PHASE_4_SPACED_QUEUE' }) }), before = (await saved(page)).fsm;
   await page.evaluate(() => { location.hash = 'tracks'; }); await page.click('#theoryToggle'); assert.deepEqual((await saved(page)).fsm, before);
-  await page.click('[data-view=home]'); assert.equal(await page.locator(`[data-status="${first.id}"]`).count(), 0); assert.equal(await page.locator('#todayOther').count(), 0);
+  await page.click('[data-view=home]'); assert.equal(await page.locator(`[data-status="${first.id}"]`).count(), 0); assert.match(await page.locator('#todayOther').textContent(), /Force, Mass and Units/, 'the second button offers no theory');
   await page.context().close();
   const late = await openPage({ theory: false, state: phases({ [first.id]: 'PHASE_4_SPACED_QUEUE' }, T0 - HOUR) }); assert.match(await late.locator('.today').textContent(), /1 review ready.*Kirchhoff/s);
   await late.click('#todayGo'); assert.equal(await late.locator('.ask').textContent(), first.drills[0].prompt); await done(late);

@@ -1522,6 +1522,166 @@
       "url": "https://support.digital-watchdog.com/hc/en-us/articles/43284054382356-Troubleshooting-Video-Loss-For-Analog-Cameras",
       "tier": "B",
       "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "nasa-weight",
+      "title": "Weight Equation",
+      "publisher": "NASA Glenn Research Center",
+      "url": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/weight-equation",
+      "tier": "A",
+      "license": "US government work. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "nist-811-b9",
+      "title": "Guide for the Use of the International System of Units (SP 811), Appendix B.9: conversion factors",
+      "publisher": "National Institute of Standards and Technology",
+      "url": "https://www.nist.gov/node/777661",
+      "tier": "A",
+      "license": "US government work. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "nist-811",
+      "title": "Guide for the Use of the International System of Units (SP 811, 2008)",
+      "publisher": "National Institute of Standards and Technology",
+      "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication811e2008.pdf",
+      "tier": "A",
+      "license": "US government work. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "nasa-moon",
+      "title": "Moon Fact Sheet",
+      "publisher": "NASA Space Science Data Coordinated Archive",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html",
+      "tier": "A",
+      "license": "US government work. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "nasa-mco",
+      "title": "Mars Climate Orbiter Mishap Investigation Board, Phase I Report",
+      "publisher": "NASA",
+      "url": "https://llis.nasa.gov/llis_lib/pdf/1009464main1_0641-mr.pdf",
+      "tier": "A",
+      "license": "US government work. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "mmap-fbd",
+      "title": "Mechanics Map: Free Body Diagrams",
+      "publisher": "Jacob Moore and contributors, Penn State",
+      "url": "https://mechanicsmap.psu.edu/websites/1_mechanics_basics/1-6_free_body_diagrams/free_body_diagrams.html",
+      "tier": "B",
+      "license": "CC BY-SA. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "mmap-equilibrium",
+      "title": "Mechanics Map: Equilibrium Analysis for a Rigid Body",
+      "publisher": "Jacob Moore and contributors, Penn State",
+      "url": "https://mechanicsmap.psu.edu/websites/3_equilibrium_rigid_body/3-6_equilibrium_analysis_rigid_body/equilibrium_analysis_rigid_body.html",
+      "tier": "B",
+      "license": "CC BY-SA. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "nasa-torque",
+      "title": "Torque (Moment)",
+      "publisher": "NASA Glenn Research Center",
+      "url": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/torque-moment",
+      "tier": "A",
+      "license": "US government work. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "navy-machines",
+      "title": "Basic Machines (NAVEDTRA 14037)",
+      "publisher": "US Navy",
+      "url": "https://dieselduck.ca/machine/04%20auxiliary/1994%20USN%20Basic%20Machines.pdf",
+      "tier": "A",
+      "license": "Public domain (US government work)"
+    },
+    {
+      "id": "doe-materials",
+      "title": "DOE Fundamentals Handbook: Material Science, Properties of Metals (DOE-HDBK-1017)",
+      "publisher": "US Department of Energy",
+      "url": "https://engineeringlibrary.org/reference/properties-of-metals-doe-handbook",
+      "tier": "A",
+      "license": "US Department of Energy handbook (archived). Approved for public release. Facts only; nothing copied"
+    },
+    {
+      "id": "roylance-elastic",
+      "title": "Mechanics of Materials: Introduction to Elastic Response",
+      "publisher": "David Roylance, MIT, on LibreTexts",
+      "url": "https://eng.libretexts.org/Bookshelves/Mechanical_Engineering/Mechanics_of_Materials_(Roylance)/01%3A_Tensile_Response_of_Materials/1.01%3A_Introduction_to_Elastic_Response",
+      "tier": "B",
+      "license": "CC BY-NC-SA 4.0. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "roylance-table",
+      "title": "Mechanics of Materials: Material Properties",
+      "publisher": "David Roylance, MIT, on LibreTexts",
+      "url": "https://eng.libretexts.org/Bookshelves/Mechanical_Engineering/Mechanics_of_Materials_(Roylance)/07%3A_Appendices/7.01%3A_Material_Properties",
+      "tier": "B",
+      "license": "CC BY-NC-SA 4.0. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "nih-galvanic",
+      "title": "Technical Bulletin: Galvanic Corrosion in Design and Construction",
+      "publisher": "National Institutes of Health, Office of Research Facilities",
+      "url": "https://orf.od.nih.gov/TechnicalResources/Documents/Technical%20Bulletins/26TB/Galvanic%20Corrosion%20in%20Design%20and%20Construction%20-%20June%202026%20TB_508.pdf",
+      "tier": "A",
+      "license": "US government work. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "fastenal-joint",
+      "title": "Bolted Joint Design",
+      "publisher": "Fastenal",
+      "url": "https://crafter.fastenal.com/static-assets/pdfs/Bolted_Joint_Design_rev_2017-02-21.pdf",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "nasa-fastener",
+      "title": "Fastener Design Manual (NASA Reference Publication 1228)",
+      "publisher": "NASA",
+      "url": "https://ntrs.nasa.gov/citations/19900009424",
+      "tier": "A",
+      "license": "Public domain (US government work)"
+    },
+    {
+      "id": "fastener-grades",
+      "title": "Bolt Grades and Head Markings",
+      "publisher": "Fastener Superstore",
+      "url": "https://www.fastenersuperstore.com/fastener-guides/bolt-grades-head-markings",
+      "tier": "C",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "wistech-tolerance",
+      "title": "Blueprint Reading: Tolerances",
+      "publisher": "WisTech Open, Wisconsin Technical College System",
+      "url": "https://wtcs.pressbooks.pub/blueprintreading/?p=315",
+      "tier": "B",
+      "license": "CC BY 4.0"
+    },
+    {
+      "id": "machining-views",
+      "title": "Introduction to Machining: Drawings",
+      "publisher": "Open Washington Pressbooks",
+      "url": "https://openwa.pressbooks.pub/machining1/?p=127",
+      "tier": "B",
+      "license": "CC BY 4.0"
+    },
+    {
+      "id": "oregon-views",
+      "title": "Basic Blueprint Reading: Visualization",
+      "publisher": "Open Oregon Educational Resources",
+      "url": "https://openoregon.pressbooks.pub/blueprint/chapter/unit-2-visualization/",
+      "tier": "B",
+      "license": "CC BY 4.0"
+    },
+    {
+      "id": "navy-blueprint",
+      "title": "Blueprint Reading and Sketching",
+      "publisher": "US Navy",
+      "url": "https://media.defense.gov/2017/Nov/03/2002658624/-1/-1/1/171103-N-ZY182-15350.pdf",
+      "tier": "A",
+      "license": "Public domain (US government work)"
     }
   ],
   "reading": {
@@ -3728,6 +3888,220 @@
         }
       ],
       "not_covered": "The steps for network cameras, ladders, drilling and written reports are general knowledge. The order of the steps is VOLTA's own. Real faults can come in pairs, and a real camera may behave oddly instead of going dark. The systems are made up."
+    },
+    "volta.mech.force": {
+      "links": [
+        {
+          "source": "nasa-weight",
+          "title": "Weight Equation, NASA Glenn Research Center",
+          "url": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/weight-equation",
+          "covers": "weight as mass times gravity"
+        },
+        {
+          "source": "nist-811-b9",
+          "title": "Conversion factors, NIST Special Publication 811",
+          "url": "https://www.nist.gov/node/777661",
+          "covers": "pounds, newtons, kilograms and inches"
+        },
+        {
+          "source": "nist-811",
+          "title": "Guide for the Use of the SI, NIST Special Publication 811 (PDF)",
+          "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication811e2008.pdf",
+          "covers": "weight as a force, and what people mean by it every day"
+        },
+        {
+          "source": "nasa-moon",
+          "title": "Moon Fact Sheet, NASA",
+          "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html",
+          "covers": "gravity on the Moon and on Earth"
+        },
+        {
+          "source": "nasa-mco",
+          "title": "Mars Climate Orbiter report, NASA (PDF)",
+          "url": "https://llis.nasa.gov/llis_lib/pdf/1009464main1_0641-mr.pdf",
+          "covers": "the lost Mars orbiter"
+        }
+      ],
+      "not_covered": "Conversions are rounded to three figures. Gravity on Earth differs by up to about half a percent from place to place, which the lesson leaves out. The comparison with an apple is general knowledge."
+    },
+    "volta.mech.fbd": {
+      "links": [
+        {
+          "source": "mmap-fbd",
+          "title": "Free Body Diagrams, Mechanics Map, Penn State",
+          "url": "https://mechanicsmap.psu.edu/websites/1_mechanics_basics/1-6_free_body_diagrams/free_body_diagrams.html",
+          "covers": "how to draw one, and the usual forces"
+        },
+        {
+          "source": "nasa-weight",
+          "title": "Weight Equation, NASA Glenn Research Center",
+          "url": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/weight-equation",
+          "covers": "weight as a force that points down"
+        },
+        {
+          "source": "mmap-equilibrium",
+          "title": "Equilibrium of a rigid body, Mechanics Map, Penn State",
+          "url": "https://mechanicsmap.psu.edu/websites/3_equilibrium_rigid_body/3-6_equilibrium_analysis_rigid_body/equilibrium_analysis_rigid_body.html",
+          "covers": "forces that cancel when an object is at rest"
+        }
+      ],
+      "not_covered": "The lesson treats objects as boxes and leaves out the air. Where along the object each force acts matters as soon as it can turn. That comes in the next lesson."
+    },
+    "volta.mech.torque": {
+      "links": [
+        {
+          "source": "mmap-equilibrium",
+          "title": "Equilibrium of a rigid body, Mechanics Map, Penn State",
+          "url": "https://mechanicsmap.psu.edu/websites/3_equilibrium_rigid_body/3-6_equilibrium_analysis_rigid_body/equilibrium_analysis_rigid_body.html",
+          "covers": "forces and moments that add up to zero, and the choice of a pivot"
+        },
+        {
+          "source": "nasa-torque",
+          "title": "Torque, NASA Glenn Research Center",
+          "url": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/torque-moment",
+          "covers": "torque as force times distance"
+        },
+        {
+          "source": "navy-machines",
+          "title": "Basic Machines, US Navy (PDF)",
+          "url": "https://dieselduck.ca/machine/04%20auxiliary/1994%20USN%20Basic%20Machines.pdf",
+          "covers": "balancing moments, and a load shared by two carriers"
+        },
+        {
+          "source": "nist-811-b9",
+          "title": "Conversion factors, NIST Special Publication 811",
+          "url": "https://www.nist.gov/node/777661",
+          "covers": "ft·lb and N·m"
+        }
+      ],
+      "not_covered": "Real bars have weight of their own, which acts at the middle of an even bar. The lesson leaves it out and says so. Slanted forces need trigonometry and are left for later."
+    },
+    "volta.mech.machines": {
+      "links": [
+        {
+          "source": "navy-machines",
+          "title": "Basic Machines, US Navy (PDF)",
+          "url": "https://dieselduck.ca/machine/04%20auxiliary/1994%20USN%20Basic%20Machines.pdf",
+          "covers": "levers, pulleys, gears, idlers and friction"
+        },
+        {
+          "source": "nasa-torque",
+          "title": "Torque, NASA Glenn Research Center",
+          "url": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/torque-moment",
+          "covers": "torque as force times distance"
+        }
+      ],
+      "not_covered": "The sums leave out friction and the weight of the moving pulley, so real machines need more effort. Real lifting gear has rated loads and rules of its own. Nothing here is a guide to lifting."
+    },
+    "volta.mech.stress": {
+      "links": [
+        {
+          "source": "doe-materials",
+          "title": "Properties of Metals, US Department of Energy handbook",
+          "url": "https://engineeringlibrary.org/reference/properties-of-metals-doe-handbook",
+          "covers": "stress, strain, E, stretch, yield and ultimate strength"
+        },
+        {
+          "source": "roylance-elastic",
+          "title": "Introduction to Elastic Response, Roylance, LibreTexts",
+          "url": "https://eng.libretexts.org/Bookshelves/Mechanical_Engineering/Mechanics_of_Materials_(Roylance)/01%3A_Tensile_Response_of_Materials/1.01%3A_Introduction_to_Elastic_Response",
+          "covers": "stiffness compared with strength"
+        },
+        {
+          "source": "nist-811-b9",
+          "title": "Conversion factors, NIST Special Publication 811",
+          "url": "https://www.nist.gov/node/777661",
+          "covers": "psi and pascals"
+        }
+      ],
+      "not_covered": "Values are rounded, and they differ with the grade and the treatment. The lesson leaves out holes, notches, repeated loads, heat and bending, and each of them can break a part at a much lower load. How large a safety factor must be is set by codes and by qualified engineers, not by this lesson."
+    },
+    "volta.mech.materials": {
+      "links": [
+        {
+          "source": "roylance-table",
+          "title": "Material Properties, Roylance, LibreTexts",
+          "url": "https://eng.libretexts.org/Bookshelves/Mechanical_Engineering/Mechanics_of_Materials_(Roylance)/07%3A_Appendices/7.01%3A_Material_Properties",
+          "covers": "density, stiffness and strength of each material"
+        },
+        {
+          "source": "doe-materials",
+          "title": "Properties of Metals, US Department of Energy handbook",
+          "url": "https://engineeringlibrary.org/reference/properties-of-metals-doe-handbook",
+          "covers": "yield strength, ductility, toughness and hardness"
+        },
+        {
+          "source": "roylance-elastic",
+          "title": "Introduction to Elastic Response, Roylance, LibreTexts",
+          "url": "https://eng.libretexts.org/Bookshelves/Mechanical_Engineering/Mechanics_of_Materials_(Roylance)/01%3A_Tensile_Response_of_Materials/1.01%3A_Introduction_to_Elastic_Response",
+          "covers": "stiffness compared with strength"
+        },
+        {
+          "source": "nih-galvanic",
+          "title": "Galvanic Corrosion, National Institutes of Health (PDF)",
+          "url": "https://orf.od.nih.gov/TechnicalResources/Documents/Technical%20Bulletins/26TB/Galvanic%20Corrosion%20in%20Design%20and%20Construction%20-%20June%202026%20TB_508.pdf",
+          "covers": "corrosion of metals"
+        }
+      ],
+      "not_covered": "The numbers are for one typical grade of each family, and are rounded. Prices are left out, because they change. The notes on plastics, wood and rubber are general knowledge. Fire, food contact, sunlight and repeated loads need the maker's data sheet."
+    },
+    "volta.mech.fasteners": {
+      "links": [
+        {
+          "source": "fastenal-joint",
+          "title": "Bolted Joint Design, Fastenal (PDF)",
+          "url": "https://crafter.fastenal.com/static-assets/pdfs/Bolted_Joint_Design_rev_2017-02-21.pdf",
+          "covers": "the bolt as a spring, friction, K, and joints that resist sliding"
+        },
+        {
+          "source": "nasa-fastener",
+          "title": "Fastener Design Manual, NASA Reference Publication 1228",
+          "url": "https://ntrs.nasa.gov/citations/19900009424",
+          "covers": "torque, coarse and fine threads, lock washers, and metals that fight"
+        },
+        {
+          "source": "fastener-grades",
+          "title": "Bolt Grades and Head Markings, Fastener Superstore",
+          "url": "https://www.fastenersuperstore.com/fastener-guides/bolt-grades-head-markings",
+          "covers": "grades and head marks"
+        },
+        {
+          "source": "nih-galvanic",
+          "title": "Galvanic Corrosion, National Institutes of Health (PDF)",
+          "url": "https://orf.od.nih.gov/TechnicalResources/Documents/Technical%20Bulletins/26TB/Galvanic%20Corrosion%20in%20Design%20and%20Construction%20-%20June%202026%20TB_508.pdf",
+          "covers": "corrosion between two metals"
+        }
+      ],
+      "not_covered": "K changes with the finish, the oil and the wear of the threads, so a sum gives only a first estimate. Bolts for cars, lifting, pressure, buildings and anything that a person's safety depends on follow the maker's instructions and the codes. This lesson does not replace them."
+    },
+    "volta.mech.drawings": {
+      "links": [
+        {
+          "source": "wistech-tolerance",
+          "title": "Tolerances, WisTech Open",
+          "url": "https://wtcs.pressbooks.pub/blueprintreading/?p=315",
+          "covers": "tolerances, limits, the title block and clearance"
+        },
+        {
+          "source": "machining-views",
+          "title": "Reading drawings, Introduction to Machining",
+          "url": "https://openwa.pressbooks.pub/machining1/?p=127",
+          "covers": "third and first angle, and the kinds of line"
+        },
+        {
+          "source": "oregon-views",
+          "title": "Visualization, Basic Blueprint Reading, Open Oregon",
+          "url": "https://openoregon.pressbooks.pub/blueprint/chapter/unit-2-visualization/",
+          "covers": "how the views line up"
+        },
+        {
+          "source": "navy-blueprint",
+          "title": "Blueprint Reading and Sketching, US Navy (PDF)",
+          "url": "https://media.defense.gov/2017/Nov/03/2002658624/-1/-1/1/171103-N-ZY182-15350.pdf",
+          "covers": "tolerance, scale and title block"
+        }
+      ],
+      "not_covered": "The lesson leaves out threads, surface finish, weld symbols and the symbols for shape and position (GD&T). A size on the limit is accepted here. Some shops hold back a little for the error of the measuring tool."
     }
   }
 }

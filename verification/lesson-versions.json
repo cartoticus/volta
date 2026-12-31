@@ -131,6 +131,38 @@
     "version": "1.0.0",
     "print": "455bf0048f343f5d"
   },
+  "volta.mech.force": {
+    "version": "1.0.0",
+    "print": "c43857207e77756f"
+  },
+  "volta.mech.fbd": {
+    "version": "1.0.0",
+    "print": "9c5fc372bbfe9b14"
+  },
+  "volta.mech.torque": {
+    "version": "1.0.0",
+    "print": "9ce0afce362c7169"
+  },
+  "volta.mech.machines": {
+    "version": "1.0.0",
+    "print": "4ea2c3d328a3280e"
+  },
+  "volta.mech.stress": {
+    "version": "1.0.0",
+    "print": "a3c1ef7943c2c78d"
+  },
+  "volta.mech.materials": {
+    "version": "1.0.0",
+    "print": "22e4beeab3b8021e"
+  },
+  "volta.mech.fasteners": {
+    "version": "1.0.0",
+    "print": "f843ae35f02c3841"
+  },
+  "volta.mech.drawings": {
+    "version": "1.0.0",
+    "print": "e97f163b264fdc30"
+  },
   "volta.master.code": {
     "version": "1.0.0",
     "print": "051f5a6aedca54e9"

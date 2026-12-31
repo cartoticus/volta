@@ -22,6 +22,10 @@ test('numbers are tidied to the slot unit, and only numbers', () => {
   const same = [['4.50 V', 'V', '4.5'], ['0.02 A', 'mA', '20'], ['20 MA', 'mA', '20'], ['4.7k', 'Ω', '4700'], ['4,700 ohms', 'Ω', '4700'],
     ['1M', 'Ω', '1000000'], ['600 milliwatts', 'W', '0.6'], ['.6', 'W', '0.6'], ['±5 %', '%', '5'], ['0.0', 'V', '0'], ['400 mA', 'mA', '400']];
   for (const [raw, unit, want] of same) assert.deepEqual(tidyNumber(raw, unit), { ok: true, text: want }, raw);
+  const mech = [['50 pounds', 'lb', '50'], ['12 Nm', 'N·m', '12'], ['12 newton-meters', 'N·m', '12'], ['25 ft-lbs', 'ft·lb', '25'], ['25 lb-ft', 'ft·lb', '25'], ['15 ksi', 'psi', '15000'], ['15,000 psi', 'psi', '15000'], ['300 mpa', 'Pa', '300000000'],
+    ['80.5 millimeters', 'mm', '80.5'], ['500 g', 'kg', '0.5'], ['5 kilos', 'kg', '5'], ['1.5 kN', 'N', '1500'], ['300 RPM', 'rpm', '300'], ['0.04 inches', 'in', '0.04']];
+  for (const [raw, unit, want] of mech) assert.deepEqual(tidyNumber(raw, unit), { ok: true, text: want }, raw);
+  assert.equal(tidyNumber('12 kg', 'N').text, '12 kg', 'a mass is not a force'); assert.equal(tidyNumber('50 N', 'lb').text, '50 N');
   for (const raw of ['', 'abc', 'five', '1e3', 'V']) assert.equal(tidyNumber(raw, 'V').ok, false, raw);
   assert.equal(tidyNumber('20 V', 'mA').text, '20 V', 'the wrong kind of unit stays wrong');
 });
@@ -124,7 +128,7 @@ test('tools and materials: every entry is complete and sourced, and the lab link
   }
   for (const s of Object.values(sources)) assert.match(s.url, /^https:/);
   const count = id => labsUsing(items.find(i => i.id === id), LABS).length, real = LABS.filter(l => l.real);
-  assert.equal(count('multimeter'), real.filter(l => l.id !== 'place-a-camera').length, 'every bench needs a meter; a camera view needs a tape measure'); assert.ok(count('leds') >= 2 && count('leds') < real.length);
+  assert.equal(count('multimeter'), real.filter(l => l.id !== 'place-a-camera' && !l.module?.startsWith('volta.mech.')).length, 'every electrical bench needs a meter; a camera view needs a tape measure, and mechanics needs none'); assert.ok(count('leds') >= 2 && count('leds') < real.length);
   for (const f of ['electrical', 'automotive', 'mechanical']) for (const kind of ['tools', 'materials'])
     assert.ok(items.some(i => inFocus(i, f) && groups.find(g => g.id === i.group).kind === kind), `${f} ${kind}`);
 });

@@ -37,7 +37,7 @@ const DIR = resolve(argv.find(a => !a.startsWith('--') && argv[argv.indexOf(a) -
 const ENGINE = resolve(flag('--engine', import.meta.dirname + '/../arc/engine/arc-core.mjs'));
 const SCHEMA = resolve(flag('--schema', import.meta.dirname + '/../arc/schema/arc-module.schema.json'));
 const BLIND_OUT = flag('--blind', null);
-const EXPECT_ROOT = flag('--expect-root', null);   // corpus must have exactly this one root
+const EXPECT_ROOT = flag('--expect-root', null)?.split(',').sort();   // corpus must have exactly these roots, one for each track that starts on its own
 const EXPECT_POLICY = flag('--policy', null);      // every module must declare this invalidation_policy
 
 const {
@@ -162,12 +162,11 @@ ok('corpus: no EXPLAIN_NOVICE (needs a model; VOLTA works offline)', corpus.ever
   m.gate.type !== 'EXPLAIN_NOVICE' && m.drills.every(d => d.type !== 'EXPLAIN_NOVICE')));
 if (EXPECT_ROOT) {
   const roots = corpus.filter(m => (m.prerequisites || []).length === 0);
-  ok('corpus: exactly one root', roots.length === 1, roots.map(r => r.id).join(', ') || 'none');
-  ok(`corpus: root is ${EXPECT_ROOT}`, roots[0]?.id === EXPECT_ROOT, roots[0]?.id);
-  const reach = new Set([EXPECT_ROOT]); let grew = true;
+  ok(`corpus: the roots are exactly ${EXPECT_ROOT.join(' and ')}`, roots.map(r => r.id).sort().join() === EXPECT_ROOT.join(), roots.map(r => r.id).join(', ') || 'none');
+  const reach = new Set(EXPECT_ROOT); let grew = true;
   while (grew) { grew = false; for (const m of corpus)
     if (!reach.has(m.id) && (m.prerequisites || []).every(p => reach.has(p))) { reach.add(m.id); grew = true; } }
-  ok('corpus: every module reachable from the root', reach.size === corpus.length,
+  ok('corpus: every module reachable from a root', reach.size === corpus.length,
      corpus.filter(m => !reach.has(m.id)).map(m => m.id).join(', '));
 }
 if (EXPECT_POLICY)

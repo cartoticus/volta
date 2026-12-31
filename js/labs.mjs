@@ -11,6 +11,7 @@
    oscilloscope (scope.mjs, board.scope), 'house' one 120 V circuit (house.mjs, board.house) and 'supply' a power
    supply (supply.mjs, board.supply). 'split', 'path', 'three' and 'match' are the master electrician theory models
    (master.mjs, on the board under the same names), and so are 'lock', 'starter' and 'transfer' (equipment.mjs).
+   'scale', 'scene', 'beam', 'machine', 'bar', 'job', 'bolt' and 'gauge' are the mechanical models (mech.mjs).
    'site', 'link', 'run' and 'system' are the security camera models (cctv.mjs). poe marks a lab above 24 V only because of
    Power over Ethernet, which gets a warning of its own. volts on such a board is the highest voltage in it.
    bread: true puts the parts on a breadboard (breadboard.mjs), and diagram is a figure to build from.
@@ -27,6 +28,7 @@ import { FAULTS, makeSupply, rippleOf, run } from './supply.mjs';
 import { FAULT, LEG, SYSTEMS, dayOf, makeMatch, makePath, makeSplit, makeThree, needOf, smallest, splitFlows, voltsBetween } from './master.mjs';
 import { CONTROL, LOCK, STARTER_FAULTS, STREET, feeds, lockVolts, makeLock, makeStarter, makeTransfer, motorRuns, proven } from './equipment.mjs';
 import { FAULTS_CCTV, POE, SUPPLY_V, linkResult, makeLink, makeRun, makeSite, makeSystem, runView, siteView, thinnest } from './cctv.mjs';
+import { JOBS, LB, SIZES, barView, badSize, brackets, clampOf, comma, fits, gearsOut, holdForce, makeBar, makeBeam, makeBolt, makeJob, makeMachine, makePart, makeScale, makeScene, ropePull, round, scaleReads, sceneFault, tipOf, weightOf } from './mech.mjs';
 import { JOINED, compare, makeBread } from './breadboard.mjs';
 
 const V = 9;
@@ -67,6 +69,12 @@ const brokenStarter = (list, text, hint, use) => ({ kind: 'choice', text, hint, 
 const siteBoard = over => ({ ...makeBoard({ parts: [] }), site: makeSite(over) });
 const linkBoard = over => ({ ...makeBoard({ parts: [] }), volts: POE.high, link: makeLink(over) });
 const runBoard = over => ({ ...makeBoard({ parts: [] }), volts: SUPPLY_V, run: makeRun(over) });
+/* The mechanical benches: one model under its own name, and no circuit. */
+const mechBoard = (name, model) => ({ ...makeBoard({ parts: [] }), [name]: model });
+const rightScene = c => c.board.scene.checked && !sceneFault(c.board.scene);
+const jobStep = (job, hint, use) => ({ kind: 'do', text: JOBS[job].words, board: () => mechBoard('job', makeJob(job)), hint, test: c => c.board.job.job === job && fits(c.board.job), use });
+const VERDICTS = ['Accept', ...Object.values(SIZES).map(([name]) => `Reject: ${name.toLowerCase()}`)];
+const verdictOn = p => { const bad = badSize(p); return bad ? `Reject: ${SIZES[bad][0].toLowerCase()}` : 'Accept'; };
 const systemBoard = (fault, over) => ({ ...makeBoard({ parts: [] }), volts: SUPPLY_V, system: makeSystem(fault, over) });
 const brokenSystem = (list, text, hint, use) => ({ kind: 'choice', text, hint, use, options: () => Object.values(FAULTS_CCTV), want: b => FAULTS_CCTV[b.system.fault], board: rand => systemBoard(pick(list, rand), { extra: pick([3.5, 4, 4.5], rand) }) });
 const systemNames = Object.values(SYSTEMS).map(s => s.name);
@@ -544,6 +552,133 @@ export const LABS = [
       { kind: 'choice', text: 'You have made a new joint. When is the job done?', options: () => ['When the picture is back at noon', 'When the camera has good voltage and a picture at night', 'When the box end shows 12 V'], want: () => 'When the camera has good voltage and a picture at night', hint: 'When did it fail?', use: 'Prove it under the conditions of the fault, and write both readings in the report.' },
     ],
     learned: 'Measure at the camera with everything connected, by day and at night. That one place splits power from picture. After that, change one thing at a time.',
+  },
+  /* The mechanical starter set. Nothing electrical in it, so its real versions need no meter: light household things only. */
+  {
+    id: 'weigh-it', module: 'volta.mech.force', title: 'Weigh it twice', time: 8, bench: 'scale',
+    goal: 'See what gravity changes and what it leaves alone, then turn mass into weight and back.',
+    steps: [
+      { kind: 'do', text: 'The box hangs on a spring scale. Take it to the Moon.', board: () => mechBoard('scale', makeScale()), hint: 'Under Place, press Moon.', test: c => c.board.scale.place === 'moon' && c.board.scale.tool === 'spring', use: 'The scale fell from 49 N to 8 N. The box is the same.' },
+      { kind: 'do', text: 'Stay on the Moon. Find the scale that still gives the mass of the box.', hint: 'One of the two compares the box with known masses.', test: c => c.board.scale.place === 'moon' && c.board.scale.tool === 'balance', use: 'Gravity pulls less on both sides alike, so the balance still says 5 kg.' },
+      { kind: 'answer', text: 'Back on the Earth. What will the spring scale show, in newtons?', board: rand => mechBoard('scale', makeScale({ mass: pick([3, 4, 7, 15], rand), ask: true, fixed: true })), unit: 'N', tol: 0.03, want: b => weightOf(b.scale), work: b => `${b.scale.mass} × 9.8 = ${num(weightOf(b.scale))} N`, hint: 'Weight = mass × 9.8.' },
+      { kind: 'answer', text: 'This spring scale reads in pounds, and the plan is in newtons. What is the weight in newtons?', board: rand => mechBoard('scale', makeScale({ mass: pick([6, 9, 14], rand), unit: 'lb', hide: true, fixed: true })), unit: 'N', tol: 0.02, want: b => scaleReads(b.scale).value * LB, work: b => `${scaleReads(b.scale).value} × 4.45 = ${num(scaleReads(b.scale).value * LB)} N`, hint: '1 lb is 4.45 N. The number of newtons is the larger one.' },
+      { kind: 'answer', text: 'This scale reads in newtons. What is the mass of the box, in kilograms?', board: rand => mechBoard('scale', makeScale({ mass: pick([2, 8, 12], rand), hide: true, fixed: true })), unit: 'kg', tol: 0.03, want: b => b.scale.mass, work: b => `${scaleReads(b.scale).value} ÷ 9.8 = ${b.scale.mass} kg`, hint: 'Go backward: divide by 9.8.' },
+      { kind: 'choice', text: 'A hook is marked "limit 60 N". Someone wants to hang 8 kg on it, and says that 8 is less than 60. What do you say?', options: () => ['Fine, 8 is less than 60', 'No, 8 kg weighs about 78 N', 'Fine, because 60 N is about 60 kg'], want: () => 'No, 8 kg weighs about 78 N', hint: 'Bring both numbers to the same unit first.', use: 'Two numbers can be compared only when their units match.' },
+    ],
+    learned: 'Mass goes with the thing. Weight depends on where it is. Convert first, then compare.',
+    real: { care: 'Use light, unbreakable packs, and lift nothing heavy. No electricity is needed apart from the battery in a kitchen scale.', need: ['A kitchen scale that shows grams and ounces or pounds', 'Four food packs with their mass printed on them', 'Paper and a pencil'],
+      steps: ['Read the mass printed on each pack. If it says "net", the wrapping is not included.', 'Work out the weight of each in newtons: kilograms × 9.8.', 'Put each pack on the scale. Compare the reading with the printed mass.', 'Switch the scale to pounds, or to ounces and divide by 16. Multiply the pounds by 4.45, and compare with your newtons.', 'Find out how far apart the two results are, and what could explain it.'],
+      note: 'A kitchen scale feels a force and shows it as a mass. It is set up for gravity on the Earth.' },
+  },
+  {
+    id: 'draw-the-forces', module: 'volta.mech.fbd', title: 'Draw the forces', time: 9, bench: 'scene',
+    goal: 'Build four free-body diagrams, arrow by arrow, and learn which arrows to leave out.',
+    steps: [
+      { kind: 'do', text: 'Draw every force on the lamp, then press Check my diagram.', board: () => mechBoard('scene', makeScene('lamp')), hint: 'What touches the lamp? And what pulls on it without touching?', test: rightScene, use: 'Two arrows, equal and opposite. That is why it hangs still.' },
+      { kind: 'do', text: 'Now the crate. Someone pushes, and it does not move. Draw every force on it, and check.', board: () => mechBoard('scene', makeScene('crate')), hint: 'If only the hands pushed sideways, the crate would start to move. What pushes back?', test: rightScene, use: 'Friction is exactly as large as the push, for as long as nothing slides.' },
+      { kind: 'do', text: 'The magnet has nothing under it, and it does not fall. Draw every force on it, and check.', board: () => mechBoard('scene', makeScene('magnet')), hint: 'The door does three things: it pulls, it pushes back, and it rubs.', test: rightScene, use: 'The pull squeezes the magnet against the door. That makes the friction that carries its weight.' },
+      { kind: 'do', text: 'The sled still slides, and nobody pulls it. Draw every force on it, and check.', board: () => mechBoard('scene', makeScene('sled')), hint: 'For each arrow, name the thing that pushes or pulls.', test: rightScene, use: 'Nothing points forward. The one sideways force points backward, so the sled slows down.' },
+      { kind: 'choice', text: 'How can you tell from its diagram that the sled is slowing down?', options: () => ['The arrows do not cancel: friction has no partner', 'It has more arrows up than down', 'The weight is larger than the push of the snow'], want: () => 'The arrows do not cancel: friction has no partner', hint: 'Compare left with right, then up with down.', use: 'When every arrow has a partner, nothing speeds up and nothing slows down.' },
+    ],
+    learned: 'Choose one object. Add its weight, then one force for each thing that touches it. If you cannot name the cause, leave the arrow out.',
+    real: { care: 'Use a paperback or something else that is light and soft. Lift it only a little, over a table.', need: ['A kitchen scale', 'A paperback book', 'About 2 ft of string'],
+      steps: ['Tie the string around the book like a ribbon, with a loop on top.', 'Lay the book on the scale, and write down the reading. That is the push of the scale.', 'Draw the free-body diagram of the book: its weight down, the push of the scale up.', 'Pull the loop up gently, without lifting the book off. Watch the reading fall.', 'Draw the diagram again. There are now two arrows up. Together they still equal the weight.', 'How hard do you pull when the scale shows half of the first number?'],
+      note: 'The scale shows how hard it pushes up. It shows the weight of the book only while nothing else helps to carry it.' },
+  },
+  {
+    id: 'balance-the-beam', module: 'volta.mech.torque', title: 'Balance the beam', time: 10, bench: 'beam',
+    goal: 'Level a bar with coins, then find an unknown force from its distance.',
+    steps: [
+      { kind: 'do', text: 'The number of coins is fixed. Move the right pile until the bar is level.', board: rand => { const [leftCoins, leftMark, coins] = pick([[3, 4, 2], [4, 3, 2], [2, 6, 3], [3, 5, 3]], rand); return mechBoard('beam', makeBeam({ leftCoins, leftMark, coins, controls: ['mark'] })); }, hint: 'Multiply the coins on the left by their mark. The right side needs the same product.', test: c => tipOf(c.board.beam) === 0 },
+      { kind: 'do', text: 'Now the mark is fixed. Choose the number of coins on the right.', board: rand => { const [leftCoins, leftMark, mark] = pick([[2, 6, 3], [5, 3, 5], [3, 4, 6], [2, 5, 2]], rand); return mechBoard('beam', makeBeam({ leftCoins, leftMark, mark, controls: ['coins'] })); }, hint: 'Divide the product on the left by the mark on the right.', test: c => tipOf(c.board.beam) === 0, use: 'Farther out, fewer coins do the same job.' },
+      { kind: 'answer', text: 'The same rule with newtons and meters. How large is the unknown force, if the bar is level?', board: rand => { const [left, leftArm, rightArm] = pick([[80, 0.3, 0.6], [45, 0.4, 0.5], [70, 0.2, 0.7]], rand); return mechBoard('beam', makeBeam({ mode: 'forces', left, leftArm, rightArm, ask: true })); }, unit: 'N', tol: 0.02, want: b => holdForce(b.beam), work: b => `${b.beam.left} × ${b.beam.leftArm} ÷ ${b.beam.rightArm} = ${num(holdForce(b.beam))} N`, hint: 'Left force × left distance = right force × right distance.' },
+      { kind: 'answer', text: 'A shelf on two brackets. How hard does the right bracket push up?', board: rand => mechBoard('beam', makeBeam({ mode: 'shelf', load: pick([80, 100, 140], rand), at: 150, span: 600, ask: true })), unit: 'N', tol: 0.02, want: b => brackets(b.beam).right, work: b => `${b.beam.load} × ${b.beam.at} ÷ ${b.beam.span} = ${num(brackets(b.beam).right)} N`, hint: 'Put the pivot at the left bracket. Then its push drops out.' },
+      { kind: 'do', text: 'The left bracket is weak. Move the load until the left bracket carries only a quarter of the load.', board: () => mechBoard('beam', makeBeam({ mode: 'shelf', load: 80, at: 150, span: 600, controls: ['at'] })), hint: 'The nearer bracket carries more. A quarter of 80 N is 20 N.', test: c => c.board.beam.at === 450, use: 'The two pushes always add up to 80 N. Only the share changes.' },
+      { kind: 'choice', text: 'You want the push of the left bracket in one step. Where do you put the pivot?', options: () => ['At the left bracket', 'At the right bracket', 'At the load'], want: () => 'At the right bracket', hint: 'Which push do you want to get rid of?', use: 'A force through the pivot has no torque. So put the pivot on the unknown that you do not need yet.' },
+    ],
+    learned: 'Force × distance on one side equals force × distance on the other. Put the pivot where an unknown acts, and that unknown drops out.',
+    real: { care: 'Use a light ruler and coins. Keep small coins away from small children, who could swallow them.', need: ['A 12 in ruler', 'A round pencil', 'Ten coins of the same kind', 'A little tape'],
+      steps: ['Tape the pencil to the table so that it cannot roll. Lay the ruler across it.', 'Slide the ruler until it balances alone. Remember which mark sits on the pencil.', 'Put 2 coins with their center 4 in to the left of the pencil.', 'Where must 1 coin go on the right? Work it out first, then try it.', 'Repeat with 3 coins on the left at 2 in, and 2 coins on the right.', 'Compare your sums with what you found. A small difference is normal.'],
+      note: 'The ruler tips to one side or the other and seldom stays level, because the pencil is round. Look for the place where it changes sides.' },
+  },
+  {
+    id: 'trade-force', module: 'volta.mech.machines', title: 'Trade force for distance', time: 11, bench: 'machine',
+    goal: 'Set up a lever, a pulley and a pair of gears, and see what each one takes in return.',
+    steps: [
+      { kind: 'do', text: 'You can push with 60 N at most. Move the pivot so that you can lift the load. Of the places that work, choose the one that lifts it highest.', board: () => mechBoard('machine', makeMachine('lever')), hint: 'Nearer to the load, the push gets smaller, and so does the lift. Look for exactly 60 N.', test: c => c.board.machine.pivot === 0.4, use: 'Your hand is 4 times as far from the pivot as the load. So it pushes with a quarter of the force, and moves 4 times as far.' },
+      { kind: 'answer', text: 'Now a pulley set. How hard do you have to pull?', board: rand => mechBoard('machine', makeMachine('pulley', { load: pick([90, 150, 180], rand), parts: pick([2, 3, 5], rand), ask: true, fixed: true })), unit: 'lb', tol: 0.02, want: b => ropePull(b.machine), work: b => `${b.machine.load} ÷ ${b.machine.parts} = ${num(ropePull(b.machine))} lb`, hint: 'Divide the load by the number of rope parts that hold it.' },
+      { kind: 'answer', text: 'The same pulley set. How many feet of rope do you pull in to raise the load 3 ft?', unit: 'ft', tol: 0.02, want: b => 3 * b.machine.parts, work: b => `3 × ${b.machine.parts} = ${3 * b.machine.parts} ft`, hint: 'Each of the rope parts has to get 3 ft shorter.' },
+      { kind: 'do', text: 'A mixer needs at least 5 N·m, and should turn as fast as possible. Choose the driven gear.', board: () => mechBoard('machine', makeMachine('gears')), hint: 'The motor gives 2 N·m. More teeth give more torque and less speed.', test: c => c.board.machine.driven === 36, use: '36 ÷ 12 = 3, so 6 N·m at 200 rpm. The next smaller gear gives only 4 N·m, and the next larger one is slower than it has to be.' },
+      { kind: 'answer', text: 'Another pair. What is the speed of the driven gear?', board: rand => mechBoard('machine', makeMachine('gears', { driven: pick([24, 48], rand), rpm: pick([960, 1200, 1440], rand), ask: true, fixed: true })), unit: 'rpm', tol: 0.02, want: b => gearsOut(b.machine).rpm, work: b => `${b.machine.rpm} ÷ (${b.machine.driven} ÷ 12) = ${num(gearsOut(b.machine).rpm)} rpm`, hint: 'The ratio is the driven teeth ÷ the driver teeth. The larger gear turns more slowly.' },
+      { kind: 'do', text: 'This driven gear has to turn the same way as the motor, at the same speed as now. Change one thing.', board: () => mechBoard('machine', makeMachine('gears', { driven: 24 })), hint: 'A gear in between turns the direction around once more.', test: c => c.board.machine.idler && c.board.machine.driven === 24, use: 'The idler changed the direction. Speed and torque stayed the same.' },
+    ],
+    learned: 'Less force always means more distance, and less speed means more torque. Friction takes a little on top.',
+    real: { care: 'Use a paperback or a small bag of rice as the load, and press gently. Keep your fingers out from under the ruler.', need: ['A stiff 12 in ruler', 'A thick marker or an eraser', 'A paperback book', 'A tape measure or a second ruler'],
+      steps: ['Lay the ruler over the marker, with the marker 3 in from one end. Put the edge of the book on the short end.', 'Press the long end down with one finger until the book rises. Feel how little it takes.', 'Measure how far the book rose, and how far your finger went down.', 'Divide the two. Compare the result with 9 ÷ 3.', 'Move the marker to the middle, and do it again. Now both ends move the same distance, and it takes more force.'],
+      note: 'The book rests on the ruler over some width, so its distance from the pivot is not exact. Never use a lever, a rope or a pulley to hold a heavy load over anyone.' },
+  },
+  {
+    id: 'stretch-a-bar', module: 'volta.mech.stress', title: 'Stretch a bar', time: 11, bench: 'bar',
+    goal: 'Load a metal bar, find the point where it no longer springs back, and choose a safe size.',
+    steps: [
+      { kind: 'answer', text: 'What is the stress in this steel bar?', board: rand => mechBoard('bar', makeBar({ load: pick([2000, 4000, 6000], rand), area: pick([0.2, 0.4], rand), ask: true })), unit: 'psi', tol: 0.02, want: b => barView(b.bar).stress, work: b => `${comma(b.bar.load)} ÷ ${b.bar.area} = ${comma(round(barView(b.bar).stress))} psi`, hint: 'Stress = load ÷ area.' },
+      { kind: 'do', text: 'A new bar of 0.2 in². Find the highest of these loads that it can take and still spring back. If you ruin it, put in a new one.', board: () => mechBoard('bar', makeBar({ controls: ['load'] })), hint: 'This steel yields at 35,000 psi. Go up step by step, and stop before the bar yields.', test: c => { const b = c.board.bar; return b.load === 6000 && !barView(b).yielded; }, use: '6,000 ÷ 0.2 = 30,000 psi. The next step would be 40,000 psi, which is past yield.' },
+      { kind: 'do', text: 'Now go past the yield point on purpose. Then take the load off, and look at the length.', hint: 'Press 8,000 or more. Then press 0.', test: c => { const b = c.board.bar; return b.load === 0 && barView(b).yielded; }, use: 'The load is gone, and part of the stretch is still there. A part that has yielded is scrap.' },
+      { kind: 'answer', text: 'This bar is aluminum, with E = 10,000,000 psi. How far does it stretch, in inches?', board: rand => mechBoard('bar', makeBar({ metal: 'aluminum', load: pick([2000, 4000, 6000], rand), area: 0.4, ask: true })), unit: 'in', tol: 0.03, want: b => barView(b.bar).stretch, work: b => `${comma(b.bar.load)} ÷ 0.4 = ${comma(round(barView(b.bar).stress))} psi. ÷ 10,000,000 × 100 = ${num(barView(b.bar).stretch)} in`, hint: 'Stress first. Divide it by E for the strain. Then multiply by the length, 100 in.' },
+      { kind: 'do', text: 'A steel bar has to carry 10,000 lb, with a safety factor of at least 2 against yielding. Choose the smallest area that will do.', board: () => mechBoard('bar', makeBar({ load: 10000, hold: 10000, area: 0.4, controls: ['area'] })), hint: 'Half of 35,000 psi is 17,500 psi. The stress must not be higher than that.', test: c => c.board.bar.area === 0.6, use: '10,000 ÷ 0.6 = 16,667 psi, and 35,000 ÷ 16,667 = 2.1.' },
+      { kind: 'choice', text: 'The bar is strong enough now, but it stretches too much for the job. What helps?', options: () => ['A stronger grade of steel', 'A thicker bar', 'The same bar in aluminum'], want: () => 'A thicker bar', hint: 'Stretch depends on load, length, area and E. Which of these does a stronger grade change?', use: 'A stronger grade has the same E. A thicker bar has less stress, so it stretches less.' },
+    ],
+    learned: 'Stress decides whether it survives. Stress, E and length decide how far it stretches. Stay well below yield.',
+    real: { care: 'Wear safety glasses, because a rubber band can snap. Keep your face to the side, use a small cup, and hang it low over a table or a bed.', need: ['A thin rubber band', 'A paper cup and some string', 'About 20 coins of the same kind', 'A ruler'],
+      steps: ['Make two holes near the rim of the cup, and tie the string to them as a handle.', 'Hang the rubber band from a drawer knob, and the cup from the rubber band.', 'Measure the length of the band with the cup empty.', 'Add 4 coins at a time, and measure after each step. Stop at 20 coins, or sooner if the band gets thin.', 'Work out the strain at each step: stretch ÷ first length.', 'Take all the coins out, and measure once more. Did it go back?'],
+      note: 'Rubber does not follow the straight line of a metal, so equal steps will not add exactly equal stretch. It also takes a moment to creep back.' },
+  },
+  {
+    id: 'pick-the-material', module: 'volta.mech.materials', title: 'Pick the material', time: 9, bench: 'job',
+    goal: 'Choose a material for four jobs by crossing out what would fail.',
+    steps: [
+      jobStep('boat', 'Rule out what the water ruins. Then look at the stiffness.', 'Plain steel is just as stiff, but it rusts. Stainless steel is the one that is left.'),
+      jobStep('drone', 'Only one material on the list is light and also yields at a high stress.', 'It has a third of the weight of steel. This grade also yields at a higher stress than the plain steel here.'),
+      jobStep('knob', 'All metals conduct. What is left, and which of those survive water and a fall?', 'Glass blocks electricity too, but it shatters. Damp makes wood swell, and wet wood conducts.'),
+      jobStep('glider', 'Look for the shortest density bar. Then check that it is stiff enough.', 'Wood is hard to beat for its weight. Some real gliders were built from it as well.'),
+      { kind: 'answer', text: 'A part in plain steel has a mass of 3.9 kg. What would be the mass of the same part in this aluminum?', board: () => mechBoard('job', makeJob('drone', { pick: 'aluminum', fixed: true })), unit: 'kg', tol: 0.03, want: () => 1.35, work: () => '3.9 ÷ 7.8 × 2.7 = 1.35 kg', hint: 'Steel has a density of 7.8 g/cm³, and aluminum has 2.7.' },
+      { kind: 'choice', text: 'You swap a steel bar for an aluminum bar of the same size. Under the same load, what happens?', options: () => ['It stretches a third as far', 'It stretches about three times as far', 'It stretches the same, because this aluminum is stronger'], want: () => 'It stretches about three times as far', hint: 'Compare 210 GPa with 70 GPa. Strength does not come into it.', use: 'So aluminum parts are usually made thicker than steel ones. They still come out lighter.' },
+    ],
+    learned: 'Turn the job into needs, cross out what fails one, and choose among what is left.',
+    real: { care: 'Wear safety glasses, because a plastic ruler can snap. Hang only a light cup, and stop as soon as something bends a lot.', need: ['Three rulers of about the same length: wood, plastic and metal', 'A heavy book', 'A paper cup, string and about 20 coins', 'A tape measure'],
+      steps: ['Lay the first ruler flat on a table, with 8 in of it sticking out over the edge. Weigh its other end down with the book.', 'Measure the height of its tip above the floor.', 'Hang the cup with 10 coins from the tip, and measure again. The difference is the sag.', 'Do the same with the other two rulers.', 'Measure how thick each ruler is. Which is stiff because of its material, and which because it is thick?'],
+      note: 'Thickness counts far more than you would guess, so a thick wooden ruler can sag less than a thin steel one. That is the lesson about shape.' },
+  },
+  {
+    id: 'tighten-a-joint', module: 'volta.mech.fasteners', title: 'Tighten a joint', time: 10, bench: 'bolt',
+    goal: 'Find the torque that holds without ruining the bolt, and see what a drop of oil does.',
+    steps: [
+      { kind: 'do', text: 'The plates slide on each other, and the bolt takes every knock. Tighten the dry bolt until they hold, with no more torque than that takes.', board: () => mechBoard('bolt', makeBolt({ controls: ['torque'] })), hint: 'Go up step by step, and read whether the plates slide.', test: c => c.board.bolt.torque === 75, use: 'About 9,000 lb of clamp force. The faces now grip each other, and the bolt hardly feels the push.' },
+      { kind: 'answer', text: 'How large is the clamp force here? The bolt is 0.5 in thick, its threads are dry, and K is 0.2.', board: rand => mechBoard('bolt', makeBolt({ torque: pick([25, 50, 75], rand), ask: true })), unit: 'lb', tol: 0.02, want: b => clampOf(b.bolt), work: b => `${b.bolt.torque} × 12 ÷ (0.2 × 0.5) = ${comma(round(clampOf(b.bolt)))} lb`, hint: 'Turn ft·lb into inch-pounds first: × 12. Then divide by K × diameter.' },
+      { kind: 'do', text: 'Someone has oiled the threads. The maker wants a clamp force between 7,500 and 9,500 lb. Find the torque for this oiled bolt.', board: () => mechBoard('bolt', makeBolt({ torque: 75, oiled: true, controls: ['torque'] })), hint: 'With less rubbing, the same torque clamps harder. Go down.', test: c => { const v = clampOf(c.board.bolt); return c.board.bolt.oiled && v >= 7500 && v <= 9500; }, use: '50 ft·lb now does what took 75 before. That is why a torque figure must say dry or oiled.' },
+      { kind: 'do', text: 'The torque has to stay at 75 ft·lb, with dry threads. The Grade 2 bolt in this joint has stretched for good. Choose the lowest grade that takes it.', board: () => mechBoard('bolt', makeBolt({ torque: 75, grade: 2, controls: ['grade'] })), hint: 'Try the grades from the bottom up.', test: c => c.board.bolt.grade === 5, use: 'Three lines on the head: Grade 5. The size was right. The grade was not.' },
+      { kind: 'choice', text: 'The nut on a machine that shakes keeps coming loose. What do you check first?', options: () => ['Whether a split lock washer is missing', 'Whether the bolt has its full clamp force', 'Whether the bolt is long enough to add a second washer'], want: () => 'Whether the bolt has its full clamp force', hint: 'What keeps the parts from moving on each other?', use: 'If the faces cannot slide, the nut has no reason to turn. A nut with a nylon ring adds to that. It does not replace it.' },
+    ],
+    learned: 'Torque is only a way to get clamp force. Friction decides how much of it arrives, and the grade decides how much the bolt can take.',
+    real: { care: 'Use loose parts on a table, and nothing that is in use. Tighten with one hand and a short wrench, until snug and no more.', need: ['A 1/4 in or M6 bolt with its nut and two flat washers', 'Two strips of wood or metal, each with a hole that is a little larger than the bolt', 'Two wrenches that fit', 'A pencil'],
+      steps: ['Bolt the two strips together, finger-tight. Try to slide one on the other. It moves.', 'Draw a pencil line across the nut and onto the strip.', 'Hold the bolt head with one wrench. Turn the nut with the other until it is snug.', 'Look at the line. How far did the nut turn from finger-tight to snug?', 'Try to slide the strips now. What holds them is friction, not the side of the bolt.', 'Loosen it, turn the nut back to finger-tight, and feel how suddenly the grip is gone.'],
+      note: 'In wood, the washers sink in a little, so the nut turns further. Do not try to break the bolt, because the pieces can fly.' },
+  },
+  {
+    id: 'accept-or-reject', module: 'volta.mech.drawings', title: 'Accept or reject', time: 9, bench: 'gauge',
+    goal: 'Turn a drawing into limits, measure a part, and decide.',
+    steps: [
+      { kind: 'do', text: 'The drawing on the screen is the plan. Put the caliper on the hole of the real part.', board: rand => mechBoard('gauge', makePart('', rand)), hint: 'Under Caliper on the part, press Hole.', test: c => c.board.gauge.at === 'hole', use: 'The hole may be 8.0 to 8.2 mm. It may be larger than 8, but not smaller.' },
+      { kind: 'answer', text: 'What is the largest width that the drawing allows, in mm?', unit: 'mm', tol: 0.0005, want: () => 60.3, work: () => '60 + 0.3 = 60.3 mm', hint: 'Find 60 ± 0.3 at the bottom of the front view.' },
+      { kind: 'answer', text: 'What is the smallest hole position that the drawing allows, in mm? There is no tolerance beside it.', unit: 'mm', tol: 0.0005, want: () => 19.8, work: () => '20 − 0.2 = 19.8 mm', hint: 'Look in the title block, in the lower right corner.' },
+      { kind: 'choice', text: 'Here is a new part. Measure all four sizes. What do you decide?', board: rand => mechBoard('gauge', makePart(pick(['width', 'hole', 'thick', 'place'], rand), rand)), options: () => VERDICTS, want: b => verdictOn(b.gauge), hint: 'Width 59.7 to 60.3. Hole 8.0 to 8.2. Thickness 4.9 to 5.1. Position 19.8 to 20.2.', use: 'One bad size is enough.' },
+      { kind: 'choice', text: 'And this one?', board: rand => mechBoard('gauge', makePart(pick(['', '', 'hole', 'place'], rand), rand)), options: () => VERDICTS, want: b => verdictOn(b.gauge), hint: 'Check all four again. A size on the limit is still good.' },
+      { kind: 'answer', text: 'A pin of ⌀ 7.9 ± 0.05 mm has to go into this hole. How much room is there in the tightest case, in mm?', unit: 'mm', tol: 0.02, want: () => 0.05, work: () => '8.0 − 7.95 = 0.05 mm', hint: 'Smallest hole − largest pin.' },
+    ],
+    learned: 'Write down both limits before you measure. Then every size has to be inside.',
+    real: { care: 'Nothing here is dangerous. The jaws of a caliper are pointed, so close it before you put it down.', need: ['A caliper, or a ruler with millimeters', 'Ten coins, screws or bottle caps of the same kind', 'Paper and a pencil'],
+      steps: ['Draw one of the parts from the front and from the side. Add its two main sizes.', 'Measure three of the parts, and choose a target and a tolerance for each size. For coins and a caliper, try ± 0.1 mm.', 'Write down both limits for each size.', 'Now measure all ten. Mark each one as accept or reject.', 'Measure one part five times. How much do your own readings differ? A tolerance that is tighter than that means nothing in your hands.'],
+      note: 'A ruler can only be read to about half a millimeter. With a ruler, choose a tolerance of ± 1 mm.' },
   },
   /* Master electrician theory: on the screen only, at voltages nobody practices on. */
   {

@@ -1,8 +1,8 @@
 {
-  "corpus_version": "1.9.0",
+  "corpus_version": "1.10.0",
   "spec_version": "4.4.0",
   "domain": "ee",
-  "generated_for": "VOLTA 0.15.0",
+  "generated_for": "VOLTA 0.16.0",
   "modules": [
     {
       "file": "e1-00-voltage-current-resistance.arc-module.json",
@@ -522,6 +522,124 @@
       ],
       "tracks": [
         "electrical"
+      ]
+    },
+    {
+      "file": "m8-00-force.arc-module.json",
+      "id": "volta.mech.force",
+      "title": "Force, Mass and Units",
+      "unit": "Mechanical starter set",
+      "summary": "Tell how much stuff there is from how hard it pulls, and catch a mixed-up unit before it costs you.",
+      "profile": "CONCEPT",
+      "dag_branch": "me.statics",
+      "prerequisites": [],
+      "tracks": [
+        "mechanical"
+      ]
+    },
+    {
+      "file": "m8-01-fbd.arc-module.json",
+      "id": "volta.mech.fbd",
+      "title": "Free-Body Diagrams",
+      "unit": "Mechanical starter set",
+      "summary": "Lift one object out of the scene, and draw every push and pull on it. Nothing more, nothing less.",
+      "profile": "CONCEPT",
+      "dag_branch": "me.statics",
+      "prerequisites": [
+        "volta.mech.force"
+      ],
+      "tracks": [
+        "mechanical"
+      ]
+    },
+    {
+      "file": "m8-02-torque.arc-module.json",
+      "id": "volta.mech.torque",
+      "title": "Balanced Forces and Torque",
+      "unit": "Mechanical starter set",
+      "summary": "Find the one force that keeps an object still, from its pushes and its turning effects.",
+      "profile": "SKILL",
+      "dag_branch": "me.statics",
+      "prerequisites": [
+        "volta.mech.fbd"
+      ],
+      "tracks": [
+        "mechanical"
+      ]
+    },
+    {
+      "file": "m8-03-machines.arc-module.json",
+      "id": "volta.mech.machines",
+      "title": "Levers, Pulleys and Gears",
+      "unit": "Mechanical starter set",
+      "summary": "Work out what a simple machine gives you in force, speed or torque, and what it takes in return.",
+      "profile": "SKILL",
+      "dag_branch": "me.machines",
+      "prerequisites": [
+        "volta.mech.torque"
+      ],
+      "tracks": [
+        "mechanical"
+      ]
+    },
+    {
+      "file": "m8-04-stress.arc-module.json",
+      "id": "volta.mech.stress",
+      "title": "Stress and Strain",
+      "unit": "Mechanical starter set",
+      "summary": "Work out how hard a loaded bar is worked and how far it stretches, and know when it will not spring back.",
+      "profile": "SKILL",
+      "dag_branch": "me.materials",
+      "prerequisites": [
+        "volta.mech.torque"
+      ],
+      "tracks": [
+        "mechanical"
+      ]
+    },
+    {
+      "file": "m8-05-materials.arc-module.json",
+      "id": "volta.mech.materials",
+      "title": "Choosing a Material",
+      "unit": "Mechanical starter set",
+      "summary": "Match a material to a job by its stiffness, strength, weight and the way it fails.",
+      "profile": "CONCEPT",
+      "dag_branch": "me.materials",
+      "prerequisites": [
+        "volta.mech.stress"
+      ],
+      "tracks": [
+        "mechanical"
+      ]
+    },
+    {
+      "file": "m8-06-fasteners.arc-module.json",
+      "id": "volta.mech.fasteners",
+      "title": "Bolts and Fasteners",
+      "unit": "Mechanical starter set",
+      "summary": "Know what tightening really does, then pick a bolt that holds and does not come loose or corrode.",
+      "profile": "CONCEPT",
+      "dag_branch": "me.machines",
+      "prerequisites": [
+        "volta.mech.stress"
+      ],
+      "tracks": [
+        "mechanical"
+      ]
+    },
+    {
+      "file": "m8-07-drawings.arc-module.json",
+      "id": "volta.mech.drawings",
+      "title": "Reading a Technical Drawing",
+      "unit": "Mechanical starter set",
+      "summary": "Read the size, the views and the tolerance, then accept or reject a real part.",
+      "profile": "CONCEPT",
+      "dag_branch": "me.design",
+      "prerequisites": [
+        "volta.mech.force"
+      ],
+      "tracks": [
+        "mechanical"
       ]
     },
     {

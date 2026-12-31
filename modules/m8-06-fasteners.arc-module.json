@@ -1,0 +1,308 @@
+{
+  "id": "volta.mech.fasteners",
+  "version": "1.0.0",
+  "domain": "VOLTA Mechanical Engineering",
+  "dag_branch": "me.machines",
+  "profile": "CONCEPT",
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "agent",
+    "generator_id": "claude-volta-mech/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "fastenal-joint",
+      "nasa-fastener",
+      "fastener-grades",
+      "nih-galvanic"
+    ]
+  },
+  "prerequisites": [
+    "volta.mech.stress"
+  ],
+  "content": {
+    "title": "Bolts and Fasteners",
+    "prequestion": {
+      "prompt": "Before reading: you have to screw a bolt into a hole where you can hardly see it. Which thread is easier to start straight?",
+      "options": [
+        "A coarse thread, with few turns to the inch",
+        "A fine thread, with many turns to the inch",
+        "There is no difference",
+        "Not sure"
+      ],
+      "answer": 0,
+      "why": "Coarse threads are deeper and farther apart, so they find each other more easily and are harder to cross.",
+      "why_not": [
+        null,
+        "Fine threads have their uses, but they are shallow and close together. That makes them easier to cross.",
+        "There is a real difference, and you can feel it in your fingers.",
+        null
+      ]
+    },
+    "reading_markdown": "## A bolt is a spring\n\nWhen you tighten a bolt, it **stretches** by a hair. Like any spring, it pulls back. That pull squeezes the parts together, and is called the **clamp force** or **preload**.\n\nThe clamp force does the work:\n\n- **Pulled apart?** The parts stay together as long as the clamp force is greater than the pull.\n- **Pushed sideways?** The squeezed faces grip each other by **friction**, so nothing slides.\n- **Shaken?** A tight joint does not move, so the nut does not work loose. A bolt with high preload also feels less of each change in load, so it lasts longer.\n\nA loose bolt has none of this. It rattles, takes every knock itself, and breaks.\n\n![fig:mech-bolt]\n\n## Torque is only a hint\n\nA torque wrench measures how hard you **turn**, not how hard the bolt **clamps**. About **90%** of the effort goes into rubbing, under the head and in the threads. Only about 10% stretches the bolt.\n\n- **torque = K × diameter × clamp force**\n\n**K** stands for the friction. It is about **0.2** for dry steel, and lower with oil. With inches and pounds, the torque comes out in inch-pounds. Divide by 12 for ft·lb.\n\nSo the same torque on **oiled** threads rubs less and clamps **harder**. It can stretch a bolt past yield. Follow the maker's torque, and note whether it is meant for dry or for oiled threads. Even with a good wrench, the clamp force can be off by about a quarter.\n\n## Read the head\n\nSteel bolts in inch sizes show their **grade** by lines on the head. The figures are for the common sizes up to 3/4 inch:\n\n- **No lines: Grade 2.** Tensile strength 74,000 psi.\n- **Three lines: Grade 5.** 120,000 psi.\n- **Six lines: Grade 8.** 150,000 psi.\n\nMetric bolts carry numbers, such as **8.8** or **10.9**. A metric 8.8 is close to Grade 5. It is **not** Grade 8. Replace a bolt with the same size, thread and grade. If you do not know what was there, look it up. Do not guess.\n\n## Coarse or fine\n\n- **Coarse (UNC)**: easy to start, quick to turn, hard to cross. The usual choice.\n- **Fine (UNF)**: a little stronger, and it allows a finer adjustment.\n\nIn a joint that is pushed sideways, the smooth **shank** should sit where the parts meet. The threads are thinner and weaker.\n\n## Keeping it tight\n\nGood preload comes first. For extra safety there are nuts with a **nylon ring**, and **thread-locking liquid**. Both have a temperature limit. The common **split lock washer** is flat once the bolt is tight. NASA's design manual calls it useless for locking.\n\n## Metals that fight\n\nTwo different metals that touch, with water on them, make a small battery. One of them is eaten away. It is worst when the metal being eaten is **small** and the other is **large**, because all the attack lands on the small part. So do not hold a large stainless plate with aluminum rivets. Use the same metal, or keep the two apart with a coating or a plastic washer.\n\n## Worked example\n\nA dry 1/4 inch bolt has to clamp with 1,500 lb. What torque does it need?\n\n- Torque: 0.2 × 0.25 × 1,500 = 75 inch-pounds.\n- In ft·lb: 75 ÷ 12 = **6.25 ft·lb**.\n- If someone oils the threads, and K falls to 0.15, the same torque clamps with 75 ÷ (0.15 × 0.25) = **2,000 lb**. That is a third more than planned."
+  },
+  "gate": {
+    "type": "CLOZE",
+    "scoring_class": "B",
+    "expected_duration_s": 720,
+    "diagram": "gate-heads",
+    "pass_threshold": {
+      "min_correct": 6,
+      "item_count": 7
+    },
+    "prompt": "Two steel plates are held by a 3/8 inch bolt. The machine's manual asks for a bolt with a tensile strength of 120,000 psi and a clamp force of 4,000 lb, with dry threads (K = 0.2). The drawing shows three bolt heads. You need 6 of 7.",
+    "validation_payload": {
+      "accuracy_metric": "correct_slot_ratio",
+      "accept": [
+        [
+          "B"
+        ],
+        [
+          "25"
+        ],
+        [
+          "The bolt, stretched a little, pulls them together"
+        ],
+        [
+          "friction"
+        ],
+        [
+          "higher than planned"
+        ],
+        [
+          "A nut with a nylon ring"
+        ],
+        [
+          "Aluminum rivets in a large stainless plate"
+        ]
+      ],
+      "slot_labels": [
+        "The head to look for",
+        "Torque for the bolt, in ft·lb",
+        "What holds the plates together when the bolt is tight?",
+        "Most of the effort at the wrench is used up by",
+        "A helper oils the threads and uses the same torque. The clamp force will be",
+        "The machine shakes. Besides the right torque, what helps to keep the nut on?",
+        "The machine stands in the rain. Which joint corrodes fastest?"
+      ],
+      "slot_units": [
+        null,
+        "ft·lb",
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "slot_options": [
+        [
+          "A",
+          "B",
+          "C"
+        ],
+        null,
+        [
+          "The threads glue the plates together",
+          "The bolt, stretched a little, pulls them together",
+          "The weight of the bolt head"
+        ],
+        [
+          "stretching the bolt",
+          "friction",
+          "squeezing the plates"
+        ],
+        [
+          "lower than planned",
+          "as planned",
+          "higher than planned"
+        ],
+        [
+          "A split lock washer",
+          "A nut with a nylon ring",
+          "A longer bolt"
+        ],
+        [
+          "Stainless bolts in a stainless plate",
+          "Aluminum rivets in a large stainless plate",
+          "Aluminum rivets in an aluminum plate"
+        ]
+      ],
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+    "revisit": "What tightening does to a bolt, what friction does to the torque, what the head tells you, and which metals should not meet",
+    "hints": [
+      "Torque is K × diameter × clamp force, in inch-pounds. A foot has 12 inches, and 3/8 is 0.375.",
+      "Think of the bolt as a stretched spring, and ask for each line what it does to the stretch."
+    ]
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "GENERATIVE",
+    "prompt": "Look at one bolted thing at home, such as a bicycle rack or a shelf. Find the head marks, the kind of thread and the kind of nut. Do not loosen anything that holds a load.",
+    "calibration_question": "What keeps that joint from sliding and from coming loose, and what would you check after a year?",
+    "accessible_equivalent": "Describe the joint aloud, and explain what the tightening did."
+  },
+  "drills": [
+    {
+      "id": "volta.mech.fasteners.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 90,
+      "pass_threshold": {
+        "min_correct": 4,
+        "item_count": 4
+      },
+      "prompt": "Complete each statement about bolts.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "stretched"
+          ],
+          [
+            "Grade 5"
+          ],
+          [
+            "harder"
+          ],
+          [
+            "of no use"
+          ]
+        ],
+        "slot_labels": [
+          "A tight bolt is slightly",
+          "Three lines on the head mean",
+          "With oiled threads, the same torque clamps",
+          "For locking, a split lock washer is"
+        ],
+        "slot_options": [
+          [
+            "squeezed shorter",
+            "stretched",
+            "unchanged"
+          ],
+          [
+            "Grade 2",
+            "Grade 3",
+            "Grade 5"
+          ],
+          [
+            "less",
+            "the same",
+            "harder"
+          ],
+          [
+            "the best choice",
+            "of no use",
+            "needed on every bolt"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+      "explanation": "Tightening stretches the bolt, and it pulls back like a spring. Three lines mean Grade 5. Oil lowers the friction, so more of the torque becomes clamp force. Once flat, a split washer does not lock."
+    },
+    {
+      "id": "volta.mech.fasteners.d7.set",
+      "type": "CONSTRUCT_SET",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 240,
+      "pass_threshold": {
+        "ratio": 1.0
+      },
+      "prompt": "A bracket is pushed sideways again and again, and its bolts keep breaking. They were only finger-tight. Select the three statements that fit.",
+      "validation_payload": {
+        "accuracy_metric": "set_f1",
+        "correct_set": [
+          "With no clamp force, the bracket slides and hits the bolts",
+          "With the right torque, friction between the faces would carry the push",
+          "New bolts of the same grade should be tightened to the maker's torque"
+        ],
+        "distractors": [
+          "The bolts broke because they were stretched too far by tightening",
+          "Split lock washers would cure it",
+          "Oil on the threads would cure it",
+          "Finger-tight is right for a joint that is pushed sideways",
+          "Any bolt that fits the hole will do"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A labelled checkbox list; scored the same way.",
+      "explanation": "A loose joint lets the bracket slide and strike the bolts. When it is tight, the faces grip by friction and the bolts hardly feel the push. Use the right grade and the right torque."
+    },
+    {
+      "id": "volta.mech.fasteners.d30.recall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 7
+      },
+      "prompt": "Without notes: what happens inside a bolted joint when you tighten it, why is torque only a rough guide, and how do you choose the bolt?",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "stretches",
+          "clamp",
+          "friction",
+          "oil",
+          "grade",
+          "loose",
+          "corrosion"
+        ],
+        "keyword_synonyms": {
+          "stretches": [
+            "stretch",
+            "stretched",
+            "spring"
+          ],
+          "clamp": [
+            "preload",
+            "squeeze",
+            "squeezes"
+          ],
+          "friction": [
+            "rubbing",
+            "90%"
+          ],
+          "oil": [
+            "oiled",
+            "dry",
+            "lubricated",
+            "k"
+          ],
+          "grade": [
+            "lines",
+            "head"
+          ],
+          "loose": [
+            "loosen",
+            "vibration",
+            "shaken",
+            "nylon"
+          ],
+          "corrosion": [
+            "same metal",
+            "different metals",
+            "rust"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A spoken answer turned into text by the device; scored the same way.",
+      "explanation": "Tightening stretches the bolt like a spring, and its pull is the clamp force. About 90% of the torque goes into friction, so oil or dry threads change the result. Choose the same size, thread and grade, which the lines on the head show. High preload keeps it from coming loose. Avoid corrosion between different metals."
+    }
+  ]
+}

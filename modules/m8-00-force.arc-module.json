@@ -1,0 +1,250 @@
+{
+  "id": "volta.mech.force",
+  "version": "1.0.0",
+  "domain": "VOLTA Mechanical Engineering",
+  "dag_branch": "me.statics",
+  "profile": "CONCEPT",
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "agent",
+    "generator_id": "claude-volta-mech/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "nasa-weight",
+      "nist-811-b9",
+      "nist-811",
+      "nasa-moon",
+      "nasa-mco"
+    ]
+  },
+  "prerequisites": [],
+  "content": {
+    "title": "Force, Mass and Units",
+    "prequestion": {
+      "prompt": "Before reading: a 1 kg bag of sugar travels from the Earth to the Moon. What is different when it gets there?",
+      "options": [
+        "There is less sugar in the bag",
+        "The bag pulls less on the hand that holds it",
+        "Both of these",
+        "Not sure"
+      ],
+      "answer": 1,
+      "why": "The Moon pulls about one sixth as hard as the Earth. The bag still holds 1 kg of sugar, but it is much lighter to hold.",
+      "why_not": [
+        "Nothing has left the bag. It still holds 1 kg of sugar.",
+        null,
+        "Only one of them is true. The amount of sugar stays the same on the way.",
+        null
+      ]
+    },
+    "reading_markdown": "## A number needs a unit\n\n\"The shaft is 25\" says nothing. 25 mm is as thick as a thumb. 25 inches is as thick as a barrel. In engineering, every measured number carries its **unit**, through every line of the sum.\n\n## Mass\n\n**Mass** is how much material a thing holds. It also tells you how hard the thing is to get moving, and how hard it is to stop. It is the same on Earth, on the Moon and in orbit.\n\n- Its unit is the **kilogram** (kg). 1 kg is 1,000 grams.\n\n## Force\n\nA **force** is a push or a pull. It always acts on something, and it always has a direction.\n\n- Its unit is the **newton** (N). One newton is about the weight of a small apple.\n\nIf a force is the only one acting along a line, the thing speeds up, slows down or turns aside. Twice the mass needs twice the force for the same change.\n\n## Weight is a force\n\n**Weight** is the pull of gravity on a thing. So an engineer gives it in newtons, not in kilograms.\n\n- **weight = mass × 9.8** on Earth\n\nOn the Moon the number is about 1.6 in place of 9.8. The mass has not changed, but the weight has.\n\n![fig:mech-weight]\n\nIn everyday talk, \"it weighs 5 kg\" means that its mass is 5 kg. That is fine in a shop. In a calculation, turn it into newtons first: about 49 N.\n\n## Two kinds of scale\n\n- A **balance** compares a thing with known masses. Gravity pulls on both sides alike, so it finds the mass anywhere.\n- A **spring scale** stretches under a force. It measures a pull. Many of them are printed in kilograms, and that is right only on Earth.\n\n## Pounds\n\nThe American pound is used for both. A **pound of force** (lb or lbf) is a push or a pull. A **pound of mass** (lb or lbm) is an amount of material. On Earth, 1 lb of mass weighs 1 lb of force. That is handy, and it is a trap. In this course, **lb** means force unless we say otherwise.\n\n- 1 lb of force = **4.45 N**\n- 1 kg of mass weighs **9.8 N**, or about **2.2 lb**\n- 1 inch = **25.4 mm** exactly\n\n## Other quantities\n\nNot everything is a mass or a force. A length, a speed and a temperature are neither. **Pressure** is a force shared out over an area, such as pounds per square inch (psi). Read the unit, and you know what kind of thing the number is.\n\n## How a unit mistake looks\n\nThe number is right, and the label is wrong. In 1999 NASA lost the **Mars Climate Orbiter** that way. One computer file gave its results in pound units. The software that used the file expected newton units. Every value was wrong by a factor of 4.45, and nobody caught it in time.\n\nThree habits prevent it:\n\n- Write the unit next to every number, in every line.\n- Convert first, then calculate.\n- Ask at the end: is this answer about the right size?\n\n## Worked example\n\nAna has to hang a 12 kg toolbox from a hook. The hook's label gives its limit in newtons, and her spring scale reads in pounds.\n\n- Weight in newtons: 12 × 9.8 = **117.6 N**.\n- In pounds: 117.6 ÷ 4.45 = **26.4 lb**.\n- Check: 12 kg at about 2.2 lb each gives 26.4 lb. The two ways agree.\n\nHad she compared \"12\" with a limit of \"50 N\", she would have been wrong by almost ten times."
+  },
+  "gate": {
+    "type": "CLASSIFY",
+    "scoring_class": "B",
+    "expected_duration_s": 600,
+    "pass_threshold": {
+      "min_correct": 11,
+      "item_count": 12
+    },
+    "prompt": "Sort each line. All of it happens on Earth. Some lines are fine, and some hold a unit mistake. You need 11 of 12.",
+    "validation_payload": {
+      "accuracy_metric": "bucket_assignment",
+      "buckets": {
+        "Mass": [
+          "The 4 kg printed on a bag of flour",
+          "What a balance finds when brass blocks of known size sit in its other pan",
+          "The 1,400 kg on the data plate of a car"
+        ],
+        "Force": [
+          "What stretches the spring inside a hanging scale",
+          "The 90 N that a hand puts on a wrench",
+          "What holds a magnet against a steel door"
+        ],
+        "Neither mass nor force": [
+          "The 250 mm from a bolt to the hand on the wrench",
+          "The 32 psi in a tire",
+          "The 1,750 turns a minute of a motor"
+        ],
+        "Unit mistake": [
+          "A box of 10 kg is written down as a load of 10 N",
+          "A scale shows 40 lb, and 40 is typed into a field marked N",
+          "A strip is drawn 25 mm wide, and it is cut 25 inches wide"
+        ]
+      },
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "A keyboard-operated list with a labelled choice for each line; scored the same way.",
+    "revisit": "What mass and force each mean, which unit belongs to which, and what a number with the wrong label looks like",
+    "hints": [
+      "Ask what the line is about: an amount of material, a push or pull, or something else.",
+      "Then look for a line where a number keeps its value while its unit changes. That is the mistake."
+    ]
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "GENERATIVE",
+    "prompt": "Pick five things in your kitchen that have a mass printed on the pack. Work out the weight of each in newtons and in pounds. Then lift them, and put them in order by feel.",
+    "calibration_question": "Which conversion did you check in a second way, and how would the list change on the Moon?",
+    "accessible_equivalent": "Say each item, its mass and its weight aloud."
+  },
+  "drills": [
+    {
+      "id": "volta.mech.force.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 90,
+      "pass_threshold": {
+        "min_correct": 4,
+        "item_count": 4
+      },
+      "prompt": "Complete each statement.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "newton"
+          ],
+          [
+            "force"
+          ],
+          [
+            "the same as on Earth"
+          ],
+          [
+            "4.45 N"
+          ]
+        ],
+        "slot_labels": [
+          "The unit of force is the",
+          "Weight is a kind of",
+          "On the Moon, the mass of a wrench is",
+          "1 lb of force is about"
+        ],
+        "slot_options": [
+          [
+            "kilogram",
+            "newton",
+            "psi"
+          ],
+          [
+            "mass",
+            "force",
+            "length"
+          ],
+          [
+            "smaller",
+            "the same as on Earth",
+            "zero"
+          ],
+          [
+            "0.45 N",
+            "4.45 N",
+            "9.8 N"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+      "explanation": "Force is measured in newtons, and weight is the force of gravity on a thing. Mass does not change with the place. One pound of force is 4.45 N."
+    },
+    {
+      "id": "volta.mech.force.d7.set",
+      "type": "CONSTRUCT_SET",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 240,
+      "pass_threshold": {
+        "ratio": 1.0
+      },
+      "prompt": "A pump has a mass of 30 kg. Select the three true statements about it on Earth.",
+      "validation_payload": {
+        "accuracy_metric": "set_f1",
+        "correct_set": [
+          "It weighs about 294 N",
+          "It weighs about 66 lb",
+          "A rope that holds it still pulls up with about 294 N"
+        ],
+        "distractors": [
+          "It weighs 30 N",
+          "It weighs about 3 N",
+          "It weighs about 134 lb",
+          "Its mass is 294 kg",
+          "On the Moon its mass would be about 5 kg"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A labelled checkbox list; scored the same way.",
+      "explanation": "30 × 9.8 = 294 N, and 294 ÷ 4.45 = 66 lb. To hold it still, the rope has to pull up as hard as gravity pulls down. The mass is 30 kg everywhere."
+    },
+    {
+      "id": "volta.mech.force.d30.recall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 7
+      },
+      "prompt": "Without notes: what is the difference between mass and weight, how do you get from one to the other, and how do you keep a unit mistake out of a calculation?",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "mass",
+          "weight",
+          "force",
+          "gravity",
+          "convert",
+          "unit",
+          "check"
+        ],
+        "keyword_synonyms": {
+          "mass": [
+            "material",
+            "kilogram",
+            "kilograms",
+            "kg"
+          ],
+          "weight": [
+            "weighs"
+          ],
+          "force": [
+            "pull",
+            "newton",
+            "newtons"
+          ],
+          "gravity": [
+            "9.8",
+            "moon"
+          ],
+          "convert": [
+            "conversion",
+            "4.45",
+            "converted"
+          ],
+          "unit": [
+            "units"
+          ],
+          "check": [
+            "right size",
+            "second way",
+            "sense"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A spoken answer turned into text by the device; scored the same way.",
+      "explanation": "Mass is how much material a thing holds, in kilograms. Weight is the force of gravity on it, in newtons: mass × 9.8 on Earth. Write the unit next to every number, convert before you calculate, and check that the answer is about the right size."
+    }
+  ]
+}

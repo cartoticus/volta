@@ -1,0 +1,342 @@
+{
+  "id": "volta.mech.fbd",
+  "version": "1.0.0",
+  "domain": "VOLTA Mechanical Engineering",
+  "dag_branch": "me.statics",
+  "profile": "CONCEPT",
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "agent",
+    "generator_id": "claude-volta-mech/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "mmap-fbd",
+      "nasa-weight",
+      "mmap-equilibrium"
+    ]
+  },
+  "prerequisites": [
+    "volta.mech.force"
+  ],
+  "content": {
+    "title": "Free-Body Diagrams",
+    "prequestion": {
+      "prompt": "Before reading: a lamp hangs from a cord. You want to know how hard the cord has to pull. What do you draw first?",
+      "options": [
+        "The whole room, with the lamp in it",
+        "The lamp alone, with an arrow for each pull on it",
+        "The cord and the hook in the ceiling",
+        "Not sure"
+      ],
+      "answer": 1,
+      "why": "Drawing one object alone, with arrows for what acts on it, clears away everything that does not matter to the question.",
+      "why_not": [
+        "A picture of the room shows where things are. It does not show what pulls on the lamp.",
+        null,
+        "Those hold the lamp, but the question can be settled at the lamp itself.",
+        null
+      ]
+    },
+    "reading_markdown": "## One object, all alone\n\nA scene is full of things that do not matter. A **free-body diagram** keeps one object and throws the rest away. In place of everything that touched the object, you draw the **force** it put on the object.\n\nIt is the first step in almost every problem about strength or motion. If an arrow is missing here, every number after it is wrong.\n\n## How to draw one\n\n- **Choose** the object, and say its name.\n- **Draw** it alone, as a dot or a box.\n- **Gravity**: one arrow straight down, for the weight.\n- **Contact**: go around the object. For everything that touches it, ask what push or pull it gives.\n- **Label** each arrow with what causes it.\n\n## The usual arrows\n\n- **Weight** points straight down, always.\n- **A surface pushes** at a right angle to itself, away from itself. This push is called the **normal force**. A floor pushes up. A wall pushes sideways. A ramp pushes at a slant.\n- **Friction** runs along the surface. It acts against sliding, or against the sliding that would start without it.\n- **A rope pulls** along its own length, away from the object. A rope can never push. Its pull is called **tension**.\n- **A hand, a spring or a magnet** pushes or pulls in its own direction. A magnet does not even have to touch.\n\n![fig:mech-fbd]\n\n## What stays out\n\n- **Forces on other things.** A box presses down on the floor. That force acts on the floor, so it is not in the diagram of the box.\n- **Forces inside the object.** The parts of a chair hold each other together. If the whole chair is your object, leave that out.\n- **Motion.** Speed is not a force. For each arrow, name the thing that pushes or pulls. If you cannot name one, rub the arrow out.\n- **Friction with nothing to do.** If nothing tries to slide the object, there is no friction.\n\n## Check it at rest\n\nIf the object stays still, the arrows have to cancel: as much up as down, as much left as right. Think of a diagram with one arrow to the right and none to the left. The object would be speeding up to the right. If it is not, something is missing.\n\n## Worked example\n\nA shop sign hangs still from two chains, one at each end. How many arrows does it need?\n\n- Object: the sign, alone.\n- Gravity: one arrow down, for its weight.\n- Contact: two chains touch it. Each one pulls up, along itself. That makes two more arrows.\n- Anything else? No wind blows, and nothing else touches it.\n\nSo there are **three arrows**: weight down, and two tensions up. Check: the sign hangs still, so the two pulls together equal the weight. The hook in the wall feels a pull as well, but the hook is not our object."
+  },
+  "gate": {
+    "type": "CLOZE",
+    "scoring_class": "B",
+    "expected_duration_s": 600,
+    "diagram": "gate-fbd",
+    "pass_threshold": {
+      "min_correct": 6,
+      "item_count": 7
+    },
+    "prompt": "The drawing shows nine free-body diagrams, A to I. For each object, choose the one that shows every force on it, and no force that is not there. Leave out the air. You need 6 of 7.",
+    "validation_payload": {
+      "accuracy_metric": "correct_slot_ratio",
+      "accept": [
+        [
+          "C"
+        ],
+        [
+          "F"
+        ],
+        [
+          "A"
+        ],
+        [
+          "H"
+        ],
+        [
+          "I"
+        ],
+        [
+          "E"
+        ],
+        [
+          "B"
+        ]
+      ],
+      "slot_labels": [
+        "A box stands still on a level floor",
+        "A box hangs still from one rope",
+        "A rope pulls a box to the right along a rough floor, and the box does not move",
+        "A box rests on a rough ramp and does not slide",
+        "A box has been thrown, and is in the air",
+        "A box slides to the right over a rough floor. Nobody touches it any more, and it slows down",
+        "A box stands still on a level floor, with a second box on top of it"
+      ],
+      "slot_options": [
+        [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F",
+          "G",
+          "H",
+          "I"
+        ],
+        [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F",
+          "G",
+          "H",
+          "I"
+        ],
+        [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F",
+          "G",
+          "H",
+          "I"
+        ],
+        [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F",
+          "G",
+          "H",
+          "I"
+        ],
+        [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F",
+          "G",
+          "H",
+          "I"
+        ],
+        [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F",
+          "G",
+          "H",
+          "I"
+        ],
+        [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F",
+          "G",
+          "H",
+          "I"
+        ]
+      ],
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+    "revisit": "Which things can push or pull on an object, which way each force points, and what does not belong in the diagram",
+    "hints": [
+      "For each object, first list everything that touches it. Then add its weight.",
+      "For every arrow in a diagram, name what pushes or pulls. An arrow that nothing causes rules the diagram out."
+    ]
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "GENERATIVE",
+    "prompt": "Choose three things around you: one that stands, one that hangs and one that leans. Draw a free-body diagram for each, and label every arrow with its cause.",
+    "calibration_question": "Which arrow did you nearly forget, and which one did you draw that turned out to act on something else?",
+    "accessible_equivalent": "Describe each object aloud, with the direction and the cause of every force."
+  },
+  "drills": [
+    {
+      "id": "volta.mech.fbd.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 90,
+      "pass_threshold": {
+        "min_correct": 4,
+        "item_count": 4
+      },
+      "prompt": "Complete each statement about free-body diagrams.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "on the object"
+          ],
+          [
+            "straight up"
+          ],
+          [
+            "pull"
+          ],
+          [
+            "along the surface"
+          ]
+        ],
+        "slot_labels": [
+          "A free-body diagram shows the forces that act",
+          "A level floor pushes a box",
+          "A rope can only",
+          "Friction runs"
+        ],
+        "slot_options": [
+          [
+            "on the object",
+            "from the object on other things",
+            "inside the object"
+          ],
+          [
+            "straight up",
+            "straight down",
+            "sideways"
+          ],
+          [
+            "push",
+            "pull",
+            "push or pull"
+          ],
+          [
+            "along the surface",
+            "at a right angle to the surface",
+            "straight down"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+      "explanation": "Only forces on the chosen object count. A surface pushes at a right angle to itself, a rope pulls along itself, and friction runs along the surface."
+    },
+    {
+      "id": "volta.mech.fbd.d7.set",
+      "type": "CONSTRUCT_SET",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 240,
+      "pass_threshold": {
+        "ratio": 1.0
+      },
+      "prompt": "A ladder leans against a smooth wall and stands on a rough floor. Nobody is on it, and it does not move. Select the four forces that belong in its free-body diagram.",
+      "validation_payload": {
+        "accuracy_metric": "set_f1",
+        "correct_set": [
+          "Its weight, straight down",
+          "The floor's push, straight up",
+          "The wall's push, straight out from the wall",
+          "Friction from the floor, toward the wall"
+        ],
+        "distractors": [
+          "The ladder's push on the wall",
+          "The ladder's push down on the floor",
+          "Friction from the wall, straight up",
+          "The weight of the wall",
+          "A force along the ladder that holds its parts together",
+          "The floor's push, straight down"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A labelled checkbox list; scored the same way.",
+      "explanation": "Gravity, the floor and the wall act on the ladder. The wall pushes the ladder outward, so friction at the floor has to push the foot back toward the wall. A smooth wall gives no friction. What the ladder does to the wall and to the floor acts on them."
+    },
+    {
+      "id": "volta.mech.fbd.d30.recall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 7
+      },
+      "prompt": "Without notes: how do you draw a free-body diagram, what are the usual forces, and what must stay out of it?",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "alone",
+          "weight",
+          "normal",
+          "friction",
+          "tension",
+          "other things",
+          "motion"
+        ],
+        "keyword_synonyms": {
+          "alone": [
+            "one object",
+            "isolate",
+            "by itself"
+          ],
+          "weight": [
+            "gravity"
+          ],
+          "normal": [
+            "right angle",
+            "floor pushes",
+            "surface pushes"
+          ],
+          "friction": [
+            "rubbing"
+          ],
+          "tension": [
+            "rope",
+            "cable",
+            "chain"
+          ],
+          "other things": [
+            "on the floor",
+            "inside",
+            "internal",
+            "other objects"
+          ],
+          "motion": [
+            "speed",
+            "movement"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A spoken answer turned into text by the device; scored the same way.",
+      "explanation": "Choose one object and draw it alone. Add its weight straight down. For each thing that touches it, add a force: the normal force at a right angle to a surface, friction along the surface, tension along a rope. Leave out forces on other things, forces inside the object, and motion."
+    }
+  ]
+}
