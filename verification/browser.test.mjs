@@ -69,9 +69,10 @@ test('a slipped review returns to the gate, then to the queue a day later', asyn
   await gate(page, m, true); assert.equal(await phaseOf(page, m.id), 'PHASE_4_SPACED_QUEUE');
   const due = Date.parse((await saved(page)).cards[m.id].due) - await page.evaluate(() => Date.now()); assert.ok(due > 0.9 * DAY && due < 1.1 * DAY); await page.context().close();
 });
-test('set questions: right and wrong picks are both shown, in the review result and in the attempts table', async () => {
-  const drills = mods.flatMap(m => m.drills.filter(d => d.validation_payload.correct_set).map(d => [m, d])); assert.equal(drills.length, 79);
-  for (const [m, d] of drills) {
+/* In six parts, so that they can run side by side: --test-name-pattern "set questions, part 1" */
+for (let part = 1; part <= 6; part++) test(`set questions, part ${part}: right and wrong picks are both shown, in the review result and in the attempts table`, async () => {
+  const drills = mods.flatMap(m => m.drills.filter(d => d.validation_payload.correct_set).map(d => [m, d])); assert.equal(drills.length, 81);
+  for (const [m, d] of drills.filter((_, i) => i % 6 === part - 1)) {
     const { correct_set: good, distractors: bad } = d.validation_payload, n = good.length;
     for (const [picks, want] of [[[...good.slice(1), bad[0]], `${n - 1} of ${n} right, and 1 wrong pick.`], [[...good, ...bad], `${n} of ${n} right, and ${bad.length} wrong picks.`], [good, `${n} of ${n} right.`]]) {
       const st = phases({ [m.id]: 'PHASE_4_SPACED_QUEUE' }, T0 - HOUR); st.fsm[m.id].interval_days = 10;
@@ -250,7 +251,7 @@ test('every lab that measures has the realistic meter, and its dial stops only a
   const round = async () => { const start = await on(), seen = [start]; for (let i = 0; i < 12; i++) { await page.click('[data-turn="1"]'); if (await on() === start) break; seen.push(await on()); } return seen.sort().join(); };
   await page.click('[data-view=bench]'); const ids = await page.locator('.labs [data-lab]').evaluateAll(b => b.map(x => x.dataset.lab)); assert.equal(ids.length, withLab.length + 3);
   const want = { 'every-setting': 'a10,cap,cont,dcv,diode,ma,mv,off,ohms,temp,ua', 'ac-settings': 'acv,clamp,dcv,hz,ncv', 'hidden-resistor': 'dcv,ma,off', 'odd-one-out': 'off,ohms', 'inside-the-breadboard': 'cont,dcv,ma,off,ohms', 'build-from-diagram': 'cont,dcv,ma,off,ohms', 'crack-and-bridge': 'cont,dcv,ma,off,ohms', 'in-place-or-out': 'cont,dcv,diode,ma,off,ohms', 'dead-board': 'cont,dcv,diode,ma,off,ohms' };
-  for (const id of ids) { await openLab(page, id); if (['solder-a-joint', 'read-a-wave', 'three-wires', 'what-trips', 'inside-an-adapter', 'which-system', 'load-breaker-wire', 'open-neutral', 'fault-path', 'lockout-sequence', 'starter-fault', 'transfer-backfeed', 'place-a-camera', 'cable-and-plugs', 'power-the-far-camera', 'no-picture', 'weigh-it', 'draw-the-forces', 'balance-the-beam', 'trade-force', 'stretch-a-bar', 'pick-the-material', 'tighten-a-joint', 'accept-or-reject', 'lift-a-car', 'change-the-oil', 'replace-the-belt', 'change-a-wheel', 'set-the-pressures', 'bleed-a-brake', 'replace-brake-pads', 'test-the-booster', 'find-the-speed-sensor'].includes(id)) { assert.equal(await page.locator('.lab-meter').isVisible(), false, 'nothing to measure'); continue; } assert.equal(await page.locator('.bench .mm').count(), 1, id); assert.equal(await page.locator('.lcd, [data-mode]').count(), 0, id); assert.equal(await round(), want[id] || 'dcv,ma,off,ohms', id); }
+  for (const id of ids) { await openLab(page, id); if (['solder-a-joint', 'read-a-wave', 'three-wires', 'what-trips', 'inside-an-adapter', 'which-system', 'load-breaker-wire', 'open-neutral', 'fault-path', 'lockout-sequence', 'starter-fault', 'transfer-backfeed', 'place-a-camera', 'cable-and-plugs', 'power-the-far-camera', 'no-picture', 'weigh-it', 'draw-the-forces', 'balance-the-beam', 'trade-force', 'stretch-a-bar', 'pick-the-material', 'tighten-a-joint', 'accept-or-reject', 'lift-a-car', 'change-the-oil', 'replace-the-belt', 'change-a-wheel', 'set-the-pressures', 'bleed-a-brake', 'replace-brake-pads', 'test-the-booster', 'find-the-speed-sensor', 'turn-an-engine', 'replace-a-timing-belt', 'measure-oil-pressure', 'find-a-coolant-leak', 'measure-compression', 'track-a-misfire', 'find-a-vacuum-leak', 'find-a-boost-leak', 'judge-a-converter', 'ready-for-inspection'].includes(id)) { assert.equal(await page.locator('.lab-meter').isVisible(), false, 'nothing to measure'); continue; } assert.equal(await page.locator('.bench .mm').count(), 1, id); assert.equal(await page.locator('.lcd, [data-mode]').count(), 0, id); assert.equal(await round(), want[id] || 'dcv,ma,off,ohms', id); }
   await openLab(page, 'three-measurements'); await setDial(page, 'ohms'); const from = await angle(); await page.click('[data-turn="1"]'); assert.equal(await on(), 'ma'); assert.ok(await angle() > from, 'a skip still turns the way it was pressed');
   assert.match(await page.locator('.mm-lead.red').evaluate(g => g.style.transform), /128px/, 'the red lead follows the dial');
   await page.click('[data-help=temp]'); assert.match(await page.locator('.mm-pop').textContent(), /does not use this setting.*thermocouple/s); assert.equal(await page.locator('[data-pop-do]').count(), 0); await page.keyboard.press('Escape');
@@ -370,7 +371,7 @@ test('field switch, automotive: shared basics stay, bench-only topics go, and no
   assert.equal(await page.locator(`.trace [data-status="${color}"]`).count(), 0);
   assert.equal(await page.locator('.trace li').count(), automotive);
   assert.match(await page.locator('.today').textContent(), /Resistor Color Code/, 'a review that is due still shows');
-  assert.match(await page.locator('.meters').textContent(), /of 24/);
+  assert.match(await page.locator('.meters').textContent(), /of 34/);
   await page.click('[data-view=modules]'); assert.equal(await page.locator('[data-read]').count(), automotive);
   await page.click('[data-view=bench]'); assert.deepEqual([await page.locator('#tOhm').count(), await page.locator('#tFault').count(), await page.locator('#tBands').count()], [1, 1, 0]);
   await page.click('[data-view=glossary]'); await page.waitForSelector('.gl');
@@ -396,7 +397,7 @@ test('field switch, mechanical and electrical: each keeps its own and what they 
   assert.deepEqual([await has('lathe', 'Lathe'), await has('voltage', 'Voltage'), await has('metric prefix', 'Metric prefix'), await has('alternator', 'Alternator')], [true, true, true, false]);
   await page.click('[data-focus=electrical]');
   assert.deepEqual([await has('lathe', 'Lathe'), await has('alternator', 'Alternator'), await has('metric prefix', 'Metric prefix')], [false, true, true]);
-  assert.equal(await lessons(), mods.length - 8 - 9); assert.deepEqual(page.errors, []); await page.context().close();
+  assert.equal(await lessons(), mods.length - 8 - 19); assert.deepEqual(page.errors, []); await page.context().close();
 });
 test('completion percentages: reading and opening earn nothing, proof does, and a slip takes it back', async () => {
   const st = phases({ 'volta.ee.basics': 'MASTERED', 'volta.ee.ohms-law': 'PHASE_4_SPACED_QUEUE', 'volta.ee.safety': 'NEEDS_RECALIBRATION', 'volta.ee.components': 'PHASE_2_GATE', 'volta.ee.series-parallel': 'PHASE_3_SYNTHESIS' });

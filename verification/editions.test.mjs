@@ -64,7 +64,7 @@ test('progress: a pass counts only for its own edition where the test differs, b
 });
 test('a 2023 lesson that cannot be loaded is counted in 2023 only, and stops nothing else', async () => {
   arc.reset(); await arc.loadModules(async url => { if (/finding-a-rule-2023/.test(url)) throw new Error('offline'); return json(url); });
-  assert.equal(arc.loadProblem, ''); arc.setEdition('2023'); assert.match(arc.loadProblem, /^1 of 95 /); assert.deepEqual(arc.missingPrereqs('volta.master.plans'), ['volta.master.code']); arc.reset(); assert.equal(arc.loadProblem, '');
+  assert.equal(arc.loadProblem, ''); arc.setEdition('2023'); assert.match(arc.loadProblem, /^1 of 105 /); assert.deepEqual(arc.missingPrereqs('volta.master.plans'), ['volta.master.code']); arc.reset(); assert.equal(arc.loadProblem, '');
 });
 test('if the list of changes cannot be loaded, the course still opens, by the 2026 code', async () => {
   arc.reset(); arc.state.edition = '2023'; await arc.loadModules(async url => { if (/editions/.test(url)) throw new Error('offline'); return json(url); });

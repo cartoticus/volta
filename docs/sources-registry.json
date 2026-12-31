@@ -1,5 +1,5 @@
 {
-  "registry_version": "1.11.0",
+  "registry_version": "1.12.0",
   "last_reviewed": "2026-12-31",
   "note": "Every id in a module's provenance.sources must appear here. Lessons are original writing; these were used for facts and cross-checking. 'reading' is what each lesson shows the learner: where to check it, and what the links do not cover.",
   "sources": [
@@ -1946,6 +1946,254 @@
       "url": "https://www.aarp.org/auto/driver-safety/antilock-brakes-know-how-they-work/",
       "tier": "C",
       "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "nasa-stroke",
+      "title": "Engine mechanical operation",
+      "publisher": "NASA Glenn Research Center",
+      "url": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/engine-mechanical-operation",
+      "tier": "A",
+      "license": "Public domain (US government work)"
+    },
+    {
+      "id": "gates-timing",
+      "title": "How to change timing belts and tensioners",
+      "publisher": "Gates",
+      "url": "https://www.gatestechzone.com/en/installation/belts-and-kits/timing-belts",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "aa1-interference",
+      "title": "Timing belts and interference engines",
+      "publisher": "AA1Car",
+      "url": "https://www.aa1car.com/library/timing_belts_interference_engines.htm",
+      "tier": "C",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "aa1-vvt",
+      "title": "Variable valve timing",
+      "publisher": "AA1Car",
+      "url": "https://www.aa1car.com/library/variable_valve_timing.htm",
+      "tier": "C",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "babcox-oil",
+      "title": "Engine lubrication: motor oil, pumps and filters",
+      "publisher": "Brake & Front End",
+      "url": "https://www.brakeandfrontend.com/engine-lubrication-motor-oil-pumps-and-filters",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "motor-oil-light",
+      "title": "What to do when the oil light glows (PDF)",
+      "publisher": "MOTOR Magazine",
+      "url": "https://www.motor.com/wp-content/uploads/WhatToDoWhenTheOilLightGlows-July2003-1.pdf",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "oreilly-cooling",
+      "title": "Cooling system basics",
+      "publisher": "O'Reilly Auto Parts",
+      "url": "https://www.oreillyauto.com/how-to-hub/information/car-and-truck/cooling-system-basics",
+      "tier": "C",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "motor-cooling",
+      "title": "Diagnosing engine overheating (PDF)",
+      "publisher": "MOTOR Magazine",
+      "url": "https://www.motor.com//magazine/pdfs/072008_10.pdf",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "haynes-coolant",
+      "title": "How to use a pressure tester to find a coolant leak",
+      "publisher": "Haynes",
+      "url": "https://haynes.com/en-gb/tips-tutorials/how-use-pressure-tester-find-coolant-leak",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "caltech-thermostat",
+      "title": "Why does an engine cooling system have a thermostat?",
+      "publisher": "Caltech",
+      "url": "https://www.caltech.edu/about/news/question-week-why-does-engine-cooling-system-have-thermostat-and-hos-does-it-relate-coolant",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "ebay-compression",
+      "title": "How to do an engine compression test",
+      "publisher": "eBay Motors",
+      "url": "https://www.ebay.com/motors/blog/how-to-use-an-engine-compression-test-kit",
+      "tier": "C",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "vsp-leakage",
+      "title": "Cylinder-leakage tests reveal clues about compression loss",
+      "publisher": "Vehicle Service Pros",
+      "url": "https://vehicleservicepros.com/10329740",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "vsp-cop",
+      "title": "Coil-on-plug ignition: the art of COP misfire diagnosis",
+      "publisher": "Vehicle Service Pros",
+      "url": "https://www.vehicleservicepros.com/industry-news/article/53090047/coil-on-plug-ignition-the-art-of-cop-misfire-diagnosis-2016-08-16",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "mobil-misfire",
+      "title": "Engine misfire diagnosis and repair",
+      "publisher": "Mobil",
+      "url": "https://www.mobil.com/en/lubricants/for-personal-vehicles/auto-care/vehicle-maintenance/diy-engine-misfire-diagnosis-and-repair",
+      "tier": "C",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "kbb-engine-light",
+      "title": "Check engine light quick facts",
+      "publisher": "Kelley Blue Book",
+      "url": "https://www.kbb.com/car-advice/what-happens-when-i-get-a-check-engine-warning/",
+      "tier": "C",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "vsp-trim",
+      "title": "Fuel trim: how it works and how to make it work for you",
+      "publisher": "Vehicle Service Pros",
+      "url": "https://vehicleservicepros.com/industry-news/article/53089900/fuel-trim-how-it-works-and-how-to-make-it-work-for-you-2015-02-11",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "vsp-trim-leak",
+      "title": "Finding a vacuum leak using fuel trim data",
+      "publisher": "Vehicle Service Pros",
+      "url": "https://www.vehicleservicepros.com/industry-news/article/53089875/fuel-trim-finding-a-vacuum-leak-and-performance-issues-using-fuel-trim-data-2018-02-15",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "vsp-gdi",
+      "title": "Modern GDI: what technicians need to know",
+      "publisher": "Vehicle Service Pros",
+      "url": "https://www.vehicleservicepros.com/service-repair/article/55329104/modern-gdi",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "vsp-smoke",
+      "title": "Maximizing your smoke machine",
+      "publisher": "Vehicle Service Pros",
+      "url": "https://www.vehicleservicepros.com/industry-news/article/53089848/maximizing-your-smoke-machine-smoke-em-if-you-got-em-2013-02-12",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "jdp-boost",
+      "title": "Turbocharging and supercharging: the difference",
+      "publisher": "J.D. Power",
+      "url": "https://www.jdpower.com/cars/shopping-guides/whats-the-difference-between-turbocharging-and-supercharging",
+      "tier": "C",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "ets-turbo",
+      "title": "How turbochargers work",
+      "publisher": "Explain That Stuff",
+      "url": "https://www.explainthatstuff.com/how-turbochargers-work.html",
+      "tier": "C",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "jegs-p0299",
+      "title": "P0299: turbo underboost condition",
+      "publisher": "JEGS",
+      "url": "https://www.jegs.com/tech-articles/p0299-code-causes-fixes-turbo-underboost-condition/",
+      "tier": "C",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "aa1-emissions",
+      "title": "Emission control systems",
+      "publisher": "AA1Car",
+      "url": "https://www.aa1car.com/library/emis2p.htm",
+      "tier": "C",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "babcox-converter",
+      "title": "Catalytic converter diagnosis",
+      "publisher": "Brake & Front End",
+      "url": "https://www.brakeandfrontend.com/catalytic-converter-diagnosis/",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "vsp-converter",
+      "title": "Catalytic converter diagnosis",
+      "publisher": "Vehicle Service Pros",
+      "url": "https://vehicleservicepros.com/industry-news/article/53089860/catalytic-converter-diagnosis-2013-08-07",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "tceq-tampering",
+      "title": "Tampering of vehicle emission controls",
+      "publisher": "Texas Commission on Environmental Quality",
+      "url": "https://www.tceq.texas.gov/airquality/mobilesource/vetech/tampering.html",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "nydmv-ready",
+      "title": "What do you mean my car's not ready?",
+      "publisher": "New York State DMV",
+      "url": "https://dmv.ny.gov/brochure/what-do-you-mean-my-cars-not-ready",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "motor-monitors",
+      "title": "Monitors 1.01 (PDF)",
+      "publisher": "MOTOR Magazine",
+      "url": "https://www.motor.com/magazine/pdfs/082008_09.pdf",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "motor-readiness",
+      "title": "OBD II readiness after a repair (PDF)",
+      "publisher": "MOTOR Magazine",
+      "url": "https://www.motor.com/magazine/pdfs/062004_09.pdf",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "cfr-86-1806",
+      "title": "40 CFR 86.1806-17: onboard diagnostics",
+      "publisher": "US EPA rule, by Cornell LII",
+      "url": "https://www.law.cornell.edu/cfr/text/40/86.1806-17",
+      "tier": "A",
+      "license": "Public domain (US government work)"
+    },
+    {
+      "id": "doe-engine",
+      "title": "Internal combustion engine basics",
+      "publisher": "US Department of Energy, Vehicle Technologies Office",
+      "url": "https://www.energy.gov/eere/vehicles/articles/internal-combustion-engine-basics",
+      "tier": "A",
+      "license": "Public domain (US government work)"
     }
   ],
   "reading": {
@@ -4651,6 +4899,248 @@
         }
       ],
       "not_covered": "Which wheel is braked in a skid is the simple textbook case. Real systems brake several wheels. What the lamps mean is general knowledge, and the owner's manual has the last word. The steps describe a typical car and are not a repair manual."
+    },
+    "volta.service.four-stroke": {
+      "links": [
+        {
+          "source": "nasa-stroke",
+          "title": "Engine mechanical operation, NASA Glenn Research Center",
+          "url": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/engine-mechanical-operation",
+          "covers": "the four strokes, the valves, and two crankshaft turns for one camshaft turn"
+        },
+        {
+          "source": "doe-engine",
+          "title": "Internal combustion engine basics, US Department of Energy, Vehicle Technologies Office",
+          "url": "https://www.energy.gov/eere/vehicles/articles/internal-combustion-engine-basics",
+          "covers": "the parts, the four strokes and how a spark lights the mixture"
+        }
+      ],
+      "not_covered": "Compression ratios, spark timing in degrees, firing orders and the share of energy lost as heat are general knowledge. The steps describe a typical car and are not a repair manual."
+    },
+    "volta.service.timing": {
+      "links": [
+        {
+          "source": "gates-timing",
+          "title": "How to change timing belts and tensioners, Gates",
+          "url": "https://www.gatestechzone.com/en/installation/belts-and-kits/timing-belts",
+          "covers": "marks, tensioner, two turns by hand and parts to replace together"
+        },
+        {
+          "source": "aa1-interference",
+          "title": "Timing belts and interference engines, AA1Car",
+          "url": "https://www.aa1car.com/library/timing_belts_interference_engines.htm",
+          "covers": "intervals, and what happens when a belt breaks"
+        },
+        {
+          "source": "aa1-vvt",
+          "title": "Variable valve timing, AA1Car",
+          "url": "https://www.aa1car.com/library/variable_valve_timing.htm",
+          "covers": "cam phasers, oil and fault signs"
+        }
+      ],
+      "not_covered": "Notes on chain noise, valve lash and tooth angles are general knowledge or arithmetic. The steps describe a typical car and are not a repair manual."
+    },
+    "volta.service.lubrication": {
+      "links": [
+        {
+          "source": "babcox-oil",
+          "title": "Engine lubrication: motor oil, pumps and filters, Brake & Front End",
+          "url": "https://www.brakeandfrontend.com/engine-lubrication-motor-oil-pumps-and-filters",
+          "covers": "the oil path, pump, relief valve and the 10 psi rule"
+        },
+        {
+          "source": "motor-oil-light",
+          "title": "What to do when the oil light glows (PDF), MOTOR Magazine",
+          "url": "https://www.motor.com/wp-content/uploads/WhatToDoWhenTheOilLightGlows-July2003-1.pdf",
+          "covers": "the order of checks when the lamp glows"
+        }
+      ],
+      "not_covered": "How a film carries a shaft, the filter bypass and the behavior of senders are general knowledge. The makers' pressure limits differ. The steps describe a typical car and are not a repair manual."
+    },
+    "volta.service.cooling": {
+      "links": [
+        {
+          "source": "oreilly-cooling",
+          "title": "Cooling system basics, O'Reilly Auto Parts",
+          "url": "https://www.oreillyauto.com/how-to-hub/information/car-and-truck/cooling-system-basics",
+          "covers": "the parts, the coolant's path and the 50/50 mix"
+        },
+        {
+          "source": "motor-cooling",
+          "title": "Diagnosing engine overheating (PDF), MOTOR Magazine",
+          "url": "https://www.motor.com//magazine/pdfs/072008_10.pdf",
+          "covers": "pressure, boiling point, caps, fans and head gaskets"
+        },
+        {
+          "source": "haynes-coolant",
+          "title": "How to use a pressure tester to find a coolant leak, Haynes",
+          "url": "https://haynes.com/en-gb/tips-tutorials/how-use-pressure-tester-find-coolant-leak",
+          "covers": "the pressure test and its limit"
+        },
+        {
+          "source": "caltech-thermostat",
+          "title": "Why does an engine cooling system have a thermostat?, Caltech",
+          "url": "https://www.caltech.edu/about/news/question-week-why-does-engine-cooling-system-have-thermostat-and-hos-does-it-relate-coolant",
+          "covers": "why there is a thermostat"
+        }
+      ],
+      "not_covered": "Opening temperatures, electric pumps and what to do at the roadside are general knowledge. The steps describe a typical car and are not a repair manual."
+    },
+    "volta.service.engine-condition": {
+      "links": [
+        {
+          "source": "ebay-compression",
+          "title": "How to do an engine compression test, eBay Motors",
+          "url": "https://www.ebay.com/motors/blog/how-to-use-an-engine-compression-test-kit",
+          "covers": "the compression test, the 10% rule and the oil test"
+        },
+        {
+          "source": "vsp-leakage",
+          "title": "Cylinder-leakage tests reveal clues about compression loss, Vehicle Service Pros",
+          "url": "https://vehicleservicepros.com/10329740",
+          "covers": "the leakage test, its limits and where the air is heard"
+        }
+      ],
+      "not_covered": "The meaning of smoke colors, relative compression by starter current and the open throttle in a compression test are general knowledge. Makers' limits differ, and some allow a wider spread. The steps describe a typical car and are not a repair manual."
+    },
+    "volta.service.ignition": {
+      "links": [
+        {
+          "source": "vsp-cop",
+          "title": "Coil-on-plug ignition: the art of COP misfire diagnosis, Vehicle Service Pros",
+          "url": "https://www.vehicleservicepros.com/industry-news/article/53090047/coil-on-plug-ignition-the-art-of-cop-misfire-diagnosis-2016-08-16",
+          "covers": "coils, primary current, secondary voltage and what kills coils"
+        },
+        {
+          "source": "mobil-misfire",
+          "title": "Engine misfire diagnosis and repair, Mobil",
+          "url": "https://www.mobil.com/en/lubricants/for-personal-vehicles/auto-care/vehicle-maintenance/diy-engine-misfire-diagnosis-and-repair",
+          "covers": "a misfire hunt by moving parts, and codes"
+        },
+        {
+          "source": "kbb-engine-light",
+          "title": "Check engine light quick facts, Kelley Blue Book",
+          "url": "https://www.kbb.com/car-advice/what-happens-when-i-get-a-check-engine-warning/",
+          "covers": "a flashing engine lamp"
+        }
+      ],
+      "not_covered": "Dwell, spark advance, plug heat ranges and distributor systems are named only from general knowledge. The danger of ignition voltage to the heart is a general safety warning. The steps describe a typical car and are not a repair manual."
+    },
+    "volta.service.fuel": {
+      "links": [
+        {
+          "source": "vsp-trim",
+          "title": "Fuel trim: how it works and how to make it work for you, Vehicle Service Pros",
+          "url": "https://vehicleservicepros.com/industry-news/article/53089900/fuel-trim-how-it-works-and-how-to-make-it-work-for-you-2015-02-11",
+          "covers": "what trims mean, their limits and their patterns"
+        },
+        {
+          "source": "vsp-trim-leak",
+          "title": "Finding a vacuum leak using fuel trim data, Vehicle Service Pros",
+          "url": "https://www.vehicleservicepros.com/industry-news/article/53089875/fuel-trim-finding-a-vacuum-leak-and-performance-issues-using-fuel-trim-data-2018-02-15",
+          "covers": "a real vacuum leak found from its trims"
+        },
+        {
+          "source": "vsp-gdi",
+          "title": "Modern GDI: what technicians need to know, Vehicle Service Pros",
+          "url": "https://www.vehicleservicepros.com/service-repair/article/55329104/modern-gdi",
+          "covers": "direct injection, its pressures and carbon on valves"
+        },
+        {
+          "source": "vsp-smoke",
+          "title": "Maximizing your smoke machine, Vehicle Service Pros",
+          "url": "https://www.vehicleservicepros.com/industry-news/article/53089848/maximizing-your-smoke-machine-smoke-em-if-you-got-em-2013-02-12",
+          "covers": "smoke testing and its low pressure"
+        }
+      ],
+      "not_covered": "The pulse width example is arithmetic with invented numbers. Behavior of systems without an airflow sensor differs and is only mentioned. The steps describe a typical car and are not a repair manual."
+    },
+    "volta.service.induction": {
+      "links": [
+        {
+          "source": "jdp-boost",
+          "title": "Turbocharging and supercharging: the difference, J.D. Power",
+          "url": "https://www.jdpower.com/cars/shopping-guides/whats-the-difference-between-turbocharging-and-supercharging",
+          "covers": "turbo and supercharger, typical boost, wastegate, intercooler and lag"
+        },
+        {
+          "source": "ets-turbo",
+          "title": "How turbochargers work, Explain That Stuff",
+          "url": "https://www.explainthatstuff.com/how-turbochargers-work.html",
+          "covers": "turbine, compressor, shaft, hot air and lag"
+        },
+        {
+          "source": "jegs-p0299",
+          "title": "P0299: turbo underboost condition, JEGS",
+          "url": "https://www.jegs.com/tech-articles/p0299-code-causes-fixes-turbo-underboost-condition/",
+          "covers": "what to check when boost is too low"
+        },
+        {
+          "source": "vsp-smoke",
+          "title": "Maximizing your smoke machine, Vehicle Service Pros",
+          "url": "https://www.vehicleservicepros.com/industry-news/article/53089848/maximizing-your-smoke-machine-smoke-em-if-you-got-em-2013-02-12",
+          "covers": "testing the intake side with the engine off"
+        }
+      ],
+      "not_covered": "Turbo speeds, the sums with absolute pressure, oil care after a hard drive and the air-pressure method of leak testing are general knowledge or arithmetic. The steps describe a typical car and are not a repair manual."
+    },
+    "volta.service.emissions": {
+      "links": [
+        {
+          "source": "aa1-emissions",
+          "title": "Emission control systems, AA1Car",
+          "url": "https://www.aa1car.com/library/emis2p.htm",
+          "covers": "PCV, EGR, EVAP and converters, and why the mixture swings"
+        },
+        {
+          "source": "babcox-converter",
+          "title": "Catalytic converter diagnosis, Brake & Front End",
+          "url": "https://www.brakeandfrontend.com/catalytic-converter-diagnosis/",
+          "covers": "front and rear sensors compared, and what ruins a converter"
+        },
+        {
+          "source": "vsp-converter",
+          "title": "Catalytic converter diagnosis, Vehicle Service Pros",
+          "url": "https://vehicleservicepros.com/industry-news/article/53089860/catalytic-converter-diagnosis-2013-08-07",
+          "covers": "causes upstream, and the backpressure limits"
+        },
+        {
+          "source": "tceq-tampering",
+          "title": "Tampering of vehicle emission controls, Texas Commission on Environmental Quality",
+          "url": "https://www.tceq.texas.gov/airquality/mobilesource/vetech/tampering.html",
+          "covers": "what counts as tampering"
+        }
+      ],
+      "not_covered": "The products of each reaction, light-off at several hundred degrees and air drawn in at a leaking joint are general knowledge. The federal ban on tampering is Clean Air Act section 203(a)(3); the linked page gives the Texas view. The steps describe a typical car and are not a repair manual."
+    },
+    "volta.service.monitors": {
+      "links": [
+        {
+          "source": "nydmv-ready",
+          "title": "What do you mean my car's not ready?, New York State DMV",
+          "url": "https://dmv.ny.gov/brochure/what-do-you-mean-my-cars-not-ready",
+          "covers": "not ready, its causes, how many are allowed and a sample drive"
+        },
+        {
+          "source": "motor-monitors",
+          "title": "Monitors 1.01 (PDF), MOTOR Magazine",
+          "url": "https://www.motor.com/magazine/pdfs/082008_09.pdf",
+          "covers": "continuous and other monitors, and which wait for others"
+        },
+        {
+          "source": "motor-readiness",
+          "title": "OBD II readiness after a repair (PDF), MOTOR Magazine",
+          "url": "https://www.motor.com/magazine/pdfs/062004_09.pdf",
+          "covers": "why not to erase codes without need"
+        },
+        {
+          "source": "cfr-86-1806",
+          "title": "40 CFR 86.1806-17: onboard diagnostics, US EPA rule, by Cornell LII",
+          "url": "https://www.law.cornell.edu/cfr/text/40/86.1806-17",
+          "covers": "the 0.020 inch vapor leak and the required monitors"
+        }
+      ],
+      "not_covered": "Inspection rules differ from state to state, and some states have none. The limit of two for cars of model years 1996 to 2000 and the pending code after a first failed trip are general knowledge. The steps describe a typical car and are not a repair manual."
     }
   }
 }

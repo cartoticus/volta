@@ -199,6 +199,46 @@
     "version": "1.0.0",
     "print": "080d64f5c12f016a"
   },
+  "volta.service.four-stroke": {
+    "version": "1.0.0",
+    "print": "26cf9c623666a3f9"
+  },
+  "volta.service.timing": {
+    "version": "1.0.0",
+    "print": "cb06dcd3a75bac53"
+  },
+  "volta.service.lubrication": {
+    "version": "1.0.0",
+    "print": "c297f6c91e6c28fa"
+  },
+  "volta.service.cooling": {
+    "version": "1.0.0",
+    "print": "6073099ace7ad6b0"
+  },
+  "volta.service.engine-condition": {
+    "version": "1.0.0",
+    "print": "f3e4c3e35c8ced08"
+  },
+  "volta.service.ignition": {
+    "version": "1.0.0",
+    "print": "8976fd0d69f2846c"
+  },
+  "volta.service.fuel": {
+    "version": "1.0.0",
+    "print": "1c300303e3f5622c"
+  },
+  "volta.service.induction": {
+    "version": "1.0.0",
+    "print": "05aef4912e5f5704"
+  },
+  "volta.service.emissions": {
+    "version": "1.0.0",
+    "print": "cb0277af50d92f0a"
+  },
+  "volta.service.monitors": {
+    "version": "1.0.0",
+    "print": "5898ca7a49a831b0"
+  },
   "volta.master.code": {
     "version": "1.0.0",
     "print": "051f5a6aedca54e9"

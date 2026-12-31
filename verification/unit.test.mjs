@@ -25,6 +25,7 @@ test('numbers are tidied to the slot unit, and only numbers', () => {
   const mech = [['50 pounds', 'lb', '50'], ['12 Nm', 'N·m', '12'], ['12 newton-meters', 'N·m', '12'], ['25 ft-lbs', 'ft·lb', '25'], ['25 lb-ft', 'ft·lb', '25'], ['15 ksi', 'psi', '15000'], ['15,000 psi', 'psi', '15000'], ['300 mpa', 'Pa', '300000000'],
     ['80.5 millimeters', 'mm', '80.5'], ['500 g', 'kg', '0.5'], ['5 kilos', 'kg', '5'], ['1.5 kN', 'N', '1500'], ['300 RPM', 'rpm', '300'], ['0.04 inches', 'in', '0.04']];
   for (const [raw, unit, want] of mech) assert.deepEqual(tidyNumber(raw, unit), { ok: true, text: want }, raw);
+  for (const raw of ['254', '254 °F', '254°F', '254 F', '254 deg F', '254 degrees Fahrenheit', '254 degrees']) assert.equal(tidyNumber(raw, '°F').text, '254', raw); assert.equal(tidyNumber('254 psi', '°F').text, '254 psi');
   assert.equal(tidyNumber('12 kg', 'N').text, '12 kg', 'a mass is not a force'); assert.equal(tidyNumber('50 N', 'lb').text, '50 N');
   for (const raw of ['', 'abc', 'five', '1e3', 'V']) assert.equal(tidyNumber(raw, 'V').ok, false, raw);
   assert.equal(tidyNumber('20 V', 'mA').text, '20 V', 'the wrong kind of unit stays wrong');

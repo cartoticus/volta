@@ -1,0 +1,253 @@
+{
+  "id": "volta.service.lubrication",
+  "version": "1.0.0",
+  "domain": "VOLTA Automotive — Car care: engine",
+  "dag_branch": "auto.engine",
+  "profile": "CONCEPT",
+  "prerequisites": [
+    "volta.service.four-stroke",
+    "volta.service.fluids"
+  ],
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "agent",
+    "generator_id": "claude-volta-service/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "babcox-oil",
+      "motor-oil-light"
+    ]
+  },
+  "content": {
+    "title": "Oil Pressure and Lubrication",
+    "prequestion": {
+      "prompt": "Before reading: the red oil lamp comes on at 60 mph. The engine sounds normal. What is right?",
+      "options": [
+        "Drive to the next shop",
+        "Stop safely and switch off at once",
+        "Add oil at the end of the trip",
+        "Not sure"
+      ],
+      "answer": 1,
+      "why": "Without oil pressure, metal rubs on metal inside a minute. An engine can sound normal until it seizes. A lamp that lies costs you a tow. A lamp that tells the truth saves the engine.",
+      "why_not": [
+        "The next shop may be five minutes away. Bearings can be ruined in one.",
+        null,
+        "Low level is only one possible cause, and the damage would be done by then.",
+        null
+      ]
+    },
+    "reading_markdown": "## A film thinner than a hair\n\nThe crankshaft does not touch its bearings while it runs. It **floats** on a film of oil. The oil also cools the pistons, carries dirt to the filter and moves parts such as the variable valve timing. If the film breaks, metal melts onto metal.\n\n![fig:oil-path]\n\n1. The oil waits in the **oil pan**.\n2. The **pump** sucks it through a coarse **screen**.\n3. It goes through the **filter**.\n4. **Galleries**, drilled in the block, lead it to the crankshaft's **bearings** and up to the camshafts.\n5. It drips back down. Oil thrown off by the crankshaft wets the cylinder walls.\n\nMost filters have a **bypass valve**. If the filter is blocked, dirty oil goes around it, because dirty oil is better than none.\n\n## Where pressure comes from\n\nA pump makes **flow**. **Pressure** appears because the oil has to squeeze through narrow gaps, above all at the bearings. That is the key to every oil pressure problem:\n\n- **Worn bearings** leave wide gaps. The oil escapes easily, and the pressure falls.\n- **Hot oil** is thin, so it reads lower than cold oil.\n- **Slow turning** means less flow. Hot and at idle is the hardest test.\n- **Low level** lets the pump suck air.\n\nA spring-loaded **relief valve** limits the top. It opens at about 50 to 60 psi in many engines and sends the extra oil back. If it sticks open, the pressure stays low.\n\nAn old rule of thumb asks for **10 psi for every 1,000 rpm** in a warm engine. The manual has the figure that counts. More is not better: high pressure only makes the pump work harder.\n\n## When the lamp comes on\n\nThe oil lamp is not a level gauge. On most cars it lights when the pressure is almost **gone**.\n\n1. **Stop** safely, and switch off at once.\n2. **Level and condition.** Low, thin, milky, or smelling of fuel?\n3. **Measure** with a mechanical gauge, screwed in where the sender sits. Senders and their wires fail often.\n4. **Judge** by three readings: cold, hot at idle, and hot at about 2,000 rpm.\n\nIf the gauge reads well, the sender or its wire is at fault. If the gauge is low too, a technician goes on to the pickup screen, the relief valve, the pump and the bearings.\n\n## Worked example\n\nTwo cars come in with the oil lamp on. Both have enough oil of the right grade.\n\n**Car A**, warm: 12 psi at 800 rpm and 45 psi at 3,000 rpm. The rule asks for 0.8 × 10 = **8 psi** and 3 × 10 = **30 psi**. It passes both. The sender is replaced for a few dollars.\n\n**Car B**, warm: 3 psi at 800 rpm and 14 psi at 3,000 rpm. It fails both. Cold, it had shown 40 psi. Thick oil hid the wide gaps. This engine has done 210,000 miles, and it also knocks deep down when it is hot. Everything points to worn bearings.\n\nA thicker oil would raise the reading a little. It would not repair anything, and it could starve the parts that need thin oil."
+  },
+  "gate": {
+    "type": "CLOZE",
+    "scoring_class": "B",
+    "expected_duration_s": 540,
+    "pass_threshold": {
+      "min_correct": 6,
+      "item_count": 6
+    },
+    "prompt": "A warm engine is measured with a mechanical gauge. Use the rule of 10 psi per 1,000 rpm.",
+    "validation_payload": {
+      "accuracy_metric": "correct_slot_ratio",
+      "accept": [
+        [
+          "6"
+        ],
+        [
+          "24"
+        ],
+        [
+          "the sender"
+        ],
+        [
+          "worn bearings"
+        ],
+        [
+          "a relief valve stuck open"
+        ],
+        [
+          "switch the engine off"
+        ]
+      ],
+      "slot_labels": [
+        "Least pressure at 600 rpm",
+        "Least pressure at 2,400 rpm",
+        "It reads 20 psi at 600 rpm and 50 psi at 2,400 rpm, but the lamp stays on. Replace",
+        "Another engine reads well when cold, but almost zero when hot and at idle. Suspect",
+        "Pressure never rises above 15 psi at any speed, and the bearings are good. A likely cause is",
+        "The lamp lights on the highway. The first thing to do is"
+      ],
+      "slot_units": [
+        "psi",
+        "psi",
+        null,
+        null,
+        null,
+        null
+      ],
+      "slot_options": [
+        null,
+        null,
+        [
+          "the sender",
+          "the pump",
+          "the bearings"
+        ],
+        [
+          "worn bearings",
+          "a bad lamp",
+          "a blocked radiator"
+        ],
+        [
+          "a relief valve stuck open",
+          "a relief valve stuck closed",
+          "oil that is too cold"
+        ],
+        [
+          "switch the engine off",
+          "add oil while it idles",
+          "drive slowly to a shop"
+        ]
+      ],
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+    "revisit": "What makes oil pressure, why heat and wear lower it, and how a gauge separates a bad lamp from a bad engine",
+    "hints": [
+      "The pump makes flow. Ask where the oil can escape too easily.",
+      "Take the speed in thousands of rpm, and multiply by 10."
+    ]
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "COMPARATIVE",
+    "prompt": "Compare oil pressure in an engine with water pressure in a garden hose. What plays the part of the pump, the nozzle, and a worn bearing? Then say what happens when someone cuts a second hole in the hose.",
+    "calibration_question": "Where does the comparison with the hose stop being right?",
+    "accessible_equivalent": "Speak the comparison, one part at a time."
+  },
+  "drills": [
+    {
+      "id": "volta.service.lubrication.d1.order",
+      "type": "ORDER_SEQUENCE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 75,
+      "pass_threshold": {
+        "min_correct": 10,
+        "item_count": 10
+      },
+      "prompt": "An oil lamp comes on while driving. Put the steps in order.",
+      "validation_payload": {
+        "accuracy_metric": "kendall_tau",
+        "correct": [
+          "Stop safely and switch off",
+          "Check the oil level",
+          "Connect a mechanical gauge",
+          "Read cold, hot at idle, and at speed",
+          "Decide between the sender and the engine"
+        ]
+      },
+      "accessible_equivalent": "Move buttons beside each step, labelled for a screen reader; scored the same way.",
+      "explanation": "First save the engine, then the free check, then the measurement, then the verdict."
+    },
+    {
+      "id": "volta.service.lubrication.d7.set",
+      "type": "CONSTRUCT_SET",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 150,
+      "pass_threshold": {
+        "ratio": 1.0
+      },
+      "prompt": "Which of these can cause real low oil pressure? Choose every one.",
+      "validation_payload": {
+        "accuracy_metric": "set_f1",
+        "correct_set": [
+          "Too little oil",
+          "Worn bearings",
+          "A blocked pickup screen"
+        ],
+        "distractors": [
+          "A broken wire to the oil sender",
+          "A new filter of the right type",
+          "Cold, thick oil",
+          "An oil level at the upper mark",
+          "A gauge in place of the sender"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A labelled checkbox list; scored the same way.",
+      "explanation": "A wire can light the lamp but does not change the pressure. Cold oil raises the reading. The other three let oil escape or keep it from arriving."
+    },
+    {
+      "id": "volta.service.lubrication.d30.recall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 9
+      },
+      "prompt": "Without notes: explain the way oil takes through an engine, what makes its pressure, and what you do when the oil lamp comes on.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "pump",
+          "filter",
+          "bearings",
+          "gaps",
+          "thin",
+          "relief valve",
+          "level",
+          "gauge",
+          "switch off"
+        ],
+        "keyword_synonyms": {
+          "pump": [
+            "pumps"
+          ],
+          "filter": [
+            "filtered"
+          ],
+          "bearings": [
+            "bearing"
+          ],
+          "gaps": [
+            "clearance",
+            "clearances",
+            "resistance"
+          ],
+          "thin": [
+            "hot oil",
+            "viscosity"
+          ],
+          "relief valve": [
+            "relief"
+          ],
+          "level": [
+            "dipstick"
+          ],
+          "gauge": [
+            "measure",
+            "mechanical gauge"
+          ],
+          "switch off": [
+            "stop",
+            "engine off"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A spoken answer turned into text by the device; scored the same way.",
+      "explanation": "The pump draws oil from the pan through a screen and pushes it through the filter to the bearings and camshafts. Pressure comes from squeezing through narrow gaps, so hot thin oil and worn bearings lower it. A relief valve limits it. When the lamp comes on, switch off, check the level, then measure with a mechanical gauge."
+    }
+  ]
+}

@@ -15,6 +15,7 @@ const FAMILY = {
   VA: /^(?:va|volt[- ]?amps?)$/i,
   VAR: /^(?:vars?|volt[- ]?amps?[- ]reactive)$/i,
   '°': /^(?:°|deg|degrees?)$/i,
+  '°F': /^(?:(?:°|deg(?:rees?)?)\.?\s*)?f(?:ahr(?:enheit)?)?\.?$/i,
   1: /^(?:1|x|×|times|v\/v)$/i,              // a plain number: a gain or a power factor
   '%': /^(?:%|percent)$/i,
   N: /^(?:n|newtons?)$/i,
@@ -50,7 +51,7 @@ export function parseUnit(text) {
   const p = t[0], rest = t.slice(1).trim();
   if (p in PREFIX) {
     for (const [family, re] of Object.entries(FAMILY)) {
-      if (['%', 'h', '°', '1', 'ft', 'in', 'in²', 'in³', 'lb', 'N·m', 'ft·lb', 'mm', 'rpm'].includes(family) || !re.test(rest)) continue;
+      if (['%', 'h', '°', '°F', '1', 'ft', 'in', 'in²', 'in³', 'lb', 'N·m', 'ft·lb', 'mm', 'rpm'].includes(family) || !re.test(rest)) continue;
       // Phone keyboards capitalise. "MA" is milliamps in this course; "M" is mega only for ohms, hertz and pascals, and nobody means a millipascal.
       const sym = p === 'M' && !['Ω', 'Hz', 'Pa'].includes(family) ? 'm' : p === 'm' && family === 'Pa' ? 'M' : p;
       return { scale: PREFIX[sym], family };
@@ -76,6 +77,7 @@ export function tidyNumber(input, unit) {
   const got = parseUnit(tail), want = parseUnit(unit);
   if (!got) return { ok: false, text: raw };
   if (unit === '1' && got.family === '%') return { ok: true, text: canonical(value / 100) };      // 60% is 0.6
+  if (unit === '°F' && got.family === '°') return { ok: true, text: canonical(value) };            // "254 degrees"
   if (!want || got.family !== want.family) return { ok: true, text: raw };
   return { ok: true, text: canonical(value * got.scale / want.scale) };
 }

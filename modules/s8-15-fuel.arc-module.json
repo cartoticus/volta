@@ -1,0 +1,281 @@
+{
+  "id": "volta.service.fuel",
+  "version": "1.0.0",
+  "domain": "VOLTA Automotive — Car care: engine performance",
+  "dag_branch": "auto.performance",
+  "profile": "SKILL",
+  "prerequisites": [
+    "volta.service.four-stroke"
+  ],
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "agent",
+    "generator_id": "claude-volta-service/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "vsp-trim",
+      "vsp-trim-leak",
+      "vsp-gdi",
+      "vsp-smoke"
+    ]
+  },
+  "content": {
+    "title": "Fuel Injection and Fuel Trim",
+    "prequestion": {
+      "prompt": "Before reading: a scan tool shows a total fuel trim of +25% at idle. What is the computer doing?",
+      "options": [
+        "Taking fuel away, because the mixture is rich",
+        "Adding fuel, because the mixture looks lean",
+        "Showing how full the tank is",
+        "Not sure"
+      ],
+      "answer": 1,
+      "why": "A plus sign means added fuel. The oxygen sensor reports too much oxygen, so the computer holds the injectors open for longer. The question is why it has to.",
+      "why_not": [
+        "That would be a minus sign.",
+        null,
+        "The tank does not come into it. Trim is a correction of the injection time.",
+        null
+      ]
+    },
+    "reading_markdown": "## Weighing air, then adding fuel\n\nGasoline burns cleanly at about **14.7 pounds of air to 1 pound of fuel**. More air than that is **lean**. More fuel is **rich**.\n\nThe driver's foot controls only the **air**. A sensor measures it, and the computer works out how long to open each **injector**. This time is the **pulse width**, a few thousandths of a second.\n\n- **Port injection** sprays into the intake, just before the valve, at modest pressure.\n- **Direct injection** sprays straight into the cylinder at **500 to 3,000 psi** or more. That is precise, but no fuel washes the back of the intake valves, so carbon can build up there.\n\n**Fuel under pressure is not for this lesson's hands.** A fine jet can go through skin, and a leak can become a fire. Lines are opened only by a technician who has let the pressure out first.\n\n## Checking its own work\n\nThe oxygen sensor in the exhaust says if the result was lean or rich. The computer corrects itself, many times a minute. It writes the correction down as **fuel trim**, in percent:\n\n- **Short-term trim** moves all the time.\n- **Long-term trim** is what the computer has learned. It stays stored.\n- **Plus** means fuel is added, and **minus** means it is taken away.\n\n**Add the two.** A total within about **10%** either way is normal. When the long trim reaches about 25%, the lamp comes on. The usual codes are **P0171** for too lean and **P0172** for too rich.\n\n## The pattern\n\n![fig:trim-patterns]\n\nOne number says that something is wrong. Two numbers say **where**.\n\n- **High at idle, normal at speed: a vacuum leak.** Air gets in behind the airflow sensor. The hole lets in the same small amount all the time. At idle that is a large share, and at speed a tiny one.\n- **Normal at idle, high under load: too little fuel.** A weak pump or a blocked filter keeps up while little is needed.\n- **High everywhere:** a dirty airflow sensor that reports too little air.\n- **Minus at idle:** a leaking injector, or fuel vapor from the tank system.\n\nLook at 700 rpm and again at 2,500 rpm, with a warm engine, and give it half a minute each time.\n\n## Finding the hole\n\nA **smoke machine** fills the closed intake with smoke at very low pressure, far below 1 psi. Where a wisp comes out, there is the leak. Old books tell you to spray a flammable cleaner around a running engine and listen. **Do not do that.** It starts fires.\n\n## Worked example\n\nAna's car has P0171. The scan tool says:\n\n- **Idle:** short +9%, long +15%. Total **+24%**.\n- **2,500 rpm:** short +1%, long +3%. Total **+4%**.\n\nHigh at idle, normal at speed: a **vacuum leak**. The intake pipe and the hoses look perfect. Smoke comes from the oil separator in the valve cover, whose rubber membrane has torn.\n\nWhat if someone had only cleaned the airflow sensor? That fault would show at **both** speeds, so the numbers spoke against it from the start.\n\nAfter the repair: short −1%, long +2%, total **+1%** at idle."
+  },
+  "gate": {
+    "type": "CLOZE",
+    "scoring_class": "B",
+    "expected_duration_s": 540,
+    "pass_threshold": {
+      "min_correct": 6,
+      "item_count": 6
+    },
+    "prompt": "Two cars have the code P0171. Read their fuel trims.\n\nCar A: idle +10% short, +13% long. At 2,500 rpm +1% short, +4% long.\n\nCar B: idle +2% short, +3% long. Uphill +11% short, +10% long.",
+    "validation_payload": {
+      "accuracy_metric": "correct_slot_ratio",
+      "accept": [
+        [
+          "23"
+        ],
+        [
+          "5"
+        ],
+        [
+          "a vacuum leak"
+        ],
+        [
+          "21"
+        ],
+        [
+          "a weak fuel pump"
+        ],
+        [
+          "takes fuel away"
+        ]
+      ],
+      "slot_labels": [
+        "Car A, total at idle",
+        "Car A, total at 2,500 rpm",
+        "Car A most likely has",
+        "Car B, total uphill",
+        "Car B most likely has",
+        "A trim of −18% at idle means that the computer"
+      ],
+      "slot_units": [
+        "%",
+        "%",
+        null,
+        "%",
+        null,
+        null
+      ],
+      "slot_options": [
+        null,
+        null,
+        [
+          "a vacuum leak",
+          "a weak fuel pump",
+          "a leaking injector"
+        ],
+        null,
+        [
+          "a vacuum leak",
+          "a weak fuel pump",
+          "a leaking injector"
+        ],
+        [
+          "takes fuel away",
+          "adds fuel",
+          "has switched off"
+        ]
+      ],
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+    "revisit": "What plus and minus trims mean, how to add them, and which pattern belongs to which fault",
+    "hints": [
+      "Add short and long trim first. Then compare the two speeds.",
+      "A hole of fixed size matters most when little air flows. A weak pump matters most when much fuel is needed."
+    ]
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "COMPARATIVE",
+    "prompt": "Compare fuel trim with a cook who keeps tasting and adding salt. What is the taste, what is the salt, and what is the recipe? Then say what a cook would notice who has to add 25% more salt every single day.",
+    "calibration_question": "Which part of your comparison stands for the long-term trim?",
+    "accessible_equivalent": "Speak the comparison, one part at a time."
+  },
+  "drills": [
+    {
+      "id": "volta.service.fuel.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 75,
+      "pass_threshold": {
+        "min_correct": 3,
+        "item_count": 3
+      },
+      "prompt": "Complete each statement.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "added"
+          ],
+          [
+            "13"
+          ],
+          [
+            "at idle"
+          ]
+        ],
+        "slot_labels": [
+          "A positive fuel trim means that fuel is",
+          "Short +6% and long +7% make a total of",
+          "A vacuum leak shows most clearly"
+        ],
+        "slot_units": [
+          null,
+          "%",
+          null
+        ],
+        "slot_options": [
+          [
+            "added",
+            "taken away",
+            "leaking"
+          ],
+          null,
+          [
+            "at idle",
+            "at high speed",
+            "with the engine off"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+      "explanation": "Plus means added. The two trims are summed. At idle the extra air is a large share of the whole."
+    },
+    {
+      "id": "volta.service.fuel.d7.classify",
+      "type": "CLASSIFY",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 150,
+      "pass_threshold": {
+        "min_correct": 6,
+        "item_count": 6
+      },
+      "prompt": "Match each pair of total trims with its likely cause.",
+      "validation_payload": {
+        "accuracy_metric": "bucket_assignment",
+        "buckets": {
+          "Vacuum leak": [
+            "Idle +28%, 2,500 rpm +6%",
+            "Idle +19%, 2,500 rpm +3%"
+          ],
+          "Too little fuel": [
+            "Idle +3%, uphill +24%",
+            "Idle +5%, full load +19%"
+          ],
+          "Too much fuel at idle": [
+            "Idle −17%, 2,500 rpm −3%",
+            "Idle −21%, 2,500 rpm −6%"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A keyboard-operated list with a labelled choice for each line; scored the same way.",
+      "explanation": "Large at idle and small at speed is a leak. Small at idle and large under load is a supply problem. A minus sign means that fuel is taken away, for example because an injector drips."
+    },
+    {
+      "id": "volta.service.fuel.d30.recall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 9
+      },
+      "prompt": "Without notes: explain how the computer decides how much fuel to inject, what fuel trims are, and how two readings point to a vacuum leak.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "air",
+          "injector",
+          "oxygen sensor",
+          "short",
+          "long",
+          "lean",
+          "idle",
+          "vacuum leak",
+          "smoke"
+        ],
+        "keyword_synonyms": {
+          "air": [
+            "airflow"
+          ],
+          "injector": [
+            "injectors",
+            "pulse width"
+          ],
+          "oxygen sensor": [
+            "oxygen",
+            "o2 sensor"
+          ],
+          "short": [
+            "short-term"
+          ],
+          "long": [
+            "long-term",
+            "learned"
+          ],
+          "lean": [
+            "too much air"
+          ],
+          "idle": [
+            "700 rpm"
+          ],
+          "vacuum leak": [
+            "leak"
+          ],
+          "smoke": [
+            "smoke machine"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A spoken answer turned into text by the device; scored the same way.",
+      "explanation": "A sensor measures the air, and the computer sets how long the injectors open. The oxygen sensor shows if that was right, and the computer corrects it. Short-term trim moves all the time and long-term trim is learned. High trim at idle that becomes normal at speed means a vacuum leak, and smoke at low pressure shows the place."
+    }
+  ]
+}

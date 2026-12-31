@@ -1,8 +1,8 @@
 {
-  "corpus_version": "1.11.0",
+  "corpus_version": "1.12.0",
   "spec_version": "4.4.0",
   "domain": "ee",
-  "generated_for": "VOLTA 0.17.0",
+  "generated_for": "VOLTA 0.18.0",
   "modules": [
     {
       "file": "e1-00-voltage-current-resistance.arc-module.json",
@@ -772,6 +772,157 @@
       "dag_branch": "auto.brakes",
       "prerequisites": [
         "volta.service.power-brakes"
+      ],
+      "tracks": [
+        "automotive"
+      ]
+    },
+    {
+      "file": "s8-09-four-stroke.arc-module.json",
+      "id": "volta.service.four-stroke",
+      "title": "The Four-Stroke Engine",
+      "unit": "Car care: engine",
+      "summary": "Follow one cylinder through its four strokes, and see why the camshaft turns at half speed.",
+      "profile": "CONCEPT",
+      "dag_branch": "auto.engine",
+      "prerequisites": [
+        "volta.ee.safety"
+      ],
+      "tracks": [
+        "automotive"
+      ]
+    },
+    {
+      "file": "s8-10-timing.arc-module.json",
+      "id": "volta.service.timing",
+      "title": "Valves and Timing",
+      "unit": "Car care: engine",
+      "summary": "Learn what keeps valves and pistons apart, and follow a timing belt change by its marks.",
+      "profile": "CONCEPT",
+      "dag_branch": "auto.engine",
+      "prerequisites": [
+        "volta.service.four-stroke"
+      ],
+      "tracks": [
+        "automotive"
+      ]
+    },
+    {
+      "file": "s8-11-lubrication.arc-module.json",
+      "id": "volta.service.lubrication",
+      "title": "Oil Pressure and Lubrication",
+      "unit": "Car care: engine",
+      "summary": "Trace the oil through an engine, and tell a bad lamp from a bad engine.",
+      "profile": "CONCEPT",
+      "dag_branch": "auto.engine",
+      "prerequisites": [
+        "volta.service.four-stroke",
+        "volta.service.fluids"
+      ],
+      "tracks": [
+        "automotive"
+      ]
+    },
+    {
+      "file": "s8-12-cooling.arc-module.json",
+      "id": "volta.service.cooling",
+      "title": "Engine Cooling",
+      "unit": "Car care: engine",
+      "summary": "See how heat leaves an engine, and find a leak with pressure instead of heat.",
+      "profile": "CONCEPT",
+      "dag_branch": "auto.engine",
+      "prerequisites": [
+        "volta.service.four-stroke"
+      ],
+      "tracks": [
+        "automotive"
+      ]
+    },
+    {
+      "file": "s8-13-engine-condition.arc-module.json",
+      "id": "volta.service.engine-condition",
+      "title": "Judging an Engine's Condition",
+      "unit": "Car care: engine",
+      "summary": "Read compression and leakage numbers, and say which part leaks before anything is opened.",
+      "profile": "SKILL",
+      "dag_branch": "auto.engine",
+      "prerequisites": [
+        "volta.service.four-stroke"
+      ],
+      "tracks": [
+        "automotive"
+      ]
+    },
+    {
+      "file": "s8-14-ignition.arc-module.json",
+      "id": "volta.service.ignition",
+      "title": "Ignition Systems",
+      "unit": "Car care: engine performance",
+      "summary": "Understand how 12 volts becomes a spark, name the cylinder that misfires, and know why you keep your hands away.",
+      "profile": "CONCEPT",
+      "dag_branch": "auto.performance",
+      "prerequisites": [
+        "volta.service.four-stroke"
+      ],
+      "tracks": [
+        "automotive"
+      ]
+    },
+    {
+      "file": "s8-15-fuel.arc-module.json",
+      "id": "volta.service.fuel",
+      "title": "Fuel Injection and Fuel Trim",
+      "unit": "Car care: engine performance",
+      "summary": "Learn how the computer meters fuel, and let two percentages tell you where a fault is.",
+      "profile": "SKILL",
+      "dag_branch": "auto.performance",
+      "prerequisites": [
+        "volta.service.four-stroke"
+      ],
+      "tracks": [
+        "automotive"
+      ]
+    },
+    {
+      "file": "s8-16-induction.arc-module.json",
+      "id": "volta.service.induction",
+      "title": "Air Intake and Boost",
+      "unit": "Car care: engine performance",
+      "summary": "See how exhaust can push more air into an engine, and find where the pressure goes.",
+      "profile": "CONCEPT",
+      "dag_branch": "auto.performance",
+      "prerequisites": [
+        "volta.service.fuel"
+      ],
+      "tracks": [
+        "automotive"
+      ]
+    },
+    {
+      "file": "s8-17-emissions.arc-module.json",
+      "id": "volta.service.emissions",
+      "title": "Exhaust and Emission Controls",
+      "unit": "Car care: engine performance",
+      "summary": "Know what each emission control catches, and prove a converter bad before anyone replaces it.",
+      "profile": "CONCEPT",
+      "dag_branch": "auto.performance",
+      "prerequisites": [
+        "volta.service.fuel"
+      ],
+      "tracks": [
+        "automotive"
+      ]
+    },
+    {
+      "file": "s8-18-monitors.arc-module.json",
+      "id": "volta.service.monitors",
+      "title": "OBD-II Monitors and Readiness",
+      "unit": "Car care: engine performance",
+      "summary": "Understand how a car tests itself, and why erasing a code can cost you an inspection.",
+      "profile": "CONCEPT",
+      "dag_branch": "auto.performance",
+      "prerequisites": [
+        "volta.service.emissions"
       ],
       "tracks": [
         "automotive"

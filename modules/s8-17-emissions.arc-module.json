@@ -1,0 +1,245 @@
+{
+  "id": "volta.service.emissions",
+  "version": "1.0.0",
+  "domain": "VOLTA Automotive — Car care: engine performance",
+  "dag_branch": "auto.performance",
+  "profile": "CONCEPT",
+  "prerequisites": [
+    "volta.service.fuel"
+  ],
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "agent",
+    "generator_id": "claude-volta-service/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "aa1-emissions",
+      "babcox-converter",
+      "vsp-converter",
+      "tceq-tampering"
+    ]
+  },
+  "content": {
+    "title": "Exhaust and Emission Controls",
+    "prequestion": {
+      "prompt": "Before reading: there are two oxygen sensors, one in front of the catalytic converter and one behind it. Behind a healthy converter, what does the rear signal look like?",
+      "options": [
+        "The same as the front one",
+        "Almost flat",
+        "It is off",
+        "Not sure"
+      ],
+      "answer": 1,
+      "why": "The front signal swings between rich and lean. A good converter stores and gives back oxygen, which smooths the swings out. If the rear sensor copies the front one, the converter may be worn out.",
+      "why_not": [
+        "That would be the sign of a converter that no longer does anything, or of something that fools the sensor.",
+        null,
+        "It is always working. The computer uses it to judge the converter.",
+        null
+      ]
+    },
+    "reading_markdown": "## What comes out\n\nIf gasoline burned perfectly, only carbon dioxide and water would come out. In a real engine three more things do:\n\n- **Carbon monoxide** (CO), from too little air. It is poisonous.\n- **Hydrocarbons** (HC), fuel that did not burn. They help make smog.\n- **Nitrogen oxides** (NOx), formed when the flame gets too hot. They harm lungs.\n\n## Four controls\n\n**PCV.** A little gas always slips past the rings into the crankcase. The **PCV valve** leads it back to the intake to be burned. If it is blocked, pressure builds up and oil leaks out.\n\n**EGR.** Some exhaust is led back into the intake. It takes up space, and the flame stays below about 2,800 °F, so less NOx forms. Stuck **open**, it makes a rough idle. Stuck **closed**, NOx rises and the engine may knock.\n\n**EVAP.** Fuel in the tank gives off vapor. A canister of **charcoal** holds it, and a **purge valve** later lets the engine burn it. The **fuel cap** belongs to this system. A loose one is enough for a code.\n\n**Catalytic converter.** A ceramic honeycomb with a thin layer of platinum, palladium and rhodium. On its surface CO and HC become carbon dioxide and water, and NOx becomes nitrogen and oxygen. It works only when it is **hot**.\n\n## Two sensors watch it\n\n![fig:converter]\n\nThe converter needs a mixture that swings between slightly rich and slightly lean. The **front sensor** steers that swing. The **rear sensor** checks the result. Behind a healthy converter it is almost flat. If it follows the front one, the computer stores **P0420**.\n\nP0420 does **not** say \"buy a converter\". First rule out:\n\n- an **exhaust leak** in front of the rear sensor, which lets air in,\n- a slow or wrong **sensor**,\n- a **misfire** or wrong fuel trims, which are found first.\n\n## What kills a converter\n\nThey seldom die of old age alone. **Raw fuel** from a misfire burns inside and melts the honeycomb. **Oil** and **coolant** coat it. If you replace it and leave the cause, the next one dies too.\n\nA melted one blocks the exhaust, and the car loses power at speed. A shop can measure the **back pressure**. More than about 1.25 psi at idle points to a blockage.\n\n## The law\n\nTaking a converter out, or switching off any emission control, is **tampering**. Federal law forbids it, and states add their own fines. That is true for owners too, not only for shops.\n\nThe converter gets hot enough to **light dry grass**. Never park on it. And never run an engine indoors: a working converter lowers CO, but it does not remove it.\n\n## Worked example\n\nMia's car has P0420. A forum says to change the converter, for $1,400.\n\nThe fuel trims are +2%, and there is no misfire code. The front sensor swings about once a second. The rear one swings **too**. Mia's shop lets the car cool and finds a black trail of soot at the joint in front of the converter.\n\nA gasket and four nuts cost **$60** with labor. After a full warm-up, the rear signal is nearly flat. Saved: 1,400 − 60 = **$1,340**. If the rear one had still been swinging, the converter would have been proven bad, and only then."
+  },
+  "gate": {
+    "type": "CLASSIFY",
+    "scoring_class": "B",
+    "expected_duration_s": 540,
+    "pass_threshold": {
+      "min_correct": 8,
+      "item_count": 9
+    },
+    "prompt": "Match each finding with the emission control it belongs to. You need 8 of 9.",
+    "validation_payload": {
+      "accuracy_metric": "bucket_assignment",
+      "buckets": {
+        "EVAP": [
+          "The fuel cap does not click any more",
+          "There is a smell of gasoline near the charcoal canister",
+          "The purge valve stays open all the time"
+        ],
+        "EGR": [
+          "The idle is rough because exhaust flows in at the wrong time",
+          "NOx is high, and the engine knocks under load"
+        ],
+        "PCV": [
+          "Pressure in the crankcase pushes oil out at the seals",
+          "The hose from the valve cover to the intake is blocked"
+        ],
+        "Converter": [
+          "Back pressure is 3 psi at idle",
+          "The rear sensor copies the front one, and there is no leak"
+        ]
+      },
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "A keyboard-operated list with a labelled choice for each line; scored the same way.",
+    "revisit": "What each emission control catches, and how two sensors, a leak check and the law come together in a converter diagnosis",
+    "hints": [
+      "Ask what each part handles: fuel vapor, exhaust sent back, crankcase gas, or the finished exhaust.",
+      "Vapor comes from the tank. NOx comes from too hot a flame."
+    ]
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "REDUCTIVE",
+    "prompt": "Someone tells you: \"My car has P0420, so I need a new converter.\" Answer in at most five sentences. Say what the code really reports, and name two things to check first.",
+    "calibration_question": "Did you say how a small exhaust leak can fool a sensor?",
+    "accessible_equivalent": "Speak the five sentences."
+  },
+  "drills": [
+    {
+      "id": "volta.service.emissions.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 75,
+      "pass_threshold": {
+        "min_correct": 3,
+        "item_count": 3
+      },
+      "prompt": "Complete each statement.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "charcoal"
+          ],
+          [
+            "cooler"
+          ],
+          [
+            "almost flat"
+          ]
+        ],
+        "slot_labels": [
+          "Fuel vapor from the tank is held in a canister of",
+          "EGR lowers NOx because it makes the flame",
+          "Behind a healthy converter, the sensor signal is"
+        ],
+        "slot_units": [
+          null,
+          null,
+          null
+        ],
+        "slot_options": [
+          [
+            "charcoal",
+            "platinum",
+            "oil"
+          ],
+          [
+            "cooler",
+            "hotter",
+            "faster"
+          ],
+          [
+            "almost flat",
+            "the same as in front",
+            "switched off"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+      "explanation": "Charcoal holds vapor until the engine burns it. A cooler flame makes less NOx. The stored oxygen smooths out the swings."
+    },
+    {
+      "id": "volta.service.emissions.d7.order",
+      "type": "ORDER_SEQUENCE",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 150,
+      "pass_threshold": {
+        "min_correct": 15,
+        "item_count": 15
+      },
+      "prompt": "A car has P0420. Put the work in order, cheapest and safest first.",
+      "validation_payload": {
+        "accuracy_metric": "kendall_tau",
+        "correct": [
+          "Check for misfire codes and wrong fuel trims",
+          "Compare the front and rear sensor signals",
+          "Let the exhaust cool",
+          "Look for a leak in front of the rear sensor",
+          "Repair the leak and compare the signals again",
+          "Replace the converter only if the rear signal still swings"
+        ]
+      },
+      "accessible_equivalent": "Move buttons beside each step, labelled for a screen reader; scored the same way.",
+      "explanation": "Data first, then a cold inspection, then the cheap repair. The converter comes last, with proof."
+    },
+    {
+      "id": "volta.service.emissions.d30.recall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 9
+      },
+      "prompt": "Without notes: explain what PCV, EGR, EVAP and the catalytic converter each do, and how you would judge a converter.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "crankcase",
+          "egr",
+          "nox",
+          "charcoal",
+          "converter",
+          "front",
+          "rear",
+          "leak",
+          "tampering"
+        ],
+        "keyword_synonyms": {
+          "crankcase": [
+            "pcv",
+            "blowby"
+          ],
+          "egr": [
+            "exhaust gas recirculation",
+            "recirculation"
+          ],
+          "nox": [
+            "nitrogen oxides",
+            "nitrogen"
+          ],
+          "charcoal": [
+            "canister",
+            "vapor",
+            "evap"
+          ],
+          "converter": [
+            "catalyst",
+            "catalytic"
+          ],
+          "front": [
+            "upstream"
+          ],
+          "rear": [
+            "downstream",
+            "behind"
+          ],
+          "leak": [
+            "leaks",
+            "soot"
+          ],
+          "tampering": [
+            "illegal",
+            "law"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A spoken answer turned into text by the device; scored the same way.",
+      "explanation": "PCV burns crankcase gas. EGR sends some exhaust back to cool the flame, so less NOx forms. EVAP holds fuel vapor in charcoal. The converter turns CO, fuel and NOx into harmless gases. To judge it, compare the front sensor, which swings, with the rear one, which should be flat, and rule out a leak first. Removing it is illegal tampering."
+    }
+  ]
+}

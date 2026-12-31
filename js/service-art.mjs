@@ -1,6 +1,7 @@
 /* Realistic drawings for the automotive service walkthroughs, in the manner of the multimeter: shaded parts, not symbols.
    scene(name, s) draws one scene in the state s that service.mjs works out, so the picture always agrees with the step.
    Every drawing gets its own ids, because a page can show many of them at once. */
+import { ENGINE_TOOL, engineScenes } from './engine-art.mjs';
 let count = 0;
 const DEFS = id => `<defs>
   <linearGradient id="${id}steel" x2="0" y2="1"><stop stop-color="#eef2f4"/><stop offset=".45" stop-color="#a3adb3"/><stop offset="1" stop-color="#59646b"/></linearGradient>
@@ -149,6 +150,7 @@ const SCENES = {
       <g transform="translate(224 116)"><rect width="126" height="170" rx="12" fill="#1a1f22" stroke="#78848a" stroke-width="2"/><rect x="9" y="10" width="108" height="116" rx="4" fill="#0c1a22"/>${label(63, 25, 'WHEEL SPEED, mph', 'middle', 'sv-s')}${bars ? ['LF', 'RF', 'LR', 'RR'].map((n, i) => `<rect x="${17 + i * 25}" y="${106 - bars[i] * 2.8}" width="17" height="${bars[i] * 2.8 + 1}" fill="${bars[i] ? '#6fd3a4' : '#ff8a7a'}"/>${label(25.5 + i * 25, 101 - bars[i] * 2.8, bars[i], 'middle', 'sv-s')}${label(25.5 + i * 25, 120, n, 'middle', 'sv-s')}`).join('') : label(63, 72, 'not connected', 'middle', 'sv-s')}${[24, 50, 76, 102].map(x => `<circle cx="${x}" cy="147" r="8" fill="#39434a" stroke="#59656c"/>`).join('')}</g>`;
   },
 };
+Object.assign(SCENES, engineScenes({ at, ring, label, plate, nut, floor }));
 /** One scene as the inside of an svg, 360 by 300. */
 export function sceneArt(name, s) { const id = `sv${++count}`; return DEFS(id) + SCENES[name](s, key => `url(#${id}${key})`); }
 export const SCENE_IDS = Object.keys(SCENES);
@@ -186,5 +188,6 @@ const TOOL = {
   meter: '<rect x="20" y="1" width="24" height="32" rx="5" fill="#dd8246" stroke="#743a17"/><rect x="23" y="4" width="18" height="9" fill="#cbd9b9"/><circle cx="32" cy="22" r="6" fill="#23292c"/>',
   newsensor: '<rect x="8" y="12" width="16" height="10" fill="#23292c" stroke="#9aa5ab"/><rect x="22" y="8" width="16" height="18" rx="3" fill="#39434a" stroke="#9aa5ab"/><path d="M38 17Q50 17 60 8" fill="none" stroke="#7a868c" stroke-width="4"/>',
 };
+Object.assign(TOOL, ENGINE_TOOL);
 export const toolArt = id => `<svg class="sv-tool" viewBox="0 0 64 34" aria-hidden="true">${TOOL[id]}</svg>`;
 export const TOOL_IDS = Object.keys(TOOL);

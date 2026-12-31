@@ -1,0 +1,266 @@
+{
+  "id": "volta.service.cooling",
+  "version": "1.0.0",
+  "domain": "VOLTA Automotive — Car care: engine",
+  "dag_branch": "auto.engine",
+  "profile": "CONCEPT",
+  "prerequisites": [
+    "volta.service.four-stroke"
+  ],
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "agent",
+    "generator_id": "claude-volta-service/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "oreilly-cooling",
+      "motor-cooling",
+      "haynes-coolant",
+      "caltech-thermostat"
+    ]
+  },
+  "content": {
+    "title": "Engine Cooling",
+    "prequestion": {
+      "prompt": "Before reading: why is the cooling system of a car kept under pressure?",
+      "options": [
+        "So that it boils later",
+        "So that the pump turns more easily",
+        "To keep dirt out",
+        "Not sure"
+      ],
+      "answer": 0,
+      "why": "Under pressure, water boils at a higher temperature. A 15 psi cap adds about 45 °F. That keeps the coolant liquid at the hottest spots around the cylinders.",
+      "why_not": [
+        null,
+        "The pump does not care much. The point is the boiling temperature.",
+        "A plain lid would do that too.",
+        null
+      ]
+    },
+    "reading_markdown": "## Too hot, and too cold\n\nAbout a third of the fuel's energy goes into the coolant. Without cooling, an engine would be ruined within minutes. But a cold engine is bad too: it uses more fuel, wears faster and gives no heat to the cabin. So the system has two jobs. It **warms up quickly**, and then it **holds** one temperature.\n\n![fig:cooling-loop]\n\n- The **water pump** keeps coolant moving. A belt drives it, or an electric motor.\n- The **thermostat** is a valve that opens with heat, on many cars at about 195 °F. Closed, it keeps the coolant in the engine. Open, it lets it flow to the radiator.\n- The **radiator** gives heat to the air.\n- The **fan** pulls air through when the car is slow or standing.\n- The **heater core** is a small radiator for the cabin.\n\n## The cap is a valve\n\nEach psi of pressure raises the boiling point by about **3 °F**. Under a 15 psi cap, water boils at 212 + 45 = 257 °F instead of 212 °F. A weak cap lets it boil early, and an engine overheats though every other part is good.\n\nThat is also the danger. Coolant above 212 °F stays liquid **only** because of the pressure. Open the cap, and part of it turns to steam in an instant and throws the rest into your face. **Never open a hot system.** An electric fan can also start by itself with the engine off.\n\n## Coolant\n\nIt is usually half **antifreeze** and half **distilled water**. The mix freezes later, boils later and stops rust. More antifreeze does not cool better, because pure antifreeze carries less heat than water. Use the type in the manual. Mixing types can form sludge.\n\nAntifreeze is **poisonous** and tastes sweet to pets and children. Wipe up every spill.\n\n## Reading the signs\n\n- **Hot in traffic, fine on the highway:** the fan, its fuse and relay\n- **Hot on the highway, fine in town:** a blocked radiator, a slipping pump\n- **Never gets warm, weak heater:** a thermostat stuck open\n- **Hot within minutes, top hose stays cold:** a thermostat stuck closed\n- **Loses coolant, no drops anywhere:** the head gasket, an inside leak\n\nA **pressure tester** makes a leak show itself on a cold engine. You pump it up to the number on the cap and never higher. If the needle stays for ten minutes, the system is tight.\n\nIf the needle climbs into the red while you drive: heater on full, pull over, engine off, and **wait**. Hours, not minutes.\n\n## Worked example\n\nKim's car overheats uphill. The cap says 16 psi. Kim's mechanic tests the cap: it opens at 7 psi.\n\n**A good cap:** 212 + 16 × 3 = **260 °F** before water boils. **This cap:** 212 + 7 × 3 = **233 °F**.\n\nUphill, the coolant at the hottest spots reaches about 240 °F. That is below 260 but above 233. So it boils with this cap, and steam pushes coolant out into the bottle. The next day the level is low, and it looks like a leak.\n\nThe tester holds 16 psi for ten minutes, so there is no leak. A new cap cures it. Kim still checks the level once more, cold, a few days later."
+  },
+  "gate": {
+    "type": "CLASSIFY",
+    "scoring_class": "B",
+    "expected_duration_s": 540,
+    "pass_threshold": {
+      "min_correct": 8,
+      "item_count": 9
+    },
+    "prompt": "Match each sign with the place to look first. You need 8 of 9.",
+    "validation_payload": {
+      "accuracy_metric": "bucket_assignment",
+      "buckets": {
+        "Fan or air flow": [
+          "The needle climbs in a traffic jam and falls again at 50 mph",
+          "With the air conditioning on, no fan runs at all",
+          "Leaves cover the front of the radiator"
+        ],
+        "Thermostat": [
+          "After 20 minutes of driving, the heater still blows cool air",
+          "Two minutes after a cold start it is in the red, and the top hose is cold"
+        ],
+        "Pressure is lost": [
+          "The cap opens at half the pressure printed on it",
+          "A white crust has formed below a hose clamp",
+          "The tester's needle falls, and the cabin carpet is wet",
+          "The tester's needle falls, nothing drips, and the oil looks milky"
+        ]
+      },
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "A keyboard-operated list with a labelled choice for each line; scored the same way.",
+    "revisit": "What the thermostat, fan, cap and pressure each do, and which sign belongs to which part",
+    "hints": [
+      "When does the fan matter: at low speed or at high speed?",
+      "A thermostat has two ways to fail. One makes the engine too cold, and the other too hot."
+    ]
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "REDUCTIVE",
+    "prompt": "Explain to a ten-year-old why nobody may open the radiator cap of a hot car, in at most four sentences. Do not use the word pressure without saying what it does.",
+    "calibration_question": "Did you explain why the coolant was not boiling before the cap came off?",
+    "accessible_equivalent": "Speak the four sentences."
+  },
+  "drills": [
+    {
+      "id": "volta.service.cooling.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 75,
+      "pass_threshold": {
+        "min_correct": 3,
+        "item_count": 3
+      },
+      "prompt": "Complete each statement.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "3"
+          ],
+          [
+            "run too cold"
+          ],
+          [
+            "distilled water"
+          ]
+        ],
+        "slot_labels": [
+          "Each psi raises the boiling point by about how many °F?",
+          "A thermostat stuck open makes the engine",
+          "The usual mix is half antifreeze and half"
+        ],
+        "slot_units": [
+          "°F",
+          null,
+          null
+        ],
+        "slot_options": [
+          null,
+          [
+            "run too cold",
+            "overheat",
+            "lose coolant"
+          ],
+          [
+            "distilled water",
+            "oil",
+            "alcohol"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+      "explanation": "Pressure delays boiling. A thermostat that never closes sends coolant to the radiator all the time. Distilled water leaves no scale."
+    },
+    {
+      "id": "volta.service.cooling.d7.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 150,
+      "pass_threshold": {
+        "min_correct": 4,
+        "item_count": 4
+      },
+      "prompt": "A cap is marked 13 psi. The tester shows that it opens at 5 psi.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "251"
+          ],
+          [
+            "227"
+          ],
+          [
+            "a cold engine"
+          ],
+          [
+            "13"
+          ]
+        ],
+        "slot_labels": [
+          "Boiling point with a good cap",
+          "Boiling point with this cap",
+          "The system is tested on",
+          "The tester is pumped up to"
+        ],
+        "slot_units": [
+          "°F",
+          "°F",
+          null,
+          "psi"
+        ],
+        "slot_options": [
+          null,
+          null,
+          [
+            "a cold engine",
+            "a hot engine",
+            "a running engine"
+          ],
+          null
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+      "explanation": "212 + 39 = 251 °F, and 212 + 15 = 227 °F. The test is done cold, up to the number printed on the cap, and no higher."
+    },
+    {
+      "id": "volta.service.cooling.d30.recall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 9
+      },
+      "prompt": "Without notes: explain how the cooling system warms an engine up, holds its temperature and is tested for leaks, and why a hot cap stays closed.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "thermostat",
+          "radiator",
+          "pump",
+          "fan",
+          "pressure",
+          "boil",
+          "cold",
+          "tester",
+          "antifreeze"
+        ],
+        "keyword_synonyms": {
+          "thermostat": [
+            "valve"
+          ],
+          "radiator": [
+            "radiators"
+          ],
+          "pump": [
+            "water pump"
+          ],
+          "fan": [
+            "fans"
+          ],
+          "pressure": [
+            "psi"
+          ],
+          "boil": [
+            "boils",
+            "boiling",
+            "steam"
+          ],
+          "cold": [
+            "cool",
+            "wait"
+          ],
+          "tester": [
+            "pressure test",
+            "needle"
+          ],
+          "antifreeze": [
+            "coolant",
+            "distilled"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A spoken answer turned into text by the device; scored the same way.",
+      "explanation": "The thermostat stays closed until the engine is warm, then lets coolant flow to the radiator. The pump moves it, and the fan helps when the car is slow. Pressure raises the boiling point, so a hot system would boil out if you opened the cap. A pressure tester on a cold engine, pumped to the number on the cap, shows leaks."
+    }
+  ]
+}

@@ -20,8 +20,8 @@ for (const lab of LABS) test(`walkthrough by tapping: ${lab.title}`, async () =>
   for (const [i, x] of j.steps.entries()) { assert.match(await step(page), new RegExp(`Step ${i + 1} of ${n}`)); for (const p of x.parts) { await tap(page, p.tool, p.spot.split('|')[0]); assert.equal(await say(page), p.say); } }
   for (const s of lab.steps.slice(j.steps.length)) {
     if (s.kind === 'choice') { await page.click(`[data-o="${s.want()}"]`); continue; }
-    const given = await page.locator('.ask-given').textContent(), num = given.match(/[\d,]+/g).map(v => Number(v.replace(/,/g, ''))), b = { load: num[0], torque: num[0], cold: num[0], drop: num[1], push: num[0] };
-    assert.ok(!given.includes(String(s.want(b)))); await page.fill('#labStep input', '1'); await page.click('#labStep form .btn'); assert.match(await step(page), /Not quite/); await page.fill('#labStep input', `${s.want(b)} ${s.unit}`); await page.click('#labStep form .btn');
+    const given = await page.locator('.ask-given').textContent(), num = given.match(/[\d,]+/g).map(v => Number(v.replace(/,/g, ''))), b = { load: num[0], torque: num[0], cold: num[0], drop: num[1], push: num[0], rpm: num[0], cap: num[0], best: num[0], st: num[0], lt: num[1], wanted: num[0], got: num[1] };
+    assert.ok(!num.includes(s.want(b))); await page.fill('#labStep input', '1'); await page.click('#labStep form .btn'); assert.match(await step(page), /Not quite/); await page.fill('#labStep input', `${s.want(b)} ${s.unit}`); await page.click('#labStep form .btn');
   }
   assert.match(await step(page), /Lab complete/); await done(page);
 });
@@ -47,6 +47,6 @@ test('the gates open and pass', async () => {
 test('home: not pushed at electrical learners, next in line with the Automotive switch, and on Choose your path', async () => {
   const today = page => page.locator('.today').textContent(), passed = ids => phases(Object.fromEntries(ids.map(id => [id, 'PHASE_4_SPACED_QUEUE'])), T0 + 9e9), cars = mods.filter(m => /^volta\.(ee|auto)\./.test(m.id)).map(m => m.id);
   let page = await openPage({ theory: false, state: passed(cars) }); assert.doesNotMatch(await today(page), /Hazards/); await page.click('[data-focus=automotive]'); assert.match(await today(page), /Next: Shop Hazards and Lifting a Car/); await page.click('[data-focus=electrical]'); assert.equal(await page.locator('[data-status^="volta.service."]').count(), 0);
-  await page.evaluate(() => { location.hash = 'tracks'; }); await page.waitForSelector('#servicePath'); assert.match(await page.locator('#servicePath').textContent(), /9 lessons.*factory repair manual/s); await page.click('#serviceGo'); await page.waitForSelector('.today'); assert.equal(await page.locator('[data-focus=automotive]').getAttribute('aria-pressed'), 'true'); await done(page);
+  await page.evaluate(() => { location.hash = 'tracks'; }); await page.waitForSelector('#servicePath'); assert.match(await page.locator('#servicePath').textContent(), /19 lessons.*factory repair manual/s); await page.click('#serviceGo'); await page.waitForSelector('.today'); assert.equal(await page.locator('[data-focus=automotive]').getAttribute('aria-pressed'), 'true'); await done(page);
   page = await openPage({ theory: false, state: passed([...cars, 'volta.service.lifting']) }); assert.doesNotMatch(await today(page), /Hazards/); await done(page);
 });

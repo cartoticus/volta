@@ -1,0 +1,254 @@
+{
+  "id": "volta.service.timing",
+  "version": "1.0.0",
+  "domain": "VOLTA Automotive — Car care: engine",
+  "dag_branch": "auto.engine",
+  "profile": "CONCEPT",
+  "prerequisites": [
+    "volta.service.four-stroke"
+  ],
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "agent",
+    "generator_id": "claude-volta-service/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "gates-timing",
+      "aa1-interference",
+      "aa1-vvt"
+    ]
+  },
+  "content": {
+    "title": "Valves and Timing",
+    "prequestion": {
+      "prompt": "Before reading: a timing belt looks as good as new, with no cracks. The car has 120,000 miles, and the manual says to replace it at 100,000. What do you do?",
+      "options": [
+        "Leave it, it looks good",
+        "Replace it",
+        "Look again in a year",
+        "Not sure"
+      ],
+      "answer": 1,
+      "why": "Inside the rubber are cords that carry the load. They tire with miles and heat, and nobody can see it. When the belt breaks, there is often no warning.",
+      "why_not": [
+        "Looks tell you little. The cords inside do the work, and they cannot be seen.",
+        null,
+        "If it breaks first, repair can cost several thousand dollars.",
+        null
+      ]
+    },
+    "reading_markdown": "## Two shafts that must agree\n\nThe crankshaft moves the pistons, and the camshaft opens the valves. A **timing belt** or a **timing chain** ties them together. The crankshaft turns twice for each turn of the camshaft, and the two may never slip.\n\n- A **belt** is quiet and light. It is made of rubber with cords inside, and has to be **replaced on schedule**, often at 60,000 to 100,000 miles, and on some engines later.\n- A **chain** is steel and runs in oil. It has no fixed interval, but it can **stretch** when the oil is old or low. A rattle in the first seconds after a cold start is a classic sign.\n\n## Interference\n\nIn many engines an open valve reaches down into the space that the piston uses a moment later. As long as the timing is right, they miss each other. This is an **interference engine**.\n\nIf the belt breaks, the camshaft stops at once. Some valves stay open. The pistons keep moving and **hit them**. Valves bend, and sometimes a piston breaks. The repair can cost thousands of dollars, and the belt would have cost a small part of that.\n\nIn a **non-interference** engine there is enough room. The engine just stops.\n\n## The marks\n\nEvery gear has a **timing mark**. When the crankshaft stands at its mark, the marks on the camshafts must meet theirs. The maker cut them there for this one job.\n\nThree rules follow:\n\n1. **Marks first.** They are lined up before the old belt comes off. Turn the engine only in its normal direction, and only by hand.\n2. **Nothing turns** while the belt is off.\n3. **Two full turns by hand** after the new belt is on. Then look at the marks again. Two turns bring both shafts back to the start. If the engine blocks on the way, stop: something is touching.\n\nThe **tensioner** keeps the belt tight. It is set the way the manual describes. A used belt is never fitted again. Because the engine is open, the **water pump**, tensioner and idlers are often replaced at the same time.\n\n## Timing that moves\n\nMost newer engines have **variable valve timing** (VVT). A **phaser** on the end of the camshaft turns it a little forward or back, often by 20 degrees or more. Oil pressure moves it, and the computer controls the oil with a small valve.\n\nThat gives a smooth idle, more torque and lower fuel use. It also means that **dirty or low oil** can cause a timing fault. The code may say that the camshaft is over-advanced. So with a VVT code, a technician looks at the oil level and its condition first, and only then at expensive parts.\n\n## Worked example\n\nRosa's car has an interference engine. The manual says 100,000 miles or 7 years for the belt. The car shows 88,000 miles and is 8 years old.\n\n**Miles left:** 100,000 − 88,000 = **12,000**. **Years:** 8 is more than 7, so the belt is **overdue** by a year.\n\nA shop does it. The crankshaft gear has 24 teeth, so the camshaft gears have **48**. If the belt were fitted one tooth off at a camshaft, that shaft would be out by 360 ÷ 48 = **7.5 degrees**, or 15 degrees of crankshaft rotation. That is enough to make the engine run badly, and in some engines enough for a valve to touch a piston.\n\nAfter two turns by hand, the marks meet. Only then does the shop put the covers back on."
+  },
+  "gate": {
+    "type": "CLASSIFY",
+    "scoring_class": "B",
+    "expected_duration_s": 540,
+    "pass_threshold": {
+      "min_correct": 8,
+      "item_count": 9
+    },
+    "prompt": "A timing belt is being replaced on an interference engine. Sort each action. You need 8 of 9.",
+    "validation_payload": {
+      "accuracy_metric": "bucket_assignment",
+      "buckets": {
+        "Right": [
+          "The crankshaft is brought to its mark before the tensioner is loosened",
+          "The engine is rotated twice with a ratchet after the new belt is on",
+          "A pump with a coolant trail is replaced at the same time",
+          "The tension is set by the maker's method"
+        ],
+        "Risks damage": [
+          "With the belt off, the crankshaft is turned to reach a bolt",
+          "The starter is used to seat the belt",
+          "The belt resists, so it is pried over the gear with a screwdriver",
+          "The engine blocks after half a turn, and more force is used",
+          "The old belt goes back on because it has no cracks"
+        ]
+      },
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "A keyboard-operated list with a labelled choice for each line; scored the same way.",
+    "revisit": "Why pistons and valves can meet, what the marks are for, and which moves are safe while the belt is off",
+    "hints": [
+      "For each action ask: could a piston move while the valves stand still?",
+      "Rubber with cords inside does not like sharp bends, tools or a second life."
+    ]
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "REDUCTIVE",
+    "prompt": "In at most five sentences, tell a friend why they should pay for a timing belt that still looks good. Say what would happen inside the engine if it broke.",
+    "calibration_question": "Did you explain why the pistons keep moving after the belt has broken?",
+    "accessible_equivalent": "Speak the five sentences."
+  },
+  "drills": [
+    {
+      "id": "volta.service.timing.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 75,
+      "pass_threshold": {
+        "min_correct": 3,
+        "item_count": 3
+      },
+      "prompt": "Complete each statement.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "by hand"
+          ],
+          [
+            "2"
+          ],
+          [
+            "an interference engine"
+          ]
+        ],
+        "slot_labels": [
+          "After a new belt, the engine is first turned",
+          "For each turn of the camshaft, the crankshaft turns how many times?",
+          "An engine whose valves can hit the pistons is called"
+        ],
+        "slot_units": [
+          null,
+          null,
+          null
+        ],
+        "slot_options": [
+          [
+            "by hand",
+            "with the starter",
+            "by pushing the car"
+          ],
+          null,
+          [
+            "an interference engine",
+            "a diesel engine",
+            "a VVT engine"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+      "explanation": "By hand you feel a problem before it bends anything. Two crankshaft turns make one camshaft turn. In an interference engine, valves and pistons share the same space at different times."
+    },
+    {
+      "id": "volta.service.timing.d7.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 150,
+      "pass_threshold": {
+        "min_correct": 3,
+        "item_count": 3
+      },
+      "prompt": "A camshaft gear has 40 teeth. The belt was fitted one tooth off.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "9"
+          ],
+          [
+            "18"
+          ],
+          [
+            "the oil level and condition"
+          ]
+        ],
+        "slot_labels": [
+          "The camshaft is wrong by how many degrees?",
+          "Measured at the crankshaft, that is",
+          "A code says that the camshaft is over-advanced, on an engine with VVT. The cheapest thing to check first is"
+        ],
+        "slot_units": [
+          "degrees",
+          "degrees",
+          null
+        ],
+        "slot_options": [
+          null,
+          null,
+          [
+            "the oil level and condition",
+            "the timing chain",
+            "the engine computer"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+      "explanation": "360 ÷ 40 = 9 degrees, and the crankshaft turns twice as far. Oil moves the phaser, so low or dirty oil can cause the code."
+    },
+    {
+      "id": "volta.service.timing.d30.recall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 8
+      },
+      "prompt": "Without notes: explain what a timing belt does, what can happen when it breaks, and how a new one is proven right.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "camshaft",
+          "crankshaft",
+          "valves",
+          "piston",
+          "interference",
+          "marks",
+          "by hand",
+          "interval"
+        ],
+        "keyword_synonyms": {
+          "camshaft": [
+            "cam",
+            "camshafts"
+          ],
+          "crankshaft": [
+            "crank"
+          ],
+          "valves": [
+            "valve"
+          ],
+          "piston": [
+            "pistons"
+          ],
+          "interference": [
+            "hit",
+            "bend",
+            "bent"
+          ],
+          "marks": [
+            "mark",
+            "lined up"
+          ],
+          "by hand": [
+            "two turns",
+            "ratchet"
+          ],
+          "interval": [
+            "miles",
+            "schedule"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A spoken answer turned into text by the device; scored the same way.",
+      "explanation": "The belt ties the camshaft to the crankshaft so that valves open at the right time. If it breaks in an interference engine, the pistons hit open valves and bend them. It is replaced at the interval, not by looks. The marks are lined up first, and two turns by hand prove that they still meet."
+    }
+  ]
+}

@@ -1,0 +1,257 @@
+{
+  "id": "volta.service.monitors",
+  "version": "1.0.0",
+  "domain": "VOLTA Automotive — Car care: engine performance",
+  "dag_branch": "auto.performance",
+  "profile": "CONCEPT",
+  "prerequisites": [
+    "volta.service.emissions"
+  ],
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "agent",
+    "generator_id": "claude-volta-service/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "nydmv-ready",
+      "motor-monitors",
+      "motor-readiness",
+      "cfr-86-1806"
+    ]
+  },
+  "content": {
+    "title": "OBD-II Monitors and Readiness",
+    "prequestion": {
+      "prompt": "Before reading: the engine lamp is on, and your inspection is tomorrow. You erase the code tonight, and the lamp goes out. What will the inspector's tool show?",
+      "options": [
+        "A healthy car",
+        "That the self-tests are not finished",
+        "The old code",
+        "Not sure"
+      ],
+      "answer": 1,
+      "why": "Erasing deletes the code and also all the results of the car's own tests. The tool shows them as \"not ready\", and with more than one or two of those the car is turned away.",
+      "why_not": [
+        "The lamp is out, but the tool asks for the finished tests too.",
+        null,
+        "The code is gone. The empty test list gives it away.",
+        null
+      ]
+    },
+    "reading_markdown": "## The car tests itself\n\nEvery gasoline car sold in the US since model year **1996** has **OBD-II**. The plug is near the driver's knees and is the same on every make. Behind it runs a set of self-tests, called **monitors**. Each one checks a system that keeps the exhaust clean.\n\n**Continuous monitors** run almost all the time: misfire, the fuel system, and the electrical parts.\n\n**The others** run **once in a trip**, and only when the conditions are right: catalytic converter, oxygen sensors and their heaters, EGR, and the fuel vapor system. The vapor test is strict. It has to find a leak as small as a hole of **0.020 inch**, half a millimeter.\n\n## Ready or not\n\nA monitor has two separate answers:\n\n- Has the test **finished**? That is **ready** or **not ready**.\n- Did it **pass**? If it fails, a code is stored.\n\nSo \"not ready\" does not mean bad. It means **no answer yet**.\n\nThree things set the monitors back to \"not ready\":\n\n1. Someone **erased the codes**.\n2. The **battery** was disconnected or went flat.\n3. The computer got new software.\n\nAn inspection looks at both. A car of model year 2001 or newer may usually have only **one** monitor that is not ready. Older ones may have two.\n\nFor a used car this is a great test. No lamp, no code, but almost nothing ready? Someone may have erased it all an hour before you came.\n\n## One bad trip, or two\n\nMany faults have to show up on **two trips** in a row before the lamp comes on. After the first, the code is only **pending**. That keeps the lamp quiet when something happens just once. A misfire that harms the converter does not wait. It **flashes** the lamp at once.\n\nWith a code, the computer saves a **freeze frame**: speed, load, temperature and engine speed at that moment. It is the best hint you get, and erasing deletes it. So **write it down first**.\n\n## The drive that sets them\n\nEach maker describes a **drive cycle**. A common pattern looks like this:\n\n- A **cold start**, after a night of standing.\n- A few minutes at **idle**.\n- Several minutes at a **steady 55 mph**.\n- **Coasting** down without the brake.\n- Then steady again, and a normal stop.\n\nThe fuel tank should be between about **half and three-quarters** full, because the vapor test often will not run with a full or empty tank. Some tests wait for others: the converter's monitor waits until the oxygen sensors have passed. Two days are often needed. Keep to the speed limit, and never read the tool while you drive.\n\n## Worked example\n\nNoah's 2015 car had a code for a fuel vapor leak. Noah fitted a new cap, erased the code, and drove 6 miles to the inspection.\n\nThe tool shows **8 monitors, 3 of them not ready**. Allowed is **1**. So 3 − 1 = **2** more must finish. The car is turned away, though nothing is broken.\n\nNoah drives to work for two days with the tank a little over half full. Now **7 of 8** are ready. The vapor test is still missing, but one is allowed. The car passes.\n\nIs the **repair** proven? Not yet. The only monitor that has not run is the one for the vapor system. Noah waits for it before calling the job done."
+  },
+  "gate": {
+    "type": "CLOZE",
+    "scoring_class": "B",
+    "expected_duration_s": 540,
+    "pass_threshold": {
+      "min_correct": 6,
+      "item_count": 6
+    },
+    "prompt": "A 2012 car has 9 monitors. Its codes were erased yesterday, after a new oxygen sensor was fitted. Now 5 monitors are ready. One not ready is allowed.",
+    "validation_payload": {
+      "accuracy_metric": "correct_slot_ratio",
+      "accept": [
+        [
+          "4"
+        ],
+        [
+          "3"
+        ],
+        [
+          "has not finished yet"
+        ],
+        [
+          "the oxygen sensor monitors"
+        ],
+        [
+          "the freeze frame"
+        ],
+        [
+          "has run without a new code"
+        ]
+      ],
+      "slot_labels": [
+        "Monitors that are not ready",
+        "Monitors that still have to finish before it can pass",
+        "\"Not ready\" means that a test",
+        "The converter's monitor will wait for",
+        "The speed and temperature when the first code was set are in",
+        "The new sensor is proven when its monitor"
+      ],
+      "slot_units": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "slot_options": [
+        null,
+        null,
+        [
+          "has not finished yet",
+          "has failed",
+          "is not fitted"
+        ],
+        [
+          "the oxygen sensor monitors",
+          "a new battery",
+          "a full tank"
+        ],
+        [
+          "the freeze frame",
+          "the drive cycle",
+          "the VIN"
+        ],
+        [
+          "has run without a new code",
+          "shows \"not ready\"",
+          "has been erased"
+        ]
+      ],
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+    "revisit": "What a monitor is, what sets it back, and why \"ready\" and \"passed\" are two answers",
+    "hints": [
+      "Count what is missing, then take away what is allowed.",
+      "Finished and passed are two different questions. What does each word answer?"
+    ]
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "REDUCTIVE",
+    "prompt": "You are about to buy a used car. In at most five sentences, explain to the seller why you want to plug in a tool even though no lamp is on, and what result would make you walk away.",
+    "calibration_question": "Did you say what else, apart from cheating, could have reset the monitors?",
+    "accessible_equivalent": "Speak the five sentences."
+  },
+  "drills": [
+    {
+      "id": "volta.service.monitors.d1.order",
+      "type": "ORDER_SEQUENCE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 75,
+      "pass_threshold": {
+        "min_correct": 10,
+        "item_count": 10
+      },
+      "prompt": "A car has a stored code. Put the steps in the right order.",
+      "validation_payload": {
+        "accuracy_metric": "kendall_tau",
+        "correct": [
+          "Write down the code and the freeze frame",
+          "Find the cause and repair it",
+          "Erase the code",
+          "Drive from a cold start with steady and coasting parts",
+          "Check that the monitors are ready and no code is back"
+        ]
+      },
+      "accessible_equivalent": "Move buttons beside each step, labelled for a screen reader; scored the same way.",
+      "explanation": "The evidence is saved first. The repair comes before erasing. Then the car proves it by its own tests."
+    },
+    {
+      "id": "volta.service.monitors.d7.set",
+      "type": "CONSTRUCT_SET",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 150,
+      "pass_threshold": {
+        "ratio": 1.0
+      },
+      "prompt": "What sets the monitors back to \"not ready\"? Choose every one.",
+      "validation_payload": {
+        "accuracy_metric": "set_f1",
+        "correct_set": [
+          "Erasing the codes",
+          "A battery that was disconnected",
+          "New software in the computer"
+        ],
+        "distractors": [
+          "Filling the tank",
+          "An oil change",
+          "A cold night",
+          "A long drive on the highway",
+          "Reading the codes with a tool"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A labelled checkbox list; scored the same way.",
+      "explanation": "All three wipe the computer's memory of finished tests. The others do not touch it, although a full tank can keep the vapor test from running."
+    },
+    {
+      "id": "volta.service.monitors.d30.recall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 9
+      },
+      "prompt": "Without notes: explain what OBD-II monitors are, what \"not ready\" means, and how you get a repaired car ready for an inspection.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "self-test",
+          "continuous",
+          "ready",
+          "erase",
+          "battery",
+          "freeze frame",
+          "cold start",
+          "steady",
+          "tank"
+        ],
+        "keyword_synonyms": {
+          "self-test": [
+            "tests itself",
+            "self-tests",
+            "tests"
+          ],
+          "continuous": [
+            "all the time"
+          ],
+          "ready": [
+            "finished",
+            "not ready"
+          ],
+          "erase": [
+            "erasing",
+            "erased",
+            "clear",
+            "clearing"
+          ],
+          "battery": [
+            "disconnected"
+          ],
+          "freeze frame": [
+            "snapshot"
+          ],
+          "cold start": [
+            "cold"
+          ],
+          "steady": [
+            "55 mph",
+            "highway"
+          ],
+          "tank": [
+            "half full",
+            "fuel level"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A spoken answer turned into text by the device; scored the same way.",
+      "explanation": "Monitors are tests that the car runs on itself. Some run all the time, others once in a trip under the right conditions. Not ready means that a test has not finished, often because codes were erased or the battery was disconnected. Write down the freeze frame, repair, erase, then drive from a cold start with steady and coasting parts, tank about half full, until the monitors are ready."
+    }
+  ]
+}
