@@ -1,6 +1,6 @@
 {
-  "registry_version": "1.10.0",
-  "last_reviewed": "2026-12-27",
+  "registry_version": "1.11.0",
+  "last_reviewed": "2026-12-31",
   "note": "Every id in a module's provenance.sources must appear here. Lessons are original writing; these were used for facts and cross-checking. 'reading' is what each lesson shows the learner: where to check it, and what the links do not cover.",
   "sources": [
     {
@@ -1682,6 +1682,270 @@
       "url": "https://media.defense.gov/2017/Nov/03/2002658624/-1/-1/1/171103-N-ZY182-15350.pdf",
       "tier": "A",
       "license": "Public domain (US government work)"
+    },
+    {
+      "id": "osha-1910-244",
+      "title": "Other portable tools and equipment: jacks (29 CFR 1910.244)",
+      "publisher": "OSHA",
+      "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.244",
+      "tier": "A",
+      "license": "Public domain (US government work)"
+    },
+    {
+      "id": "oreilly-lift",
+      "title": "How to lift and support a car",
+      "publisher": "O'Reilly Auto Parts",
+      "url": "https://www.oreillyauto.com/how-to-hub/diy-lift-and-support",
+      "tier": "C",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "cpsc-co",
+      "title": "Carbon monoxide questions and answers",
+      "publisher": "US Consumer Product Safety Commission",
+      "url": "https://www.cpsc.gov/Safety-Education/Safety-Education-Centers/Carbon-Monoxide-Information-Center/Carbon-Monoxide-Questions-and-Answers",
+      "tier": "A",
+      "license": "Public domain (US government work)"
+    },
+    {
+      "id": "dummies-coolant",
+      "title": "How to safely check the fluid in a coolant system",
+      "publisher": "Dummies",
+      "url": "https://www.dummies.com/article/home-auto-hobbies/automotive/car-repair-maintenance/general-car-repair-maintenance/how-to-safely-check-the-fluid-in-a-vehicles-coolant-system-196414/",
+      "tier": "C",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "mobil-oil-change",
+      "title": "How to change engine oil",
+      "publisher": "Mobil",
+      "url": "https://www.mobil.com/en/lubricants/for-personal-vehicles/auto-care/vehicle-maintenance/how-to-change-oil-in-car",
+      "tier": "C",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "mobil-viscosity",
+      "title": "Explaining viscosity designations",
+      "publisher": "Mobil",
+      "url": "https://www.mobil.com/en/lubricants/for-personal-vehicles/auto-care/all-about-oil/ask-our-auto-experts/explaining-viscosity-designations",
+      "tier": "C",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "kia-owner",
+      "title": "Owner maintenance schedule",
+      "publisher": "Kia",
+      "url": "https://ownersmanual.kia.com/full_webhelp/CD/2022/en_US/topics/chapter8_3_1.html",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "doe-maintain",
+      "title": "Gas mileage tips: keeping your car in shape",
+      "publisher": "US Department of Energy",
+      "url": "https://www.fueleconomy.gov/feg/maintain.jsp",
+      "tier": "A",
+      "license": "Public domain (US government work)"
+    },
+    {
+      "id": "gates-epdm",
+      "title": "How to diagnose EPDM serpentine belt wear",
+      "publisher": "Gates",
+      "url": "https://gates.com/us/en/industries/automotive/vehicle-aftermarket/power-up/belt-wear-diagnostic-tips-diagnose-epdm-serpentine-belt-wear.html",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "aaa-belts",
+      "title": "Car care: belts and hoses (PDF)",
+      "publisher": "AAA",
+      "url": "https://exchange.aaa.com/wp-content/uploads/2012/09/AAA-Car-Care-Belts-Hoses.pdf",
+      "tier": "C",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "oreilly-belt",
+      "title": "How to change a serpentine belt",
+      "publisher": "O'Reilly Auto Parts",
+      "url": "https://www.oreillyauto.com/how-to-hub/diy-change-serpentine-belt",
+      "tier": "C",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "nhtsa-tires",
+      "title": "Tires",
+      "publisher": "NHTSA",
+      "url": "https://www.nhtsa.gov/vehicle-safety/tires",
+      "tier": "A",
+      "license": "Public domain (US government work)"
+    },
+    {
+      "id": "kbb-tire",
+      "title": "How to decode tire numbers",
+      "publisher": "Kelley Blue Book",
+      "url": "https://www.kbb.com/car-advice/tire-numbers/",
+      "tier": "C",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "tirerack-lug",
+      "title": "The proper way to torque wheel nuts or bolts",
+      "publisher": "Tire Rack",
+      "url": "https://www.tirerack.com/upgrade-garage/what-is-the-proper-method-to-torque-wheel-lug-nuts-or-bolts",
+      "tier": "C",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "tirereview-wear",
+      "title": "Diagnosing tire wear problems",
+      "publisher": "Tire Review",
+      "url": "https://www.tirereview.com/diagnose-tire-wear-problems/",
+      "tier": "C",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "navy-cm13",
+      "title": "Construction Mechanic Basic, chapter 13: brakes (PDF)",
+      "publisher": "US Navy",
+      "url": "https://media.defense.gov/2014/Jun/20/2002655911/-1/-1/1/140620-N-ZZ182-6553.pdf",
+      "tier": "A",
+      "license": "Public domain (US government work)"
+    },
+    {
+      "id": "navy-cm14",
+      "title": "Construction Mechanic Basic, chapter 14: tires (PDF)",
+      "publisher": "US Navy",
+      "url": "https://media.defense.gov/2014/Jun/20/2002655912/-1/-1/1/140620-N-ZZ182-6554.pdf",
+      "tier": "A",
+      "license": "Public domain (US government work)"
+    },
+    {
+      "id": "fmvss-138",
+      "title": "FMVSS 138: tire pressure monitoring systems (PDF)",
+      "publisher": "US Department of Transportation",
+      "url": "https://www.govinfo.gov/content/pkg/CFR-2022-title49-vol6/pdf/CFR-2022-title49-vol6-sec571-138.pdf",
+      "tier": "A",
+      "license": "Public domain (US government work)"
+    },
+    {
+      "id": "babcox-tpms",
+      "title": "The ins and outs of indirect and direct TPMS",
+      "publisher": "Brake & Front End",
+      "url": "https://www.brakeandfrontend.com/tire-pressure-monitoring-systems-the-ins-and-outs-of-indirect-and-direct-tpms/",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "tirerack-tpms",
+      "title": "Common TPMS questions answered",
+      "publisher": "Tire Rack",
+      "url": "https://www.tirerack.com/upgrade-garage/common-tpms-questions-answered",
+      "tier": "C",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "fmvss-116",
+      "title": "FMVSS 116: motor vehicle brake fluids",
+      "publisher": "US Department of Transportation, by Cornell LII",
+      "url": "https://www.law.cornell.edu/cfr/text/49/571.116",
+      "tier": "A",
+      "license": "Public domain (US government work)"
+    },
+    {
+      "id": "oreilly-bleed",
+      "title": "How to bleed brakes",
+      "publisher": "O'Reilly Auto Parts",
+      "url": "https://www.oreillyauto.com/how-to-hub/brake-system/diy-how-to-bleed-brakes",
+      "tier": "C",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "haynes-pads",
+      "title": "How to change front brake pads",
+      "publisher": "Haynes",
+      "url": "https://us.haynes.com/pages/repair-guides-change-front-brake-pads-car",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "edmunds-pads",
+      "title": "How to change your brake pads",
+      "publisher": "Edmunds",
+      "url": "https://www.edmunds.com/how-to/how-to-change-your-brake-pads.html",
+      "tier": "C",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "epa-brakes",
+      "title": "Current best practices for preventing asbestos exposure among brake and clutch repair workers (PDF)",
+      "publisher": "US EPA",
+      "url": "https://www.epa.gov/sites/production/files/documents/brakebrochure-paginated.pdf",
+      "tier": "A",
+      "license": "Public domain (US government work)"
+    },
+    {
+      "id": "babcox-booster",
+      "title": "How to test vacuum power assist and hydroboost",
+      "publisher": "Brake & Front End",
+      "url": "https://www.brakeandfrontend.com/ase-a5-how-to-test-vacuum-power-assist-and-hydroboost-braking-systems/",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "babcox-epb",
+      "title": "Electronic parking brake diagnostics",
+      "publisher": "Brake & Front End",
+      "url": "https://www.brakeandfrontend.com/epb-diagnostics-electronic-parking-brake/",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "babcox-wss",
+      "title": "Wheel speed sensor diagnostics for meters and scopes",
+      "publisher": "Brake & Front End",
+      "url": "https://www.brakeandfrontend.com/wheel-speed-sensor-diagnostics-for-meters-and-scopes/",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "fmvss-126",
+      "title": "FMVSS 126: electronic stability control systems",
+      "publisher": "US Department of Transportation, by Cornell LII",
+      "url": "https://www.law.cornell.edu/cfr/text/49/571.126",
+      "tier": "A",
+      "license": "Public domain (US government work)"
+    },
+    {
+      "id": "clemson-abs",
+      "title": "Antilock braking systems",
+      "publisher": "Clemson Vehicular Electronics Laboratory",
+      "url": "https://cecas.clemson.edu/cvel/auto/systems/braking.html",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "clemson-tcs",
+      "title": "Traction control",
+      "publisher": "Clemson Vehicular Electronics Laboratory",
+      "url": "https://cecas.clemson.edu/cvel/auto/systems/traction_control.html",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "iitk-esc",
+      "title": "Electronic stability control",
+      "publisher": "IIT Kanpur",
+      "url": "https://home.iitk.ac.in/~vyas/ABS/ESC.html",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "aarp-abs",
+      "title": "Antilock brakes: know how they work",
+      "publisher": "AARP",
+      "url": "https://www.aarp.org/auto/driver-safety/antilock-brakes-know-how-they-work/",
+      "tier": "C",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
     }
   ],
   "reading": {
@@ -4102,6 +4366,291 @@
         }
       ],
       "not_covered": "The lesson leaves out threads, surface finish, weld symbols and the symbols for shape and position (GD&T). A size on the limit is accepted here. Some shops hold back a little for the error of the measuring tool."
+    },
+    "volta.service.lifting": {
+      "links": [
+        {
+          "source": "osha-1910-244",
+          "title": "Other portable tools and equipment: jacks (29 CFR 1910.244), OSHA",
+          "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.244",
+          "covers": "rated load, firm base, and blocking a raised load at once"
+        },
+        {
+          "source": "oreilly-lift",
+          "title": "How to lift and support a car, O'Reilly Auto Parts",
+          "url": "https://www.oreillyauto.com/how-to-hub/diy-lift-and-support",
+          "covers": "chocks, lifting points, stands and the push test"
+        },
+        {
+          "source": "cpsc-co",
+          "title": "Carbon monoxide questions and answers, US Consumer Product Safety Commission",
+          "url": "https://www.cpsc.gov/Safety-Education/Safety-Education-Centers/Carbon-Monoxide-Information-Center/Carbon-Monoxide-Questions-and-Answers",
+          "covers": "carbon monoxide and running cars in garages"
+        },
+        {
+          "source": "dummies-coolant",
+          "title": "How to safely check the fluid in a coolant system, Dummies",
+          "url": "https://www.dummies.com/article/home-auto-hobbies/automotive/car-repair-maintenance/general-car-repair-maintenance/how-to-safely-check-the-fluid-in-a-vehicles-coolant-system-196414/",
+          "covers": "hot cooling systems"
+        }
+      ],
+      "not_covered": "The OSHA rule is about workplaces. The figure of 3,500 lb for a car, and the notes on fans, fire, eyes and lifts, are general knowledge. The steps describe a typical car and are not a repair manual."
+    },
+    "volta.service.fluids": {
+      "links": [
+        {
+          "source": "mobil-oil-change",
+          "title": "How to change engine oil, Mobil",
+          "url": "https://www.mobil.com/en/lubricants/for-personal-vehicles/auto-care/vehicle-maintenance/how-to-change-oil-in-car",
+          "covers": "the steps of an oil and filter change"
+        },
+        {
+          "source": "mobil-viscosity",
+          "title": "Explaining viscosity designations, Mobil",
+          "url": "https://www.mobil.com/en/lubricants/for-personal-vehicles/auto-care/all-about-oil/ask-our-auto-experts/explaining-viscosity-designations",
+          "covers": "what 5W-30 means"
+        },
+        {
+          "source": "kia-owner",
+          "title": "Owner maintenance schedule, Kia",
+          "url": "https://ownersmanual.kia.com/full_webhelp/CD/2022/en_US/topics/chapter8_3_1.html",
+          "covers": "an example of what an owner checks, and how often"
+        },
+        {
+          "source": "doe-maintain",
+          "title": "Gas mileage tips: keeping your car in shape, US Department of Energy",
+          "url": "https://www.fueleconomy.gov/feg/maintain.jsp",
+          "covers": "fuel used by the wrong oil grade"
+        },
+        {
+          "source": "dummies-coolant",
+          "title": "How to safely check the fluid in a coolant system, Dummies",
+          "url": "https://www.dummies.com/article/home-auto-hobbies/automotive/car-repair-maintenance/general-car-repair-maintenance/how-to-safely-check-the-fluid-in-a-vehicles-coolant-system-196414/",
+          "covers": "checking coolant when the engine is cold"
+        },
+        {
+          "source": "fmvss-116",
+          "title": "FMVSS 116: motor vehicle brake fluids, US Department of Transportation, by Cornell LII",
+          "url": "https://www.law.cornell.edu/cfr/text/49/571.116",
+          "covers": "brake fluid types and water in the fluid"
+        }
+      ],
+      "not_covered": "The colors of fluids, the example intervals and the notes on severe service and electric cars are general knowledge. The steps describe a typical car and are not a repair manual."
+    },
+    "volta.service.belts": {
+      "links": [
+        {
+          "source": "gates-epdm",
+          "title": "How to diagnose EPDM serpentine belt wear, Gates",
+          "url": "https://gates.com/us/en/industries/automotive/vehicle-aftermarket/power-up/belt-wear-diagnostic-tips-diagnose-epdm-serpentine-belt-wear.html",
+          "covers": "how modern belts wear, and when to check them"
+        },
+        {
+          "source": "aaa-belts",
+          "title": "Car care: belts and hoses (PDF), AAA",
+          "url": "https://exchange.aaa.com/wp-content/uploads/2012/09/AAA-Car-Care-Belts-Hoses.pdf",
+          "covers": "signs of bad belts and hoses, and timing belts"
+        },
+        {
+          "source": "oreilly-belt",
+          "title": "How to change a serpentine belt, O'Reilly Auto Parts",
+          "url": "https://www.oreillyauto.com/how-to-hub/diy-change-serpentine-belt",
+          "covers": "tensioner, routing and refitting"
+        },
+        {
+          "source": "doe-maintain",
+          "title": "Gas mileage tips: keeping your car in shape, US Department of Energy",
+          "url": "https://www.fueleconomy.gov/feg/maintain.jsp",
+          "covers": "what a clogged air filter does"
+        }
+      ],
+      "not_covered": "The cabin filter, stretch belts and the notes on noises are general knowledge. The steps describe a typical car and are not a repair manual."
+    },
+    "volta.service.tires": {
+      "links": [
+        {
+          "source": "nhtsa-tires",
+          "title": "Tires, NHTSA",
+          "url": "https://www.nhtsa.gov/vehicle-safety/tires",
+          "covers": "pressure, tread, rotation, age and the date code"
+        },
+        {
+          "source": "kbb-tire",
+          "title": "How to decode tire numbers, Kelley Blue Book",
+          "url": "https://www.kbb.com/car-advice/tire-numbers/",
+          "covers": "every part of the size code"
+        },
+        {
+          "source": "tirerack-lug",
+          "title": "The proper way to torque wheel nuts or bolts, Tire Rack",
+          "url": "https://www.tirerack.com/upgrade-garage/what-is-the-proper-method-to-torque-wheel-lug-nuts-or-bolts",
+          "covers": "star pattern, clean threads and retorque"
+        },
+        {
+          "source": "tirereview-wear",
+          "title": "Diagnosing tire wear problems, Tire Review",
+          "url": "https://www.tirereview.com/diagnose-tire-wear-problems/",
+          "covers": "what each wear pattern means"
+        },
+        {
+          "source": "navy-cm14",
+          "title": "Construction Mechanic Basic, chapter 14: tires (PDF), US Navy",
+          "url": "https://media.defense.gov/2014/Jun/20/2002655912/-1/-1/1/140620-N-ZZ182-6554.pdf",
+          "covers": "tire construction, sizes, and pressure and temperature"
+        },
+        {
+          "source": "doe-maintain",
+          "title": "Gas mileage tips: keeping your car in shape, US Department of Energy",
+          "url": "https://www.fueleconomy.gov/feg/maintain.jsp",
+          "covers": "fuel lost to low pressure"
+        }
+      ],
+      "not_covered": "Advice on nails and repairs is general knowledge. The steps describe a typical car and are not a repair manual."
+    },
+    "volta.service.tpms": {
+      "links": [
+        {
+          "source": "fmvss-138",
+          "title": "FMVSS 138: tire pressure monitoring systems (PDF), US Department of Transportation",
+          "url": "https://www.govinfo.gov/content/pkg/CFR-2022-title49-vol6/pdf/CFR-2022-title49-vol6-sec571-138.pdf",
+          "covers": "the 25% rule, the 20 minutes and the fault signal"
+        },
+        {
+          "source": "babcox-tpms",
+          "title": "The ins and outs of indirect and direct TPMS, Brake & Front End",
+          "url": "https://www.brakeandfrontend.com/tire-pressure-monitoring-systems-the-ins-and-outs-of-indirect-and-direct-tpms/",
+          "covers": "direct and indirect systems, batteries and relearning"
+        },
+        {
+          "source": "tirerack-tpms",
+          "title": "Common TPMS questions answered, Tire Rack",
+          "url": "https://www.tirerack.com/upgrade-garage/common-tpms-questions-answered",
+          "covers": "everyday questions about the lamp and the sensors"
+        },
+        {
+          "source": "nhtsa-tires",
+          "title": "Tires, NHTSA",
+          "url": "https://www.nhtsa.gov/vehicle-safety/tires",
+          "covers": "steady and flashing lamps"
+        }
+      ],
+      "not_covered": "Electric cars and most cars after 2007 follow the same rule. Older cars, trailers and other countries can differ. The steps describe a typical car and are not a repair manual."
+    },
+    "volta.service.hydraulics": {
+      "links": [
+        {
+          "source": "navy-cm13",
+          "title": "Construction Mechanic Basic, chapter 13: brakes (PDF), US Navy",
+          "url": "https://media.defense.gov/2014/Jun/20/2002655911/-1/-1/1/140620-N-ZZ182-6553.pdf",
+          "covers": "master cylinders, two circuits, pressure and bleeding"
+        },
+        {
+          "source": "fmvss-116",
+          "title": "FMVSS 116: motor vehicle brake fluids, US Department of Transportation, by Cornell LII",
+          "url": "https://www.law.cornell.edu/cfr/text/49/571.116",
+          "covers": "fluid types, boiling points and handling"
+        },
+        {
+          "source": "oreilly-bleed",
+          "title": "How to bleed brakes, O'Reilly Auto Parts",
+          "url": "https://www.oreillyauto.com/how-to-hub/brake-system/diy-how-to-bleed-brakes",
+          "covers": "the steps of bleeding"
+        }
+      ],
+      "not_covered": "The piston sizes and pedal forces in the examples are round numbers chosen for the arithmetic. Friction in the parts is left out. The steps describe a typical car and are not a repair manual."
+    },
+    "volta.service.discs": {
+      "links": [
+        {
+          "source": "navy-cm13",
+          "title": "Construction Mechanic Basic, chapter 13: brakes (PDF), US Navy",
+          "url": "https://media.defense.gov/2014/Jun/20/2002655911/-1/-1/1/140620-N-ZZ182-6553.pdf",
+          "covers": "calipers, drums, self-energizing shoes and energy"
+        },
+        {
+          "source": "haynes-pads",
+          "title": "How to change front brake pads, Haynes",
+          "url": "https://us.haynes.com/pages/repair-guides-change-front-brake-pads-car",
+          "covers": "the steps of a pad change, and wear limits"
+        },
+        {
+          "source": "edmunds-pads",
+          "title": "How to change your brake pads, Edmunds",
+          "url": "https://www.edmunds.com/how-to/how-to-change-your-brake-pads.html",
+          "covers": "when pads are worn, and compressing the piston"
+        },
+        {
+          "source": "epa-brakes",
+          "title": "Current best practices for preventing asbestos exposure among brake and clutch repair workers (PDF), US EPA",
+          "url": "https://www.epa.gov/sites/production/files/documents/brakebrochure-paginated.pdf",
+          "covers": "brake dust and asbestos"
+        }
+      ],
+      "not_covered": "The wear rates in the examples are invented for the arithmetic. Notes on squeal tabs, glazing and shaking are general knowledge. The steps describe a typical car and are not a repair manual."
+    },
+    "volta.service.power-brakes": {
+      "links": [
+        {
+          "source": "babcox-booster",
+          "title": "How to test vacuum power assist and hydroboost, Brake & Front End",
+          "url": "https://www.brakeandfrontend.com/ase-a5-how-to-test-vacuum-power-assist-and-hydroboost-braking-systems/",
+          "covers": "how a booster is tested, normal vacuum, and hydroboost"
+        },
+        {
+          "source": "babcox-epb",
+          "title": "Electronic parking brake diagnostics, Brake & Front End",
+          "url": "https://www.brakeandfrontend.com/epb-diagnostics-electronic-parking-brake/",
+          "covers": "electric parking brakes and the scan tool"
+        },
+        {
+          "source": "navy-cm13",
+          "title": "Construction Mechanic Basic, chapter 13: brakes (PDF), US Navy",
+          "url": "https://media.defense.gov/2014/Jun/20/2002655911/-1/-1/1/140620-N-ZZ182-6553.pdf",
+          "covers": "boosters and mechanical parking brakes"
+        }
+      ],
+      "not_covered": "The size of the booster in the examples is a round number. Notes on electric boosters are general knowledge. The steps describe a typical car and are not a repair manual."
+    },
+    "volta.service.abs": {
+      "links": [
+        {
+          "source": "clemson-abs",
+          "title": "Antilock braking systems, Clemson Vehicular Electronics Laboratory",
+          "url": "https://cecas.clemson.edu/cvel/auto/systems/braking.html",
+          "covers": "how ABS holds and releases pressure, and slip"
+        },
+        {
+          "source": "clemson-tcs",
+          "title": "Traction control, Clemson Vehicular Electronics Laboratory",
+          "url": "https://cecas.clemson.edu/cvel/auto/systems/traction_control.html",
+          "covers": "how a spinning wheel is slowed"
+        },
+        {
+          "source": "iitk-esc",
+          "title": "Electronic stability control, IIT Kanpur",
+          "url": "https://home.iitk.ac.in/~vyas/ABS/ESC.html",
+          "covers": "the extra sensors, and which wheel is braked"
+        },
+        {
+          "source": "fmvss-126",
+          "title": "FMVSS 126: electronic stability control systems, US Department of Transportation, by Cornell LII",
+          "url": "https://www.law.cornell.edu/cfr/text/49/571.126",
+          "covers": "what the US rule asks of stability control"
+        },
+        {
+          "source": "babcox-wss",
+          "title": "Wheel speed sensor diagnostics for meters and scopes, Brake & Front End",
+          "url": "https://www.brakeandfrontend.com/wheel-speed-sensor-diagnostics-for-meters-and-scopes/",
+          "covers": "testing passive and active wheel speed sensors"
+        },
+        {
+          "source": "aarp-abs",
+          "title": "Antilock brakes: know how they work, AARP",
+          "url": "https://www.aarp.org/auto/driver-safety/antilock-brakes-know-how-they-work/",
+          "covers": "how to brake with ABS"
+        }
+      ],
+      "not_covered": "Which wheel is braked in a skid is the simple textbook case. Real systems brake several wheels. What the lamps mean is general knowledge, and the owner's manual has the last word. The steps describe a typical car and are not a repair manual."
     }
   }
 }

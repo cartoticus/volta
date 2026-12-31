@@ -20,8 +20,11 @@ export const AC_DANGER = '<p class="danger ac-danger"><b>Dangerous voltage. Stud
 
 /* On every security camera lesson. */
 export const CCTV_DANGER = '<p class="danger cctv-danger"><b>12 V DC is for practice. The rest is for study.</b> A camera supply plugs into the wall, and its wall side can kill: never open it. Power over Ethernet runs at 44 to 57 V DC, above the 24 V limit here, so VOLTA never asks you to cut, open or measure such a cable. A fall from a ladder, or a drill that hits a hidden cable, is the other danger of this work.</p>';
-/* On a lab that shows Power over Ethernet. */
+/* On every automotive service lesson. */
+export const SERVICE_DANGER = '<p class="danger service-danger"><b>Cars crush, burn and roll.</b> A car on a jack can fall. Hot coolant and oil burn. Brake work that goes wrong can kill you and others. Walking through a job here does not make you ready to do it alone: have a qualified technician do it or check it. Never touch, unplug or test hybrid or electric high-voltage parts (usually orange cables), airbags, seat belt tensioners or the ignition\'s high-voltage side.</p>';
+/* On every mechanical lesson. */
 export const MECH_DANGER = '<p class="danger mech-danger"><b>Small, light things only.</b> The sums here are for learning. Never use them to choose or approve anything that a person\'s safety depends on, such as lifting gear, ladders, shelves over a bed, car parts, pressure vessels or parts of a building. That takes the maker\'s ratings, the codes and a qualified engineer. Wear safety glasses when something could snap, and keep fingers away from moving gears and heavy loads.</p>';
+/* On a lab that shows Power over Ethernet. */
 export const POE_DANGER = '<p class="danger poe-danger"><b>Above 24 V. Study only.</b> This lab shows Power over Ethernet, at 44 to 57 V DC. Do not cut, open or measure such a cable to try it. Hands-on practice in VOLTA stays at 24 V DC or below.</p>';
 
 /* On every master electrician theory lesson. */

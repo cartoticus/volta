@@ -10,6 +10,7 @@ import { masterFigures } from './master-figures.mjs';
 import { equipmentFigures } from './equipment-figures.mjs';
 import { cctvFigures } from './cctv-art.mjs';
 import { mechFigures } from './mech-art.mjs';
+import { serviceFigures } from './service-figures.mjs';
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const wire = d => `<path class="w" d="${d}"/>`;
@@ -190,6 +191,6 @@ const FIG = {
       + put('resistor', 280, 120, 90) + wire('M262 140L298 100') + text(258, 116, 'sensor', 'lbl', 'end') + text(162, 46, 'signal pin', 'small', 'start') + text(215, 78, 'signal wire', 'small') + text(215, 198, 'ground wire', 'small') + text(76, 86, 'fixed', 'small')),
   },
 };
-Object.assign(FIG, theoryFigures({ SYMBOL, wire, text, turn, spot, earth, svg }), buildFigures({ wire, text, put, spot, svg }), repairFigures({ wire, text, put, spot, svg }), acFigures({ wire, text, svg }), masterFigures({ wire, text, svg }), equipmentFigures({ wire, text, svg }), cctvFigures({ svg }), mechFigures({ svg }));
+Object.assign(FIG, theoryFigures({ SYMBOL, wire, text, turn, spot, earth, svg }), buildFigures({ wire, text, put, spot, svg }), repairFigures({ wire, text, put, spot, svg }), acFigures({ wire, text, svg }), masterFigures({ wire, text, svg }), equipmentFigures({ wire, text, svg }), cctvFigures({ svg }), mechFigures({ svg }), serviceFigures({ svg }));
 export const FIGURE_IDS = Object.keys(FIG);
 export const figure = id => (FIG[id] ? `<figure class="fig">${FIG[id].draw()}<figcaption>${esc(FIG[id].cap)}</figcaption>${FIG[id].list ? `<details><summary>The same diagram in words</summary><ul>${FIG[id].list.map(x => `<li>${esc(x)}</li>`).join('')}</ul></details>` : ''}</figure>` : '');

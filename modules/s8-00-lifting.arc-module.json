@@ -1,0 +1,250 @@
+{
+  "id": "volta.service.lifting",
+  "version": "1.0.0",
+  "domain": "VOLTA Automotive — Car care: general service",
+  "dag_branch": "auto.general",
+  "profile": "CONCEPT",
+  "prerequisites": [
+    "volta.ee.safety"
+  ],
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "agent",
+    "generator_id": "claude-volta-service/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "osha-1910-244",
+      "oreilly-lift",
+      "cpsc-co",
+      "dummies-coolant"
+    ]
+  },
+  "content": {
+    "title": "Shop Hazards and Lifting a Car",
+    "prequestion": {
+      "prompt": "Before reading: a good hydraulic jack holds a car up. You want to reach underneath for one minute. What makes that safe?",
+      "options": [
+        "A jack with a high rating",
+        "Doing it quickly",
+        "Stands under the car, carrying its weight",
+        "Not sure"
+      ],
+      "answer": 2,
+      "why": "A jack is a lifting tool. Its seal can leak, or its wheels can roll. A stand is a solid piece of metal with a pin or a ratchet, and it has nothing in it that can sink.",
+      "why_not": [
+        "A rating says how much it can lift. It does not promise that the seal holds or that the car cannot slide off.",
+        "A falling car needs less than a second. Being quick does not help.",
+        null,
+        null
+      ]
+    },
+    "reading_markdown": "## Six ways a car can hurt you\n\nA family car weighs about 3,500 lb, and it carries heat, fuel, springs and moving parts. Before any job, ask what each of these could do today.\n\n- **Weight.** A car that rolls or drops crushes whatever is under it.\n- **Heat.** Coolant in a hot engine is under pressure. Open the cap, and it can boil out over your face and arms. Oil, exhaust and brakes burn too.\n- **Gas.** An engine makes **carbon monoxide**. You cannot see or smell it. Never run a car in an attached garage, not even with the big door open.\n- **Fire.** Fuel vapor needs one spark. Oily rags belong in a closed metal can.\n- **Movement.** Belts and fans take sleeves, hair and fingers. An electric fan can start **by itself** while the engine is off and hot.\n- **Stored energy.** Airbags, seat belt tensioners, orange high-voltage cables and springs under load. Recognize them and leave them alone.\n\nEye protection comes first, because rust and fluid fall straight down on a person who looks up.\n\n## A jack lifts. A stand holds.\n\nHydraulic jacks lift with oil behind a seal. If the seal leaks, the car sinks. If the jack stands on dirt or on a slope, it tips. That is why the federal rule for workplaces says that a raised load must be **blocked or secured at once**, and that the jack needs a firm base and a rating that covers the load.\n\n**Jack stands** are solid. Their height is set by a pin or a ratchet, and they are always used in **pairs** of the same height. A brick, a block of concrete or a stack of wood is not a stand, because it can split without warning.\n\nThe small jack in the trunk is only for changing a wheel at the roadside. Nobody goes under a car that it holds.\n\n## Four things must be true\n\n1. **It cannot roll.** Level, hard ground. In Park, or in first gear. Parking brake on. **Chocks** at the wheels that stay down. On most cars the parking brake works only on the rear wheels, so once the rear is in the air, the chocks are all that is left.\n2. **It is lifted at the right place.** The manual shows the **lifting points**: a thick crossmember, or reinforced spots on the sills. An oil pan, a floor panel or an exhaust pipe bends, and then the car slides.\n3. **Stands carry it.** They go under the points that the manual shows. The jack is let down until the weight rests on them.\n4. **It passed the push test.** Push firmly on the body from the side and from the end, before anyone reaches under. If it moves at all, take it down and start again.\n\nWheels that have been taken off can lie under the sill as one more backup.\n\n## What a shop lift changes\n\nA shop lift has arms or ramps and **mechanical locks**. The technician raises the car a little above the working height, then lets it down onto the locks. The idea is the same as with stands: oil lifts, and steel holds. The weight has to be balanced too. If a heavy engine comes out, the rest of the car can tip backward.\n\n## Coming down again\n\nThe order is turned around. The jack takes the weight, the stands come out, everyone stands clear, the car goes down, and the chocks leave last.\n\n## Worked example\n\nPriya wants to look at a rattle under the rear of a car. It weighs 3,400 lb, and 40% of that is on the rear wheels.\n\nThe rear carries 3,400 × 0.4 = **1,360 lb**. A 2-ton jack can lift 4,000 lb, so it is strong enough.\n\nThe rear goes up, so the rear parking brake will not hold anything. Priya puts chocks in front of and behind both **front** wheels. The manual shows a crossmember in the middle for the jack, and a spot on each sill for the stands. The car comes down onto two stands. Priya pushes on it from the side, and one stand rocks: there is a small stone under its foot. The car goes up again, the stone goes away, and the second push moves nothing. Only now does Priya slide under it, wearing glasses."
+  },
+  "gate": {
+    "type": "CLASSIFY",
+    "scoring_class": "B",
+    "expected_duration_s": 600,
+    "pass_threshold": {
+      "min_correct": 11,
+      "item_count": 12
+    },
+    "prompt": "A front end is going up on a driveway. Sort each thing you see. You need 11 of 12.",
+    "validation_payload": {
+      "accuracy_metric": "bucket_assignment",
+      "buckets": {
+        "Fine as it is": [
+          "The rear wheels are blocked on both sides",
+          "Both stands are set to the same notch",
+          "The jack pushes on the beam that the manual shows",
+          "The concrete under it is level and dry"
+        ],
+        "Fix before going on": [
+          "Only one stand is in place, on the left",
+          "The jack's wheels sit on gravel",
+          "The stands are in place but the jack still carries the weight",
+          "The body shifts a little when it is pushed"
+        ],
+        "Never acceptable": [
+          "A cinder block is used as a stand",
+          "A person lies under it with only the jack in place",
+          "The jack lifts at the oil pan",
+          "The engine runs with the garage door half open"
+        ]
+      },
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "A keyboard-operated list with a labelled choice for each line; scored the same way.",
+    "revisit": "What each of the four conditions for a raised car means, and which substitutes or shortcuts can never be made safe",
+    "hints": [
+      "For each line, ask what would happen if the jack lost its oil right now.",
+      "Some faults are repaired by finishing or repeating a step. Others are wrong whatever you do next. That is the difference between the last two groups."
+    ]
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "SPATIAL",
+    "prompt": "Draw a car from the side with its rear end raised. Mark where the chocks go, where the jack lifts, and where the stands stand. Beside each one, write what would happen if it were missing.",
+    "calibration_question": "Which one did you nearly leave out, and why is it easy to forget?",
+    "accessible_equivalent": "Describe the drawing aloud, from the front of the car to the back, with the reason for each part."
+  },
+  "drills": [
+    {
+      "id": "volta.service.lifting.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 75,
+      "pass_threshold": {
+        "min_correct": 3,
+        "item_count": 3
+      },
+      "prompt": "Complete each statement.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "jack stands"
+          ],
+          [
+            "front wheels"
+          ],
+          [
+            "no smell"
+          ]
+        ],
+        "slot_labels": [
+          "What carries the weight while someone is underneath?",
+          "The rear is raised. The chocks go at the",
+          "Carbon monoxide has"
+        ],
+        "slot_units": [
+          null,
+          null,
+          null
+        ],
+        "slot_options": [
+          [
+            "jack stands",
+            "the floor jack",
+            "the parking brake"
+          ],
+          [
+            "front wheels",
+            "rear wheels"
+          ],
+          [
+            "no smell",
+            "a smell of fuel"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+      "explanation": "Stands hold, and jacks only lift. The wheels on the ground get the chocks. Carbon monoxide gives no warning, so an engine never runs in a garage attached to a house."
+    },
+    {
+      "id": "volta.service.lifting.d7.order",
+      "type": "ORDER_SEQUENCE",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 150,
+      "pass_threshold": {
+        "min_correct": 15,
+        "item_count": 15
+      },
+      "prompt": "The front of a car goes up for an inspection from below. Put the steps in order.",
+      "validation_payload": {
+        "accuracy_metric": "kendall_tau",
+        "correct": [
+          "Chock the rear wheels",
+          "Raise the car at its lifting point",
+          "Put a stand under each side",
+          "Let the jack down until the stands are loaded",
+          "Push hard on the body",
+          "Slide underneath with eye protection on"
+        ]
+      },
+      "accessible_equivalent": "Move buttons beside each step, labelled for a screen reader; scored the same way.",
+      "explanation": "First it cannot roll, then it goes up, then something solid carries it. The push test comes last, because it tests everything before it."
+    },
+    {
+      "id": "volta.service.lifting.d30.recall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 7
+      },
+      "prompt": "Without notes: explain how to raise a car so that a person can go underneath, and why the jack alone is not enough.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "chock",
+          "level",
+          "lifting point",
+          "stands",
+          "push",
+          "leak",
+          "parking brake"
+        ],
+        "keyword_synonyms": {
+          "chock": [
+            "chocks",
+            "chocked",
+            "block the wheels",
+            "wedges"
+          ],
+          "level": [
+            "flat",
+            "hard ground",
+            "solid ground",
+            "firm ground"
+          ],
+          "lifting point": [
+            "lifting points",
+            "jacking point",
+            "jacking points",
+            "crossmember",
+            "jack point"
+          ],
+          "stands": [
+            "stand",
+            "jack stands",
+            "axle stands"
+          ],
+          "push": [
+            "shake",
+            "rock",
+            "rocks",
+            "test"
+          ],
+          "leak": [
+            "leaks",
+            "sink",
+            "sinks",
+            "slip",
+            "slips",
+            "seal",
+            "fail",
+            "fails"
+          ],
+          "parking brake": [
+            "handbrake",
+            "emergency brake"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A spoken answer turned into text by the device; scored the same way.",
+      "explanation": "Use level, hard ground, set the parking brake, and chock the wheels that stay down. Lift only at a lifting point from the manual. Put stands under both sides and let the weight down onto them, because a jack can leak or tip. Then push on the car before anyone goes under it."
+    }
+  ]
+}

@@ -262,3 +262,14 @@ svg .me-edge{fill:none;stroke:#e9eeec;stroke-width:2} svg .me-hidden{fill:none;s
 #editionCard .seg{max-width:420px;margin:12px 0} #editionCard .check{margin:0 0 8px} .path .seg{max-width:420px;margin:0 0 14px}
 .changes{border:1px solid var(--line);border-radius:9px;padding:0 16px;margin:0 0 18px} .changes summary{cursor:pointer;padding:13px 0;font-weight:600} .changes[open]{padding-bottom:6px}
 .change{border-top:1px solid var(--line);padding:14px 0} .change h4{margin:0 0 8px} .change dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px;margin:0 0 8px} .change dt{font-size:13px;font-weight:600;color:var(--muted)} .change dd{margin:2px 0 0} .change .now{border-left:3px solid var(--copper);padding-left:10px} .change p{margin:0}
+/* automotive service walkthroughs */
+.sv-svg{display:block;width:100%;max-width:560px;height:auto;margin:0 auto;border-radius:10px;border:1px solid var(--line-2);background:#1b2a25} .sv-svg text{font-family:inherit}
+svg .sv-t,svg .sv-s{fill:#e9eeec;font-size:12px} svg .sv-s{font-size:10px} svg .sv-dark{fill:#1b1f1d;font-size:10px;font-weight:700} svg .sv-pt{fill:#e9eeec;font-size:11px;font-weight:600}
+svg .sv-plate{fill:#0b0e10;fill-opacity:.88;stroke:#78848a} svg .sv-plate.go{stroke:#6fd3a4} svg .sv-plate.warn{stroke:#ffb27d}
+svg .sv-spot{cursor:pointer;outline:none} svg .sv-spot .hit{fill:transparent} svg .sv-spot .ring{fill:#ffd34d;fill-opacity:.1;stroke:#ffd34d;stroke-width:2;stroke-dasharray:5 3} svg .sv-spot:hover .ring,svg .sv-spot:focus-visible .ring{fill-opacity:.32;stroke-width:3;stroke-dasharray:none}
+svg .sv-tag{fill:#0b0e10;fill-opacity:.86} svg .sv-tt{fill:#ffe9a8;font-size:9.5px;font-weight:600} svg .sv-num{fill:#0b0e10;font-size:11px;font-weight:700} svg .sv-ring{fill:none;stroke:#ffd34d;stroke-width:3.5}
+.sv-tray{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px} .sv-tray button{display:flex;flex-direction:column;align-items:center;gap:4px;min-height:74px;padding:8px 4px;border:1px solid var(--line);border-radius:9px;background:var(--board-2);color:inherit;font:inherit;font-size:13.5px;line-height:1.2;cursor:pointer} .sv-tray button[aria-pressed=true]{border-color:#ffd34d;box-shadow:inset 0 0 0 1px #ffd34d}
+.sv-tool{width:64px;height:34px;display:block}
+.sv-guide{list-style:none;margin:0;padding:0;display:grid;gap:26px} .sv-guide h4{margin:12px 0 4px;font-size:17px} .sv-guide p{margin:0 0 6px} .sv-with{display:flex;flex-wrap:wrap;gap:6px 14px} .sv-with span{display:inline-flex;align-items:center;gap:6px} .sv-with .sv-tool{width:44px;height:24px}
+@media (min-width:760px){.sv-guide{grid-template-columns:1fr 1fr}}
+@media (prefers-reduced-motion:no-preference){.sv-svg.no{animation:svno .3s} @keyframes svno{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}}

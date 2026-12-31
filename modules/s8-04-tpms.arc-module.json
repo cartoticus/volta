@@ -1,0 +1,259 @@
+{
+  "id": "volta.service.tpms",
+  "version": "1.0.0",
+  "domain": "VOLTA Automotive — Car care: general service",
+  "dag_branch": "auto.general",
+  "profile": "CONCEPT",
+  "prerequisites": [
+    "volta.service.tires"
+  ],
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "agent",
+    "generator_id": "claude-volta-service/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "fmvss-138",
+      "babcox-tpms",
+      "tirerack-tpms",
+      "nhtsa-tires"
+    ]
+  },
+  "content": {
+    "title": "Tire Pressure Monitoring",
+    "prequestion": {
+      "prompt": "Before reading: a car should have 36 psi. One tire has slowly fallen to 31 psi. The pressure lamp is dark. Does that mean the system is broken?",
+      "options": [
+        "Yes, 31 is too low and it should warn",
+        "No, it is allowed to stay dark until the loss is larger",
+        "Yes, any loss at all must light it",
+        "Not sure"
+      ],
+      "answer": 1,
+      "why": "US rules make the lamp come on at 25% below the label. A quarter of 36 is 9, so the lamp has to light at 27 psi. It is an alarm for danger, not a gauge.",
+      "why_not": [
+        "31 psi is worth correcting, but the lamp is made for bigger losses.",
+        null,
+        "Then it would come on every cold morning, and people would stop looking at it.",
+        null
+      ]
+    },
+    "reading_markdown": "## An alarm, not a gauge\n\nSince 2008, new cars in the United States have had to warn the driver about a soft tire. The rule says that the lamp must light when a tire is **25% below the label's pressure**, within **20 minutes** of driving.\n\nAt a label of 32 psi, a quarter is 8 psi. So the lamp may stay dark until **24 psi**. By then the tire has run hot and worn its edges. That is why the monthly check with a gauge stays.\n\n## Two ways to know\n\n**Direct systems** have a sensor inside each wheel, usually fixed to the valve. It measures the pressure and sends it by **radio**. Many cars then show a number for each tire.\n\n- The sensor runs on a small sealed battery that lasts about **5 to 10 years**. When it is empty, the whole sensor is replaced.\n- Whoever fits a tire has to know that it is there. A careless tool breaks it.\n\n**Indirect systems** have **no pressure sensor**. They use the wheel speed sensors of the ABS. A soft tire is a little smaller, so it turns a little **faster** than the others. The computer sees the difference.\n\n- It costs almost nothing, and there is no battery to go flat.\n- It knows only differences. If all four tires lose air together, it may notice late.\n- After you set the pressures, it must be told that this is the new normal. That is a **reset**, usually in a menu.\n\n## Read the lamp\n\nThe lamp looks like a tire cut through, with an exclamation mark.\n\n- **Steady:** at least one tire is low. Stop when it is safe, look, and measure.\n- **Flashes for about 60 to 90 seconds, then stays on:** the **system** has a fault. It cannot warn you until it is repaired.\n- **On in a cold morning, off after some miles:** the pressure sits close to the limit. The warm tire crossed it again. That is not a repair: add air.\n\n## After the work\n\nWhen direct sensors are new, or the wheels have changed places, the car may need a **relearn**, so that it knows which sensor is where. Some cars do it by themselves on the road, some need steps from the owner's manual, and some need a scan tool.\n\nA second set of wheels without sensors will make the lamp flash all winter.\n\nIf a tire loses air again and again, the lamp is right and the tire is leaking. Find the leak: a nail, the valve, or the edge of the rim. The picture guide shows how soapy water finds it.\n\n## Worked example\n\nSara's label says 40 psi. One tire falls by about 2 psi a week. Sara trusts the lamp and never measures.\n\n**The lamp's limit:** 40 × 0.75 = **30 psi**, so it takes a loss of 10 psi.\n\n**How long until it lights?** 10 ÷ 2 = **5 weeks**. All that time, Sara drives on a tire that gets softer.\n\nWith a gauge once a month, Sara would have seen 32 psi after four weeks and found the nail.\n\nA week after the repair, the lamp flashes for a minute and then stays on. All four tires measure 40 psi. This time it is not the air: the car is nine years old, and a sensor's battery has gone flat."
+  },
+  "gate": {
+    "type": "CLASSIFY",
+    "scoring_class": "B",
+    "expected_duration_s": 540,
+    "pass_threshold": {
+      "min_correct": 9,
+      "item_count": 10
+    },
+    "prompt": "The door label says 36 psi on every car here. Sort each report by what is behind it. You need 9 of 10.",
+    "validation_payload": {
+      "accuracy_metric": "bucket_assignment",
+      "buckets": {
+        "A tire needs air or repair": [
+          "The lamp is steady, and the left rear measures 26 psi",
+          "The lamp comes on at dawn and goes out by noon",
+          "The lamp went out after a tire was filled, and came back three days later"
+        ],
+        "The system needs attention": [
+          "The lamp blinks for a minute at each start, then glows",
+          "One wheel shows dashes on the screen, and the others show 36",
+          "All four measure 36, and the winter wheels were bought without sensors",
+          "A shop swapped the wheels around, and the screen now names the wrong corner"
+        ],
+        "Works as designed": [
+          "One tire measures 30 psi and the lamp is dark",
+          "The lamp took ten minutes of driving to come on",
+          "A car without pressure sensors asks for a reset after its tires are filled"
+        ]
+      },
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "A keyboard-operated list with a labelled choice for each line; scored the same way.",
+    "revisit": "Where the lamp's limit lies, what a flashing start means, and what each kind of system can and cannot know",
+    "hints": [
+      "Work out the lamp's limit for this label first.",
+      "Then ask what is wrong in each line: the air, the electronics, or nothing."
+    ]
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "COMPARATIVE",
+    "prompt": "Make a table with two columns, direct and indirect. Fill in: what is measured, what can wear out, what each one misses, and what has to be done after tires are changed. Then find out from its manual which kind one real car has.",
+    "calibration_question": "What in the manual told you which kind it is?",
+    "accessible_equivalent": "Say the comparison aloud, one row at a time, and end with the car you looked up."
+  },
+  "drills": [
+    {
+      "id": "volta.service.tpms.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 75,
+      "pass_threshold": {
+        "min_correct": 3,
+        "item_count": 3
+      },
+      "prompt": "Complete each statement.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "25%"
+          ],
+          [
+            "how fast each wheel turns"
+          ],
+          [
+            "a fault in the system"
+          ]
+        ],
+        "slot_labels": [
+          "The lamp must light when a tire is below the label by",
+          "An indirect system watches",
+          "The lamp flashes first, then stays on. This means"
+        ],
+        "slot_units": [
+          null,
+          null,
+          null
+        ],
+        "slot_options": [
+          [
+            "25%",
+            "5%",
+            "50%"
+          ],
+          [
+            "how fast each wheel turns",
+            "the pressure in each tire"
+          ],
+          [
+            "a fault in the system",
+            "a low tire"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+      "explanation": "A quarter below the label is the legal limit. A soft tire is smaller and turns faster. A flashing start is the car's way of saying that it cannot check."
+    },
+    {
+      "id": "volta.service.tpms.d7.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 150,
+      "pass_threshold": {
+        "min_correct": 3,
+        "item_count": 3
+      },
+      "prompt": "A label says 44 psi. A tire loses 1 psi a week, starting from the right pressure.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "33"
+          ],
+          [
+            "11"
+          ],
+          [
+            "a monthly check with a gauge"
+          ]
+        ],
+        "slot_labels": [
+          "The pressure at which the lamp must light, in psi",
+          "How many weeks until then?",
+          "What would have found it sooner?"
+        ],
+        "slot_units": [
+          "psi",
+          "1",
+          null
+        ],
+        "slot_options": [
+          null,
+          null,
+          [
+            "a monthly check with a gauge",
+            "a newer lamp",
+            "a longer drive"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+      "explanation": "44 × 0.75 = 33 psi, a loss of 11 psi. At 1 psi a week that is 11 weeks. A gauge would show it in the first month."
+    },
+    {
+      "id": "volta.service.tpms.d30.recall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 7
+      },
+      "prompt": "Without notes: compare direct and indirect tire pressure monitoring, and say what a steady and a flashing lamp mean.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "sensor",
+          "speed",
+          "25%",
+          "battery",
+          "flash",
+          "reset",
+          "gauge"
+        ],
+        "keyword_synonyms": {
+          "sensor": [
+            "sensors"
+          ],
+          "speed": [
+            "faster",
+            "abs",
+            "turns"
+          ],
+          "25%": [
+            "25 percent",
+            "quarter",
+            "25 %"
+          ],
+          "battery": [
+            "batteries"
+          ],
+          "flash": [
+            "flashes",
+            "flashing",
+            "blinks",
+            "blinking"
+          ],
+          "reset": [
+            "relearn",
+            "relearns"
+          ],
+          "gauge": [
+            "measure",
+            "check"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A spoken answer turned into text by the device; scored the same way.",
+      "explanation": "A direct system has a sensor with a battery in each wheel. An indirect one compares wheel speed, and needs a reset after the tires are filled. The lamp comes on at 25% below the label, so a gauge finds a leak sooner. A steady lamp means a low tire. If it flashes first, the system has a fault."
+    }
+  ]
+}

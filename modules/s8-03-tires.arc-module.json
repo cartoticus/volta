@@ -1,0 +1,298 @@
+{
+  "id": "volta.service.tires",
+  "version": "1.0.0",
+  "domain": "VOLTA Automotive — Car care: general service",
+  "dag_branch": "auto.general",
+  "profile": "SKILL",
+  "prerequisites": [
+    "volta.service.lifting"
+  ],
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "agent",
+    "generator_id": "claude-volta-service/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "nhtsa-tires",
+      "kbb-tire",
+      "tirerack-lug",
+      "tirereview-wear",
+      "navy-cm14",
+      "doe-maintain"
+    ]
+  },
+  "content": {
+    "title": "Tires: Size, Pressure and Wear",
+    "prequestion": {
+      "prompt": "Before reading: the sidewall of a tire says \"MAX PRESS 51 PSI\". The label in the driver's door says 33 psi. Which one do you set?",
+      "options": [
+        "51 psi, it is written on the tire",
+        "33 psi, from the label",
+        "42 psi, in the middle",
+        "Not sure"
+      ],
+      "answer": 1,
+      "why": "The tire's maker does not know which car it will end up on. The number on the tire is the most it may ever hold. The car's maker chose 33 psi for this car's weight and handling.",
+      "why_not": [
+        "That is a limit for the tire, on any car. Set to it, this car would ride on the middle of its tread.",
+        null,
+        "Two numbers with different meanings have no useful middle.",
+        null
+      ]
+    },
+    "reading_markdown": "## Four patches the size of a hand\n\nEverything a car does, it does through four small patches of rubber. The **air** carries the car. The tire only holds the air in place.\n\n## Read the sidewall\n\n![fig:tire-code]\n\nTake **P205/55R16 91H**:\n\n- **P** is for a passenger car. **LT** is for a light truck.\n- **205** is the width in **millimeters**.\n- **55** is the **aspect ratio**: the sidewall is 55% as high as the tire is wide.\n- **R** is for radial, like almost every car tire today.\n- **16** is the diameter of the wheel in **inches**. Yes, one code uses both units.\n- **91H** gives the most weight and the highest speed the tire is made for. A replacement should never be lower than what the maker asks for.\n\n**Sidewall height = width × aspect ratio ÷ 100.** Here, 205 × 0.55 = 113 mm.\n\nThe last four digits of the **DOT** code are its birthday: week, then year. **3523** means the 35th week of 2023. Some makers want tires replaced after six to ten years, even with good tread.\n\n## Pressure: the label, and cold\n\nThe right number is on the **label at the driver's door**. It is for **cold** tires: parked for three hours or more. Driving warms the air, and the pressure rises. So never let air out of a hot tire to reach the label's number.\n\nCheck once a month, and the spare too. In cold weather, expect about **1 psi less for every 10 °F** that the temperature falls. Every psi that is missing also costs about 0.2% more fuel.\n\n## Tread\n\nThe legal limit in most states is **2/32 inch**. Small **wear bars** across the grooves sit at that height: once the tread is level with them, the tire is finished. Or put a penny in a groove with Lincoln's head down. If you can see all of the head, it is too low. In rain, grip fades well before that.\n\n## What the wear tells you\n\n![fig:tread-wear]\n\n- **Both edges worn:** too **little** air. The middle bends up from the road.\n- **Middle worn:** too **much** air. The tire rides on its crown.\n- **One edge worn:** the wheel leans or points the wrong way. The **alignment** needs a check.\n- **Feathered:** smooth one way and sharp the other when you stroke across it. The wheels do not run parallel, so the tire scrubs sideways.\n- **Cups or patches:** the tire hops. Look at worn shocks, or at the balance.\n\nFront and rear tires wear in different ways, so they trade places every **5,000 to 8,000 miles**. That is **rotation**. Some tires may turn only one way, and an arrow on the sidewall says so.\n\n## Hold the wheel on\n\nNuts that are too loose work free. Nuts that are too tight can stretch the studs or bend the disc. So the last turn belongs to a **torque wrench**, on clean, dry threads, in a **star pattern** that pulls the wheel flat. Then check again after **50 to 100 miles**. The picture guide shows the job.\n\nA nail in the middle of the tread can often be repaired from the inside, by a shop. A hole in the sidewall cannot.\n\n## Worked example\n\nMarco looks at a used car. The label says 35 psi. The tires say **215/60R16 95V** and **DOT ... 1419**. The gauge reads 27 psi on a cold morning. Both edges of the front tires are worn nearly to the bars, and the middle is still good.\n\n**Sidewall:** 215 × 0.60 = **129 mm**.\n\n**Age:** week 14 of 2019, so more than seven years old.\n\n**Pressure:** 35 − 27 = **8 psi low**. The worn edges agree. They were driven like that for a long time, and it was not one cold night: a drop of 8 psi would need about 80 °F.\n\nMarco counts four new tires in the price."
+  },
+  "gate": {
+    "type": "CLOZE",
+    "scoring_class": "B",
+    "expected_duration_s": 540,
+    "pass_threshold": {
+      "min_correct": 6,
+      "item_count": 6
+    },
+    "prompt": "A car's door label says 36 psi. In the evening, at 70 °F, the cold tires are set to exactly that. Its tires are marked 225/45R17 94W, and their DOT code ends in 0822. The next morning it is 30 °F. The right front tire is worn along its inner edge only.",
+    "validation_payload": {
+      "accuracy_metric": "correct_slot_ratio",
+      "accept": [
+        [
+          "101"
+        ],
+        [
+          "17"
+        ],
+        [
+          "February 2022"
+        ],
+        [
+          "32"
+        ],
+        [
+          "add air, up to the label"
+        ],
+        [
+          "wheel alignment"
+        ]
+      ],
+      "slot_labels": [
+        "Sidewall height, in mm, to the nearest whole number",
+        "Wheel diameter, in inches",
+        "The tire was made in",
+        "About what the gauge shows in the morning, in psi",
+        "What to do about that reading",
+        "The right front tire points to"
+      ],
+      "slot_units": [
+        "mm",
+        "in",
+        null,
+        "psi",
+        null,
+        null
+      ],
+      "slot_options": [
+        null,
+        null,
+        [
+          "February 2022",
+          "August 2022",
+          "2008, week 22"
+        ],
+        null,
+        [
+          "add air, up to the label",
+          "nothing, it will warm up",
+          "fill to the number on the tire"
+        ],
+        [
+          "wheel alignment",
+          "too much air",
+          "too little air"
+        ]
+      ],
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+    "revisit": "How the three size numbers fit together, how pressure follows temperature, and what a worn edge means",
+    "hints": [
+      "The second number in the size is a percentage of the first. The third is in another unit.",
+      "Count how many times 10 °F fits into the drop. The label's number holds for cold tires at any temperature."
+    ]
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "SPATIAL",
+    "prompt": "Look at a real tire on a parked car, without lifting or loosening anything. Copy its whole code, and work out its sidewall height and its age. Draw a cut through its tread, and shade where it is worn. Then write what the wear suggests.",
+    "calibration_question": "Did the car's label and the tire agree on the size? How do you know?",
+    "accessible_equivalent": "Read the code aloud part by part, and say what each part means and what the tread looks like."
+  },
+  "drills": [
+    {
+      "id": "volta.service.tires.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 75,
+      "pass_threshold": {
+        "min_correct": 3,
+        "item_count": 3
+      },
+      "prompt": "Complete each statement.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "the sidewall height as a percentage"
+          ],
+          [
+            "too much air"
+          ],
+          [
+            "on the driver's door label"
+          ]
+        ],
+        "slot_labels": [
+          "In 205/55R16, the 55 is",
+          "A tread worn in the middle comes from",
+          "The right pressure is found"
+        ],
+        "slot_units": [
+          null,
+          null,
+          null
+        ],
+        "slot_options": [
+          [
+            "the sidewall height as a percentage",
+            "the width in millimeters",
+            "the pressure"
+          ],
+          [
+            "too much air",
+            "too little air",
+            "bad alignment"
+          ],
+          [
+            "on the driver's door label",
+            "on the tire's sidewall"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+      "explanation": "The 55 means 55% of the width. A tire with too much air rides on its middle. The sidewall gives a limit, and the label gives the target."
+    },
+    {
+      "id": "volta.service.tires.d7.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 150,
+      "pass_threshold": {
+        "min_correct": 3,
+        "item_count": 3
+      },
+      "prompt": "A tire reads 245/40R18, and its DOT code ends in 4021. The label says 38 psi, and a cold tire shows 31 psi.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "98"
+          ],
+          [
+            "40"
+          ],
+          [
+            "7"
+          ]
+        ],
+        "slot_labels": [
+          "Sidewall height, in mm",
+          "Week of manufacture",
+          "How much air is missing, in psi"
+        ],
+        "slot_units": [
+          "mm",
+          "1",
+          "psi"
+        ],
+        "slot_options": [
+          null,
+          null,
+          null
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+      "explanation": "245 × 0.40 = 98 mm. The first two digits are the week and the last two are the year: week 40 of 2021. 38 − 31 = 7 psi."
+    },
+    {
+      "id": "volta.service.tires.d30.recall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 7
+      },
+      "prompt": "Without notes: how do you find and set the right tire pressure, and what do three different wear patterns tell you?",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "label",
+          "cold",
+          "edges",
+          "middle",
+          "alignment",
+          "gauge",
+          "month"
+        ],
+        "keyword_synonyms": {
+          "label": [
+            "door",
+            "placard",
+            "sticker"
+          ],
+          "cold": [
+            "three hours",
+            "parked"
+          ],
+          "edges": [
+            "edge",
+            "shoulders",
+            "sides"
+          ],
+          "middle": [
+            "center",
+            "centre",
+            "crown"
+          ],
+          "alignment": [
+            "toe",
+            "camber",
+            "aligned"
+          ],
+          "gauge": [
+            "measure",
+            "check"
+          ],
+          "month": [
+            "monthly",
+            "every month"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A spoken answer turned into text by the device; scored the same way.",
+      "explanation": "Read the label at the driver's door, and check once a month with a gauge while the tires are cold. Wear on both edges means too little air, wear in the middle means too much, and wear on one edge means that the alignment is off."
+    }
+  ]
+}

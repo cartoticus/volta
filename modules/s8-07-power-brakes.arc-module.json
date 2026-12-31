@@ -1,0 +1,231 @@
+{
+  "id": "volta.service.power-brakes",
+  "version": "1.0.0",
+  "domain": "VOLTA Automotive — Car care: brakes",
+  "dag_branch": "auto.brakes",
+  "profile": "CONCEPT",
+  "prerequisites": [
+    "volta.service.discs"
+  ],
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "agent",
+    "generator_id": "claude-volta-service/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "babcox-booster",
+      "babcox-epb",
+      "navy-cm13"
+    ]
+  },
+  "content": {
+    "title": "Power Assist and Parking Brakes",
+    "prequestion": {
+      "prompt": "Before reading: the engine stalls while a car is rolling. What happens to the brakes?",
+      "options": [
+        "They stop working at once",
+        "They work once or twice as usual, then need a much harder push",
+        "Nothing changes",
+        "Not sure"
+      ],
+      "answer": 1,
+      "why": "The booster keeps a small store of vacuum behind a one-way valve. It is good for a press or two. After that, the foot has to do all the work, but the hydraulics still function.",
+      "why_not": [
+        "The fluid path from pedal to wheels is still whole. Only the help runs out.",
+        null,
+        "The help comes from the engine on most cars, so it does run out.",
+        null
+      ]
+    },
+    "reading_markdown": "## Help from thin air\n\nAir presses on everything around us with almost 15 psi. We do not notice, because it presses from all sides. A **vacuum booster** takes the air away from one side.\n\nIt is the large, flat, round can between the pedal and the master cylinder. A rubber **diaphragm** divides it in two.\n\n- **Foot off:** the engine draws air out of **both** halves. Nothing pushes.\n- **Foot on:** a valve lets outside air into the half behind the diaphragm. Now there is air on one side and vacuum on the other, and the diaphragm pushes the master cylinder along with your foot.\n\n**Extra push = pressure difference × area.** With a difference of 10 psi on 80 square inches, that is **800 lb**, at the price of a light touch.\n\nA **check valve** in the hose keeps the vacuum in when the engine stops. That is why there are still one or two easy presses.\n\nTurbocharged, diesel, hybrid and electric cars often have too little vacuum. They use a **pump**, an **electric booster**, or **hydroboost**, which borrows pressure from the power steering pump.\n\n## Three tests with one foot\n\nThe car stands still, on level ground.\n\n1. **Does it help?** Engine off. Press the pedal several times until it is high and hard. Hold it down lightly and start the engine. The pedal should **drop a little**.\n2. **Does it hold?** Run the engine for a minute and switch it off. Wait a few minutes. At least **two** presses should still feel easy.\n3. **Is it fed?** A vacuum gauge at the hose usually shows **15 to 20 inches of mercury** at idle. Then look at the hose and its valve.\n\nIf test 1 fails and the vacuum is good, the booster is the suspect. If the vacuum is low, the booster may be innocent.\n\nA **hiss** at the pedal that does not stop means a torn diaphragm or a leaking valve. That leak can make the engine idle badly too.\n\nKeep the two families of faults apart. **Hard pedal:** too little help. **Soft or sinking pedal:** the fluid.\n\n## Holding a parked car\n\nThe parking brake works **without fluid**, so it still holds if the hydraulics fail. Most act on the **rear** wheels.\n\n- **Cable:** a lever or a pedal pulls steel cables, and these press the rear shoes or pads on. Cables stretch and rust. Count the clicks: more than the manual allows means wear or slack.\n- **Drum in the disc:** a small drum brake sits inside the rear disc, only for parking.\n- **Electric (EPB):** a button starts a small motor on each rear caliper.\n\nWith an **electric** parking brake, the motor has screwed the piston out from inside. Someone who presses it back with a clamp **breaks** it. First, a scan tool or the maker's own steps must put the system in **service mode**. And while it is powered, a finger in the caliper can be crushed when the motor moves by itself.\n\nIn an automatic, **Park** is only a small metal pin in the gearbox. Set the parking brake first, so that the car's weight does not hang on that pin.\n\n## Worked example\n\nGrace has a pedal that feels like pressing on a brick. The fluid is full, and nothing leaks.\n\n**Test 1:** Grace pumps, holds, and starts the engine. The pedal does not move. No help is arriving.\n\n**Vacuum at the hose:** 18 inches of mercury. So the engine supplies it, and the hose is good.\n\nThe vacuum gets as far as the booster, and nothing comes out of it. The **booster** has failed.\n\nHow much is missing? This one has a diaphragm of 70 square inches, and 18 inches of mercury is about 9 psi. 9 × 70 = **630 lb** that Grace's leg now has to replace."
+  },
+  "gate": {
+    "type": "CLASSIFY",
+    "scoring_class": "B",
+    "expected_duration_s": 540,
+    "pass_threshold": {
+      "min_correct": 9,
+      "item_count": 10
+    },
+    "prompt": "Each line is from a different car. Sort them by where you would look. You need 9 of 10.",
+    "validation_payload": {
+      "accuracy_metric": "bucket_assignment",
+      "buckets": {
+        "The booster or its vacuum": [
+          "The pedal stays put when the engine is started under a resting foot",
+          "The pedal is high and hard from the first press after a night",
+          "Air hisses under the dashboard for as long as the pedal is held",
+          "The gauge at the hose reads 6 inches of mercury at idle"
+        ],
+        "The fluid side": [
+          "The pedal sinks slowly to the floor under a steady foot",
+          "The pedal is soft and gets firmer with quick pumping",
+          "The reservoir is low, and one rear tire is wet inside"
+        ],
+        "The parking brake": [
+          "The lever comes up 14 clicks, and the car rolls on a slope",
+          "The rear wheels stay hot after a drive with a rusty cable",
+          "A motor hums at the rear calipers, and a lamp on the button blinks"
+        ]
+      },
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "A keyboard-operated list with a labelled choice for each line; scored the same way.",
+    "revisit": "Which kind of pedal belongs to missing help and which to escaping fluid, and what works without any fluid",
+    "hints": [
+      "First, sort by the feel of the pedal: hard, or soft.",
+      "What is left has nothing to do with the pedal at all."
+    ]
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "SEQUENTIAL",
+    "prompt": "Write the three booster tests as a card to keep in the glove box. For each, give the state of the engine, what the foot does, what a good car does, and what a bad result points to.",
+    "calibration_question": "Which of the tests would still pass if only the check valve had failed, and why?",
+    "accessible_equivalent": "Say the three tests aloud in order, with the good and the bad result for each."
+  },
+  "drills": [
+    {
+      "id": "volta.service.power-brakes.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 75,
+      "pass_threshold": {
+        "min_correct": 3,
+        "item_count": 3
+      },
+      "prompt": "Complete each statement.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "drop a little"
+          ],
+          [
+            "720"
+          ],
+          [
+            "service mode"
+          ]
+        ],
+        "slot_labels": [
+          "A good booster makes the pedal, as the engine starts,",
+          "A difference of 8 psi on 90 square inches pushes with how many pounds?",
+          "Before pads are changed at an electric parking brake, it needs"
+        ],
+        "slot_units": [
+          null,
+          "lb",
+          null
+        ],
+        "slot_options": [
+          [
+            "drop a little",
+            "rise",
+            "turn hard"
+          ],
+          null,
+          [
+            "service mode",
+            "a stronger clamp",
+            "new fluid"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+      "explanation": "Fresh vacuum adds its push, so the pedal gives way. 8 × 90 = 720 lb. The motor has to wind its screw back before the piston can be pushed in."
+    },
+    {
+      "id": "volta.service.power-brakes.d7.order",
+      "type": "ORDER_SEQUENCE",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 150,
+      "pass_threshold": {
+        "min_correct": 10,
+        "item_count": 10
+      },
+      "prompt": "You suspect a dead booster. Put the first test in order.",
+      "validation_payload": {
+        "accuracy_metric": "kendall_tau",
+        "correct": [
+          "Park on level ground with the engine off",
+          "Press the pedal several times until it is hard",
+          "Keep a light foot on the pedal",
+          "Start the engine",
+          "Feel whether the pedal drops"
+        ]
+      },
+      "accessible_equivalent": "Move buttons beside each step, labelled for a screen reader; scored the same way.",
+      "explanation": "The old vacuum has to be used up first. Only then can a change under your foot be the engine's doing."
+    },
+    {
+      "id": "volta.service.power-brakes.d30.recall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 7
+      },
+      "prompt": "Without notes: explain how a vacuum booster helps, how you test it with your foot, and what is special about an electric parking brake.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "vacuum",
+          "diaphragm",
+          "air",
+          "hard",
+          "drops",
+          "check valve",
+          "scan tool"
+        ],
+        "keyword_synonyms": {
+          "vacuum": [
+            "suction"
+          ],
+          "diaphragm": [
+            "membrane",
+            "rubber"
+          ],
+          "air": [
+            "pressure difference",
+            "atmosphere"
+          ],
+          "hard": [
+            "harder",
+            "high"
+          ],
+          "drops": [
+            "drop",
+            "falls",
+            "sinks a little",
+            "goes down"
+          ],
+          "check valve": [
+            "one-way",
+            "holds",
+            "stored",
+            "store"
+          ],
+          "scan tool": [
+            "service mode",
+            "motor"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A spoken answer turned into text by the device; scored the same way.",
+      "explanation": "The engine keeps a vacuum on both sides of a diaphragm. When you press, air enters on one side and pushes. A check valve stores vacuum for a press or two. To test it, pump the pedal until it is hard, hold it and start the engine: it drops a little if the booster works. An electric parking brake has a motor, so it needs a scan tool before the pads are changed."
+    }
+  ]
+}

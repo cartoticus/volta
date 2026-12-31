@@ -1,0 +1,244 @@
+{
+  "id": "volta.service.belts",
+  "version": "1.0.0",
+  "domain": "VOLTA Automotive — Car care: general service",
+  "dag_branch": "auto.general",
+  "profile": "CONCEPT",
+  "prerequisites": [
+    "volta.service.fluids"
+  ],
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "agent",
+    "generator_id": "claude-volta-service/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "gates-epdm",
+      "aaa-belts",
+      "oreilly-belt",
+      "doe-maintain"
+    ]
+  },
+  "content": {
+    "title": "Filters, Belts and Hoses",
+    "prequestion": {
+      "prompt": "Before reading: a drive belt has done 90,000 miles. You look closely and find no cracks at all. What do you know?",
+      "options": [
+        "It is as good as new",
+        "Not much, it may still be worn out",
+        "It was changed recently",
+        "Not sure"
+      ],
+      "answer": 1,
+      "why": "Older belts cracked when they aged. Modern ones are made of another rubber, called EPDM. It loses material slowly, the way a tire loses tread, and it often shows no cracks at all.",
+      "why_not": [
+        "That was a fair test for older rubber. Today's belts wear in another way.",
+        null,
+        "Nothing here shows that. A belt can look clean and still be worn.",
+        null
+      ]
+    },
+    "reading_markdown": "## One belt, many jobs\n\nOn most engines a single long **serpentine belt** runs from the crankshaft to the alternator, the air conditioning compressor, and often the water pump and the steering pump. If it breaks, all of them stop at once. The battery lamp comes on, the steering may turn heavy, and if the belt drives the water pump, the engine overheats within minutes.\n\nA spring-loaded **tensioner** keeps the belt tight. It has a mark or a window that shows whether the belt has stretched too far.\n\n## How a modern belt wears out\n\nSince about 2000, most of these belts have been made of **EPDM** rubber. It hardly cracks. Instead, the grooves between its ribs get wider and deeper, until the ribs touch the bottom of the pulley's grooves. Then the belt slips, above all in the wet.\n\nSo do not look only for cracks. Use a cheap plastic **groove gauge**. A leading maker says: check from **60,000 miles**, and plan a new belt by about **90,000**.\n\nReplace a belt at once if ribs are missing, if its edges are frayed, or if it is soaked with oil. But first ask **why**. Frayed edges come from a pulley that is out of line. Oil comes from a leak. A new belt on an old fault fails in the same way.\n\nA **squeal** at start-up is a slipping belt: worn, wet, or not tight enough. A **chirp** that follows the engine's speed points to a pulley out of line.\n\n## The belt that you cannot see\n\nSome engines have a **timing belt** behind covers. It keeps the valves in step with the pistons. In many engines, valves and pistons meet if it breaks, and the engine is wrecked. It gives no warning, so it is changed at the miles or years that the maker gives. Many engines have a **timing chain** instead, which has no such date.\n\n## Hoses\n\nRadiator and heater hoses carry hot coolant under pressure. They age from the **inside**, so a hose can look good and still be near its end. With the engine **cold**, squeeze it near each end:\n\n- **Good:** firm, but it gives a little and comes back.\n- **Bad:** soft and spongy, hard and brittle, swollen near a clamp, cracked, or with dried coolant at its end.\n\nOil on a hose softens it. A burst hose costs a tow. An engine that was driven hot costs far more, so stop as soon as the temperature gauge climbs into the red.\n\n## Filters\n\n- **Engine air filter:** keeps dust out of the engine. On modern, computer-controlled engines a clogged one hardly changes fuel use, but it takes away **power**.\n- **Cabin filter:** cleans the air that you breathe. It is often behind the glove box. Weak airflow and a musty smell point to it.\n- **Oil filter:** changed with the oil.\n- **Fuel filter:** in many cars it sits inside the tank and has no date of its own. Fuel lines are under pressure, so leave them to a shop.\n\nNever blow a paper filter out with compressed air. It can tear holes that you cannot see.\n\n## Worked example\n\nLena's car has 74,000 miles on its first belt. It squeals for a few seconds on wet mornings. The belt has no cracks, and its edges are clean. The gauge drops right down into the grooves: they are worn. The tensioner's pointer is just past its mark.\n\nThe belt is worn out, in the way that EPDM wears. There is no oil and no fraying, so nothing else has to be repaired first. Before the new belt goes on, Lena spins the tensioner's small pulley. It is quiet and does not wobble, so it can stay.\n\nWhile the car is cold, Lena squeezes the hoses. The upper one is firm. The lower one is soft like a sponge near its clamp. It goes on the list too, before it bursts on the road."
+  },
+  "gate": {
+    "type": "CLASSIFY",
+    "scoring_class": "B",
+    "expected_duration_s": 540,
+    "pass_threshold": {
+      "min_correct": 9,
+      "item_count": 10
+    },
+    "prompt": "Sort what a mechanic finds. You need 9 of 10.",
+    "validation_payload": {
+      "accuracy_metric": "bucket_assignment",
+      "buckets": {
+        "Good for now": [
+          "A radiator hose that gives a little and springs back",
+          "A belt at 40,000 miles with sharp, shallow grooves",
+          "A timing chain that has no change date"
+        ],
+        "Replace the part": [
+          "A belt whose gauge sinks to the bottom, with clean edges",
+          "A heater hose with a bulge beside its clamp",
+          "A timing belt past the maker's date that looks perfect",
+          "An air filter packed with dust on a car that feels weak"
+        ],
+        "Find another fault first": [
+          "A belt that is wet with oil after one month",
+          "A new belt whose edge is fraying already",
+          "A belt that chirps, on a pulley that stands crooked"
+        ]
+      },
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "A keyboard-operated list with a labelled choice for each line; scored the same way.",
+    "revisit": "How modern belt rubber wears, what a hose should feel like, and when a worn part is only the result of something else",
+    "hints": [
+      "For each line, ask whether a new part alone would last.",
+      "Looks can mislead in both directions. Some parts have a date instead of a sign."
+    ]
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "REDUCTIVE",
+    "prompt": "Write three rules, one sentence each, that would let a friend judge a belt, a hose and a filter without any help from you. Leave out everything that is not needed to decide.",
+    "calibration_question": "Which of your rules would have failed on a belt that is worn but not cracked?",
+    "accessible_equivalent": "Say the three rules aloud, then explain what each one leaves out."
+  },
+  "drills": [
+    {
+      "id": "volta.service.belts.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 75,
+      "pass_threshold": {
+        "min_correct": 3,
+        "item_count": 3
+      },
+      "prompt": "Complete each statement.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "worn grooves"
+          ],
+          [
+            "cold"
+          ],
+          [
+            "a wrecked engine"
+          ]
+        ],
+        "slot_labels": [
+          "A modern EPDM belt mostly shows its age by",
+          "Hoses are squeezed when the engine is",
+          "If a timing belt breaks, the usual risk is"
+        ],
+        "slot_units": [
+          null,
+          null,
+          null
+        ],
+        "slot_options": [
+          [
+            "worn grooves",
+            "deep cracks",
+            "a change of color"
+          ],
+          [
+            "cold",
+            "hot"
+          ],
+          [
+            "a wrecked engine",
+            "a flat battery",
+            "a squeal"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+      "explanation": "EPDM loses material like a tire. Hot hoses hold scalding coolant under pressure. In many engines the pistons hit the valves when the timing belt lets go."
+    },
+    {
+      "id": "volta.service.belts.d7.set",
+      "type": "CONSTRUCT_SET",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 150,
+      "pass_threshold": {
+        "ratio": 1.0
+      },
+      "prompt": "A serpentine belt snaps on the road. It drove the alternator, the water pump and the steering pump. Select everything that will happen.",
+      "validation_payload": {
+        "accuracy_metric": "set_f1",
+        "correct_set": [
+          "The battery is no longer charged",
+          "The coolant stops moving",
+          "The steering turns heavy"
+        ],
+        "distractors": [
+          "The brakes lose their fluid",
+          "The tires lose pressure",
+          "The valves hit the pistons",
+          "The oil drains out",
+          "The gearbox locks"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A labelled checkbox list; scored the same way.",
+      "explanation": "Everything on that belt stops: charging, coolant flow and steering help. The valves belong to the timing belt or chain, which is a separate one."
+    },
+    {
+      "id": "volta.service.belts.d30.recall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 7
+      },
+      "prompt": "Without notes: how do you judge a drive belt and a coolant hose, and why does a timing belt have a fixed date?",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "groove",
+          "crack",
+          "tensioner",
+          "cold",
+          "soft",
+          "oil",
+          "valves"
+        ],
+        "keyword_synonyms": {
+          "groove": [
+            "grooves",
+            "ribs",
+            "rib",
+            "gauge"
+          ],
+          "crack": [
+            "cracks",
+            "cracked"
+          ],
+          "tensioner": [
+            "tension",
+            "spring"
+          ],
+          "cold": [
+            "cool",
+            "cooled"
+          ],
+          "soft": [
+            "spongy",
+            "swollen",
+            "bulge",
+            "brittle",
+            "squeeze"
+          ],
+          "oil": [
+            "leak"
+          ],
+          "valves": [
+            "valve",
+            "pistons",
+            "piston"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A spoken answer turned into text by the device; scored the same way.",
+      "explanation": "Modern belts rarely crack, so check their grooves with a gauge, look at the edges and at the tensioner, and find any oil leak before you fit a new one. Squeeze hoses with the engine cold: soft, swollen or brittle ones are finished. A timing belt gives no warning, and when it breaks, the valves can hit the pistons."
+    }
+  ]
+}

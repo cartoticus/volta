@@ -1,0 +1,281 @@
+{
+  "id": "volta.service.fluids",
+  "version": "1.0.0",
+  "domain": "VOLTA Automotive — Car care: general service",
+  "dag_branch": "auto.general",
+  "profile": "CONCEPT",
+  "prerequisites": [
+    "volta.service.lifting"
+  ],
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "agent",
+    "generator_id": "claude-volta-service/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "mobil-oil-change",
+      "mobil-viscosity",
+      "kia-owner",
+      "doe-maintain",
+      "dummies-coolant",
+      "fmvss-116"
+    ]
+  },
+  "content": {
+    "title": "Maintenance Schedules and Fluids",
+    "prequestion": {
+      "prompt": "Before reading: a car is driven only 2,000 miles a year. Its schedule says to change the oil every 5,000 miles or 6 months, whichever comes first. How often is that?",
+      "options": [
+        "Every two and a half years",
+        "Twice a year",
+        "Never, it is hardly used",
+        "Not sure"
+      ],
+      "answer": 1,
+      "why": "\"Whichever comes first\" means that both clocks run. At 2,000 miles a year the months run out long before the miles do. Oil ages, and short trips leave water and fuel in it.",
+      "why_not": [
+        "That counts only the miles. The other limit is reached first.",
+        null,
+        "A car that hardly moves still ages. Short, cold trips are hard on oil.",
+        null
+      ]
+    },
+    "reading_markdown": "## Two clocks run at once\n\nA **maintenance schedule** gives most jobs two limits, such as \"5,000 miles **or** 6 months, **whichever comes first**\". A car that drives a lot meets the miles first. A car that hardly moves meets the months first.\n\nMany schedules also have a second, shorter table for **severe service**. That sounds like racing, but it includes everyday things: short trips, long idling, dust, towing, and great heat or cold.\n\nThe schedule is in the owner's manual or on the maker's website. It beats any rule of thumb, including the ones in this lesson.\n\n## Fluids at a glance\n\n- **Engine oil:** amber when new, dark later. Read on a dipstick, or on a screen. It is used up slowly, so check it between changes.\n- **Coolant:** green, orange, pink or blue. Read at the marks on its plastic tank, with the engine **cold**. Color does not prove the type.\n- **Brake fluid:** nearly clear when new. It sits in a small tank near the driver's side of the firewall. A falling level means worn pads or a leak, so it is a **message**, not just a level.\n- **Transmission fluid:** often red. Many cars have no dipstick for it, and a shop checks it at a set temperature.\n- **Power steering fluid:** only on cars with hydraulic steering.\n- **Washer fluid:** the only one that you can simply top up without a second thought.\n\nA drop on the floor tells you something too: where it is, what color it is, how it feels. Clean water under the passenger side on a hot day is just the air conditioner.\n\n**Never open a hot cooling system.** Wait until the engine is cold, or read the level through the tank.\n\n## The right fluid, not just any\n\nA wrong fluid can do more harm than a low one. Coolants that do not suit each other can form sludge. Oil in a brake system ruins its rubber seals. The cap or the manual names the type.\n\nOil has a **grade**, such as **5W-30**. The number before the W is for the cold: the lower it is, the more easily the oil flows on a winter morning. The number after the dash is for the hot engine: the higher it is, the thicker the oil stays. Thicker is not better. Modern engines are built for thin oil, and the wrong grade also uses 1 to 2% more fuel.\n\nBrake fluid takes in **water** from the air over the years. Water lowers its boiling point, so it has a time limit even if the level never changes.\n\n## Why the filter changes with the oil\n\nOil carries heat, dirt and tiny bits of metal to the filter. A full filter lets oil go around it, unfiltered. So the two are changed together, and the old filter's rubber ring must come off with it. If the ring stays behind and a second one goes on top, the oil can pump out within minutes. The picture guide below shows the whole job.\n\nUsed oil goes to a shop or a collection point. One careless pour can spoil a great deal of drinking water.\n\n## An electric car still has a schedule\n\nIt has no engine oil. It still has coolant, brake fluid, tires, filters and wiper blades. Its orange cables and its high-voltage battery are never part of a service that you do.\n\n## Worked example\n\nBen's schedule says: oil every 7,500 miles or 12 months, brake fluid every 3 years. The car shows 61,200 miles. The oil was changed 5 months ago at 55,000 miles. The brake fluid was changed 3 years and 2 months ago.\n\n**Oil by miles:** 61,200 − 55,000 = 6,200 driven. 7,500 − 6,200 = **1,300 miles left**.\n\n**Oil by time:** 12 − 5 = **7 months left**. Ben drives about 1,000 miles a month, so the miles come first, in about five weeks.\n\n**Brake fluid:** 3 years have passed. It is due **now**, although its level is perfect."
+  },
+  "gate": {
+    "type": "CLOZE",
+    "scoring_class": "B",
+    "expected_duration_s": 480,
+    "pass_threshold": {
+      "min_correct": 6,
+      "item_count": 6
+    },
+    "prompt": "A schedule says: engine oil every 6,000 miles or 6 months, whichever comes first, and coolant every 5 years. The car shows 48,500 miles today. Its oil was changed 2 months ago at 44,000 miles. It is driven 500 miles a month. Its coolant is 5 years and 1 month old, and its level is right at the mark.",
+    "validation_payload": {
+      "accuracy_metric": "correct_slot_ratio",
+      "accept": [
+        [
+          "4500"
+        ],
+        [
+          "1500"
+        ],
+        [
+          "3"
+        ],
+        [
+          "the miles"
+        ],
+        [
+          "due now"
+        ],
+        [
+          "the months"
+        ]
+      ],
+      "slot_labels": [
+        "Miles driven on this oil so far",
+        "Miles left before the oil is due by distance",
+        "How many months will those miles last?",
+        "Which limit makes the oil due first?",
+        "The coolant is",
+        "If this car were driven 200 miles a month from now on, the oil would be due first by"
+      ],
+      "slot_units": [
+        "1",
+        "1",
+        "1",
+        null,
+        null,
+        null
+      ],
+      "slot_options": [
+        null,
+        null,
+        null,
+        [
+          "the miles",
+          "the months"
+        ],
+        [
+          "due now",
+          "fine, its level is right"
+        ],
+        [
+          "the miles",
+          "the months"
+        ]
+      ],
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+    "revisit": "How to work out what is left on each of two limits, and why a good level does not mean that a fluid is young",
+    "hints": [
+      "Work out the two limits one at a time, then compare them in months.",
+      "A tank that is full says nothing about the age of what is in it."
+    ]
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "COMPARATIVE",
+    "prompt": "Take the owner's manual of any car, on paper or from the maker's website. Make a table of four fluids: the exact type it asks for, where the level is read, and when it is due. Mark every place where the manual surprised you.",
+    "calibration_question": "Which of the four would you have got wrong without the manual?",
+    "accessible_equivalent": "Read the four entries aloud and say, for each one, what you would have guessed."
+  },
+  "drills": [
+    {
+      "id": "volta.service.fluids.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 75,
+      "pass_threshold": {
+        "min_correct": 3,
+        "item_count": 3
+      },
+      "prompt": "Complete each statement.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "cold"
+          ],
+          [
+            "worn brake pads"
+          ],
+          [
+            "cold"
+          ]
+        ],
+        "slot_labels": [
+          "In 5W-30, the 5W describes the oil when it is",
+          "The brake fluid level falls slowly. A likely cause is",
+          "A coolant level is read with the engine"
+        ],
+        "slot_units": [
+          null,
+          null,
+          null
+        ],
+        "slot_options": [
+          [
+            "cold",
+            "hot",
+            "old"
+          ],
+          [
+            "worn brake pads",
+            "cold weather",
+            "too much oil"
+          ],
+          [
+            "cold",
+            "hot"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+      "explanation": "W stands for winter. As pads wear, more fluid stays out at the brakes, so the tank falls. A hot cooling system is under pressure and is never opened."
+    },
+    {
+      "id": "volta.service.fluids.d7.classify",
+      "type": "CLASSIFY",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 150,
+      "pass_threshold": {
+        "min_correct": 7,
+        "item_count": 7
+      },
+      "prompt": "Sort each thing an owner says.",
+      "validation_payload": {
+        "accuracy_metric": "bucket_assignment",
+        "buckets": {
+          "Good practice": [
+            "I read the oil after the engine has stood for a while",
+            "I took the old rubber ring off before fitting the filter",
+            "I took the used oil to a collection point"
+          ],
+          "A mistake": [
+            "It was hot, so I opened the coolant cap to let it cool faster",
+            "I used a thicker oil than the manual says, to be safe",
+            "The brake fluid is full, so it never needs changing",
+            "I hardly drive, so I skip the yearly service"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A keyboard-operated list with a labelled choice for each line; scored the same way.",
+      "explanation": "Oil needs time to run back before it is read. A hot cap can spray. Thicker oil flows too slowly in an engine built for thin oil. Brake fluid takes in water, and time counts even when the miles do not."
+    },
+    {
+      "id": "volta.service.fluids.d30.recall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 7
+      },
+      "prompt": "Without notes: explain how a maintenance schedule works, and what you would watch for in oil, coolant and brake fluid.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "whichever",
+          "manual",
+          "cold",
+          "grade",
+          "filter",
+          "water",
+          "leak"
+        ],
+        "keyword_synonyms": {
+          "whichever": [
+            "miles or months",
+            "first",
+            "time or distance",
+            "both limits"
+          ],
+          "manual": [
+            "handbook",
+            "maker"
+          ],
+          "cold": [
+            "cooled",
+            "cool"
+          ],
+          "grade": [
+            "viscosity",
+            "5w-30",
+            "thickness"
+          ],
+          "filter": [
+            "filters"
+          ],
+          "water": [
+            "moisture",
+            "damp"
+          ],
+          "leak": [
+            "leaks",
+            "worn pads",
+            "worn"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A spoken answer turned into text by the device; scored the same way.",
+      "explanation": "Each job has two limits, miles and months, whichever comes first, and the manual gives them. Use the oil grade it names, and change the filter with the oil. Read coolant only when the engine is cold. Brake fluid takes in water, so it is changed by age, and a falling level means worn pads or a leak."
+    }
+  ]
+}

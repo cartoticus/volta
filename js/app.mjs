@@ -1,7 +1,7 @@
 /* VOLTA: screens. The learning rules live in arc.mjs and the ARC engine in arc/; this file asks them
    which phase a module is in, draws that phase, and reports what the learner did. */
 import * as arc from './arc.mjs';
-import { $, $$, esc, markdown, toast, announce, plural, duration, DANGER, CAR_DANGER, PAPER_ONLY, GRID_DANGER, REPAIR_DANGER, AC_DANGER, CCTV_DANGER, MECH_DANGER, masterDanger } from './ui.mjs';
+import { $, $$, esc, markdown, toast, announce, plural, duration, DANGER, CAR_DANGER, PAPER_ONLY, GRID_DANGER, REPAIR_DANGER, AC_DANGER, CCTV_DANGER, MECH_DANGER, SERVICE_DANGER, masterDanger } from './ui.mjs';
 import { mountTools } from './tools.mjs';
 import { mountBench, mountCarBench, mountRepairBench } from './bench.mjs';
 import { mountGateSystem } from './cctv-view.mjs';
@@ -11,11 +11,12 @@ import { REPAIR_GATE } from './repair-board.mjs';
 import { LABS, labById, labFor } from './labs.mjs';
 import { mountBread } from './bread-view.mjs';
 import { compare, isPlaced, loose, makeBread } from './breadboard.mjs';
+import { manualNote, walkGuide } from './service-view.mjs';
 import { mountLab, labCards, resetLabs } from './lab-view.mjs';
 import { mountMeter } from './meter-view.mjs';
 import { mountKit } from './kit-view.mjs';
 import { bandSVG, figure } from './figures.mjs';
-import { FOCUS, focus, setFocus, inFocus, termInFocus, isTheory, theoryOn, isMech, isMaster, hidingUnreviewed, setHiding, changesOnly } from './focus.mjs';
+import { FOCUS, focus, setFocus, inFocus, termInFocus, isTheory, theoryOn, isMech, isMaster, isService, hidingUnreviewed, setHiding, changesOnly } from './focus.mjs';
 import { mountTracks } from './tracks.mjs';
 import { changeBox, changeList, editionCard, mountEditions } from './editions.mjs';
 import { VERSION, CHANGES } from './version.mjs';
@@ -79,7 +80,7 @@ const NOTE = { electrical: 'All electrical topics.', automotive: 'Automotive top
 const isCar = m => m.dag_branch.startsWith('ee.auto');
 const OWN = {                              // does this field have lessons of its own yet?
   electrical: () => true,
-  automotive: m => isCar(m),
+  automotive: m => isCar(m) || isService(m),
   mechanical: isMech,
 };
 function drawFocus() {
@@ -98,13 +99,13 @@ function today() {
   const mid = shown().find(m => /^PHASE_[0-3]_|NEEDS/.test(arc.phase(m.id)));
   if (mid) return { h: 'Pick up where you left off', p: `${title(mid.id)} is part-way through.`, id: mid.id, cta: 'Resume' };
   // Among everything, the mechanical set is an offer beside the other lessons, until the learner has started it or has no other lesson left to start.
-  const ready = m => arc.phase(m.id) === 'LOCKED' && !arc.missingPrereqs(m.id).length, aside = focus() !== 'mechanical' && !arc.modules.some(m => isMech(m) && arc.phase(m.id) !== 'LOCKED') && shown().some(m => !isMech(m) && arc.phase(m.id) === 'LOCKED');
+  const ready = m => arc.phase(m.id) === 'LOCKED' && !arc.missingPrereqs(m.id).length, aside = focus() !== 'mechanical' && !arc.modules.some(m => isMech(m) && arc.phase(m.id) !== 'LOCKED') && shown().some(m => !isMech(m) && !isService(m) && arc.phase(m.id) === 'LOCKED');
   const next = shown().find(m => ready(m) && !(aside && isMech(m))), mech = aside && shown().find(m => isMech(m) && ready(m));
   if (next) {
-    const first = !arc.meters().passed, own = isMech(next), core = shown().filter(m => !isTheory(m) && !isMaster(m) && isMech(m) === own);
+    const begin = !arc.meters().passed, own = isMech(next), core = shown().filter(m => !isTheory(m) && !isMaster(m) && !isService(m) && isMech(m) === own);
     const other = (!isTheory(next) && shown().find(m => isTheory(m) && ready(m))) || mech;
-    return { other, h: first ? (own ? 'Start with a push and a pull' : 'Start with one loop and one battery') : `Next: ${title(next.id)}`,
-      p: first && own ? `${core.length} modules take you from "what is a force?" to reading a technical drawing. Each one ends in a gate: a task you have to get right. You need no electrical lesson and no kit.` : first ? `${core.length} modules take you from "what is voltage?" to ${core.some(isCar) ? 'finding a fault in a car' : 'Ohm\'s law and safe habits'}. Each one ends in a gate: a task you have to get right. No kit is needed.` : next.summary, id: next.id, cta: first ? 'Start the first module' : 'Start' };
+    return { other, h: begin ? (own ? 'Start with a push and a pull' : 'Start with one loop and one battery') : `Next: ${title(next.id)}`,
+      p: begin && own ? `${core.length} modules take you from "what is a force?" to reading a technical drawing. Each one ends in a gate: a task you have to get right. You need no electrical lesson and no kit.` : begin ? `${core.length} modules take you from "what is voltage?" to ${core.some(isCar) ? 'finding a fault in a car' : 'Ohm\'s law and safe habits'}. Each one ends in a gate: a task you have to get right. No kit is needed.` : next.summary, id: next.id, cta: begin ? 'Start the first module' : 'Start' };
   }
   const wait = arc.modules.filter(m => !arc.held(m) && arc.phase(m.id) === 'CONSOLIDATION_PENDING').map(m => arc.waitMs(m.id));
   if (wait.length) return { other: mech, h: 'Good work. Now let it settle', p: `Your next review opens in ${duration(Math.min(...wait))}. Until then, every lesson is open to read and the bench has fresh faults.`, view: 'bench', cta: 'Go to the bench' };
@@ -161,7 +162,7 @@ function flipHiding() {
 }
 function tracksView() {
   const theory = arc.modules.filter(isTheory), first = theory[0];
-  mountTracks(main, { main: arc.modules.filter(m => !isTheory(m) && !isMaster(m) && !isMech(m)), mech: arc.modules.filter(isMech), onMech: () => { setFocus('mechanical'); rulesField = 'mechanical'; show('home'); announce('Showing Mechanical'); }, theory, master: arc.modules.filter(m => isMaster(m) && arc.inEdition(m)), waiting: waiting().length, onHide: () => { flipHiding(); tracksView(); $('#masterHide').focus({ preventScroll: true }); }, opensAfter: first ? first.prerequisites.map(title).join(' and ') : 'the basics',
+  mountTracks(main, { main: arc.modules.filter(m => !isTheory(m) && !isMaster(m) && !isMech(m) && !isService(m)), mech: arc.modules.filter(isMech), service: arc.modules.filter(isService), onService: () => { setFocus('automotive'); rulesField = 'electrical'; show('home'); announce('Showing Automotive'); }, onMech: () => { setFocus('mechanical'); rulesField = 'mechanical'; show('home'); announce('Showing Mechanical'); }, theory, master: arc.modules.filter(m => isMaster(m) && arc.inEdition(m)), waiting: waiting().length, onHide: () => { flipHiding(); tracksView(); $('#masterHide').focus({ preventScroll: true }); }, opensAfter: first ? first.prerequisites.map(title).join(' and ') : 'the basics',
     onRead: openReader, onEdition: text => { tracksView(); toast(text); }, onChange: on => { tracksView(); toast(on ? 'College theory is on your path' : 'College theory is off your path'); } });
 }
 
@@ -170,7 +171,7 @@ const labsShown = () => LABS.filter(l => { const m = arc.byId(l.module); return 
 const openLabs = () => $$('[data-lab]').forEach(b => { b.onclick = () => show('labs/' + b.dataset.lab); });
 function benchView() {
   mountTools(main, () => meter); loadMeter();
-  $('.view-head', main).insertAdjacentHTML('afterend', `${inFocus(GUIDE) ? `<article class="mod rules-card"><div><h3>How to use a multimeter</h3><p>Every setting on the dial: what it measures, what it is commonly used for, and how to connect it.</p></div><button class="btn quiet" data-meter>Open the guide</button></article>` : ''}<section class="section labs"><h2>Labs</h2><p class="muted">${focus() === 'mechanical' ? 'One lab for each lesson listed here.' : `One lab for each lesson on the main path${labsShown().some(l => l.module?.startsWith('volta.mech.')) ? ' and in the mechanical starter set' : ''}, apart from the car lessons, and two for the multimeter.`}${labsShown().some(l => l.module?.startsWith('volta.master.')) ? ' Seven more go with master electrician theory.' : ''} Do each step yourself and get told when it is right. Labs above 24 V are on the screen only. All are open now.</p>${labCards(labsShown())}</section><h2 class="block-h">Quick tools</h2>`);
+  $('.view-head', main).insertAdjacentHTML('afterend', `${inFocus(GUIDE) ? `<article class="mod rules-card"><div><h3>How to use a multimeter</h3><p>Every setting on the dial: what it measures, what it is commonly used for, and how to connect it.</p></div><button class="btn quiet" data-meter>Open the guide</button></article>` : ''}<section class="section labs"><h2>Labs</h2><p class="muted">${focus() === 'mechanical' ? 'One lab for each lesson listed here.' : `One lab for each lesson on the main path${labsShown().some(l => l.module?.startsWith('volta.mech.')) ? ' and in the mechanical starter set' : ''}, apart from the car lessons, and two for the multimeter.`}${labsShown().some(l => l.module?.startsWith('volta.master.')) ? ' Seven more go with master electrician theory.' : ''} ${labsShown().some(l => l.job) ? ' Each automotive service lesson has a job to walk through on the screen.' : ''} Do each step yourself and get told when it is right. Labs above 24 V are on the screen only. All are open now.</p>${labCards(labsShown())}</section><h2 class="block-h">Quick tools</h2>`);
   openLabs(); openMeter();
 }
 /* The multimeter guide goes with the multimeter lesson's fields. */
@@ -285,7 +286,7 @@ function reviewNotice(m) {
   if (m.dag_branch === SAFETY) return `<div class="note bad ai-notice"><h3>Warning: reviewed by AI only</h3><p>No electrician, engineer or other qualified person has checked this safety lesson. It may contain mistakes, and a mistake about electricity can injure or kill.</p><p>Do not rely on it alone. Check it against the sources below, and ask a qualified person before doing electrical work.</p>${sourceList(m)}<p>For the workplace rules, see <b>OSHA and governance</b> on the Modules page.</p></div>`;
   return '<div class="note ai-notice"><b>Reviewed by AI only.</b> No qualified person has checked this lesson yet, so it may contain mistakes. The sources are listed at the end.</div>';
 }
-const lesson = (m, brief = false) => `${isCar(m) ? CAR_DANGER : ''}${m.dag_branch === 'ee.repair' ? REPAIR_DANGER : ''}${m.dag_branch === 'ee.ac' ? AC_DANGER : ''}${m.dag_branch === 'ee.cctv' ? CCTV_DANGER : ''}${isMech(m) ? MECH_DANGER : ''}${isMaster(m) ? masterDanger(arc.edition()) : ''}${m.dag_branch === 'ee.theory.ac' ? GRID_DANGER : ''}${isTheory(m) ? PAPER_ONLY : ''}${reviewNotice(m)}${changeBox(m, brief)}${brief ? '' : `<div class="read">${markdown(m.content.reading_markdown)}</div>`}${m.dag_branch === SAFETY && !m.provenance.reviewed_by ? '' : `<div class="read sources"><h3>Sources</h3>${sourceList(m)}</div>`}`;
+const lesson = (m, brief = false) => `${isCar(m) ? CAR_DANGER : ''}${m.dag_branch === 'ee.repair' ? REPAIR_DANGER : ''}${m.dag_branch === 'ee.ac' ? AC_DANGER : ''}${m.dag_branch === 'ee.cctv' ? CCTV_DANGER : ''}${isMech(m) ? MECH_DANGER : ''}${isService(m) ? manualNote() + SERVICE_DANGER : ''}${isMaster(m) ? masterDanger(arc.edition()) : ''}${m.dag_branch === 'ee.theory.ac' ? GRID_DANGER : ''}${isTheory(m) ? PAPER_ONLY : ''}${reviewNotice(m)}${changeBox(m, brief)}${brief ? '' : `<div class="read">${markdown(m.content.reading_markdown)}</div>${isService(m) ? walkGuide(labFor(m.id).job) : ''}`}${m.dag_branch === SAFETY && !m.provenance.reviewed_by ? '' : `<div class="read sources"><h3>Sources</h3>${sourceList(m)}</div>`}`;
 
 /* ================= overlay ================= */
 let open = null, back = null;           // open: {id, reader, draft, confidence, result, started, order}
