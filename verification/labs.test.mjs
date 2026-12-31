@@ -1,5 +1,6 @@
 /* Labs, checked without a browser: the simulated board against hand calculation, and every
    lab from start to finish with real wiring moves. */
+import { JOBS as SERVICE, use } from '../js/service.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { SCENES } from '../js/mech.mjs';
@@ -138,6 +139,7 @@ const MOVES = {
   'pick-the-material': ['stainless', 'aluminum', 'nylon', 'spruce'].map(m => b => { b.job.pick = m; }),
   'tighten-a-joint': [b => { b.bolt.torque = 75; }, b => { b.bolt.torque = 50; }, b => { b.bolt.grade = 5; }],
   'accept-or-reject': [b => { b.gauge.at = 'hole'; }],
+  ...Object.fromEntries(LABS.filter(l => l.job).map(l => [l.id, SERVICE[l.job].steps.map(x => b => x.parts.forEach(p => { const r = use(b.walk, p.tool, p.spot.split('|')[0]); assert.ok(r.ok, r.say); }))])),
   'no-picture': [b => Object.assign(b.system, { at: 'camera', dark: true })],
   'which-system': [b => Object.assign(b.three, { one: 'A', two: 'B' }), b => Object.assign(b.three, { two: 'N' }), b => Object.assign(b.three, { one: b.three.high, two: 'N' })],
   'load-breaker-wire': [b => Object.assign(b.match, smallest(b.match), { ran: true }), b => Object.assign(b.match, { breaker: 50, ran: true }), b => Object.assign(b.match, smallest(b.match), { ran: true })],
@@ -209,7 +211,7 @@ test('find and fix: every fault shows on the meter and is cured only by replacin
 /* Wayne's rule, 2026-12-22: hands-on practice stays at 24 V DC or below. A lab above that may only
    be theory on the screen: no real-parts section, and a prominent voltage warning. */
 test('every basics and circuit-building lesson has one lab, and no lab goes over 24 V DC unless it is theory with no real parts', () => {
-  assert.deepEqual(LABS.map(l => l.module).filter(id => id && !id.startsWith('volta.master.')).sort(), index.modules.map(m => m.id).filter(id => /^volta\.(ee|build|repair|ac|cctv|mech)\./.test(id)).sort());
+  assert.deepEqual(LABS.map(l => l.module).filter(id => id && !id.startsWith('volta.master.')).sort(), index.modules.map(m => m.id).filter(id => /^volta\.(ee|build|repair|ac|cctv|mech|service)\./.test(id)).sort());
   for (const l of LABS) {
     const most = Math.max(0, ...[l.setup, ...l.steps.map(s => s.board).filter(Boolean)].flatMap(f => { const b = f(seeded(5)); return [b.volts || 0, b.scope?.peak || 0, ...b.parts.map(p => p.volts || 0)]; }));
     if (l.theory) { assert.ok(most > 24, `${l.id} is marked as theory`); assert.equal(l.real, undefined, `${l.id} must not have real-parts steps`); } else assert.ok(most <= 24, l.id);

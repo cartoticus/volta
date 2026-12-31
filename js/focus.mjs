@@ -20,6 +20,9 @@ export function setTheory(on) { state.theory = on; save(); }
 /* The mechanical starter set is a track of its own: a beginner can start there without any electrical lesson. */
 export const isMech = m => m.dag_branch.startsWith('me.');
 
+/* The automotive service lessons: how the mechanical side of a car is looked after. Theory, with walkthroughs on the screen. */
+export const isService = m => m.dag_branch.startsWith('auto.');
+
 /* The master electrician lessons are listed unless the learner hides the ones still waiting for a qualified reviewer.
    The switch is saved on this device only, like everything else here. Which lessons it holds back is arc.held(). */
 export const isMaster = m => m.dag_branch === 'ee.master';

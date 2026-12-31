@@ -7,7 +7,7 @@ import { join } from 'node:path';
 import { spawn } from 'node:child_process';
 
 const ROOT = new URL('..', import.meta.url).pathname;
-const X = 'mech', XB = 'mech-browser', V = 'cctv', VB = 'cctv-browser', U = 'unit', B = 'browser', G = 'guess-status', C = 'car', CB = 'car-browser', T = 'theory', TB = 'theory-browser', BT = 'build', BB = 'build-browser', R = 'repair', RB = 'repair-browser', A = 'ac', AB = 'ac-browser', M = 'master', MB = 'master-browser', E = 'editions', EB = 'editions-browser', Q = 'equipment', QB = 'equipment-browser';
+const S = 'service', SB = 'service-browser', X = 'mech', XB = 'mech-browser', V = 'cctv', VB = 'cctv-browser', U = 'unit', B = 'browser', G = 'guess-status', C = 'car', CB = 'car-browser', T = 'theory', TB = 'theory-browser', BT = 'build', BB = 'build-browser', R = 'repair', RB = 'repair-browser', A = 'ac', AB = 'ac-browser', M = 'master', MB = 'master-browser', E = 'editions', EB = 'editions-browser', Q = 'equipment', QB = 'equipment-browser';
 const CASES = [
   ['hints forgotten on reopen', 'js/arc.mjs', 'if (a && Date.now() - a.started < ATTEMPT_LIFE) return a;', '', B, 'skill gate'],
   ['confidence not required', 'js/arc.mjs', "return { error: 'Record your confidence first.' }", '{}', B, 'unfinished or unreadable'],
@@ -241,6 +241,11 @@ const CASES = [
   ['the clamp force on the screen', 'js/mech-view.mjs', "b.ask ? '' : `The clamp", "false ? '' : `The clamp", XB, 'tighten a joint'],
   ['the mechanical set pushed at electrical learners', 'js/app.mjs', '&& !(aside && isMech(m))', '', XB, 'home: beside'],
   ['mechanical lessons listed last', 'js/app.mjs', '[...list.filter(isMech), ...list.filter(m => !isMech(m))]', 'list', XB, 'home: beside'],
+  ['the factory-manual note left out', 'js/app.mjs', 'isService(m) ? manualNote() + SERVICE_DANGER', 'isService(m) ? SERVICE_DANGER', SB, 'every service lesson'],
+  ['the note left out of the labs', 'js/lab-view.mjs', "lab.job ? manualNote() : ''", "''", SB, 'Lift a car'],
+  ['any order goes', 'js/service.mjs', 'open.slice(0, 1)', 'open', S, 'only in its own order'],
+  ['no warning under a car on a jack', 'js/service.mjs', "[[s => s.up && !s.held, 'hand'", "[[s => false, 'hand'", S, 'can come up'],
+  ['a wrong pressure key', 'modules/s8-05-hydraulics.arc-module.json', '"400"', '"225"', S, 'the sums'],
   ['prefixes ignored', 'js/numeric.mjs', 'm: 1e-3', 'm: 1', U, 'numbers are tidied'],
 ];
 const run = (dir, suite, name) => new Promise(done => {

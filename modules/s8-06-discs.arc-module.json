@@ -1,0 +1,258 @@
+{
+  "id": "volta.service.discs",
+  "version": "1.0.0",
+  "domain": "VOLTA Automotive — Car care: brakes",
+  "dag_branch": "auto.brakes",
+  "profile": "CONCEPT",
+  "prerequisites": [
+    "volta.service.hydraulics"
+  ],
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "agent",
+    "generator_id": "claude-volta-service/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "navy-cm13",
+      "haynes-pads",
+      "edmunds-pads",
+      "epa-brakes"
+    ]
+  },
+  "content": {
+    "title": "Disc and Drum Brakes",
+    "prequestion": {
+      "prompt": "Before reading: a car brakes from 60 mph, and later from 30 mph. How much more heat do its brakes have to take from the faster stop?",
+      "options": [
+        "Twice as much",
+        "Four times as much",
+        "The same, it is the same car",
+        "Not sure"
+      ],
+      "answer": 1,
+      "why": "The energy of motion grows with the speed times itself. Twice the speed is 2 × 2 = 4 times the energy, and the brakes turn all of it into heat.",
+      "why_not": [
+        "That would be right if energy grew in step with speed. It grows much faster.",
+        null,
+        "The weight is the same, but the speed counts even more than the weight.",
+        null
+      ]
+    },
+    "reading_markdown": "## Brakes make heat\n\nA brake does not destroy motion. It turns it into **heat** by rubbing. Twice the speed means **four times** the heat. If the heat comes faster than the air can carry it away, the brakes **fade**: the pedal is firm, but the car slows less and less. On a long downhill, shift down and let the engine hold the car back.\n\n## Disc brakes\n\n![fig:caliper]\n\nA **disc** turns with the wheel. The **caliper** reaches over its edge and squeezes it between two **pads**.\n\nMost calipers are **floating**: a piston on **one side** only. The piston pushes the inner pad against the disc. The whole caliper then slides on its **guide pins** and pulls the outer pad on from the other side. If the pins are stuck, one pad wears out long before the other.\n\nWhat pulls the piston back? Only its rubber **seal**. It bends a little as the piston moves out, and springs back when the pressure is gone, by about five thousandths of an inch. As the pads wear, the piston slips forward through the seal. So disc brakes **adjust themselves**, and the fluid in the reservoir falls a little.\n\nDiscs cool well and throw off water. That is why they do the hard work in front.\n\n## Drum brakes\n\nA **drum** turns with the wheel, and two curved **shoes** press outward against its inside. A **wheel cylinder** pushes them, and **springs** pull them back.\n\nDrums have a trick. The turning drum drags the shoe along and wedges it in harder. They are **self-energizing**, so they need less pressure. The price is that heat stays inside, water dries slowly, and shoes need an **adjuster**. Drums make simple parking brakes, so many cars had them at the rear, and some still do.\n\n## How much is left?\n\n- **Pads:** measure the lining only, not its steel plate. Many makers say to replace it at about **3 mm** (1/8 inch), and some at 2 mm.\n- **Shoes:** about **1/16 inch** is the usual limit for bonded linings.\n- **Disc:** its lowest thickness is stamped on it, often as **MIN TH**. Below that, it is replaced.\n\nMany pads have a small metal tab that touches the disc when they are nearly gone. It **squeals** on purpose. If it turns into **grinding**, steel is rubbing on steel, and the disc is being ruined.\n\nShaking in the steering wheel while braking comes from a disc whose thickness is uneven. A car that pulls to one side has one brake that works more than its partner.\n\nBrakes are always done **in pairs**, both wheels of an axle.\n\n## The dust\n\nSome brake linings, old and new, contain **asbestos**, and you cannot tell by looking. Its fibers cause cancer many years later. So brake dust is never blown off with air, and never brushed dry. It is misted and wiped with a wet cloth, which is thrown away in a sealed bag.\n\n## After the job\n\nPushing the piston back leaves a gap. The first press of the pedal then goes **straight to the floor**. Pump it until it is firm **before** the car moves an inch. The first few stops are gentle ones, because new pads must bed in.\n\n## Worked example\n\nOmar's front pads had 11 mm of lining when they were new. After 40,000 miles, they have 6 mm on the inner side and 6 mm on the outer. Omar wants to replace them at 3 mm.\n\n**Worn so far:** 11 − 6 = 5 mm, so each millimeter lasted 40,000 ÷ 5 = **8,000 miles**.\n\n**Still usable:** 6 − 3 = 3 mm, or about **24,000 miles**.\n\nBoth sides are equal, so the guide pins move freely. The disc is stamped MIN TH 23 mm and measures 24.1 mm. It has **1.1 mm** in hand."
+  },
+  "gate": {
+    "type": "CLASSIFY",
+    "scoring_class": "B",
+    "expected_duration_s": 540,
+    "pass_threshold": {
+      "min_correct": 11,
+      "item_count": 12
+    },
+    "prompt": "Sort each statement. You need 11 of 12.",
+    "validation_payload": {
+      "accuracy_metric": "bucket_assignment",
+      "buckets": {
+        "Disc brakes": [
+          "The rubber ring around the piston pulls it back",
+          "It gets thicker and thinner in places, and the wheel shakes",
+          "A stuck guide pin wears one side faster",
+          "It sheds water after the first turns"
+        ],
+        "Drum brakes": [
+          "The rotation helps to press the lining on",
+          "Return springs pull the linings away",
+          "Two curved linings push outward",
+          "It needs a mechanism to take up wear"
+        ],
+        "Both": [
+          "Doubling the speed quadruples the heat",
+          "The dust may hold asbestos",
+          "Work is done on both wheels of the axle",
+          "Fluid pressure moves the lining"
+        ]
+      },
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "A keyboard-operated list with a labelled choice for each line; scored the same way.",
+    "revisit": "What moves the lining back in each kind of brake, which one helps itself, and what the two have in common",
+    "hints": [
+      "Picture the part that turns. Is it squeezed from both sides, or pushed from inside?",
+      "Three or four lines are about heat, dust or fluid, which neither kind can escape."
+    ]
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "SPATIAL",
+    "prompt": "Draw a floating caliper cut through: disc, two pads, one piston, its seal and the sliding pins. Use arrows to show what moves first and what moves next. Then draw how it looks when the pads are nearly worn out.",
+    "calibration_question": "In your second drawing, where did the extra fluid behind the piston come from?",
+    "accessible_equivalent": "Describe the parts from the inside of the car outward, and say what each does when the pedal is pressed."
+  },
+  "drills": [
+    {
+      "id": "volta.service.discs.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 75,
+      "pass_threshold": {
+        "min_correct": 3,
+        "item_count": 3
+      },
+      "prompt": "Complete each statement.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "9"
+          ],
+          [
+            "the sliding caliper"
+          ],
+          [
+            "a wet cloth"
+          ]
+        ],
+        "slot_labels": [
+          "From 20 mph to 60 mph, the heat of a stop grows by a factor of",
+          "In a floating caliper, the outer pad is pulled on by",
+          "Brake dust is removed with"
+        ],
+        "slot_units": [
+          "1",
+          null,
+          null
+        ],
+        "slot_options": [
+          null,
+          [
+            "the sliding caliper",
+            "a second piston",
+            "a spring"
+          ],
+          [
+            "a wet cloth",
+            "compressed air",
+            "a dry brush"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+      "explanation": "Three times the speed is 3 × 3 = 9 times the energy. The piston pushes one side, and the caliper slides to pull the other. Wet dust stays out of the air."
+    },
+    {
+      "id": "volta.service.discs.d7.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 150,
+      "pass_threshold": {
+        "min_correct": 3,
+        "item_count": 3
+      },
+      "prompt": "New pads had 12 mm of lining. After 30,000 miles they have 7 mm, and the maker's limit is 3 mm. The disc measures 21.8 mm and is stamped MIN TH 22 mm.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "6000"
+          ],
+          [
+            "24000"
+          ],
+          [
+            "replaced"
+          ]
+        ],
+        "slot_labels": [
+          "Miles that each millimeter lasted",
+          "Miles left on the pads",
+          "The disc must be"
+        ],
+        "slot_units": [
+          "1",
+          "1",
+          null
+        ],
+        "slot_options": [
+          null,
+          null,
+          [
+            "replaced",
+            "kept",
+            "machined"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+      "explanation": "12 − 7 = 5 mm in 30,000 miles is 6,000 miles for each millimeter. 7 − 3 = 4 mm is 24,000 miles. The disc is already under its limit, and machining would make it thinner still."
+    },
+    {
+      "id": "volta.service.discs.d30.recall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 7
+      },
+      "prompt": "Without notes: explain how a disc brake with a floating caliper works, how a drum brake differs, and what you do before driving after a pad change.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "piston",
+          "slides",
+          "heat",
+          "shoes",
+          "springs",
+          "pump",
+          "dust"
+        ],
+        "keyword_synonyms": {
+          "piston": [
+            "pistons"
+          ],
+          "slides": [
+            "slide",
+            "sliding",
+            "floating",
+            "floats",
+            "pins"
+          ],
+          "heat": [
+            "hot",
+            "fade"
+          ],
+          "shoes": [
+            "shoe"
+          ],
+          "springs": [
+            "spring",
+            "seal"
+          ],
+          "pump": [
+            "pumping",
+            "press the pedal"
+          ],
+          "dust": [
+            "asbestos",
+            "wet"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A spoken answer turned into text by the device; scored the same way.",
+      "explanation": "The piston pushes the inner pad, and the caliper slides to pull the outer pad on. In a drum, shoes press outward, the rotation helps them, and springs pull them back. Discs lose heat better. Keep the dust wet. After new pads, pump the pedal until it is firm before the car moves."
+    }
+  ]
+}

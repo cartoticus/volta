@@ -14,6 +14,7 @@
    'scale', 'scene', 'beam', 'machine', 'bar', 'job', 'bolt' and 'gauge' are the mechanical models (mech.mjs).
    'site', 'link', 'run' and 'system' are the security camera models (cctv.mjs). poe marks a lab above 24 V only because of
    Power over Ethernet, which gets a warning of its own. volts on such a board is the highest voltage in it.
+   'walk' is a service job done step by step on a drawing (service.mjs); job names it, and its steps come from there.
    bread: true puts the parts on a breadboard (breadboard.mjs), and diagram is a figure to build from.
    ctx is {board, view, across(partId), measured}.
 
@@ -29,6 +30,7 @@ import { FAULT, LEG, SYSTEMS, dayOf, makeMatch, makePath, makeSplit, makeThree, 
 import { CONTROL, LOCK, STARTER_FAULTS, STREET, feeds, lockVolts, makeLock, makeStarter, makeTransfer, motorRuns, proven } from './equipment.mjs';
 import { FAULTS_CCTV, POE, SUPPLY_V, linkResult, makeLink, makeRun, makeSite, makeSystem, runView, siteView, thinnest } from './cctv.mjs';
 import { JOBS, LB, SIZES, barView, badSize, brackets, clampOf, comma, fits, gearsOut, holdForce, makeBar, makeBeam, makeBolt, makeJob, makeMachine, makePart, makeScale, makeScene, ropePull, round, scaleReads, sceneFault, tipOf, weightOf } from './mech.mjs';
+import { JOBS as SERVICE, makeWalk } from './service.mjs';
 import { JOINED, compare, makeBread } from './breadboard.mjs';
 
 const V = 9;
@@ -91,6 +93,13 @@ const mainsBoard = closed => makeBoard({ parts: [{ id: 'OUT1', type: 'outlet', v
 const flipped = (board, closed) => { const b = { ...board, closed }; return { b, view: look(b) }; };
 const litWhen = (board, closed) => { const { b, view } = flipped(board, closed); return glow(b, view, 'L1') > 0.8; };
 const batteryOff = b => ['BAT1.a', 'BAT1.b'].some(t => !b.wires.some(w => w.a === t || w.b === t));
+
+/* A service job as a lab: one 'do' step for each step of the job, then a few questions with the finished job on the bench. */
+const walkBoard = (job, at = 0, more) => ({ ...makeBoard({ parts: [] }), walk: { ...makeWalk(job), at }, ...more });
+const walkLab = ({ job, ask, ...lab }) => ({ ...lab, job, bench: 'walk', steps: [
+  ...SERVICE[job].steps.map((x, i) => ({ kind: 'do', text: x.ask, hint: x.hint, use: x.words, test: c => c.board.walk.at > i, ...(i ? {} : { board: () => walkBoard(job) }) })),
+  ...ask.map(q => (q.make ? { ...q, board: rand => walkBoard(job, SERVICE[job].steps.length, q.make(rand)) } : q))] });
+const choose = (text, options, right, hint, use) => ({ kind: 'choice', text, options: () => options, want: () => options[right], hint, use });
 
 /* What the real build needs is kept to a 9 V battery and parts that stay under a quarter watt. */
 export const REAL_CARE = 'Use one 9 V battery and nothing stronger. Take off rings and metal watchbands. Connect the battery last and disconnect it first. If anything gets hot or smells, disconnect the battery at once. Keep a loose 9 V battery away from coins and keys, because they can short it.';
@@ -857,6 +866,50 @@ export const LABS = [
     ],
     learned: 'Each of these can show nothing on a live wire: a tester with a weak battery, a dial on DC, a clamp around both wires. That is why electricians check the tool on a known source before and after.',
   },
+  /* Automotive service. On the screen only: a typical car, with the factory manual named as the last word. */
+  walkLab({ id: 'lift-a-car', module: 'volta.service.lifting', title: 'Lift a car and hold it up', time: 8, job: 'lift',
+    goal: 'Take a car from the ground to a height you could trust, and back down, in the right order.',
+    ask: [choose('You push on the body, and the car rocks on one stand. What now?', ['Push the stand in with a foot', 'Lower it and set the stands again', 'Work quickly on the other side'], 1, 'Nothing under a car should be moved while it carries weight.', 'A stand that rocks is standing badly, or on bad ground.'),
+      { kind: 'answer', text: 'Think about the load. This car weighs the number shown here, and 60% of that sits on its front wheels. How many pounds do the two front stands carry together?', make: rand => ({ load: pick([3000, 3500, 4000], rand) }), show: b => `The car weighs ${comma(b.load)} lb.`, unit: 'lb', tol: 0.02, want: b => b.load * 0.6, work: b => `${comma(b.load)} × 0.6 = ${comma(b.load * 0.6)} lb`, hint: '60% is 0.6 of the whole weight.' }],
+    learned: 'Solid ground, chocks, the right lifting point, stands on both sides, a push test. The jack lifts, and the stands hold.' }),
+  walkLab({ id: 'change-the-oil', module: 'volta.service.fluids', title: 'Change the oil and filter', time: 9, job: 'oil',
+    goal: 'Drain, change the filter, fill and check, without a leak and without a dry engine.',
+    ask: [choose('A different car: its dipstick shows oil well above MAX. What is right?', ['Leave it, more oil is safer', 'Drain some until it is between the marks', 'Add thinner oil'], 1, 'The mark is a limit, not a goal to beat.', 'Too much oil can be whipped into foam by the crankshaft, and foam does not lubricate.'),
+      choose('The schedule says every 5,000 miles or 6 months, whichever comes first. The last change was 3,000 miles and 7 months ago. When is the next one?', ['In 2,000 miles', 'In 5 months', 'Now'], 2, 'Check both limits. The first one reached decides.', 'The time limit has passed, so the miles do not matter.')],
+    learned: 'Catch it, drain it, close it, change the filter, clean its seat, fill it, look for leaks, check the level. Grade, amount and torque come from the manual.' }),
+  walkLab({ id: 'replace-the-belt', module: 'volta.service.belts', title: 'Replace the belt', time: 9, job: 'belt',
+    goal: 'Record the path, release the spring, change the belt, and prove that it runs true.',
+    ask: [choose('A modern EPDM belt has 85,000 miles on it and shows no cracks. Is it good?', ['Yes, no cracks means no wear', 'Not proven: check how deep its grooves have worn', 'Yes, belts last as long as the engine'], 1, 'This rubber wears away like a tire. It rarely cracks.', 'A groove gauge shows worn ribs that an eye would miss.')],
+    learned: 'Photo first. Respect the tensioner. Clean, dry grooves, every rib seated, and hands away before the start.' }),
+  walkLab({ id: 'change-a-wheel', module: 'volta.service.tires', title: 'Change a wheel', time: 10, job: 'wheel',
+    goal: 'Change a wheel so that it sits flat and stays on.',
+    ask: [{ kind: 'answer', text: 'The manual gives a torque in ft·lb, and your torque wrench is 1.25 ft long. How hard do you pull at its end, in pounds?', make: rand => ({ torque: pick([75, 90, 100, 120], rand) }), show: b => `Torque from the manual: ${b.torque} ft·lb.`, unit: 'lb', tol: 0.02, want: b => b.torque / 1.25, work: b => `${b.torque} ÷ 1.25 = ${num(b.torque / 1.25)} lb`, hint: 'Torque = force × length, so force = torque ÷ length.' },
+      choose('The old tire is worn in the middle, and its edges are still good. What was wrong?', ['Too much air', 'Too little air', 'The wheels pointed the wrong way'], 0, 'Think of a balloon. Which part touches the road when it is blown up too hard?', 'Too much air wears the middle. Too little wears both edges.')],
+    learned: 'Loosen on the ground, lift, stand, clean the hub, start the nuts by hand, tighten in a star with a torque wrench, and check again after 50 to 100 miles.' }),
+  walkLab({ id: 'set-the-pressures', module: 'volta.service.tpms', title: 'Set the tire pressures', time: 9, job: 'pressure',
+    goal: 'Find out why the lamp is on, cure the cause, and let the system see it.',
+    ask: [{ kind: 'answer', text: 'US rules say that the lamp must come on when a tire is 25% below the label. Which pressure is that for this car?', make: rand => ({ cold: pick([32, 36, 40, 44], rand) }), show: b => `The label says ${b.cold} psi.`, unit: 'psi', tol: 0.02, want: b => b.cold * 0.75, work: b => `${b.cold} × 0.75 = ${num(b.cold * 0.75)} psi`, hint: '25% below leaves 75%.' },
+      { kind: 'answer', text: 'The tires were set on a warm day. Overnight it gets colder. About what do they read in the morning, if they lose 1 psi for every 10 °F?', make: rand => ({ cold: 35, drop: pick([30, 40, 50, 60], rand) }), show: b => `Set to ${b.cold} psi. The night is ${b.drop} °F colder.`, unit: 'psi', tol: 0.01, want: b => b.cold - b.drop / 10, work: b => `${b.drop} ÷ 10 = ${b.drop / 10} psi lost, so ${b.cold} − ${b.drop / 10} = ${b.cold - b.drop / 10} psi`, hint: 'Find how many times 10 °F fits into the drop.' }],
+    learned: 'Read the lamp, read the label, measure all four, find the leak. The lamp comes late, so check once a month.' }),
+  walkLab({ id: 'bleed-a-brake', module: 'volta.service.hydraulics', title: 'Bleed a brake', time: 10, job: 'bleed',
+    goal: 'Get the air out of a brake line, without letting any back in.',
+    ask: [{ kind: 'answer', text: 'The pushrod presses on a master cylinder piston of 0.8 square inches. What is the pressure in the lines, in psi?', make: rand => ({ push: pick([240, 400, 560, 640], rand) }), show: b => `Force on the piston: ${b.push} lb.`, unit: 'psi', tol: 0.02, want: b => b.push / 0.8, work: b => `${b.push} ÷ 0.8 = ${num(b.push / 0.8)} psi`, hint: 'Pressure = force ÷ area.' },
+      choose('This car\'s manual says to begin at the wheel farthest from the master cylinder. It sits in front of the driver, on the left. Which wheel is that?', ['Left front', 'Right front', 'Right rear'], 2, 'Follow the longest line: to the back, and to the other side.', 'Some cars use another order, and many with ABS need a scan tool too. The manual decides.')],
+    learned: 'Press, open, close, release. The valve is shut before the pedal comes up. The reservoir never runs dry, and the car does not move until the pedal is firm.' }),
+  walkLab({ id: 'replace-brake-pads', module: 'volta.service.discs', title: 'Replace disc brake pads', time: 10, job: 'pads',
+    goal: 'Measure, open the caliper, change the pads, and get the pedal back before the car moves.',
+    ask: [choose('The disc is stamped "MIN TH 22 mm". Yours measures 21.6 mm and looks smooth. What now?', ['Fit the pads, it is smooth', 'Replace the disc', 'Have it machined flat'], 1, 'Compare the two numbers.', 'Below its limit a disc overheats and can crack. Machining would make it thinner still.'),
+      choose('How much heat must the brakes take from 60 mph, compared with 30 mph?', ['The same', 'Twice as much', 'Four times as much'], 2, 'The energy goes with the speed times itself.', 'Twice the speed is 2 × 2 = 4 times the energy.')],
+    learned: 'Measure first, wet the dust, support the caliper, push the piston back slowly, torque the bolts. Then pump the pedal before the car moves.' }),
+  walkLab({ id: 'test-the-booster', module: 'volta.service.power-brakes', title: 'Test the brake booster', time: 8, job: 'booster',
+    goal: 'Find out with your foot whether the power assist works, holds, and is fed.',
+    ask: [choose('Another car: you hold the pedal and start the engine, and the pedal does not move at all. What does it tell you?', ['There is air in the lines', 'The booster gets no vacuum, or does not work', 'The pads are worn'], 1, 'What should have pushed the pedal down a little?', 'Check the hose, the check valve and the vacuum first. The booster itself comes last.')],
+    learned: 'Empty it, start with your foot on the pedal, feel the drop. Then switch off, wait, and feel if the help is still there.' }),
+  walkLab({ id: 'find-the-speed-sensor', module: 'volta.service.abs', title: 'Find a dead wheel speed sensor', time: 10, job: 'sensor',
+    goal: 'Prove which part has failed before you replace it, and prove afterward that it is fixed.',
+    ask: [choose('An older car has passive sensors. The good ones measure about 1,400 Ω. This one reads OL. What is wrong?', ['Its coil or cable is broken', 'It is only dirty', 'It needs a 12 V supply'], 0, 'OL means that the meter found no path at all.', 'A passive sensor is a coil, so ohms can show a break in it.'),
+      choose('Can you check an active sensor in the same way, with ohms?', ['Yes, in the same way', 'No, check its supply and its signal', 'Yes, but only while driving'], 1, 'There are electronics inside it, not a bare coil.', 'Ohms say nothing useful about electronics, and could even damage them.')],
+    learned: 'Read the data, look, measure the supply, and only then replace. Clean the seat, and prove the repair on the road.' }),
   {
     id: 'free-build', module: null, title: 'Free build', time: 0,
     goal: 'An open board with every part and no instructions. Try your own ideas.',

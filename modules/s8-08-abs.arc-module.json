@@ -1,0 +1,275 @@
+{
+  "id": "volta.service.abs",
+  "version": "1.0.0",
+  "domain": "VOLTA Automotive — Car care: brakes",
+  "dag_branch": "auto.brakes",
+  "profile": "CONCEPT",
+  "prerequisites": [
+    "volta.service.power-brakes"
+  ],
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "agent",
+    "generator_id": "claude-volta-service/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "clemson-abs",
+      "clemson-tcs",
+      "iitk-esc",
+      "fmvss-126",
+      "babcox-wss",
+      "aarp-abs"
+    ]
+  },
+  "content": {
+    "title": "ABS, Traction and Stability Control",
+    "prequestion": {
+      "prompt": "Before reading: you brake as hard as you can on a wet road, and the pedal starts to shake and grind under your foot. What should you do?",
+      "options": [
+        "Let go, something is breaking",
+        "Pump the pedal quickly",
+        "Keep pressing hard, and steer",
+        "Not sure"
+      ],
+      "answer": 2,
+      "why": "That shaking is the antilock system at work. It lets go and grips again many times a second, faster than any foot could. It can only do so while you keep pressing.",
+      "why_not": [
+        "It feels like a fault, but it is normal. Letting go only makes the stop longer.",
+        "Pumping was the advice for cars without the system. Here it takes away the pressure that the system needs.",
+        null,
+        null
+      ]
+    },
+    "reading_markdown": "## A locked wheel cannot steer\n\nA tire grips best when it turns slightly slower than the road passes under it. Engineers call that difference **slip**, and about 10 to 30% is best. At 100% the wheel is **locked**: it skids, the stop gets longer on most roads, and turning the steering wheel does nothing.\n\n## ABS: hold, release, press again\n\nThe **antilock brake system** needs three things:\n\n- A **wheel speed sensor** at each wheel.\n- A **computer** that compares the four speeds.\n- A block of **valves** and a **pump**, between the master cylinder and the wheels.\n\nWhen one wheel suddenly slows much faster than the others, it is about to lock. The computer closes a valve to **hold** the pressure there. If that is not enough, it opens another to **release** some. When the wheel turns again, pressure comes back. This goes on many times a second, and you feel it as a pulsing pedal.\n\nSo: **press hard, keep pressing, and steer.** On loose gravel or deep snow the stop can be longer than with locked wheels, but you can still steer.\n\n## Traction control: the same parts, the other way\n\nWhen you accelerate, a **driven** wheel may turn too **fast**. Traction control sees that with the same sensors. It brakes that one wheel, and it can also reduce the engine's power. Through the differential, the other wheel then gets more push.\n\n## Stability control: is the car going where you point it?\n\n**Electronic stability control (ESC)** adds three things to measure: the angle of the **steering wheel**, how fast the car **turns around itself** (yaw), and the **sideways** push. It compares where you steer with where the car goes.\n\n- **The nose slides wide** (understeer): it brakes mostly the **inside rear** wheel, which turns the car in.\n- **The tail swings out** (oversteer): it brakes mostly the **outside front** wheel, which pulls the car straight.\n\nUS rules have required it on new cars since 2012. You can often switch it off, but it comes back **on by itself** the next time the car is started. None of these systems can add grip. If you are far too fast, physics wins.\n\n## The lamps\n\n- **Yellow ABS lamp:** the system has switched itself **off**. The ordinary brakes still work, but the wheels can lock again.\n- **Yellow car with wavy lines, blinking:** traction or stability control is working right now.\n- **Red brake lamp:** something is wrong with the brakes themselves, or the parking brake is on. **Red together with yellow** means: stop as soon as it is safe.\n\n## Two kinds of wheel speed sensor\n\n- **Passive:** a coil and a magnet beside a toothed ring. It makes its own small **AC** voltage, which grows with speed. Two wires. Its coil can be checked with **ohms**: often about 1,000 to 2,500 Ω. At walking speed it falls silent.\n- **Active:** a chip that needs a **supply**, often about 12 V. It sends a clean square wave, and works down to a standstill. Ohms tell nothing useful about it.\n\nBoth have to sit at the right distance from the ring. **Rust** under the sensor lifts it away, and then the signal drops out. Brush the rust off. Never grind the seat.\n\nA code such as \"right front sensor\" names a **circuit**. The cause may be the sensor, the cable, the ring or the plug. So compare the four speeds on a scan tool first, then look, then measure.\n\n## Worked example\n\nNoah's yellow ABS lamp comes on after a few minutes of driving. On the scan tool at a steady 30 mph, the wheels show 30, 30, **0** and 30. The third is the left rear.\n\nIts sensor is active. With the plug open and the ignition on, the car's side shows **11.9 V**, so the supply is good. The toothed ring is clean. The sensor's cable is rubbed through where it passes the spring.\n\nThe new sensor goes on a clean seat, and its cable goes back into every clip. On the next drive all four wheels show 30, and the lamp stays dark. Noah has **proved** the repair, and has not just changed a part."
+  },
+  "gate": {
+    "type": "CLASSIFY",
+    "scoring_class": "B",
+    "expected_duration_s": 540,
+    "pass_threshold": {
+      "min_correct": 9,
+      "item_count": 10
+    },
+    "prompt": "Sort each event by the system that acts. You need 9 of 10.",
+    "validation_payload": {
+      "accuracy_metric": "bucket_assignment",
+      "buckets": {
+        "Antilock brakes": [
+          "Pressure at one wheel is let off during an emergency stop",
+          "The driver can still turn away from a dog while stopping hard",
+          "The pedal hammers against the shoe on an icy road"
+        ],
+        "Traction control": [
+          "One front wheel spins on wet leaves as the light turns green, and is braked",
+          "Engine power is cut while pulling away on snow"
+        ],
+        "Stability control": [
+          "The tail steps out in a fast curve, and one front wheel is braked",
+          "The nose runs wide, and the inner rear wheel is braked",
+          "The computer compares the steering angle with the turn of the car"
+        ],
+        "None of them": [
+          "The car enters a bend far too fast and leaves the road",
+          "The car brakes gently for a red light on a dry street"
+        ]
+      },
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "A keyboard-operated list with a labelled choice for each line; scored the same way.",
+    "revisit": "Whether a wheel is about to lock, spin or slide sideways, and what the computer can do about each",
+    "hints": [
+      "Ask what the driver is doing in each line: braking hard, speeding up, or steering.",
+      "Some events need no help, and some are beyond all help."
+    ]
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "COMPARATIVE",
+    "prompt": "Make a table of the three systems. For each: what goes wrong, which sensors see it, and what the computer does about it. Then add a last row with what the driver should do meanwhile.",
+    "calibration_question": "Which parts appear in all three rows, and what does that say about a single broken wheel speed sensor?",
+    "accessible_equivalent": "Say the table aloud, one system at a time, and finish with the parts they share."
+  },
+  "drills": [
+    {
+      "id": "volta.service.abs.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 75,
+      "pass_threshold": {
+        "min_correct": 3,
+        "item_count": 3
+      },
+      "prompt": "Complete each statement.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "press hard and keep pressing"
+          ],
+          [
+            "still work"
+          ],
+          [
+            "ohms"
+          ]
+        ],
+        "slot_labels": [
+          "With ABS, in an emergency you",
+          "The yellow ABS lamp is on. The ordinary brakes",
+          "A sensor with a coil can be checked with"
+        ],
+        "slot_units": [
+          null,
+          null,
+          null
+        ],
+        "slot_options": [
+          [
+            "press hard and keep pressing",
+            "pump the pedal"
+          ],
+          [
+            "still work",
+            "do not work"
+          ],
+          [
+            "ohms",
+            "a pressure gauge",
+            "a scan tool only"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+      "explanation": "The system does the pumping by itself. If it switches off, you are left with normal brakes that can lock. A coil has a resistance that a meter can read."
+    },
+    {
+      "id": "volta.service.abs.d7.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 150,
+      "pass_threshold": {
+        "min_correct": 3,
+        "item_count": 3
+      },
+      "prompt": "At a steady 25 mph a scan tool shows 25, 25, 25 and 0 mph. The silent sensor is an active one. Its plug, on the car's side, shows 0 V with the ignition on.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "the wiring to the plug"
+          ],
+          [
+            "no"
+          ],
+          [
+            "four equal speeds on a drive"
+          ]
+        ],
+        "slot_labels": [
+          "The next thing to look at is",
+          "Would an ohms test of this sensor settle it?",
+          "After the repair, the proof is"
+        ],
+        "slot_units": [
+          null,
+          null,
+          null
+        ],
+        "slot_options": [
+          [
+            "the wiring to the plug",
+            "a new sensor",
+            "the brake pads"
+          ],
+          [
+            "no",
+            "yes"
+          ],
+          [
+            "four equal speeds on a drive",
+            "a new part in place",
+            "a clean ring"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+      "explanation": "Without a supply, even a new sensor stays silent, so the wiring comes first. Ohms say nothing useful about a chip. Only a drive proves the repair."
+    },
+    {
+      "id": "volta.service.abs.d30.recall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 7
+      },
+      "prompt": "Without notes: explain what ABS, traction control and stability control each prevent, and how you would track down a dead wheel speed sensor.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "lock",
+          "spin",
+          "steering",
+          "sensor",
+          "pressure",
+          "scan tool",
+          "supply"
+        ],
+        "keyword_synonyms": {
+          "lock": [
+            "locks",
+            "locking",
+            "locked",
+            "skid",
+            "skids"
+          ],
+          "spin": [
+            "spins",
+            "spinning",
+            "spin up"
+          ],
+          "steering": [
+            "steer",
+            "slide",
+            "slides",
+            "sideways"
+          ],
+          "sensor": [
+            "sensors"
+          ],
+          "pressure": [
+            "release",
+            "releases",
+            "brakes one wheel"
+          ],
+          "scan tool": [
+            "data",
+            "compare"
+          ],
+          "supply": [
+            "voltage",
+            "12 v",
+            "wiring"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A spoken answer turned into text by the device; scored the same way.",
+      "explanation": "ABS releases and restores pressure so that wheels do not lock and you can steer. Traction control brakes a driven wheel that spins. Stability control compares the steering with how the car turns, and brakes one wheel. For a dead sensor, compare the four speeds on a scan tool, look at the ring and cable, then check the supply before you replace it."
+    }
+  ]
+}

@@ -1,0 +1,275 @@
+{
+  "id": "volta.service.hydraulics",
+  "version": "1.0.0",
+  "domain": "VOLTA Automotive — Car care: brakes",
+  "dag_branch": "auto.brakes",
+  "profile": "SKILL",
+  "prerequisites": [
+    "volta.service.lifting"
+  ],
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "agent",
+    "generator_id": "claude-volta-service/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "navy-cm13",
+      "fmvss-116",
+      "oreilly-bleed"
+    ]
+  },
+  "content": {
+    "title": "Brake Hydraulics",
+    "prequestion": {
+      "prompt": "Before reading: two pistons share one closed pipe of fluid. You push on the small one with 100 lb. The other has four times the area. What does it push with?",
+      "options": [
+        "100 lb, the same",
+        "400 lb",
+        "25 lb",
+        "Not sure"
+      ],
+      "answer": 1,
+      "why": "The fluid presses equally on every square inch. A piston with four times the area feels four times the force. It pays for that in distance: it moves only a quarter as far.",
+      "why_not": [
+        "The pressure is the same, not the force. A larger piston has more area to press on.",
+        null,
+        "That would be right if you pushed on the large one and looked at the small one.",
+        null
+      ]
+    },
+    "reading_markdown": "## Fluid passes the push along\n\nBrake fluid can hardly be squeezed together. Push on it at one end of a closed pipe, and it pushes just as hard on every surface it touches. That push per area is **pressure**, in pounds per square inch (**psi**).\n\n**Pressure = force ÷ area**, and at the other end, **force = pressure × area**.\n\nSo a small piston under your foot can work a large piston at the wheel, with much more force. As with a lever, you pay in **distance**: the small piston moves far, and the large one only a little.\n\n## From foot to wheel\n\n![fig:brake-lines]\n\n1. The **pedal** is a lever. With a ratio of 4 to 1, 50 lb from the foot becomes 200 lb.\n2. The **booster** adds help. It has a lesson of its own.\n3. The **master cylinder** turns that force into pressure.\n4. Steel **lines** and rubber **hoses** carry the pressure.\n5. At the wheel, a **caliper** or a **wheel cylinder** turns it back into force.\n\n## Two circuits, on purpose\n\nSince the 1960s, a master cylinder has had **two pistons and two separate circuits**. Many cars split them diagonally: one front wheel with the opposite rear wheel. If one circuit leaks, the other still brakes. The pedal goes down much farther, the car needs a far longer distance to stop, and the red brake lamp comes on. It is a way to get off the road, not a way to get home.\n\n## Let the pedal talk\n\n- **Spongy**, and better after a few quick pumps: there is **air** in the lines. Air can be squeezed together, and fluid cannot.\n- **Sinks slowly** under a steady foot: fluid is **escaping**, either out of a leak, or past a worn seal **inside** the master cylinder. In the second case, no drop is ever seen outside.\n- **Low but firm:** too much free travel. Often the rear drum brakes are out of adjustment.\n- **High and hard:** the hydraulics are fine, and the **booster** is not helping.\n\nAny of the first two means that the car is not driven.\n\n## The fluid\n\n**DOT 3, DOT 4** and **DOT 5.1** are related, and they absorb **water** from the air. Water boils at a much lower temperature. On a long downhill the fluid can then boil at the wheel, and steam behaves like air: the pedal drops to the floor. The law's minimums show how much this matters: new DOT 3 boils at 205 °C or higher, and with some water in it, the limit is only 140 °C.\n\n**DOT 5** is silicone. It does not mix with the others, and most cars with ABS must not have it. Use the type on the cap, from a small **sealed** container. Brake fluid strips paint, so rinse spills off at once with water.\n\n## Bleeding\n\nAir gets in whenever the system is opened, or when the reservoir runs dry. **Bleeding** pushes it out with new fluid, one wheel at a time. The classic order starts at the wheel **farthest** from the master cylinder. Many modern cars have their own order, and some need a scan tool to open the valves in the ABS unit. The picture guide shows the classic way with two people.\n\n## Worked example\n\nDana presses the pedal with 50 lb. The pedal's ratio is 4 to 1, and the booster is off. The master cylinder's piston has an area of 1 square inch. Each front caliper piston has 2.5 square inches, and each rear wheel cylinder 0.6.\n\n**At the master cylinder:** 50 × 4 = **200 lb**.\n\n**Pressure:** 200 ÷ 1 = **200 psi**, everywhere in the system.\n\n**Front caliper piston:** 200 × 2.5 = **500 lb**. **Rear cylinder:** 200 × 0.6 = **120 lb**.\n\nSo the same pressure gives a large force in front and a small one in the rear. That is intended. Under braking the car leans forward, and the front wheels do most of the work.\n\nA week later the pedal sinks slowly at a red light. No fluid is missing, and no wheel is wet. Dana suspects a seal inside the master cylinder, and leaves the car where it is."
+  },
+  "gate": {
+    "type": "CLOZE",
+    "scoring_class": "B",
+    "expected_duration_s": 540,
+    "pass_threshold": {
+      "min_correct": 6,
+      "item_count": 6
+    },
+    "prompt": "A driver presses a brake pedal with 60 lb. The pedal's ratio is 5 to 1, and the booster gives no help. The master cylinder's piston has an area of 0.75 square inches, and a front caliper's piston has 3 square inches.",
+    "validation_payload": {
+      "accuracy_metric": "correct_slot_ratio",
+      "accept": [
+        [
+          "300"
+        ],
+        [
+          "400"
+        ],
+        [
+          "1200"
+        ],
+        [
+          "a shorter way"
+        ],
+        [
+          "air in the lines"
+        ],
+        [
+          "the other circuit"
+        ]
+      ],
+      "slot_labels": [
+        "Force on the master cylinder's piston, in lb",
+        "Pressure in the lines, in psi",
+        "Force from the caliper's piston, in lb",
+        "Compared with the master cylinder's piston, the caliper's moves",
+        "After a new hose is fitted, the pedal feels like a sponge. The cause is",
+        "A line to one front wheel bursts. The car can still brake with"
+      ],
+      "slot_units": [
+        "lb",
+        "psi",
+        "lb",
+        null,
+        null,
+        null
+      ],
+      "slot_options": [
+        null,
+        null,
+        null,
+        [
+          "a shorter way",
+          "a longer way",
+          "the same way"
+        ],
+        [
+          "air in the lines",
+          "a dead booster",
+          "thin pads"
+        ],
+        [
+          "the other circuit",
+          "the parking brake alone",
+          "all four wheels"
+        ]
+      ],
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+    "revisit": "How a force becomes pressure and turns back into force, why there are two circuits, and what a soft pedal means",
+    "hints": [
+      "Go in order: lever, then divide by the small area, then multiply by the large one.",
+      "Nothing is gained for free. Where the force grows, the distance shrinks."
+    ]
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "REDUCTIVE",
+    "prompt": "Explain in at most five sentences how a light push of a foot can stop a heavy car, for someone who has never seen a brake. Use one number of your own that goes from the foot to the wheel.",
+    "calibration_question": "Where in your explanation did you say what is lost in exchange for the extra force?",
+    "accessible_equivalent": "Speak the five sentences, then say your number at each stage."
+  },
+  "drills": [
+    {
+      "id": "volta.service.hydraulics.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 75,
+      "pass_threshold": {
+        "min_correct": 3,
+        "item_count": 3
+      },
+      "prompt": "Complete each statement.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "air in the lines"
+          ],
+          [
+            "water"
+          ],
+          [
+            "400"
+          ]
+        ],
+        "slot_labels": [
+          "A spongy pedal usually means",
+          "Most brake fluids slowly take in",
+          "800 lb on a piston of 2 square inches makes how many psi?"
+        ],
+        "slot_units": [
+          null,
+          null,
+          "psi"
+        ],
+        "slot_options": [
+          [
+            "air in the lines",
+            "worn pads",
+            "a dead booster"
+          ],
+          [
+            "water",
+            "oil",
+            "dust"
+          ],
+          null
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+      "explanation": "Air can be squeezed, and fluid cannot. Water lowers the fluid's boiling point. 800 ÷ 2 = 400 psi."
+    },
+    {
+      "id": "volta.service.hydraulics.d7.classify",
+      "type": "CLASSIFY",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 150,
+      "pass_threshold": {
+        "min_correct": 6,
+        "item_count": 6
+      },
+      "prompt": "Match what the driver feels to where you would look.",
+      "validation_payload": {
+        "accuracy_metric": "bucket_assignment",
+        "buckets": {
+          "Air or leaking fluid": [
+            "The pedal feels soft and gets better when pumped",
+            "The pedal creeps to the floor at a long red light",
+            "The red lamp is on and the reservoir is nearly empty"
+          ],
+          "Not in the fluid circuit": [
+            "The pedal is as hard as a stone, and the car barely slows",
+            "The pedal is fine, but the wheel shakes when braking from high speed",
+            "A scraping sound comes from one wheel at each stop"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A keyboard-operated list with a labelled choice for each line; scored the same way.",
+      "explanation": "Soft, sinking and an empty tank all concern the fluid. A hard pedal points to the booster. Shaking and scraping come from discs and pads."
+    },
+    {
+      "id": "volta.service.hydraulics.d30.recall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 7
+      },
+      "prompt": "Without notes: explain how pressing the brake pedal squeezes the brakes at the wheels, and what air or water in the fluid does.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "master cylinder",
+          "pressure",
+          "area",
+          "circuits",
+          "air",
+          "water",
+          "bleed"
+        ],
+        "keyword_synonyms": {
+          "master cylinder": [
+            "master"
+          ],
+          "pressure": [
+            "psi"
+          ],
+          "area": [
+            "larger piston",
+            "bigger piston",
+            "size"
+          ],
+          "circuits": [
+            "two circuits",
+            "circuit",
+            "dual"
+          ],
+          "air": [
+            "bubbles",
+            "spongy"
+          ],
+          "water": [
+            "moisture",
+            "boil",
+            "boils"
+          ],
+          "bleed": [
+            "bleeding",
+            "bled"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A spoken answer turned into text by the device; scored the same way.",
+      "explanation": "The pedal pushes the master cylinder, which makes pressure in the fluid. The same pressure on a larger area gives a larger force at the wheel. There are two circuits, so one leak does not take all the brakes. Air can be squeezed and makes the pedal spongy, so it is bled out. Water makes the fluid boil sooner."
+    }
+  ]
+}

@@ -163,6 +163,42 @@
     "version": "1.0.0",
     "print": "e97f163b264fdc30"
   },
+  "volta.service.lifting": {
+    "version": "1.0.0",
+    "print": "e9691cf86ccad041"
+  },
+  "volta.service.fluids": {
+    "version": "1.0.0",
+    "print": "74313373bebd8c38"
+  },
+  "volta.service.belts": {
+    "version": "1.0.0",
+    "print": "63852fd583191c58"
+  },
+  "volta.service.tires": {
+    "version": "1.0.0",
+    "print": "e70812d716014b3d"
+  },
+  "volta.service.tpms": {
+    "version": "1.0.0",
+    "print": "c9712cd2917e6329"
+  },
+  "volta.service.hydraulics": {
+    "version": "1.0.0",
+    "print": "0439265e328ee02f"
+  },
+  "volta.service.discs": {
+    "version": "1.0.0",
+    "print": "6d2e76d9c32a9d9a"
+  },
+  "volta.service.power-brakes": {
+    "version": "1.0.0",
+    "print": "50cc40dbfc68698b"
+  },
+  "volta.service.abs": {
+    "version": "1.0.0",
+    "print": "080d64f5c12f016a"
+  },
   "volta.master.code": {
     "version": "1.0.0",
     "print": "051f5a6aedca54e9"

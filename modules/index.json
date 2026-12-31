@@ -1,8 +1,8 @@
 {
-  "corpus_version": "1.10.0",
+  "corpus_version": "1.11.0",
   "spec_version": "4.4.0",
   "domain": "ee",
-  "generated_for": "VOLTA 0.16.0",
+  "generated_for": "VOLTA 0.17.0",
   "modules": [
     {
       "file": "e1-00-voltage-current-resistance.arc-module.json",
@@ -640,6 +640,141 @@
       ],
       "tracks": [
         "mechanical"
+      ]
+    },
+    {
+      "file": "s8-00-lifting.arc-module.json",
+      "id": "volta.service.lifting",
+      "title": "Shop Hazards and Lifting a Car",
+      "unit": "Car care: general service",
+      "summary": "See what can crush, burn or poison you around a car, and how a raised car is made to stay up.",
+      "profile": "CONCEPT",
+      "dag_branch": "auto.general",
+      "prerequisites": [
+        "volta.ee.safety"
+      ],
+      "tracks": [
+        "automotive"
+      ]
+    },
+    {
+      "file": "s8-01-fluids.arc-module.json",
+      "id": "volta.service.fluids",
+      "title": "Maintenance Schedules and Fluids",
+      "unit": "Car care: general service",
+      "summary": "Read a service schedule, tell a car's fluids apart, and follow an oil change from start to finish.",
+      "profile": "CONCEPT",
+      "dag_branch": "auto.general",
+      "prerequisites": [
+        "volta.service.lifting"
+      ],
+      "tracks": [
+        "automotive"
+      ]
+    },
+    {
+      "file": "s8-02-belts.arc-module.json",
+      "id": "volta.service.belts",
+      "title": "Filters, Belts and Hoses",
+      "unit": "Car care: general service",
+      "summary": "Judge the rubber parts and filters that wear out unseen, and follow a belt change.",
+      "profile": "CONCEPT",
+      "dag_branch": "auto.general",
+      "prerequisites": [
+        "volta.service.fluids"
+      ],
+      "tracks": [
+        "automotive"
+      ]
+    },
+    {
+      "file": "s8-03-tires.arc-module.json",
+      "id": "volta.service.tires",
+      "title": "Tires: Size, Pressure and Wear",
+      "unit": "Car care: general service",
+      "summary": "Decode a tire's sidewall, set its pressure, and read what its wear says about the car.",
+      "profile": "SKILL",
+      "dag_branch": "auto.general",
+      "prerequisites": [
+        "volta.service.lifting"
+      ],
+      "tracks": [
+        "automotive"
+      ]
+    },
+    {
+      "file": "s8-04-tpms.arc-module.json",
+      "id": "volta.service.tpms",
+      "title": "Tire Pressure Monitoring",
+      "unit": "Car care: general service",
+      "summary": "Tell the two kinds of pressure monitoring apart, and work out what the warning lamp really says.",
+      "profile": "CONCEPT",
+      "dag_branch": "auto.general",
+      "prerequisites": [
+        "volta.service.tires"
+      ],
+      "tracks": [
+        "automotive"
+      ]
+    },
+    {
+      "file": "s8-05-hydraulics.arc-module.json",
+      "id": "volta.service.hydraulics",
+      "title": "Brake Hydraulics",
+      "unit": "Car care: brakes",
+      "summary": "Follow the force from the foot to the wheel, and tell a leak from air by the feel of the pedal.",
+      "profile": "SKILL",
+      "dag_branch": "auto.brakes",
+      "prerequisites": [
+        "volta.service.lifting"
+      ],
+      "tracks": [
+        "automotive"
+      ]
+    },
+    {
+      "file": "s8-06-discs.arc-module.json",
+      "id": "volta.service.discs",
+      "title": "Disc and Drum Brakes",
+      "unit": "Car care: brakes",
+      "summary": "See how discs and drums turn motion into heat, measure what is left, and follow a pad change.",
+      "profile": "CONCEPT",
+      "dag_branch": "auto.brakes",
+      "prerequisites": [
+        "volta.service.hydraulics"
+      ],
+      "tracks": [
+        "automotive"
+      ]
+    },
+    {
+      "file": "s8-07-power-brakes.arc-module.json",
+      "id": "volta.service.power-brakes",
+      "title": "Power Assist and Parking Brakes",
+      "unit": "Car care: brakes",
+      "summary": "Understand where the extra push comes from, test it with one foot, and see how a parked car is held.",
+      "profile": "CONCEPT",
+      "dag_branch": "auto.brakes",
+      "prerequisites": [
+        "volta.service.discs"
+      ],
+      "tracks": [
+        "automotive"
+      ]
+    },
+    {
+      "file": "s8-08-abs.arc-module.json",
+      "id": "volta.service.abs",
+      "title": "ABS, Traction and Stability Control",
+      "unit": "Car care: brakes",
+      "summary": "See how one set of parts keeps wheels from locking, spinning and sliding, and find a dead wheel speed sensor.",
+      "profile": "CONCEPT",
+      "dag_branch": "auto.brakes",
+      "prerequisites": [
+        "volta.service.power-brakes"
+      ],
+      "tracks": [
+        "automotive"
       ]
     },
     {
