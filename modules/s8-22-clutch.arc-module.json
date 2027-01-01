@@ -1,0 +1,213 @@
+{
+  "id": "volta.service.clutch",
+  "version": "1.0.0",
+  "domain": "VOLTA Automotive — Car care: clutch and driveline",
+  "dag_branch": "auto.driveline",
+  "profile": "CONCEPT",
+  "prerequisites": [
+    "volta.service.four-stroke"
+  ],
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "agent",
+    "generator_id": "claude-volta-service/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "oreilly-clutch",
+      "vsp-clutch",
+      "hsw-synchro",
+      "epa-brakes"
+    ]
+  },
+  "content": {
+    "title": "Clutches and Manual Gearboxes",
+    "prequestion": {
+      "prompt": "Before reading: a manual car climbs a hill. The engine speeds up, but the car does not. What is happening?",
+      "options": [
+        "The clutch slips",
+        "The gearbox changed gear by itself",
+        "The fuel runs out",
+        "Not sure"
+      ],
+      "answer": 0,
+      "why": "The engine and the wheels are joined by friction alone. If the friction is too weak, the engine runs ahead, and the clutch turns the difference into heat. You may smell it.",
+      "why_not": [
+        null,
+        "A manual gearbox changes only when you move the lever.",
+        "Then the engine would slow down.",
+        null
+      ]
+    },
+    "reading_markdown": "## Friction that you can switch\n\nA clutch joins the engine to the gearbox, and lets go when you press the pedal.\n\n- The **flywheel** is bolted to the crankshaft. It gives one smooth steel face.\n- The **disc** has lining on both sides, like a brake pad. Its hub sits on the **input shaft** of the gearbox.\n- The **pressure plate** is bolted to the flywheel. Its strong spring squeezes the disc.\n- The **release bearing** pushes on that spring when you press the pedal.\n\n**Pedal up:** squeezed, everything turns together. **Pedal down:** released, and the disc spins freely. A cable or hydraulic fluid carries your foot's force.\n\n## Two opposite faults\n\n**Slipping: it does not hold.** The engine speeds up and the car does not, first in a **high gear** and uphill. There is a burned smell. Causes: worn lining, oil on the disc, a weak spring, or too **little** free play at the pedal.\n\n**Dragging: it does not let go.** Gears grind, above all **reverse**, and the car creeps with the pedal down. Causes: air or a leak in the hydraulics, a stretched cable, a bent disc, or too **much** free play.\n\nTwo more signs:\n\n- **Chatter:** it jerks when you start off. Oil, hot spots, or worn engine mounts.\n- **Noise with the pedal down** that goes away with the pedal up: often the **release bearing**.\n\n## The gearbox\n\nIn a manual gearbox the gears for every speed mesh **all the time**, but they spin loosely on their shaft. Moving the lever slides a **collar** that locks one of them to the shaft with small **dog teeth**.\n\nFirst the speeds must match. A **synchronizer** does that: a small cone that rubs, like a tiny clutch, until both turn alike.\n\n- Grinding in **one** gear: its synchronizer is worn.\n- Grinding in **every** gear: the **clutch** drags, or the fluid is wrong.\n\nThat one question saves many gearboxes.\n\n## What belongs together\n\nThe gearbox has to come out to reach the clutch. That is most of the cost. So disc, pressure plate and release bearing are replaced **together**, and the flywheel is machined or replaced.\n\n**The dust can contain asbestos.** Never blow it or brush it dry. Wet it, and wipe it up. A gearbox weighs as much as a person, so it comes down on its own jack.\n\n## Make it last\n\nTake your foot **off** the pedal between shifts. Hold the car on a hill with the brake, not with the clutch. Every second of slipping is wear.\n\n## Worked example\n\nMax's car grinds in first and reverse. A friend says that the gearbox is worn out.\n\nMax tests: engine **off**, every gear goes in easily. Engine **on**, pedal down, and all of them grind. So the gearbox is fine, and the disc is still turning: the clutch **drags**.\n\nMax pumps the pedal quickly three times, and first gear slips in without a sound. Pumping helps when there is **air** in the hydraulics. The fluid is low, and the small cylinder at the gearbox is wet.\n\nA new cylinder and bleeding cost **$120**. The gearbox offer was **$1,900**. The question \"one gear or all?\" saved 1,900 − 120 = **$1,780**."
+  },
+  "gate": {
+    "type": "CLASSIFY",
+    "scoring_class": "B",
+    "expected_duration_s": 540,
+    "pass_threshold": {
+      "min_correct": 8,
+      "item_count": 9
+    },
+    "prompt": "Sort each sign by the fault that fits best. You need 8 of 9.",
+    "validation_payload": {
+      "accuracy_metric": "bucket_assignment",
+      "buckets": {
+        "The clutch slips": [
+          "In fifth gear the engine races when you press the gas",
+          "It smells burned after a climb",
+          "Oil from an engine seal has reached the disc"
+        ],
+        "The clutch drags": [
+          "The car creeps forward with the pedal on the floor",
+          "Reverse crunches, and so does each forward gear",
+          "The hydraulic line has air in it"
+        ],
+        "The gearbox is worn": [
+          "Only the shift into third crunches",
+          "Fourth jumps out when you lift off the gas",
+          "There are brass flakes in the gear oil"
+        ]
+      },
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "A keyboard-operated list with a labelled choice for each line; scored the same way.",
+    "revisit": "What each part of a clutch does, and how slipping, dragging and a worn gearbox feel different",
+    "hints": [
+      "Does it hold too little, or does it not let go? Or is only one gear affected?",
+      "Brass is the metal of synchronizer rings."
+    ]
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "COMPARATIVE",
+    "prompt": "Compare a clutch with a bicycle brake. What is alike in the way they work, and what is the opposite in what they are for? Then say what happens to both when oil gets in.",
+    "calibration_question": "Did you say what the two surfaces do to each other?",
+    "accessible_equivalent": "Speak the comparison, one point at a time."
+  },
+  "drills": [
+    {
+      "id": "volta.service.clutch.d1.classify",
+      "type": "CLASSIFY",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 75,
+      "pass_threshold": {
+        "min_correct": 4,
+        "item_count": 4
+      },
+      "prompt": "Pedal down or pedal up?",
+      "validation_payload": {
+        "accuracy_metric": "bucket_assignment",
+        "buckets": {
+          "Pedal up": [
+            "The disc is squeezed",
+            "Engine and gearbox turn together"
+          ],
+          "Pedal down": [
+            "The release bearing pushes on the spring",
+            "The disc spins freely"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A keyboard-operated list with a labelled choice for each line; scored the same way.",
+      "explanation": "The spring does the work when you do nothing. Your foot works against it."
+    },
+    {
+      "id": "volta.service.clutch.d7.order",
+      "type": "ORDER_SEQUENCE",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 150,
+      "pass_threshold": {
+        "min_correct": 10,
+        "item_count": 10
+      },
+      "prompt": "A car grinds in every gear. Put the checks in order, easiest first.",
+      "validation_payload": {
+        "accuracy_metric": "kendall_tau",
+        "correct": [
+          "Engine off: do all gears go in easily?",
+          "Check the clutch fluid, and look for leaks",
+          "Pump the pedal, and see if it gets better",
+          "Bleed the hydraulics, or adjust the free play",
+          "Take the gearbox out and look at the clutch"
+        ]
+      },
+      "accessible_equivalent": "Move buttons beside each step, labelled for a screen reader; scored the same way.",
+      "explanation": "If the gears go in with the engine off, the gearbox is probably fine. Fluid, air and free play are checked from outside. Taking the gearbox out comes last."
+    },
+    {
+      "id": "volta.service.clutch.d30.recall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 9
+      },
+      "prompt": "Without notes: explain how a clutch works, how slipping differs from dragging, and what a synchronizer does.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "flywheel",
+          "disc",
+          "pressure plate",
+          "release bearing",
+          "slip",
+          "drag",
+          "synchronizer",
+          "one gear",
+          "dust"
+        ],
+        "keyword_synonyms": {
+          "flywheel": [
+            "crankshaft"
+          ],
+          "disc": [
+            "friction disc",
+            "lining"
+          ],
+          "pressure plate": [
+            "spring",
+            "squeezes"
+          ],
+          "release bearing": [
+            "throwout bearing",
+            "pedal"
+          ],
+          "slip": [
+            "slips",
+            "slipping"
+          ],
+          "drag": [
+            "drags",
+            "dragging",
+            "does not let go"
+          ],
+          "synchronizer": [
+            "synchro",
+            "cone"
+          ],
+          "one gear": [
+            "every gear",
+            "all gears"
+          ],
+          "dust": [
+            "asbestos"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A spoken answer turned into text by the device; scored the same way.",
+      "explanation": "The pressure plate squeezes the disc against the flywheel, and the pedal pushes the release bearing to free it. Slipping means it does not hold: the engine races. Dragging means it does not let go: every gear grinds. A synchronizer matches speeds with a small cone, so grinding in one gear points to it."
+    }
+  ]
+}

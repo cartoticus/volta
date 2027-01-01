@@ -1,6 +1,6 @@
 {
-  "registry_version": "1.12.0",
-  "last_reviewed": "2026-12-31",
+  "registry_version": "1.13.0",
+  "last_reviewed": "2027-01-01",
   "note": "Every id in a module's provenance.sources must appear here. Lessons are original writing; these were used for facts and cross-checking. 'reading' is what each lesson shows the learner: where to check it, and what the links do not cover.",
   "sources": [
     {
@@ -2194,6 +2194,222 @@
       "url": "https://www.energy.gov/eere/vehicles/articles/internal-combustion-engine-basics",
       "tier": "A",
       "license": "Public domain (US government work)"
+    },
+    {
+      "id": "aa1-converter",
+      "title": "Torque converters",
+      "publisher": "AA1Car",
+      "url": "https://www.aa1car.com/library/torque_converters.htm",
+      "tier": "C",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "hsw-converter",
+      "title": "How torque converters work",
+      "publisher": "HowStuffWorks",
+      "url": "https://auto.howstuffworks.com/torque-converter.htm",
+      "tier": "C",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "woodgears-planet",
+      "title": "Planetary gear ratio calculations",
+      "publisher": "Woodgears.ca",
+      "url": "https://woodgears.ca/gear/planetary.html",
+      "tier": "C",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "alibre-planet",
+      "title": "The inputs and outputs of planetary gears",
+      "publisher": "Alibre",
+      "url": "https://www.alibre.com/blog/the-inputs-and-outputs-of-planetary-gears/",
+      "tier": "C",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "mvw-automatic",
+      "title": "Automatic transmission",
+      "publisher": "MVW Automotive",
+      "url": "https://www.mvwautomotive.com/automatic-transmission/",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "motor-trans-dtc",
+      "title": "Transmission trouble codes (PDF)",
+      "publisher": "MOTOR Magazine",
+      "url": "https://www.motor.com/wp-content/uploads/Transmission-DTCs-June-2012.pdf",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "mitchell-atf",
+      "title": "Avoid the pitfalls of automatic transmission fluid levels",
+      "publisher": "Mitchell 1",
+      "url": "https://mitchell1.com/shopconnection/avoid-the-pitfalls-of-automatic-transmission-fluid-levels",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "jalopnik-sealed",
+      "title": "How mechanics service sealed transmissions",
+      "publisher": "Jalopnik",
+      "url": "https://jalopnik.com/2205225/how-mechanics-service-sealed-transmissions/",
+      "tier": "C",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "oreilly-clutch",
+      "title": "Clutch system basics and clutch failure symptoms",
+      "publisher": "O'Reilly Auto Parts",
+      "url": "https://www.oreillyauto.com/how-to-hub/clutch-system-basics-and-clutch-failure-symptoms",
+      "tier": "C",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "vsp-clutch",
+      "title": "Diagnosing clutch and transmission problems",
+      "publisher": "Vehicle Service Pros",
+      "url": "https://www.vehicleservicepros.com/home/article/10329782/diagnosing-vehicle-clutch-and-transmission-problems",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "hsw-synchro",
+      "title": "What are manual transmission synchronizers?",
+      "publisher": "HowStuffWorks",
+      "url": "https://auto.howstuffworks.com/manual-transmission-synchronizers.htm",
+      "tier": "C",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "aa1-cv",
+      "title": "CV joint service",
+      "publisher": "AA1Car",
+      "url": "https://www.aa1car.com/library/2004/bf100434.htm",
+      "tier": "C",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "vsp-cv",
+      "title": "CV joint tech: joint design and service tips",
+      "publisher": "Vehicle Service Pros",
+      "url": "https://www.vehicleservicepros.com/industry-news/article/53089704/cv-joint-tech-overview-of-joint-design-and-service-tips",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "mobil-axle",
+      "title": "How to replace a CV joint axle",
+      "publisher": "Mobil",
+      "url": "https://www.mobil.com/en/lubricants/for-personal-vehicles/auto-care/vehicle-maintenance/ten-steps-to-replacing-cv-axles",
+      "tier": "C",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "hsw-diff",
+      "title": "How differentials work: open differentials",
+      "publisher": "HowStuffWorks",
+      "url": "https://auto.howstuffworks.com/differential2.htm",
+      "tier": "C",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "td-4wd",
+      "title": "How things work: four-wheel-drive systems",
+      "publisher": "Transmission Digest",
+      "url": "https://www.transmissiondigest.com/?p=24784",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "babcox-tcase",
+      "title": "How does each transfer case type work?",
+      "publisher": "Brake & Front End",
+      "url": "https://www.brakeandfrontend.com/how-do-different-transfer-cases-work/",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "aa1-ride",
+      "title": "Shocks, struts and ride control",
+      "publisher": "AA1Car",
+      "url": "https://www.aa1car.com/library/ride1.htm",
+      "tier": "C",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "haynes-shocks",
+      "title": "Checking your car's shocks and struts",
+      "publisher": "Haynes",
+      "url": "https://us.haynes.com/blogs/tips-tutorials/checking-your-car-s-shocksstruts",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "vsp-suspension",
+      "title": "Suspension inspection: checking a variety of components",
+      "publisher": "Vehicle Service Pros",
+      "url": "https://www.vehicleservicepros.com/industry-news/article/53089793/suspension-inspection-tips-on-checking-a-variety-of-suspension-components-2017-04-12",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "vsp-steer-noise",
+      "title": "Diagnosing steering system noises",
+      "publisher": "Vehicle Service Pros",
+      "url": "https://www.vehicleservicepros.com/industry-news/article/53089781/diagnosing-steering-system-noises-2017-08-04",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "babcox-eps",
+      "title": "Electric power steering",
+      "publisher": "Brake & Front End",
+      "url": "https://www.brakeandfrontend.com/electric-power-steering/",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "aa1-align",
+      "title": "Wheel alignment",
+      "publisher": "AA1Car",
+      "url": "https://www.aa1car.com/library/wheel_alignment.htm",
+      "tier": "C",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "tirerack-align",
+      "title": "Alignment: camber, caster and toe",
+      "publisher": "Tire Rack",
+      "url": "https://www.tirerack.com/upgrade-garage/postPage.jsp?id=4&ln=en",
+      "tier": "C",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "babcox-vibration",
+      "title": "Suspension vibration and noise diagnosis",
+      "publisher": "Brake & Front End",
+      "url": "https://www.brakeandfrontend.com/suspension-vibration-diagnosis/",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "mtd-nvh",
+      "title": "NVH issues and answers",
+      "publisher": "Modern Tire Dealer",
+      "url": "https://www.moderntiredealer.com/industry-news/consumer-tires/article/11543878/nvh-issues-and-answers-2015-05-05",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "kyp-bearing",
+      "title": "Symptoms of a worn wheel hub bearing",
+      "publisher": "Know Your Parts",
+      "url": "https://www.knowyourparts.com/technical-resources/hubs-bearings/symptoms-of-a-worn-wheel-hub-bearing/",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
     }
   ],
   "reading": {
@@ -5141,6 +5357,242 @@
         }
       ],
       "not_covered": "Inspection rules differ from state to state, and some states have none. The limit of two for cars of model years 1996 to 2000 and the pending code after a first failed trip are general knowledge. The steps describe a typical car and are not a repair manual."
+    },
+    "volta.service.converter": {
+      "links": [
+        {
+          "source": "aa1-converter",
+          "title": "Torque converters, AA1Car",
+          "url": "https://www.aa1car.com/library/torque_converters.htm",
+          "covers": "torque multiplication, the one-way clutch, stall tests, lock-up faults and shudder"
+        },
+        {
+          "source": "hsw-converter",
+          "title": "How torque converters work, HowStuffWorks",
+          "url": "https://auto.howstuffworks.com/torque-converter.htm",
+          "covers": "pump, turbine, stator and the lock-up clutch"
+        }
+      ],
+      "not_covered": "Creeping at idle, the use of slip as a diagnosis and the figures in the examples are general knowledge or arithmetic. The steps describe a typical car and are not a repair manual."
+    },
+    "volta.service.planetary": {
+      "links": [
+        {
+          "source": "woodgears-planet",
+          "title": "Planetary gear ratio calculations, Woodgears.ca",
+          "url": "https://woodgears.ca/gear/planetary.html",
+          "covers": "how the tooth counts fit together, and the turns of sun, ring and carrier"
+        },
+        {
+          "source": "alibre-planet",
+          "title": "The inputs and outputs of planetary gears, Alibre",
+          "url": "https://www.alibre.com/blog/the-inputs-and-outputs-of-planetary-gears/",
+          "covers": "the ratio for each held part"
+        },
+        {
+          "source": "mvw-automatic",
+          "title": "Automatic transmission, MVW Automotive",
+          "url": "https://www.mvwautomotive.com/automatic-transmission/",
+          "covers": "ring held for a strong reduction, and brake bands and plate clutches"
+        }
+      ],
+      "not_covered": "The naming of input and output follows common use. The list of which parts are held in which gear differs in every transmission. The steps describe a typical car and are not a repair manual."
+    },
+    "volta.service.auto-shift": {
+      "links": [
+        {
+          "source": "mvw-automatic",
+          "title": "Automatic transmission, MVW Automotive",
+          "url": "https://www.mvwautomotive.com/automatic-transmission/",
+          "covers": "pump, valves, solenoids and how pressure follows the gas pedal"
+        },
+        {
+          "source": "motor-trans-dtc",
+          "title": "Transmission trouble codes (PDF), MOTOR Magazine",
+          "url": "https://www.motor.com/wp-content/uploads/Transmission-DTCs-June-2012.pdf",
+          "covers": "ratio and solenoid codes, limp mode and the order of checks"
+        },
+        {
+          "source": "mitchell-atf",
+          "title": "Avoid the pitfalls of automatic transmission fluid levels, Mitchell 1",
+          "url": "https://mitchell1.com/shopconnection/avoid-the-pitfalls-of-automatic-transmission-fluid-levels",
+          "covers": "what too much and too little fluid do"
+        },
+        {
+          "source": "jalopnik-sealed",
+          "title": "How mechanics service sealed transmissions, Jalopnik",
+          "url": "https://jalopnik.com/2205225/how-mechanics-service-sealed-transmissions/",
+          "covers": "checking a sealed transmission by temperature"
+        }
+      ],
+      "not_covered": "How slip is worked out from the speed sensors and how shifts are learned again after a repair are general knowledge. The steps describe a typical car and are not a repair manual."
+    },
+    "volta.service.clutch": {
+      "links": [
+        {
+          "source": "oreilly-clutch",
+          "title": "Clutch system basics and clutch failure symptoms, O'Reilly Auto Parts",
+          "url": "https://www.oreillyauto.com/how-to-hub/clutch-system-basics-and-clutch-failure-symptoms",
+          "covers": "the parts, and the signs of each fault"
+        },
+        {
+          "source": "vsp-clutch",
+          "title": "Diagnosing clutch and transmission problems, Vehicle Service Pros",
+          "url": "https://www.vehicleservicepros.com/home/article/10329782/diagnosing-vehicle-clutch-and-transmission-problems",
+          "covers": "slipping, dragging, chatter and free play"
+        },
+        {
+          "source": "hsw-synchro",
+          "title": "What are manual transmission synchronizers?, HowStuffWorks",
+          "url": "https://auto.howstuffworks.com/manual-transmission-synchronizers.htm",
+          "covers": "collar, dog teeth and the cone that matches speeds"
+        },
+        {
+          "source": "epa-brakes",
+          "title": "Current best practices for preventing asbestos exposure among brake and clutch repair workers (PDF), US EPA",
+          "url": "https://www.epa.gov/sites/production/files/documents/brakebrochure-paginated.pdf",
+          "covers": "asbestos dust: no compressed air"
+        }
+      ],
+      "not_covered": "The high-gear test, the noise table for the release bearing and the difference between one bad gear and all bad gears are common shop knowledge. The steps describe a typical car and are not a repair manual."
+    },
+    "volta.service.axles": {
+      "links": [
+        {
+          "source": "aa1-cv",
+          "title": "CV joint service, AA1Car",
+          "url": "https://www.aa1car.com/library/2004/bf100434.htm",
+          "covers": "boots, noises, tests in reverse, and cautions for the job"
+        },
+        {
+          "source": "vsp-cv",
+          "title": "CV joint tech: joint design and service tips, Vehicle Service Pros",
+          "url": "https://www.vehicleservicepros.com/industry-news/article/53089704/cv-joint-tech-overview-of-joint-design-and-service-tips",
+          "covers": "U-joints against CV joints, angles, plunge and how to free a joint"
+        },
+        {
+          "source": "mobil-axle",
+          "title": "How to replace a CV joint axle, Mobil",
+          "url": "https://www.mobil.com/en/lubricants/for-personal-vehicles/auto-care/vehicle-maintenance/ten-steps-to-replacing-cv-axles",
+          "covers": "the order of an axle change"
+        },
+        {
+          "source": "babcox-vibration",
+          "title": "Suspension vibration and noise diagnosis, Brake & Front End",
+          "url": "https://www.brakeandfrontend.com/suspension-vibration-diagnosis/",
+          "covers": "how fast an axle and a driveshaft turn"
+        }
+      ],
+      "not_covered": "The speed change of a U-joint within each turn is described without its formula. Clunks of a worn U-joint and the use of paint marks are common shop knowledge. The steps describe a typical car and are not a repair manual."
+    },
+    "volta.service.differential": {
+      "links": [
+        {
+          "source": "hsw-diff",
+          "title": "How differentials work: open differentials, HowStuffWorks",
+          "url": "https://auto.howstuffworks.com/differential2.htm",
+          "covers": "how an open differential behaves straight ahead and in a turn, and the final drive ratio"
+        },
+        {
+          "source": "td-4wd",
+          "title": "How things work: four-wheel-drive systems, Transmission Digest",
+          "url": "https://www.transmissiondigest.com/?p=24784",
+          "covers": "ways to split torque, tire sizes within a quarter inch, towing"
+        },
+        {
+          "source": "babcox-tcase",
+          "title": "How does each transfer case type work?, Brake & Front End",
+          "url": "https://www.brakeandfrontend.com/how-do-different-transfer-cases-work/",
+          "covers": "part-time and automatic systems, and binding on dry pavement"
+        }
+      ],
+      "not_covered": "The equal torque of an open differential, the average rule and the sums for a turn are general mechanics. Limited-slip types are only named. The steps describe a typical car and are not a repair manual."
+    },
+    "volta.service.ride": {
+      "links": [
+        {
+          "source": "aa1-ride",
+          "title": "Shocks, struts and ride control, AA1Car",
+          "url": "https://www.aa1car.com/library/ride1.htm",
+          "covers": "what dampers do, the bounce test, ride height and stopping distance"
+        },
+        {
+          "source": "haynes-shocks",
+          "title": "Checking your car's shocks and struts, Haynes",
+          "url": "https://us.haynes.com/blogs/tips-tutorials/checking-your-car-s-shocksstruts",
+          "covers": "how to look, tire cupping, changing in pairs, and the danger of a squeezed spring"
+        },
+        {
+          "source": "vsp-suspension",
+          "title": "Suspension inspection: checking a variety of components, Vehicle Service Pros",
+          "url": "https://www.vehicleservicepros.com/industry-news/article/53089793/suspension-inspection-tips-on-checking-a-variety-of-suspension-components-2017-04-12",
+          "covers": "ball joints, bushings and wear indicators"
+        }
+      ],
+      "not_covered": "How springs store energy and the order in which a load passes through the parts are general mechanics. The steps describe a typical car and are not a repair manual."
+    },
+    "volta.service.steering": {
+      "links": [
+        {
+          "source": "babcox-eps",
+          "title": "Electric power steering, Brake & Front End",
+          "url": "https://www.brakeandfrontend.com/electric-power-steering/",
+          "covers": "torque sensor, motor and controller, and how electric assist compares with hydraulic"
+        },
+        {
+          "source": "vsp-steer-noise",
+          "title": "Diagnosing steering system noises, Vehicle Service Pros",
+          "url": "https://www.vehicleservicepros.com/industry-news/article/53089781/diagnosing-steering-system-noises-2017-08-04",
+          "covers": "whine, air, belts, bleeding, tie rods and fluid types"
+        },
+        {
+          "source": "vsp-suspension",
+          "title": "Suspension inspection: checking a variety of components, Vehicle Service Pros",
+          "url": "https://www.vehicleservicepros.com/industry-news/article/53089793/suspension-inspection-tips-on-checking-a-variety-of-suspension-components-2017-04-12",
+          "covers": "feeling for play in tie rods and joints"
+        }
+      ],
+      "not_covered": "The clock positions for finding play, the steering column airbag warning and keeping the spindle straight are common shop knowledge. The steps describe a typical car and are not a repair manual."
+    },
+    "volta.service.alignment": {
+      "links": [
+        {
+          "source": "aa1-align",
+          "title": "Wheel alignment, AA1Car",
+          "url": "https://www.aa1car.com/library/wheel_alignment.htm",
+          "covers": "typical toe, side-to-side limits, scrub in feet per mile, wear patterns and checks beforehand"
+        },
+        {
+          "source": "tirerack-align",
+          "title": "Alignment: camber, caster and toe, Tire Rack",
+          "url": "https://www.tirerack.com/upgrade-garage/postPage.jsp?id=4&ln=en",
+          "covers": "the three angles, thrust angle and the kinds of alignment"
+        }
+      ],
+      "not_covered": "The sharing of front toe between both wheels and the calibration of cameras after an alignment are common shop knowledge. Limits differ for every model. The steps describe a typical car and are not a repair manual."
+    },
+    "volta.service.wheels": {
+      "links": [
+        {
+          "source": "babcox-vibration",
+          "title": "Suspension vibration and noise diagnosis, Brake & Front End",
+          "url": "https://www.brakeandfrontend.com/suspension-vibration-diagnosis/",
+          "covers": "the speed at which imbalance shows, how often it is the cause, and hub runout"
+        },
+        {
+          "source": "mtd-nvh",
+          "title": "NVH issues and answers, Modern Tire Dealer",
+          "url": "https://www.moderntiredealer.com/industry-news/consumer-tires/article/11543878/nvh-issues-and-answers-2015-05-05",
+          "covers": "runout, road force, centering on the hub and the order of checks"
+        },
+        {
+          "source": "kyp-bearing",
+          "title": "Symptoms of a worn wheel hub bearing, Know Your Parts",
+          "url": "https://www.knowyourparts.com/technical-resources/hubs-bearings/symptoms-of-a-worn-wheel-hub-bearing/",
+          "covers": "noises of a worn hub bearing and of other parts"
+        }
+      ],
+      "not_covered": "The force of an imbalance, feeling a front fault in the steering wheel and a rear one in the seat, and the louder side in a curve are general mechanics or common shop knowledge. Sources differ on how sure the curve test is. The steps describe a typical car and are not a repair manual."
     }
   }
 }

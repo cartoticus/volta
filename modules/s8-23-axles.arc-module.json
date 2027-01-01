@@ -1,0 +1,240 @@
+{
+  "id": "volta.service.axles",
+  "version": "1.0.0",
+  "domain": "VOLTA Automotive — Car care: clutch and driveline",
+  "dag_branch": "auto.driveline",
+  "profile": "CONCEPT",
+  "prerequisites": [
+    "volta.service.clutch"
+  ],
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "agent",
+    "generator_id": "claude-volta-service/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "aa1-cv",
+      "vsp-cv",
+      "mobil-axle",
+      "babcox-vibration"
+    ]
+  },
+  "content": {
+    "title": "Driveshafts and CV Axles",
+    "prequestion": {
+      "prompt": "Before reading: a front-wheel-drive car clicks when it turns sharply and is quiet when it goes straight. What do you suspect first?",
+      "options": [
+        "An outer axle joint",
+        "The engine",
+        "The horn",
+        "Not sure"
+      ],
+      "answer": 0,
+      "why": "In a sharp turn the joint at the wheel works at its largest angle. Worn tracks and balls click there first. Going straight, it hardly bends.",
+      "why_not": [
+        null,
+        "An engine does not know which way the wheels point.",
+        "The horn has its own sound.",
+        null
+      ]
+    },
+    "reading_markdown": "## Power round a corner\n\nWheels go up and down, and front wheels also steer. The shaft that drives them has to **bend** and change its **length** while it turns.\n\n**U-joints** do this on a long **driveshaft** under many trucks and rear-wheel-drive cars. A U-joint is a cross with four small bearings. It has one weakness: when it runs at an angle, its output speeds up and slows down **twice in each turn**. So angles are kept small, and two joints are set so that one cancels the other.\n\n**CV joints** give a **constant velocity** at any angle. That is what the letters mean. A front **axle shaft** has two:\n\n- The **outer joint**, at the wheel, bends up to about **47 to 50 degrees**. Six balls run in curved tracks.\n- The **inner joint**, at the transmission, also slides in and out, by about 2 inches. This is called **plunge**.\n\n## The boot is everything\n\nEach joint is packed with grease under a folded rubber **boot**. A joint can last 150,000 miles. If the boot tears, the grease flies out, and water and grit get in. Then the joint is often finished within a **few thousand miles**.\n\nSo look at the boots at every oil change. Grease flung round the inside of the wheel is the sign.\n\nFound early and the joint still quiet? A new boot and grease can save it. Already noisy? Then a new **axle** is the usual repair, because it costs less than the hours for a rebuild.\n\n## Listen\n\n- **Clicks in tight turns:** outer joint. Drive slowly in a circle in **reverse**. If it gets louder, you have found it.\n- **Clunk when you go from gas to no gas:** inner joint, or play in a U-joint or the differential.\n- **Shudder while accelerating**, gone when you lift off: inner joint.\n- **Hum that grows with speed:** more often a **wheel bearing** or a **tire**.\n- **Vibration at one speed:** balance of a wheel or a driveshaft. An axle on a front-wheel-drive car turns only about **800 times a minute** at 55 mph, so it seldom is the cause.\n\n## Changing an axle, in theory\n\nThe big nut is loosened with the wheel **on the ground**. Then jack, **stands**, wheel off, ball joint apart, axle out of the hub, and the inner joint pushed out at its **housing**. Nobody pulls on the shaft, because that tears the joint apart. Nobody hammers on the end.\n\nBefore the new one goes in, compare **length**, **splines** and the **sensor ring** for the ABS. The nut is **new**. It gets its torque on the ground, because it also holds the **wheel bearing** together.\n\n## Worked example\n\nKim's car has 92,000 miles. It clicks in parking lots. Straight ahead it is quiet, and there is no hum.\n\nIn reverse with the wheel turned left it clicks loudly, and turned right it is quiet. The **right** outer boot is split.\n\nHow many clicks should there be? The tire goes 80 inches in one turn. At 5 mph the car covers 88 inches a second, so the wheel turns 88 ÷ 80 = **1.1 times a second**. With several worn tracks that gives a fast, even tick. It **slows down with the car**. An engine noise would not."
+  },
+  "gate": {
+    "type": "CLASSIFY",
+    "scoring_class": "B",
+    "expected_duration_s": 540,
+    "pass_threshold": {
+      "min_correct": 8,
+      "item_count": 9
+    },
+    "prompt": "Sort each sign by its most likely cause. You need 8 of 9.",
+    "validation_payload": {
+      "accuracy_metric": "bucket_assignment",
+      "buckets": {
+        "Outer joint": [
+          "It ticks fast when you back out in a tight curve",
+          "Grease is sprayed inside the front wheel, and it clicks in U-turns",
+          "The tracks for its balls are worn in the steering position"
+        ],
+        "Inner joint or U-joint": [
+          "There is a clunk each time you lift off the gas",
+          "The car shakes while it pulls hard, and stops when it coasts",
+          "There is play where the axle slides in and out"
+        ],
+        "Wheel bearing, tire or balance": [
+          "A steady drone gets louder from 30 to 60 mph",
+          "The steering wheel trembles only near 65 mph",
+          "A growl changes when the car leans in a long curve"
+        ]
+      },
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "A keyboard-operated list with a labelled choice for each line; scored the same way.",
+    "revisit": "What U-joints and CV joints do, why the boot matters, and which noise belongs to which joint",
+    "hints": [
+      "Ask when it happens: in a tight turn, when the load changes, or at a certain speed.",
+      "The joint at the wheel has to bend the most. The joint at the transmission has to slide."
+    ]
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "REDUCTIVE",
+    "prompt": "A friend says: \"It only clicks a little, and only when I park.\" Explain in at most five sentences what is probably happening, and why waiting makes it dearer.",
+    "calibration_question": "Did you mention what left the joint, and what got in?",
+    "accessible_equivalent": "Speak the five sentences."
+  },
+  "drills": [
+    {
+      "id": "volta.service.axles.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 75,
+      "pass_threshold": {
+        "min_correct": 3,
+        "item_count": 3
+      },
+      "prompt": "Complete each statement.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "outer joint"
+          ],
+          [
+            "inner joint"
+          ],
+          [
+            "grease"
+          ]
+        ],
+        "slot_labels": [
+          "Clicks in tight turns point to the",
+          "The joint that slides in and out is the",
+          "A torn boot lets out the"
+        ],
+        "slot_units": [
+          null,
+          null,
+          null
+        ],
+        "slot_options": [
+          [
+            "outer joint",
+            "inner joint",
+            "U-joint"
+          ],
+          [
+            "inner joint",
+            "outer joint",
+            "wheel bearing"
+          ],
+          [
+            "grease",
+            "air",
+            "coolant"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+      "explanation": "The outer joint bends most in a turn. The inner one takes up the change in length. Without grease both wear out fast."
+    },
+    {
+      "id": "volta.service.axles.d7.order",
+      "type": "ORDER_SEQUENCE",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 150,
+      "pass_threshold": {
+        "min_correct": 15,
+        "item_count": 15
+      },
+      "prompt": "Put the steps of an axle change in order.",
+      "validation_payload": {
+        "accuracy_metric": "kendall_tau",
+        "correct": [
+          "Loosen the axle nut with the wheel on the ground",
+          "Lift the car and set it on stands",
+          "Take off the wheel and open the ball joint",
+          "Push the axle out of the hub, then out of the transmission",
+          "Fit the new axle until it clicks",
+          "Lower the car and tighten the new nut to the maker's torque"
+        ]
+      },
+      "accessible_equivalent": "Move buttons beside each step, labelled for a screen reader; scored the same way.",
+      "explanation": "Large torques belong on the ground. Stands come before hands. The inner end comes out last and goes in first."
+    },
+    {
+      "id": "volta.service.axles.d30.recall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 9
+      },
+      "prompt": "Without notes: explain why cars need CV joints, what a torn boot does, and how the noises tell you which joint is worn.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "angle",
+          "constant",
+          "outer",
+          "inner",
+          "plunge",
+          "boot",
+          "grease",
+          "click",
+          "clunk"
+        ],
+        "keyword_synonyms": {
+          "angle": [
+            "bend",
+            "bends"
+          ],
+          "constant": [
+            "constant velocity",
+            "same speed"
+          ],
+          "outer": [
+            "wheel side"
+          ],
+          "inner": [
+            "transmission side"
+          ],
+          "plunge": [
+            "slides",
+            "length"
+          ],
+          "boot": [
+            "boots"
+          ],
+          "grease": [
+            "dirt",
+            "water"
+          ],
+          "click": [
+            "clicks",
+            "clicking"
+          ],
+          "clunk": [
+            "clunks",
+            "shudder"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A spoken answer turned into text by the device; scored the same way.",
+      "explanation": "The shaft has to bend and change length while it turns, and a CV joint keeps the speed constant at any angle. A torn boot lets grease out and dirt in, and the joint wears fast. Clicks in tight turns point to the outer joint, and a clunk or shudder under load to the inner one."
+    }
+  ]
+}

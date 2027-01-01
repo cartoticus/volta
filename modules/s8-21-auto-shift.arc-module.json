@@ -1,0 +1,264 @@
+{
+  "id": "volta.service.auto-shift",
+  "version": "1.0.0",
+  "domain": "VOLTA Automotive — Car care: automatic transmission",
+  "dag_branch": "auto.transmission",
+  "profile": "CONCEPT",
+  "prerequisites": [
+    "volta.service.planetary"
+  ],
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "agent",
+    "generator_id": "claude-volta-service/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "mvw-automatic",
+      "motor-trans-dtc",
+      "mitchell-atf",
+      "jalopnik-sealed"
+    ]
+  },
+  "content": {
+    "title": "Hydraulics and Electronic Shifting",
+    "prequestion": {
+      "prompt": "Before reading: a scan tool finds the code for a shift solenoid. What is the best next thought?",
+      "options": [
+        "Buy a solenoid",
+        "The solenoid, its wiring, the oil or a stuck valve could be at fault",
+        "The whole transmission is finished",
+        "Not sure"
+      ],
+      "answer": 1,
+      "why": "The code says that an order did not have the expected result. Several things stand between the order and the result, and most of them are cheaper than a transmission.",
+      "why_not": [
+        "It may be right, but it is a guess. Measure first.",
+        null,
+        "Sometimes a few quarts of fluid are all that is missing.",
+        null
+      ]
+    },
+    "reading_markdown": "## The chain of command\n\nEvery shift runs through the same chain:\n\n1. **Sensors** report: gas pedal, engine load, road speed, input and output speed, fluid temperature.\n2. The **computer** chooses the gear and the moment.\n3. A **solenoid** gets current and opens a small oil passage. A solenoid is a coil that moves a plunger. You met it in the relay lesson.\n4. In the **valve body**, a maze of channels, the oil moves a **valve**.\n5. **Line pressure** from the pump reaches a clutch and squeezes its plates.\n\nThe engine drives the pump, so there is pressure only while the engine runs. That is why most automatics must not be towed with their driven wheels on the road.\n\n## How hard to squeeze\n\nMuch gas means much torque, and the clutches need more pressure to hold it. The computer raises **line pressure** with load. Too little, and they **slip**. Too much, and the shift **bangs**.\n\nIt learns load from the engine's sensors. So a bad **airflow sensor** can make a healthy transmission shift badly. **Engine codes come first.**\n\n## How it notices a slip\n\nInput speed divided by output speed must equal the ratio of the gear. If it does not, something slips, and a code such as **P0730** is stored. Codes P0731 to P0736 name the gear.\n\nWhen the computer no longer trusts what it sees, it goes into **limp mode**: one fixed gear, no lock-up, lamp on. That protects the transmission. Drive gently to a shop.\n\n## The fluid does four jobs\n\nIt carries **pressure**, **cools**, **lubricates**, and gives the clutches the right **grip**. So the type matters. Use only the one the manual names.\n\n- **Too little:** the pump draws air, pressure falls, clutches slip and burn.\n- **Too much:** turning parts whip it into foam. Foam is full of air, so the clutches slip just the same.\n\n## No dipstick\n\nMany cars have none. The level is checked at an **overflow plug**, with the engine idling and the car level, and only in a narrow **temperature window**, for example 97 to 115 °F. Warm fluid takes more room. A thin trickle is right.\n\n\"Filled for life\" does not mean forever. Many shops advise a change at **60,000 to 100,000 miles**, and sooner if you tow.\n\nBright red or amber is good. Dark with a **burned** smell, or glitter in the pan, means wear. New fluid does not bring back burned clutches.\n\n## Worked example\n\nIra's car flares when it shifts from second to third. In third, the ratio should be **1.50**. The scan tool shows input **2,400 rpm** and output **1,500 rpm**.\n\n2,400 ÷ 1,500 = **1.60**. Too high, so it slips.\n\nThere is also an engine code, P0171, too lean. The shop starts there and finds a dirty airflow sensor. It reported too little air, so the computer believed the load was small and set the **line pressure too low**. Cleaned, the ratio is 2,400 ÷ 1,600 = **1.50**.\n\nA new transmission would have slipped in just the same way."
+  },
+  "gate": {
+    "type": "CLASSIFY",
+    "scoring_class": "B",
+    "expected_duration_s": 540,
+    "pass_threshold": {
+      "min_correct": 8,
+      "item_count": 9
+    },
+    "prompt": "A car shifts badly. Sort each finding by the link of the chain that it points to. You need 8 of 9.",
+    "validation_payload": {
+      "accuracy_metric": "bucket_assignment",
+      "buckets": {
+        "Signals into the computer": [
+          "The airflow sensor reports half of the real air",
+          "The output speed sensor drops out on bumps",
+          "The fluid temperature reads −40 °F in summer"
+        ],
+        "Solenoids and wiring": [
+          "A connector on the case is full of green corrosion",
+          "One coil measures open, and the others 15 Ω",
+          "The order is sent, but no current flows"
+        ],
+        "Oil and pressure": [
+          "The pan is two quarts short",
+          "Foam comes out of the vent after a refill",
+          "The filter in the pan is blocked with lining dust"
+        ]
+      },
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "A keyboard-operated list with a labelled choice for each line; scored the same way.",
+    "revisit": "How an order travels from sensor to clutch, what the fluid does, and why engine faults come first",
+    "hints": [
+      "Ask for each finding: is it a report, an electrical order, or oil?",
+      "The computer can only be as right as its sensors."
+    ]
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "SEQUENTIAL",
+    "prompt": "Tell the story of one upshift, from your foot on the gas to the plates that close. Then name the two places in the chain that you could check without opening the transmission.",
+    "calibration_question": "Did you say where the force for the clutch comes from?",
+    "accessible_equivalent": "Speak the story, step by step."
+  },
+  "drills": [
+    {
+      "id": "volta.service.auto-shift.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 75,
+      "pass_threshold": {
+        "min_correct": 3,
+        "item_count": 3
+      },
+      "prompt": "Complete each statement.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "the engine"
+          ],
+          [
+            "foams"
+          ],
+          [
+            "engine codes"
+          ]
+        ],
+        "slot_labels": [
+          "The pump in the transmission is driven by",
+          "An overfilled transmission slips because the fluid",
+          "Engine codes and transmission codes together: start with the"
+        ],
+        "slot_units": [
+          null,
+          null,
+          null
+        ],
+        "slot_options": [
+          [
+            "the engine",
+            "the wheels",
+            "the battery"
+          ],
+          [
+            "foams",
+            "freezes",
+            "is too clean"
+          ],
+          [
+            "engine codes",
+            "transmission codes",
+            "newest code"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+      "explanation": "No engine, no pressure. Foam carries air, which squeezes together. The transmission's computer trusts the engine's sensors."
+    },
+    {
+      "id": "volta.service.auto-shift.d7.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 150,
+      "pass_threshold": {
+        "min_correct": 3,
+        "item_count": 3
+      },
+      "prompt": "Fourth gear should have a ratio of 1.25. The tool shows input 2,100 rpm and output 1,400 rpm.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "1.5"
+          ],
+          [
+            "slips"
+          ],
+          [
+            "1680"
+          ]
+        ],
+        "slot_labels": [
+          "Ratio that it really has",
+          "The clutch for this gear",
+          "Output speed if it held, in rpm"
+        ],
+        "slot_units": [
+          "1",
+          null,
+          "rpm"
+        ],
+        "slot_options": [
+          null,
+          [
+            "slips",
+            "holds",
+            "is not used"
+          ],
+          null
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+      "explanation": "2,100 ÷ 1,400 = 1.5, which is more than 1.25, so the input runs ahead. Held, the output would be 2,100 ÷ 1.25 = 1,680 rpm."
+    },
+    {
+      "id": "volta.service.auto-shift.d30.recall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 9
+      },
+      "prompt": "Without notes: explain how a computer makes an automatic transmission shift, what can go wrong on the way, and how you would check the fluid.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "sensors",
+          "solenoid",
+          "valve body",
+          "pressure",
+          "clutch",
+          "pump",
+          "slip",
+          "temperature",
+          "foam"
+        ],
+        "keyword_synonyms": {
+          "sensors": [
+            "sensor"
+          ],
+          "solenoid": [
+            "solenoids"
+          ],
+          "valve body": [
+            "valve",
+            "valves"
+          ],
+          "pressure": [
+            "line pressure"
+          ],
+          "clutch": [
+            "clutches",
+            "plates"
+          ],
+          "pump": [
+            "engine driven"
+          ],
+          "slip": [
+            "slips",
+            "ratio"
+          ],
+          "temperature": [
+            "warm",
+            "window"
+          ],
+          "foam": [
+            "too much",
+            "overfilled"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A spoken answer turned into text by the device; scored the same way.",
+      "explanation": "Sensors report speed and load. The computer sends current to a solenoid, which moves a valve in the valve body, and pressure from the pump squeezes a clutch. Bad sensors, wiring, low or foaming fluid and stuck valves all cause slip. The level is checked with the engine idling, at the right temperature."
+    }
+  ]
+}

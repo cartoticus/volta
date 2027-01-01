@@ -16,7 +16,8 @@ const FAMILY = {
   VAR: /^(?:vars?|volt[- ]?amps?[- ]reactive)$/i,
   '°': /^(?:°|deg|degrees?)$/i,
   '°F': /^(?:(?:°|deg(?:rees?)?)\.?\s*)?f(?:ahr(?:enheit)?)?\.?$/i,
-  1: /^(?:1|x|×|times|v\/v)$/i,              // a plain number: a gain or a power factor
+  1: /^(?:1|x|×|times|v\/v|(?:to|:)\s*(?:1|one))$/i,   // a plain number: a gain, a power factor or a gear ratio
+  turns: /^turns?$/i,
   '%': /^(?:%|percent)$/i,
   N: /^(?:n|newtons?)$/i,
   lb: /^(?:lbs?|lbf|pounds?)\.?$/i,                 // a force in this course
@@ -51,7 +52,7 @@ export function parseUnit(text) {
   const p = t[0], rest = t.slice(1).trim();
   if (p in PREFIX) {
     for (const [family, re] of Object.entries(FAMILY)) {
-      if (['%', 'h', '°', '°F', '1', 'ft', 'in', 'in²', 'in³', 'lb', 'N·m', 'ft·lb', 'mm', 'rpm'].includes(family) || !re.test(rest)) continue;
+      if (['%', 'h', '°', '°F', '1', 'ft', 'in', 'in²', 'in³', 'lb', 'N·m', 'ft·lb', 'mm', 'rpm', 'turns'].includes(family) || !re.test(rest)) continue;
       // Phone keyboards capitalise. "MA" is milliamps in this course; "M" is mega only for ohms, hertz and pascals, and nobody means a millipascal.
       const sym = p === 'M' && !['Ω', 'Hz', 'Pa'].includes(family) ? 'm' : p === 'm' && family === 'Pa' ? 'M' : p;
       return { scale: PREFIX[sym], family };

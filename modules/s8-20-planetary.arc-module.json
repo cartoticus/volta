@@ -1,0 +1,280 @@
+{
+  "id": "volta.service.planetary",
+  "version": "1.0.0",
+  "domain": "VOLTA Automotive — Car care: automatic transmission",
+  "dag_branch": "auto.transmission",
+  "profile": "SKILL",
+  "prerequisites": [
+    "volta.service.converter"
+  ],
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "agent",
+    "generator_id": "claude-volta-service/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "woodgears-planet",
+      "alibre-planet",
+      "mvw-automatic"
+    ]
+  },
+  "content": {
+    "title": "Planetary Gearsets",
+    "prequestion": {
+      "prompt": "Before reading: an automatic transmission changes gear without sliding any gear in or out. How can that work?",
+      "options": [
+        "It has one pair of gears for each speed",
+        "The gears always mesh, and it changes which part is held still",
+        "A belt jumps from wheel to wheel",
+        "Not sure"
+      ],
+      "answer": 1,
+      "why": "All the teeth stay together all the time. Clutches and brakes hold one part or join two, and that alone changes the ratio. So it can shift under power.",
+      "why_not": [
+        "That is how a manual transmission works, and it needs a pause in the power to shift.",
+        null,
+        "There are automatics with a belt, but it slides smoothly and does not jump.",
+        null
+      ]
+    },
+    "reading_markdown": "## Three parts that always mesh\n\nA **planetary gearset** looks like a small solar system:\n\n- the **sun gear** in the middle,\n- the **planets** round it, held on a frame called the **carrier**,\n- the **ring gear** outside, with its teeth on the **inside**.\n\nSun, carrier and ring can each turn. That gives the rule for everything that follows:\n\n**Hold one. Drive another. The third is the output.**\n\n## What you get\n\nSay **S** is the number of teeth on the sun, and **R** on the ring. The planets only fill the gap. Their teeth do not change the ratio.\n\n- **Ring held, sun drives, carrier out:** ratio = 1 + R ÷ S. Slow and strong, for **low gear**.\n- **Sun held, ring drives, carrier out:** ratio = 1 + S ÷ R. A smaller reduction.\n- **Sun held, carrier drives, ring out:** the same the other way round, so below 1. That is **overdrive**.\n- **Carrier held, sun drives, ring out:** ratio = R ÷ S, and **backward**. That is **reverse**.\n- **Two parts joined:** everything turns as one. **Direct drive**, 1 to 1.\n- **Nothing held:** the parts spin, and no torque gets through. **Neutral**.\n\nA **ratio** of 3 to 1 means three turns in for one turn out. Torque goes the other way: it comes out about three times as large.\n\n## Who does the holding\n\n- A **band** wraps round a drum and holds it.\n- A **plate clutch** is a stack of thin discs. Oil pressure squeezes them together, and they hold a part or join two.\n- A **one-way clutch** holds in one direction and lets go in the other, all by itself.\n\nOil pressure works the bands and plates. The next lesson shows who gives the orders.\n\nA modern automatic has several of these sets in a row. With five or six clutches and brakes it makes eight or ten speeds.\n\n## What it tells you in a diagnosis\n\nA gear needs certain clutches. If **one** gear slips and the others are good, look at the chart in the manual, called the **clutch application chart**. The part that works **only** in the bad gear is the suspect.\n\nIf **all** gears slip, the cause is something they share: low fluid, low pressure, or the converter.\n\nA slipping clutch is a part that should be held and is not. The gearset then does what it always does when nothing is held: it spins and sends no torque.\n\n## Worked example\n\nA set has a sun with **28 teeth** and a ring with **70 teeth**.\n\n**Low:** ring held. 1 + 70 ÷ 28 = 1 + 2.5 = **3.5 to 1**. At 3,500 rpm in, the carrier turns at 3,500 ÷ 3.5 = **1,000 rpm**.\n\n**Second:** sun held, ring drives. 1 + 28 ÷ 70 = 1 + 0.4 = **1.4 to 1**.\n\n**Reverse:** carrier held. 70 ÷ 28 = **2.5 to 1**, backward.\n\n**Do the teeth fit?** The gap between sun and ring takes one planet on each side: (70 − 28) ÷ 2 = **21 teeth** for each planet."
+  },
+  "gate": {
+    "type": "CLOZE",
+    "scoring_class": "B",
+    "expected_duration_s": 600,
+    "pass_threshold": {
+      "min_correct": 6,
+      "item_count": 6
+    },
+    "prompt": "A gearset has a sun with 32 teeth and a ring with 96 teeth.",
+    "validation_payload": {
+      "accuracy_metric": "correct_slot_ratio",
+      "accept": [
+        [
+          "4"
+        ],
+        [
+          "700"
+        ],
+        [
+          "3"
+        ],
+        [
+          "backward"
+        ],
+        [
+          "32"
+        ],
+        [
+          "the clutch that works only in that gear"
+        ]
+      ],
+      "slot_labels": [
+        "Ring held, sun drives: the ratio is",
+        "Sun speed 2,800 rpm in this gear: the carrier turns at",
+        "Carrier held, sun drives: the ratio is",
+        "That last one turns the output",
+        "Teeth on each planet",
+        "Only one gear slips. Look at"
+      ],
+      "slot_units": [
+        "1",
+        "rpm",
+        "1",
+        null,
+        null,
+        null
+      ],
+      "slot_options": [
+        null,
+        null,
+        null,
+        [
+          "backward",
+          "forward",
+          "not at all"
+        ],
+        null,
+        [
+          "the clutch that works only in that gear",
+          "the fluid level first",
+          "the converter"
+        ]
+      ],
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+    "revisit": "What each held part gives, how to work out a ratio from two tooth counts, and how a slipping gear names its clutch",
+    "hints": [
+      "With the ring held, divide the ring's teeth by the sun's and add 1. With the carrier held, do not add anything.",
+      "For the planets, think of the width of the gap between sun and ring."
+    ]
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "COMPARATIVE",
+    "prompt": "Explain to a friend who rides a bicycle how this gearset changes its ratio. What is different from a chain that moves to another sprocket? Then say which of the two can shift while you push hard, and why.",
+    "calibration_question": "Did you say that the teeth never come apart?",
+    "accessible_equivalent": "Speak the explanation, one point at a time."
+  },
+  "drills": [
+    {
+      "id": "volta.service.planetary.d1.classify",
+      "type": "CLASSIFY",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 75,
+      "pass_threshold": {
+        "min_correct": 4,
+        "item_count": 4
+      },
+      "prompt": "Match what is held with the result.",
+      "validation_payload": {
+        "accuracy_metric": "bucket_assignment",
+        "buckets": {
+          "Low gear": [
+            "The ring is held, and the sun drives"
+          ],
+          "Reverse": [
+            "The carrier is held, and the sun drives"
+          ],
+          "Direct drive": [
+            "Sun and carrier are joined"
+          ],
+          "Neutral": [
+            "Nothing is held"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A keyboard-operated list with a labelled choice for each line; scored the same way.",
+      "explanation": "One part held gives a ratio. Carrier held turns the direction round. Two parts joined turn as one, and with nothing held no torque gets through."
+    },
+    {
+      "id": "volta.service.planetary.d7.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 150,
+      "pass_threshold": {
+        "min_correct": 4,
+        "item_count": 4
+      },
+      "prompt": "Sun 40 teeth, ring 80 teeth.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "3"
+          ],
+          [
+            "1.5"
+          ],
+          [
+            "2"
+          ],
+          [
+            "larger"
+          ]
+        ],
+        "slot_labels": [
+          "Ring held, sun drives: ratio",
+          "Sun held, ring drives: ratio",
+          "Carrier held, sun drives: ratio",
+          "In low gear, the torque comes out"
+        ],
+        "slot_units": [
+          "1",
+          "1",
+          "1",
+          null
+        ],
+        "slot_options": [
+          null,
+          null,
+          null,
+          [
+            "larger",
+            "smaller",
+            "the same"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+      "explanation": "1 + 80 ÷ 40 = 3, 1 + 40 ÷ 80 = 1.5, and 80 ÷ 40 = 2. Fewer turns out mean more torque out."
+    },
+    {
+      "id": "volta.service.planetary.d30.recall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 9
+      },
+      "prompt": "Without notes: name the parts of a planetary gearset, and explain how it gives low gear, reverse, direct drive and neutral.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "sun",
+          "ring",
+          "carrier",
+          "planets",
+          "hold",
+          "reverse",
+          "direct",
+          "neutral",
+          "clutch"
+        ],
+        "keyword_synonyms": {
+          "sun": [
+            "middle gear"
+          ],
+          "ring": [
+            "outer gear"
+          ],
+          "carrier": [
+            "frame"
+          ],
+          "planets": [
+            "planet"
+          ],
+          "hold": [
+            "held",
+            "holding"
+          ],
+          "reverse": [
+            "backward"
+          ],
+          "direct": [
+            "joined",
+            "locked",
+            "as one"
+          ],
+          "neutral": [
+            "nothing held"
+          ],
+          "clutch": [
+            "clutches",
+            "band",
+            "bands"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A spoken answer turned into text by the device; scored the same way.",
+      "explanation": "Sun in the middle, planets on a carrier, ring outside. Hold one and drive another, and the third is the output. Ring held gives low gear, carrier held gives reverse. Two parts joined give direct drive, and nothing held gives neutral. Clutches and bands do the holding."
+    }
+  ]
+}

@@ -1,0 +1,274 @@
+{
+  "id": "volta.service.differential",
+  "version": "1.0.0",
+  "domain": "VOLTA Automotive — Car care: clutch and driveline",
+  "dag_branch": "auto.driveline",
+  "profile": "CONCEPT",
+  "prerequisites": [
+    "volta.service.axles"
+  ],
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "agent",
+    "generator_id": "claude-volta-service/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "hsw-diff",
+      "td-4wd",
+      "babcox-tcase"
+    ]
+  },
+  "content": {
+    "title": "Differentials and All-Wheel Drive",
+    "prequestion": {
+      "prompt": "Before reading: a car drives round a corner. Which wheel has to turn faster?",
+      "options": [
+        "The inner one",
+        "The outer one",
+        "Both the same",
+        "Not sure"
+      ],
+      "answer": 1,
+      "why": "The outer wheel runs on a larger circle and covers more ground in the same time. If both driven wheels were fixed to one rod, one of them would have to scrub.",
+      "why_not": [
+        "The inner one has the shorter way.",
+        null,
+        "That would only work on a straight road.",
+        null
+      ]
+    },
+    "reading_markdown": "## The outer wheel has farther to go\n\n![fig:diff-turn]\n\nOn a straight road, both driven wheels turn alike. In a corner the **outer** wheel has a longer way. A **differential** lets the two turn at different speeds and still drives both.\n\n- The **pinion** on the driveshaft turns the big **ring gear**. That slows the speed down and raises the torque. The ring gear's teeth divided by the pinion's teeth are the **final drive ratio**.\n- The ring gear carries a **cage** with small **spider gears** inside. They mesh with a gear on each axle.\n\nStraight ahead, the spider gears stand still in the cage, and all turn together. In a corner they roll, and one side **gains** exactly what the other **loses**. So the average of both wheels is always the speed of the cage.\n\n## The weakness\n\nAn **open** differential gives both wheels about the **same torque**. That sounds fair. But if one wheel stands on ice, it takes almost no torque, and so the other one gets almost none either. One wheel spins, and the car stays where it is.\n\nWays out:\n\n- a **limited-slip** differential, with clutches or gears that resist a difference,\n- a **locker** that joins both sides,\n- **traction control**, which brakes the wheel that spins. Then there is torque for the other.\n\n## Four driven wheels\n\nFront and rear axle also travel different ways in a turn. So there are two kinds of system:\n\n- **Part-time four-wheel drive:** a **transfer case** joins front and rear firmly. On snow or mud the tires slip a little, and all is well. On **dry pavement** the driveline **binds**: it winds up, the car hops, and parts can break.\n- **All-wheel drive:** a third differential or a **coupling** in the middle allows a difference. It can be used all the time.\n\n## Tires are part of the driveline\n\nA worn tire is smaller, so it turns faster. To the coupling that looks like slip, and it works **all day long**, gets hot and wears out. Makers often ask for tires within about **a quarter inch** of each other, measured **round** the tread. Even 3 or 4 psi of difference can matter.\n\nSo on many all-wheel-drive cars one ruined tire means **four** new ones, or one that is shaved to match.\n\nTowing one with two wheels on the road can destroy the coupling. Use a flatbed.\n\n**In the shop:** if one driven wheel touches the ground or only one is lifted, the car can drive off its stands. Running it in gear in the air is work for a lift and a technician.\n\n## Worked example\n\nA car turns into a side street. The cage turns at **150 rpm**, and the inner wheel at **130 rpm**.\n\nThe inner wheel loses 150 − 130 = 20 rpm. The outer one gains 20, so it turns at 150 + 20 = **170 rpm**. Check: (130 + 170) ÷ 2 = **150**.\n\nThe pinion has 11 teeth and the ring gear 44. The ratio is 44 ÷ 11 = **4**, so the driveshaft turns at 150 × 4 = **600 rpm**, in the corner just as on the straight."
+  },
+  "gate": {
+    "type": "CLOZE",
+    "scoring_class": "B",
+    "expected_duration_s": 600,
+    "pass_threshold": {
+      "min_correct": 6,
+      "item_count": 6
+    },
+    "prompt": "A rear axle has a pinion with 10 teeth and a ring gear with 35 teeth. In a curve the cage turns at 260 rpm and the inner wheel at 235 rpm.",
+    "validation_payload": {
+      "accuracy_metric": "correct_slot_ratio",
+      "accept": [
+        [
+          "3.5"
+        ],
+        [
+          "285"
+        ],
+        [
+          "910"
+        ],
+        [
+          "almost no torque"
+        ],
+        [
+          "binds"
+        ],
+        [
+          "work all the time"
+        ]
+      ],
+      "slot_labels": [
+        "Final drive ratio",
+        "Speed of the outer wheel",
+        "Speed of the driveshaft",
+        "One wheel is on ice. With an open differential, the other gets",
+        "Firmly joined axles, dry pavement, tight curve. The driveline",
+        "One new tire among three worn ones makes the coupling"
+      ],
+      "slot_units": [
+        "1",
+        "rpm",
+        "rpm",
+        null,
+        null,
+        null
+      ],
+      "slot_options": [
+        null,
+        null,
+        null,
+        [
+          "almost no torque",
+          "all the torque",
+          "twice the torque"
+        ],
+        [
+          "binds",
+          "runs freely",
+          "switches off"
+        ],
+        [
+          "work all the time",
+          "last longer",
+          "unnecessary"
+        ]
+      ],
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+    "revisit": "What a differential lets happen, where an open one fails, and why tires that do not match hurt an all-wheel-drive car",
+    "hints": [
+      "What the inner wheel loses, the outer one gains.",
+      "The driveshaft turns as many times faster than the cage as the ratio says."
+    ]
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "COMPARATIVE",
+    "prompt": "Two people carry a long pole side by side and walk round a corner. Use this picture to explain what a differential does. Then say what would happen if both had to take the same number of equal steps.",
+    "calibration_question": "Which person stands for the outer wheel?",
+    "accessible_equivalent": "Speak the explanation with the picture of the two people."
+  },
+  "drills": [
+    {
+      "id": "volta.service.differential.d1.classify",
+      "type": "CLASSIFY",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 75,
+      "pass_threshold": {
+        "min_correct": 4,
+        "item_count": 4
+      },
+      "prompt": "Where may it be driven?",
+      "validation_payload": {
+        "accuracy_metric": "bucket_assignment",
+        "buckets": {
+          "Only on loose or slippery ground": [
+            "A pickup with front and rear axle locked together",
+            "A jeep with its part-time four-wheel drive switched on"
+          ],
+          "Anywhere": [
+            "An all-wheel-drive car with a center differential",
+            "A two-wheel-drive car with an open differential"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A keyboard-operated list with a labelled choice for each line; scored the same way.",
+      "explanation": "Something has to allow the difference between front and rear: either a part in the middle, or tires that can slip."
+    },
+    {
+      "id": "volta.service.differential.d7.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 150,
+      "pass_threshold": {
+        "min_correct": 3,
+        "item_count": 3
+      },
+      "prompt": "Cage 320 rpm, inner wheel 290 rpm, ratio 4.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "350"
+          ],
+          [
+            "1280"
+          ],
+          [
+            "320"
+          ]
+        ],
+        "slot_labels": [
+          "Outer wheel",
+          "Driveshaft",
+          "Average of both wheels"
+        ],
+        "slot_units": [
+          "rpm",
+          "rpm",
+          "rpm"
+        ],
+        "slot_options": [
+          null,
+          null,
+          null
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+      "explanation": "The inner wheel loses 30, so the outer one gains 30: 350. 320 × 4 = 1,280. The average is always the speed of the cage."
+    },
+    {
+      "id": "volta.service.differential.d30.recall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 9
+      },
+      "prompt": "Without notes: explain why a car needs a differential, what goes wrong with an open one on ice, and why all-wheel-drive cars need tires that match.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "outer",
+          "inner",
+          "speed",
+          "torque",
+          "ice",
+          "limited-slip",
+          "bind",
+          "coupling",
+          "tires"
+        ],
+        "keyword_synonyms": {
+          "outer": [
+            "longer way",
+            "farther"
+          ],
+          "inner": [
+            "shorter way"
+          ],
+          "speed": [
+            "speeds",
+            "different speeds"
+          ],
+          "torque": [
+            "same torque"
+          ],
+          "ice": [
+            "slippery",
+            "spins"
+          ],
+          "limited-slip": [
+            "limited slip",
+            "locker",
+            "traction control"
+          ],
+          "bind": [
+            "binds",
+            "binding",
+            "winds up"
+          ],
+          "coupling": [
+            "center differential",
+            "transfer case"
+          ],
+          "tires": [
+            "tire",
+            "circumference"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A spoken answer turned into text by the device; scored the same way.",
+      "explanation": "In a corner the outer wheel has a longer way, so the wheels need different speeds. An open differential gives both the same torque, so if one spins on ice the other gets almost none. Front and rear also differ in turns. Tires of different size make the center coupling work all the time and wear out."
+    }
+  ]
+}

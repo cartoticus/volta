@@ -34,6 +34,18 @@ test('the sums in the lessons, their gates and their reviews are right', () => {
   says('emissions', (1400 - 60).toLocaleString('en-US')); slots(by('monitors').gate, [9 - 5, 9 - 5 - 1, 'has not finished yet', 'the oxygen sensor monitors', 'the freeze frame', 'has run without a new code']); says('monitors', 3 - 1, '7 of 8');
   assert.equal(Math.round(18 * 0.4912), 9); says('power-brakes', 9 * 70); slots(drill('power-brakes', 'd1'), ['drop a little', 8 * 90, 'service mode']);
 });
+test('the sums in the transmission, driveline and chassis lessons are right', () => {
+  const low = (s, r) => 1 + r / s, second = (s, r) => 1 + s / r, planet = (s, r) => (r - s) / 2, n = x => x.toLocaleString('en-US');
+  slots(by('converter').gate, [1900 - 1710, 1710 / 1900 * 100, 'the pump', 'the lock-up clutch', 'does not let go', "the stator's one-way clutch"]); says('converter', 2150 - 1980); slots(drill('converter', 'd7'), [2000 - 1960, 0, 'heat']);
+  slots(by('planetary').gate, [low(32, 96), 2800 / low(32, 96), 96 / 32, 'backward', planet(32, 96), 'the clutch that works only in that gear']); says('planetary', low(28, 70), n(3500 / low(28, 70)), second(28, 70), 70 / 28, planet(28, 70)); slots(drill('planetary', 'd7'), [low(40, 80), second(40, 80), 80 / 40, 'larger']);
+  says('auto-shift', (2400 / 1500).toFixed(2), (2400 / 1600).toFixed(2)); slots(drill('auto-shift', 'd7'), [2100 / 1400, 'slips', 2100 / 1.25]); slots(drill('auto-shift', 'd1'), ['the engine', 'foams', 'engine codes']);
+  says('clutch', n(1900 - 120)); says('axles', 88 / 80); near(88, 5 * 5280 * 12 / 3600); near(55 * 5280 * 12 / 60 / 75, 800 * 0.97, 'axle speed at 55 mph'); slots(drill('axles', 'd1'), ['outer joint', 'inner joint', 'grease']);
+  slots(by('differential').gate, [35 / 10, 2 * 260 - 235, 260 * 3.5, 'almost no torque', 'binds', 'work all the time']); says('differential', 2 * 150 - 130, 44 / 11, 150 * 4); slots(drill('differential', 'd7'), [2 * 320 - 290, 320 * 4, 320]);
+  says('ride', (26.3 - 25.4).toFixed(1)); slots(drill('ride', 'd7'), [0.7, 'too much', 'probably good', 'left spring']); near(0.7, 27.8 - 27.1); slots(drill('ride', 'd1'), ['spring', 'heat', 'a squeezed spring']);
+  says('steering', 16 * 1.5, 2 * 1.5); slots(drill('steering', 'd7'), [18 * 1.5, 18, 1.5, 'an alignment']); slots(drill('steering', 'd1'), ['tie rod', 'wheel bearing or ball joint', 'fluid level']); assert.ok(Math.abs(3 / 25.4 - 1 / 8) < 0.01);
+  slots(by('alignment').gate, [0.3 + 0.6, 0.12 - 0.04, 'right', 'toe', 'caster', 'the rear ones']); says('alignment', (0.15 + 0.05).toFixed(2), (0.9 + 0.1).toFixed(1));
+  says('wheels', 62 / 31, (62 / 31) ** 2); slots(drill('wheels', 'd1'), ['brake discs', 'front wheels', 2 ** 2]);
+});
 test('tire pressure gate: the lamp\'s limit sorts the readings', () => {
   const limit = 36 * 0.75, b = by('tpms').gate.validation_payload.buckets, psi = list => list.flatMap(t => [...t.matchAll(/measures (\d+)/g)].map(m => +m[1]));
   assert.ok(psi(b['A tire needs air or repair']).every(x => x <= limit)); assert.ok(psi(b['Works as designed']).every(x => x > limit));
@@ -79,6 +91,14 @@ test('the engine jobs: pressure out before a joint is opened, nothing turns with
   for (const id of ['catalyst', 'trims']) parts(id).forEach((p, i) => { if (/light|gasket|torque|smoke|newhose|blockoff/.test(p.tool)) assert.ok(!stateOf(when(id, i)).run, `${id} ${i}`); });
   assert.equal(parts('compression')[0].spot, 'tag'); assert.equal(JOBS.strokes.steps.at(-1).parts[0].set.deg, 720);
 });
+test('the chassis jobs: stands before hands, the strut spring left alone, and the order of the big nuts', () => {
+  const parts = id => JOBS[id].steps.flatMap(x => x.parts), when = (id, at) => { const w = makeWalk(id); for (const p of parts(id).slice(0, at)) use(w, p.tool, p.spot.split('|')[0]); return w; };
+  for (const id of ['axle', 'strut', 'tierod']) { const list = parts(id), up = list.findIndex(p => p.tool === 'jack'); assert.equal(list[up + 1].tool, 'stands', `${id}: stands come straight after the jack`); }
+  assert.ok(parts('strut').every(p => p.spot !== 'center')); parts('strut').forEach((p, i) => { for (const t of ['socket', 'torque']) assert.match(use(when('strut', i), t, 'center').say, /^Never that one/); });
+  const axle = parts('axle').map(p => `${p.tool}>${p.spot}`), at = x => axle.indexOf(x); assert.ok(at('longbar>nut') < at('jack>point') && at('torque>nut') > axle.lastIndexOf('jack>point'), 'the axle nut is turned on the ground'); assert.ok(at('pan>inner') < at('prybar>inner'));
+  assert.equal(parts('clutch')[0].tool, 'spray', 'dust is wetted first'); const a = parts('align').map(p => p.spot); assert.ok(a.indexOf('rear') < a.indexOf('steer') && a.indexOf('steer') < a.indexOf('left')); assert.ok(a.indexOf('left|right') < a.indexOf('rear'), 'joints before angles');
+});
+test('left and right: in a car from above that points left, its right side is at the top', () => { for (const [id, j] of Object.entries(JOBS)) for (const [l, r] of [['lf', 'rf'], ['lr', 'rr'], ['left', 'right']]) if (j.spots[l] && j.spots[r]) assert.ok(j.spots[r][2] < j.spots[l][2], `${id}: ${r} is drawn on the wrong side`); });
 test('the limits: theory, the factory manual, and nothing that must be left alone', () => {
   assert.match(MANUAL, /theory.*vary by make, model and year.*factory repair manual/s);
   for (const e of index) { const m = by(e.id.split('.').pop()); assert.deepEqual(e.tracks, ['automotive']); assert.equal(m.provenance.reviewed_by, null); assert.match(json('docs/sources-registry.json').reading[m.id].not_covered, /not a repair manual/); }

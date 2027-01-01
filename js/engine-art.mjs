@@ -1,5 +1,6 @@
 /* Realistic drawings for the engine and engine performance walkthroughs. service-art.mjs passes in its shared parts. */
-export function engineScenes({ at, ring, label, plate, nut, floor }) {
+/** Parts that more than one set of scenes uses. */
+export function sceneKit({ at, ring, label, nut }) {
   const start = (x, y, s, r = 21) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#15191b" stroke="${s.run ? '#6fd3a4' : '#78848a'}" stroke-width="3"/><path d="M${x} ${y - 8}V${y}" stroke="#fff" stroke-width="2.6"/><path d="M${x - 5} ${y - 5}A7 7 0 1 0 ${x + 5} ${y - 5}" stroke="#fff" stroke-width="2" fill="none"/>`;
   const pedal = (x, y, foot) => `<g transform="translate(${x} ${y}) rotate(${foot ? 14 : 0})"><rect x="-11" y="-20" width="22" height="38" rx="4" fill="#1a1f22" stroke="#78848a" stroke-width="1.6"/><path d="M-7 -12H7M-7 -4H7M-7 4H7M-7 12H7" stroke="#59656c" stroke-width="2"/></g>${foot ? `<path d="M${x - 14} ${y - 12}Q${x} ${y - 24} ${x + 14} ${y - 12}L${x + 11} ${y + 30}H${x - 11}Z" fill="#6b4d33" stroke="#2f2013" stroke-width="1.5" opacity=".9"/>` : ''}`;
   /** The outline of an engine on a warning lamp. */
@@ -14,6 +15,10 @@ export function engineScenes({ at, ring, label, plate, nut, floor }) {
   /** Teeth round a gear of radius r. */
   const gear = (r, n, u, turn, body = '') => `<g transform="rotate(${turn})"><circle r="${r + 3}" fill="none" stroke="#6b767c" stroke-width="5" stroke-dasharray="${(Math.PI * (r + 3) / n).toFixed(3)}"/><circle r="${r}" fill="${u('disc')}" stroke="#39434a" stroke-width="1.5"/>${ring(5, r * 0.55, (a, b) => `<circle cx="${a.toFixed(1)}" cy="${b.toFixed(1)}" r="${(r * 0.17).toFixed(1)}" fill="#2b3337"/>`)}${body}</g>`;
 
+  return { start, pedal, lampArt, tool, dial, pipe, wisp, coil, gear };
+}
+export function engineScenes(base) {
+  const { at, ring, label, plate, nut, floor } = base, { start, pedal, lampArt, tool, dial, pipe, wisp, coil, gear } = sceneKit(base);
   return {
     /* one cylinder, cut open, with its cams and the timing gears beside it */
     strokes(s, u) {

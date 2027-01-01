@@ -173,7 +173,7 @@ for (const lab of LABS.filter(l => l.steps.length)) test(`lab can be finished, a
         assert.equal(s.test(context(board, measured)), true, where);
       } else if (s.kind === 'answer') {
         const want = s.want(board); assert.ok(want > 0, where);
-        const shown = s.work(board).match(/([\d.]+) ?(?:V|A|mA|mW|Ω|kΩ|ms|Hz|ft|N|lb|kg|psi|in|mm|rpm|times|°F|%)(?!.*[\d.]+ (?:V|A|mA|mW|Ω|kΩ|ms|Hz|ft|N|lb|kg|psi|in|mm|rpm|times|°F|%))/);
+        const shown = s.work(board).match(/([\d.]+) ?(?:V|A|mA|mW|Ω|kΩ|ms|Hz|ft|N|lb|kg|psi|in|mm|rpm|times|turns|°F|°|%)(?!.*[\d.]+ (?:V|A|mA|mW|Ω|kΩ|ms|Hz|ft|N|lb|kg|psi|in|mm|rpm|times|turns|°F|°|%))/);
         assert.ok(shown || lab.id === 'odd-one-out', where);
         close(Number(tidyNumber(String(want), s.unit).text), want, s.tol);
       } else { assert.ok(s.options(board).includes(s.want(board)), where); assert.equal(new Set(s.options(board)).size, s.options(board).length); }
