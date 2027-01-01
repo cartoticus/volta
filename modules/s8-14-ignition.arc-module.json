@@ -1,0 +1,237 @@
+{
+  "id": "volta.service.ignition",
+  "version": "1.0.0",
+  "domain": "VOLTA Automotive — Car care: engine performance",
+  "dag_branch": "auto.performance",
+  "profile": "CONCEPT",
+  "prerequisites": [
+    "volta.service.four-stroke"
+  ],
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "agent",
+    "generator_id": "claude-volta-service/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "vsp-cop",
+      "mobil-misfire",
+      "kbb-engine-light"
+    ]
+  },
+  "content": {
+    "title": "Ignition Systems",
+    "prequestion": {
+      "prompt": "Before reading: the engine lamp flashes, and the car shakes. What does the flashing add to a steady light?",
+      "options": [
+        "The fault is old",
+        "The fault is doing damage right now",
+        "The lamp is broken",
+        "Not sure"
+      ],
+      "answer": 1,
+      "why": "A flashing lamp means a severe misfire. Unburned fuel reaches the catalytic converter, burns there and overheats it. The advice is to pull over safely and switch off.",
+      "why_not": [
+        "The lamp does not tell you how old a fault is.",
+        null,
+        "Lamps do fail, but this pattern is a message of its own.",
+        null
+      ]
+    },
+    "reading_markdown": "## From 12 volts to a spark\n\nA spark has to jump a small gap in squeezed gas. That takes **tens of thousands of volts**. The battery has 12.\n\nThe **ignition coil** makes the jump. It is a transformer with two windings:\n\n- The **primary** has few turns. The computer sends battery current through it for a few thousandths of a second, and a magnetic field builds up.\n- Then the computer **cuts the current off**. The field collapses, and in the **secondary**, with its many turns, the voltage shoots up until a spark jumps at the plug.\n\nSo the spark comes when the current **stops**, not when it starts. You have met this kick before: a relay coil does the same thing in small.\n\nMost cars today have one coil on top of each plug: **coil-on-plug**. Older ones share coils between pairs of cylinders, or use a distributor and long cables.\n\n## Hands off\n\nA healthy coil can reach **80,000 volts** when the plug is worn. A shock can throw you against a fan or a hot part, and it can disturb the heart. Even the primary side can kick back with several hundred volts.\n\nSo this lesson shows you how to **find out**, and it stops before the work. Do not pull a connector or a coil on a running engine, and never hold a plug to see it spark. Old books show that trick. Leave it there.\n\n## What a misfire is\n\nThe cylinder filled, but the mixture did not burn. You feel a shake, and raw fuel goes into the exhaust.\n\n- **Steady lamp:** a stored fault. Drive gently, and have it checked soon.\n- **Flashing lamp:** stop safely, switch off, have it towed.\n\n**P0300** means misfires in more than one cylinder. In **P0301**, **P0302** and so on, the last digits name the cylinder.\n\nThe code names a **cylinder**. It never names a **part**. The cause can be the spark, the fuel, or the compression.\n\n## How a technician separates them\n\nThe method is to **move one part and see if the fault moves along**. The coil of cylinder 2 goes to cylinder 4. If the code changes from P0302 to P0304, the coil is bad. If it stays at P0302, the coil is good, and the plug goes next. If neither moves the fault, the technician looks at the injector and the compression.\n\n## What kills coils\n\nCoils die early for a reason. A **worn plug** has a wide gap, so the coil must push harder every time. **Oil** or water in the plug well lets the spark creep down the outside and burn a dark line, called **carbon tracking**. So plugs are changed on schedule, and a new coil on an old plug will not last.\n\n## Worked example\n\nSam's car has P0303, and the lamp is steady. The freeze frame says 65 mph, warm, light load.\n\nThe shop moves coil 3 to cylinder 1. The next drive brings **P0303** again, so the coil is **not** the cause. Then plug 3 goes to cylinder 2. Still **P0303**. Compression in cylinder 3 is 178 psi, like the others.\n\nSpark and compression are good, so **fuel** is left. The injector of cylinder 3 measures 0.02 ohms, and the others about 13. It has a short inside.\n\nIf Sam had bought \"the misfire part\" on the internet, it would have been a coil. The method took an hour and found the injector."
+  },
+  "gate": {
+    "type": "CLASSIFY",
+    "scoring_class": "B",
+    "expected_duration_s": 540,
+    "pass_threshold": {
+      "min_correct": 8,
+      "item_count": 9
+    },
+    "prompt": "A car misfires. A technician does the work, and you read the results. Sort what each result tells you. You need 8 of 9.",
+    "validation_payload": {
+      "accuracy_metric": "bucket_assignment",
+      "buckets": {
+        "The spark is at fault": [
+          "Coil 4 goes to cylinder 2, and P0304 becomes P0302",
+          "A dark burned line runs down the inside of one coil's boot",
+          "Plug 1 goes to cylinder 3, and the misfire goes with it"
+        ],
+        "Look at fuel or compression": [
+          "Neither the coil nor the plug takes the fault along",
+          "One injector measures 0.05 ohms, and the others 13",
+          "One cylinder reads 90 psi, and the others 175"
+        ],
+        "Not proven yet": [
+          "P0302 is stored, and nothing has been tested",
+          "The car is ten years old, and it shakes at idle",
+          "A friend with the same model needed a new coil"
+        ]
+      },
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "A keyboard-operated list with a labelled choice for each line; scored the same way.",
+    "revisit": "How a coil makes a spark, what a misfire code names and does not name, and how moving one part gives proof",
+    "hints": [
+      "Ask what has moved: the part, the fault, or both.",
+      "A code or a story is a hint. Only a test that could have come out the other way is proof."
+    ]
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "SEQUENTIAL",
+    "prompt": "Tell the story of one spark, from the battery to the burning mixture, in the order in which it happens. Then say at which two points a person could be hurt.",
+    "calibration_question": "Does the spark in your story come when the current starts or when it stops?",
+    "accessible_equivalent": "Speak the story, step by step."
+  },
+  "drills": [
+    {
+      "id": "volta.service.ignition.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 75,
+      "pass_threshold": {
+        "min_correct": 3,
+        "item_count": 3
+      },
+      "prompt": "Complete each statement.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "is cut off"
+          ],
+          [
+            "4"
+          ],
+          [
+            "stop safely and switch off"
+          ]
+        ],
+        "slot_labels": [
+          "The spark comes when the primary current",
+          "P0304 names cylinder number",
+          "The engine lamp flashes and the car shakes. The right thing is to"
+        ],
+        "slot_units": [
+          null,
+          null,
+          null
+        ],
+        "slot_options": [
+          [
+            "is cut off",
+            "is switched on",
+            "reaches 12 A"
+          ],
+          null,
+          [
+            "stop safely and switch off",
+            "drive on gently",
+            "erase the code"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+      "explanation": "The collapsing field makes the high voltage. The last digit is the cylinder. A flashing lamp means that the converter is being damaged now."
+    },
+    {
+      "id": "volta.service.ignition.d7.order",
+      "type": "ORDER_SEQUENCE",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 150,
+      "pass_threshold": {
+        "min_correct": 15,
+        "item_count": 15
+      },
+      "prompt": "A car has P0302. Put the technician's work in the order this lesson gives.",
+      "validation_payload": {
+        "accuracy_metric": "kendall_tau",
+        "correct": [
+          "Read the code and the freeze frame",
+          "Move coil 2 to another cylinder, and see if the fault moves",
+          "Move plug 2 to another cylinder, and see if the fault moves",
+          "Test the injector and the compression of cylinder 2",
+          "Replace the part that the tests have found",
+          "Clear the code and repeat the same kind of drive"
+        ]
+      },
+      "accessible_equivalent": "Move buttons beside each step, labelled for a screen reader; scored the same way.",
+      "explanation": "Read, then move one part at a time, then look at fuel and compression. Replace only what is proven, and prove the repair."
+    },
+    {
+      "id": "volta.service.ignition.d30.recall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 9
+      },
+      "prompt": "Without notes: explain how a coil turns 12 volts into a spark, what a misfire code tells you, and how a technician finds the part.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "coil",
+          "primary",
+          "secondary",
+          "cut off",
+          "cylinder",
+          "move",
+          "plug",
+          "flashing",
+          "injector"
+        ],
+        "keyword_synonyms": {
+          "coil": [
+            "coils"
+          ],
+          "primary": [
+            "few turns"
+          ],
+          "secondary": [
+            "many turns"
+          ],
+          "cut off": [
+            "stops",
+            "collapses",
+            "switched off"
+          ],
+          "cylinder": [
+            "cylinders"
+          ],
+          "move": [
+            "moves",
+            "swap",
+            "swapped",
+            "moved"
+          ],
+          "plug": [
+            "plugs",
+            "spark plug"
+          ],
+          "flashing": [
+            "flashes",
+            "converter"
+          ],
+          "injector": [
+            "fuel",
+            "compression"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A spoken answer turned into text by the device; scored the same way.",
+      "explanation": "The computer sends current through the primary and cuts it off. The field collapses and makes tens of thousands of volts in the secondary. The code names a cylinder and not a part. The technician moves the coil, then the plug, and watches if the fault moves. If not, fuel or compression is left. A flashing lamp means stop."
+    }
+  ]
+}

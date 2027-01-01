@@ -1,0 +1,287 @@
+{
+  "id": "volta.service.engine-condition",
+  "version": "1.0.0",
+  "domain": "VOLTA Automotive — Car care: engine",
+  "dag_branch": "auto.engine",
+  "profile": "SKILL",
+  "prerequisites": [
+    "volta.service.four-stroke"
+  ],
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "agent",
+    "generator_id": "claude-volta-service/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "ebay-compression",
+      "vsp-leakage"
+    ]
+  },
+  "content": {
+    "title": "Judging an Engine's Condition",
+    "prequestion": {
+      "prompt": "Before reading: three cylinders measure 180, 178 and 176 psi. The fourth measures 120. You put a little oil in the fourth, and it rises to 165. What leaks?",
+      "options": [
+        "A valve",
+        "The piston rings",
+        "The spark plug",
+        "Not sure"
+      ],
+      "answer": 1,
+      "why": "Oil runs down to the piston and seals the rings for a moment. It cannot seal a valve, which sits at the top. So a rise with oil points to the rings or the cylinder wall.",
+      "why_not": [
+        "Oil does not reach the valve seats at the top. With a leaking valve, the number would have stayed near 120.",
+        null,
+        "The plug is out during this test. The gauge sits in its hole.",
+        null
+      ]
+    },
+    "reading_markdown": "## Why measure at all?\n\nA weak engine can have a sick sensor or a worn piston. The first costs little, the second a lot. Before anyone buys parts, two tests show whether the engine can still **squeeze**.\n\nA technician prepares both of them. The engine is warm, the spark plugs are out, and **fuel and ignition are switched off**. Ignition voltage can kill, and fuel vapor from an open plug hole can burn.\n\n## The compression test\n\nA gauge is screwed into the plug hole. The starter turns the engine, and the gauge keeps the highest pressure.\n\nTo be fair to every cylinder:\n\n- The **throttle** is wide open, so that enough air comes in.\n- Each cylinder gets the **same number** of turns, at least six.\n- The battery is strong, so that the speed stays the same.\n\nHealthy gasoline engines often read 150 to 200 psi. But the **comparison** says more than the number. A common rule wants every cylinder within **10%** of the others.\n\n## The oil test\n\nIf one cylinder is low, a spoonful of oil goes in, and it is measured again.\n\n- **It rises:** the oil has sealed the **rings** or the wall.\n- **It stays low:** the leak is higher up, at a **valve** or the **head gasket**.\n- **Two neighbors are low:** suspect the gasket between them.\n- **All are low:** suspect the **valve timing**, or an engine that is worn out everywhere.\n\n## The leakage test\n\nThis test works the other way round. The piston stands at top dead center of its compression stroke, with both valves closed. Shop air goes in, and the gauge shows how many **percent** escape.\n\n- Under **20%** is good. Some engines run acceptably at 25 to 30%.\n- Then you **listen**. The air tells you where it goes:\n\n- **the tailpipe:** the exhaust valve\n- **the air intake:** the intake valve\n- **the oil filler:** the rings\n- **the radiator, as bubbles:** the head gasket, or a crack\n\nThe air pushes on the piston with great force and can turn the engine. Hands and tools stay away from belts and fans.\n\n## Smoke tells a story too\n\n**Blue** smoke is burning oil. **White**, sweet-smelling smoke that does not stop is coolant. **Black** smoke is too much fuel. A little white vapor on a cold morning is only water.\n\n## Worked example\n\nLee measures a rough engine: **185, 180, 95, 90 psi**, in cylinders 1 to 4.\n\n**The limit:** 185 × 0.9 = **166.5 psi**. Cylinders 1 and 2 pass. Cylinders 3 and 4 fail.\n\n**With oil**, 3 and 4 read 98 and 92. They hardly change, so it is not the rings.\n\nTwo neighbors are low by the same amount. That points to the **head gasket** between 3 and 4. Lee's technician puts air into cylinder 3 and hears it hiss out of the open plug hole of cylinder 4. Now it is proven.\n\nLee had been about to buy four fuel injectors."
+  },
+  "gate": {
+    "type": "CLOZE",
+    "scoring_class": "B",
+    "expected_duration_s": 600,
+    "pass_threshold": {
+      "min_correct": 6,
+      "item_count": 6
+    },
+    "prompt": "Compression readings, in cylinders 1 to 4: 190, 186, 184 and 130 psi. With oil, cylinder 4 reads 132 psi.",
+    "validation_payload": {
+      "accuracy_metric": "correct_slot_ratio",
+      "accept": [
+        [
+          "171"
+        ],
+        [
+          "1"
+        ],
+        [
+          "a valve"
+        ],
+        [
+          "the exhaust valve"
+        ],
+        [
+          "the rings"
+        ],
+        [
+          "top dead center"
+        ]
+      ],
+      "slot_labels": [
+        "Lowest reading within 10% of the best",
+        "How many cylinders fail?",
+        "The leak in cylinder 4 is most likely at",
+        "In the leakage test, air hisses at the tailpipe. The part is",
+        "In another car air hisses at the oil filler, with 38% leakage. The part is",
+        "During the leakage test, the piston stands at"
+      ],
+      "slot_units": [
+        "psi",
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "slot_options": [
+        null,
+        null,
+        [
+          "a valve",
+          "the rings",
+          "the oil pump"
+        ],
+        [
+          "the exhaust valve",
+          "the intake valve",
+          "the head gasket"
+        ],
+        [
+          "the rings",
+          "the intake valve",
+          "the exhaust valve"
+        ],
+        [
+          "top dead center",
+          "bottom dead center",
+          "the middle of its stroke"
+        ]
+      ],
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+    "revisit": "How to compare compression readings, what the oil test separates, and what the sound of escaping air means",
+    "hints": [
+      "Take 90% of the best reading as the limit.",
+      "Oil lies on the piston. Which parts can it reach, and which not?"
+    ]
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "REDUCTIVE",
+    "prompt": "A friend was told \"your engine has low compression\" and wants to scrap the car. In at most five sentences, tell them which two questions they should ask the shop before they decide, and why.",
+    "calibration_question": "Would your friend now know the difference between rings and valves?",
+    "accessible_equivalent": "Speak the five sentences."
+  },
+  "drills": [
+    {
+      "id": "volta.service.engine-condition.d1.classify",
+      "type": "CLASSIFY",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 75,
+      "pass_threshold": {
+        "min_correct": 6,
+        "item_count": 6
+      },
+      "prompt": "Match each sound of escaping air with its leak.",
+      "validation_payload": {
+        "accuracy_metric": "bucket_assignment",
+        "buckets": {
+          "Valve": [
+            "Air comes out of the tailpipe",
+            "Air comes out of the air intake"
+          ],
+          "Head gasket": [
+            "Bubbles rise in the radiator",
+            "Air comes out of the next cylinder"
+          ],
+          "Rings": [
+            "Air comes out of the oil filler",
+            "Air comes out of the dipstick tube"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A keyboard-operated list with a labelled choice for each line; scored the same way.",
+      "explanation": "The valves lead to the intake and the exhaust. The gasket borders on coolant and the next cylinder. The rings lead down to the oil."
+    },
+    {
+      "id": "volta.service.engine-condition.d7.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 150,
+      "pass_threshold": {
+        "min_correct": 3,
+        "item_count": 3
+      },
+      "prompt": "Readings: 160, 158, 110 and 162 psi. With oil, cylinder 3 rises to 150 psi.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "145.8"
+          ],
+          [
+            "the rings"
+          ],
+          [
+            "switched off"
+          ]
+        ],
+        "slot_labels": [
+          "Lowest reading that passes the 10% rule",
+          "Cylinder 3 leaks at",
+          "Before the test, ignition and fuel are"
+        ],
+        "slot_units": [
+          "psi",
+          null,
+          null
+        ],
+        "slot_options": [
+          null,
+          [
+            "the rings",
+            "a valve",
+            "the head gasket"
+          ],
+          [
+            "switched off",
+            "left on",
+            "turned down"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+      "explanation": "162 × 0.9 = 145.8 psi. A clear rise with oil means the rings or the wall. With fuel and ignition on, the engine could fire."
+    },
+    {
+      "id": "volta.service.engine-condition.d30.recall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 9
+      },
+      "prompt": "Without notes: explain how a compression test and a leakage test are done fairly, and how the results tell rings, valves and a head gasket apart.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "throttle",
+          "same",
+          "10%",
+          "oil",
+          "rings",
+          "valve",
+          "head gasket",
+          "top dead center",
+          "listen"
+        ],
+        "keyword_synonyms": {
+          "throttle": [
+            "open throttle",
+            "wide open"
+          ],
+          "same": [
+            "equal",
+            "six turns",
+            "turns"
+          ],
+          "10%": [
+            "10 percent",
+            "ten percent",
+            "compare"
+          ],
+          "oil": [
+            "wet test"
+          ],
+          "rings": [
+            "ring"
+          ],
+          "valve": [
+            "valves"
+          ],
+          "head gasket": [
+            "gasket"
+          ],
+          "top dead center": [
+            "tdc"
+          ],
+          "listen": [
+            "hiss",
+            "hear",
+            "bubbles"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A spoken answer turned into text by the device; scored the same way.",
+      "explanation": "With fuel and ignition off, plugs out and the throttle open, every cylinder gets the same number of turns. All should be within 10%. A spoonful of oil that raises a low reading points to the rings. If it stays low, a valve or the head gasket leaks. In the leakage test at top dead center you listen: tailpipe, intake, oil filler or bubbles in the radiator."
+    }
+  ]
+}

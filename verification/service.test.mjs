@@ -24,6 +24,14 @@ test('the sums in the lessons, their gates and their reviews are right', () => {
   says('tpms', 40 * 0.75, (40 - 30) / 2, 40 - 2 * 4); slots(drill('tpms', 'd7'), [44 * 0.75, 44 - 33, 'a monthly check with a gauge']);
   const P = 60 * 5 / 0.75; slots(by('hydraulics').gate, [60 * 5, P, P * 3, 'a shorter way', 'air in the lines', 'the other circuit']); says('hydraulics', 50 * 4, 200 / 1, 200 * 2.5, 200 * 0.6); slots(drill('hydraulics', 'd1'), ['air in the lines', 'water', 800 / 2]);
   says('discs', 11 - 6, (40000 / 5).toLocaleString('en-US'), 6 - 3, (3 * 8000).toLocaleString('en-US'), (24.1 - 23).toFixed(1)); slots(drill('discs', 'd1'), [(60 / 20) ** 2, 'the sliding caliper', 'a wet cloth']); slots(drill('discs', 'd7'), [30000 / (12 - 7), 6000 * (7 - 3), 21.8 < 22 ? 'replaced' : 'kept']);
+  slots(by('four-stroke').gate, [3000 / 2, 3000 / 2, 3000 / 2 * 6, 'intake', 'power', 'compression']); says('four-stroke', (2000 / 2).toLocaleString('en-US'), (2000 / 2 * 4).toLocaleString('en-US'), '1,000 rpm'); near(0.015, 60 / 2000 / 2); assert.equal(Math.round(4000 / 60), 67);
+  says('timing', (100000 - 88000).toLocaleString('en-US'), 24 * 2, 360 / 48, 360 / 48 * 2); slots(drill('timing', 'd7'), [360 / 40, 360 / 40 * 2, 'the oil level and condition']);
+  slots(by('lubrication').gate, [600 / 100, 2400 / 100, 'the sender', 'worn bearings', 'a relief valve stuck open', 'switch the engine off']); says('lubrication', 12, 45, '8 psi', '30 psi', '3 psi', '14 psi'); assert.ok(12 > 8 && 45 > 30 && 3 < 8 && 14 < 30);
+  says('cooling', 212 + 16 * 3, 212 + 7 * 3); slots(drill('cooling', 'd7'), [212 + 13 * 3, 212 + 5 * 3, 'a cold engine', 13]); slots(drill('cooling', 'd1'), [3, 'run too cold', 'distilled water']);
+  const psi = [190, 186, 184, 130], floor = Math.max(...psi) * 0.9; slots(by('engine-condition').gate, [floor, psi.filter(x => x < floor).length, 'a valve', 'the exhaust valve', 'the rings', 'top dead center']); says('engine-condition', 185 * 0.9); near(145.8, 162 * 0.9); slots(drill('engine-condition', 'd7'), [162 * 0.9, 'the rings', 'switched off']);
+  slots(by('fuel').gate, [10 + 13, 1 + 4, 'a vacuum leak', 11 + 10, 'a weak fuel pump', 'takes fuel away']); says('fuel', `+${9 + 15}%`, `+${1 + 3}%`, `+${-1 + 2}%`); slots(drill('fuel', 'd1'), ['added', 6 + 7, 'at idle']);
+  says('induction', 18 - 10, (14.7 + 18).toFixed(1), (14.7 + 10).toFixed(1), Math.round((14.7 + 10) / (14.7 + 18) * 100)); slots(drill('induction', 'd7'), [16 - 10, 14.7 + 16, 'off and cool', 'last']); near(1.612, (14.7 + 9) / 14.7);
+  says('emissions', (1400 - 60).toLocaleString('en-US')); slots(by('monitors').gate, [9 - 5, 9 - 5 - 1, 'has not finished yet', 'the oxygen sensor monitors', 'the freeze frame', 'has run without a new code']); says('monitors', 3 - 1, '7 of 8');
   assert.equal(Math.round(18 * 0.4912), 9); says('power-brakes', 9 * 70); slots(drill('power-brakes', 'd1'), ['drop a little', 8 * 90, 'service mode']);
 });
 test('tire pressure gate: the lamp\'s limit sorts the readings', () => {
@@ -60,6 +68,16 @@ test('the order that keeps people safe', () => {
   before('pads', on('spray', 'disc'), on('wrench', 'bolt')); assert.ok(JOBS.pads.steps.at(-1).parts.some(p => p.tool === 'foot')); assert.ok(JOBS.bleed.steps.at(-1).parts.some(p => p.tool === 'foot'));
   const star = JOBS.wheel.steps.at(-1).parts.map(p => +p.spot[1]); star.forEach((n, i) => { const m = star[(i + 1) % 5]; assert.equal((m - n + 5) % 5, 2, 'each nut is two along from the last'); });
   const w = makeWalk('lift'); for (const m of [['hand', 'cabin'], ['chocks', 'rear'], ['jack', 'cross']]) use(w, ...m); assert.match(use(w, 'hand', 'points').say, /Only the jack holds/);
+});
+test('the engine jobs: pressure out before a joint is opened, nothing turns without its belt, and no hand on the ignition', () => {
+  const parts = id => JOBS[id].steps.flatMap(x => x.parts), when = (id, at) => { const w = makeWalk(id); for (const p of parts(id).slice(0, at)) use(w, p.tool, p.spot.split('|')[0]); return w; };
+  for (const id of ['misfire', 'compression']) for (const p of parts(id)) assert.ok(!(p.tool === 'hand' && /^c\d/.test(p.spot)), 'no step touches a coil');
+  for (let i = 0; i < parts('misfire').length; i++) for (const c of ['c1', 'c2', 'c3', 'c4']) assert.match(use(when('misfire', i), 'hand', c).say, /Hands off/);
+  parts('timing').forEach((p, i) => { const w = when('timing', i), s = stateOf(w); if (/slack|off/.test(s.belt)) assert.match(use(w, 'socket', 'crank').say, /^Stop/); });
+  parts('coolant').forEach((p, i) => { const s = stateOf(when('coolant', i)); if (p.tool === 'newclamp') assert.equal(s.psi, 0); if (p.spot === 'cap') assert.equal(s.hot, false); });
+  parts('oilpress').forEach((p, i) => { if (p.tool === 'wrench') assert.ok(!stateOf(when('oilpress', i)).run); }); parts('boost').forEach((p, i) => { const s = stateOf(when('boost', i)); if (p.spot === 'joint' && /hand|socket/.test(p.tool)) assert.ok(!s.air && !s.run); });
+  for (const id of ['catalyst', 'trims']) parts(id).forEach((p, i) => { if (/light|gasket|torque|smoke|newhose|blockoff/.test(p.tool)) assert.ok(!stateOf(when(id, i)).run, `${id} ${i}`); });
+  assert.equal(parts('compression')[0].spot, 'tag'); assert.equal(JOBS.strokes.steps.at(-1).parts[0].set.deg, 720);
 });
 test('the limits: theory, the factory manual, and nothing that must be left alone', () => {
   assert.match(MANUAL, /theory.*vary by make, model and year.*factory repair manual/s);

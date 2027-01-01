@@ -1,0 +1,271 @@
+{
+  "id": "volta.service.induction",
+  "version": "1.0.0",
+  "domain": "VOLTA Automotive — Car care: engine performance",
+  "dag_branch": "auto.performance",
+  "profile": "CONCEPT",
+  "prerequisites": [
+    "volta.service.fuel"
+  ],
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "agent",
+    "generator_id": "claude-volta-service/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "jdp-boost",
+      "ets-turbo",
+      "jegs-p0299",
+      "vsp-smoke"
+    ]
+  },
+  "content": {
+    "title": "Air Intake and Boost",
+    "prequestion": {
+      "prompt": "Before reading: where does a turbocharger get the power to push air into the engine?",
+      "options": [
+        "From the battery",
+        "From a belt",
+        "From the exhaust gas",
+        "Not sure"
+      ],
+      "answer": 2,
+      "why": "Hot exhaust spins a turbine. On the same shaft sits a compressor that pushes fresh air into the engine. A belt would make it a supercharger.",
+      "why_not": [
+        "A few new cars have electric helpers, but the usual turbo runs on exhaust.",
+        "That is a supercharger. It takes its power from the crankshaft.",
+        null,
+        null
+      ]
+    },
+    "reading_markdown": "## More air, more fuel, more power\n\nAn engine can burn only as much fuel as it has air for. Without help, the outside air fills the cylinder at **14.7 psi** at best. That is the pressure of the atmosphere at sea level.\n\n**Boost** is pressure **above** that. With 9 psi of boost, the intake holds 14.7 + 9 = 23.7 psi, which is 1.6 times as much. So a small engine can pull like a large one when it must, and sip fuel when it need not.\n\n## Turbocharger\n\n![fig:turbo-flow]\n\n- The **turbine** sits in the exhaust and is spun by it, often faster than 100,000 rpm.\n- A **shaft** joins it to the **compressor**, which pushes fresh air toward the engine.\n- Squeezing air makes it **hot**, and hot air is thin. The **intercooler** cools it down again.\n- The **wastegate** lets exhaust go around the turbine when there is enough boost. It sets the limit.\n\nA turbo needs a moment to spin up. That delay is called **turbo lag**.\n\nA **supercharger** does the same job with a belt from the crankshaft. It answers at once, but it costs the engine power all the time.\n\n## What a turbo needs\n\nIts shaft floats on **engine oil**. Old, thin or missing oil ruins it first. After a hard drive the turbine side can glow, so a minute of easy running before you switch off helps. And nobody touches it for a good hour.\n\n## When boost is missing\n\nThe code **P0299** means less boost than the computer asked for. It does **not** mean that the turbo is bad. A new turbo is expensive, so the cheap causes come first:\n\n1. **Data.** Compare wanted and measured boost under load. A helper drives, or the shop uses a test drive with a recording tool.\n2. **Leaks after the compressor.** Hoses slip off their pipes, clamps loosen, the intercooler gets a hole from a stone. You may hear a **whistle** or a **rush of air**.\n3. **Wastegate.** Stuck **open**, it sends the exhaust past the turbine.\n4. **Blockage.** A filled air filter, or a clogged catalytic converter that the exhaust cannot get through.\n5. **The turbo itself:** broken blades, a shaft that wobbles, oil in the pipes.\n\nLeaks are found with the engine **off and cool**. The turbo's inlet is closed with a cap, and smoke or a few psi of air go in. Soapy water shows the place. The cap can fly off, so the pressure stays low and nobody stands in front of it.\n\nA leak **before** the compressor behaves differently: air slips in behind the airflow sensor, as in the lesson on fuel trim.\n\n## Worked example\n\nBen's car is weak uphill. Wanted boost: **18 psi**. Measured: **10 psi**. So 18 − 10 = **8 psi** are missing.\n\nIn absolute terms the engine should get 14.7 + 18 = 32.7 psi and gets 14.7 + 10 = 24.7 psi. That is 24.7 ÷ 32.7 = **76%** of the air it wanted, and about that much of the power.\n\nThe turbo's blades are whole and the wastegate rod moves. With 5 psi of air in the cold system, bubbles rise at a clamp on the lower intercooler hose. The clamp costs a few dollars. Afterward the tool shows 18 wanted, **18 measured**."
+  },
+  "gate": {
+    "type": "CLASSIFY",
+    "scoring_class": "B",
+    "expected_duration_s": 540,
+    "pass_threshold": {
+      "min_correct": 8,
+      "item_count": 9
+    },
+    "prompt": "A car has the code for too little boost. Sort each finding. You need 8 of 9.",
+    "validation_payload": {
+      "accuracy_metric": "bucket_assignment",
+      "buckets": {
+        "Boost air escapes": [
+          "Soap bubbles grow at the outlet of the intercooler",
+          "A clamp between compressor and throttle has come loose",
+          "A stone has made a hole in the intercooler"
+        ],
+        "Too little drives the turbine": [
+          "The wastegate has stuck open",
+          "The catalytic converter is melted and nearly closed",
+          "The exhaust pipe has cracked between the engine and the turbo"
+        ],
+        "Not a cause of low boost": [
+          "The turbo is warm to the touch an hour after a drive",
+          "The boost gauge shows zero at idle",
+          "The car hesitates for a moment before it pulls"
+        ]
+      },
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "A keyboard-operated list with a labelled choice for each line; scored the same way.",
+    "revisit": "How exhaust becomes boost, which faults let air escape or starve the turbine, and what is normal",
+    "hints": [
+      "Follow the air from the filter to the cylinder, then the exhaust from the cylinder to the tailpipe. Where does each finding sit?",
+      "Three of these things happen in healthy cars too."
+    ]
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "COMPARATIVE",
+    "prompt": "Compare a turbocharger with a supercharger for someone who is choosing a car for daily driving in a hilly town. Give one point for each, and say which you would take.",
+    "calibration_question": "Did you say where each one gets its power from?",
+    "accessible_equivalent": "Speak both points and your choice."
+  },
+  "drills": [
+    {
+      "id": "volta.service.induction.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 75,
+      "pass_threshold": {
+        "min_correct": 3,
+        "item_count": 3
+      },
+      "prompt": "Complete each statement.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "exhaust gas"
+          ],
+          [
+            "the intercooler"
+          ],
+          [
+            "14.7"
+          ]
+        ],
+        "slot_labels": [
+          "A turbocharger is driven by",
+          "The part that cools the squeezed air is",
+          "Atmosphere at sea level, in psi"
+        ],
+        "slot_units": [
+          null,
+          null,
+          "psi"
+        ],
+        "slot_options": [
+          [
+            "exhaust gas",
+            "a belt",
+            "the battery"
+          ],
+          [
+            "the intercooler",
+            "the wastegate",
+            "the radiator cap"
+          ],
+          null
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+      "explanation": "Exhaust spins the turbine. Squeezing heats the air, and the intercooler cools it. Boost is counted from the 14.7 psi that are always there."
+    },
+    {
+      "id": "volta.service.induction.d7.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 150,
+      "pass_threshold": {
+        "min_correct": 4,
+        "item_count": 4
+      },
+      "prompt": "Wanted boost: 16 psi. Measured: 10 psi. Atmosphere: 14.7 psi.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "6"
+          ],
+          [
+            "30.7"
+          ],
+          [
+            "off and cool"
+          ],
+          [
+            "last"
+          ]
+        ],
+        "slot_labels": [
+          "Boost that is missing",
+          "Absolute pressure that the engine should get",
+          "Before leaks are searched, the engine is",
+          "The turbocharger itself is suspected"
+        ],
+        "slot_units": [
+          "psi",
+          "psi",
+          null,
+          null
+        ],
+        "slot_options": [
+          null,
+          null,
+          [
+            "off and cool",
+            "idling",
+            "at full speed"
+          ],
+          [
+            "last",
+            "first",
+            "never"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+      "explanation": "16 − 10 = 6 psi, and 14.7 + 16 = 30.7 psi. Leaks, wastegate and blockages are cheaper and more common."
+    },
+    {
+      "id": "volta.service.induction.d30.recall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 9
+      },
+      "prompt": "Without notes: explain how a turbocharger works, what the intercooler and the wastegate do, and how you would look for missing boost.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "turbine",
+          "compressor",
+          "shaft",
+          "intercooler",
+          "wastegate",
+          "lag",
+          "leak",
+          "cool",
+          "oil"
+        ],
+        "keyword_synonyms": {
+          "turbine": [
+            "exhaust"
+          ],
+          "compressor": [
+            "pushes air",
+            "fresh air"
+          ],
+          "shaft": [
+            "same shaft"
+          ],
+          "intercooler": [
+            "cools",
+            "cooler"
+          ],
+          "wastegate": [
+            "goes around",
+            "limit"
+          ],
+          "lag": [
+            "delay"
+          ],
+          "leak": [
+            "leaks",
+            "clamp",
+            "hose"
+          ],
+          "cool": [
+            "cold",
+            "engine off"
+          ],
+          "oil": [
+            "lubricated"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A spoken answer turned into text by the device; scored the same way.",
+      "explanation": "Exhaust spins the turbine, and the same shaft turns the compressor, which pushes fresh air into the engine. The intercooler cools the squeezed air, and the wastegate limits the boost. For missing boost, compare wanted and measured values, then with a cool engine look for leaks at hoses and clamps, then the wastegate and blockages, and last the turbo."
+    }
+  ]
+}

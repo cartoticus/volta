@@ -3,6 +3,8 @@
    changes in the picture (set), and what to say. The state after any step is worked out from the start, so the lab, the
    picture guide in the lesson and the tests all see the same thing.
    This is theory. Order, torque, fluids and tools differ from car to car, and MANUAL says so wherever a job is shown. */
+import { ENGINE_ANY, ENGINE_JOBS } from './engine-jobs.mjs';
+
 export const MANUAL = 'This teaches theory: how the job goes on a typical car. The exact steps, torque values, fluids and tools vary by make, model and year. Check the factory repair manual for your exact vehicle before any real work.';
 
 const part = (tool, spot, set, say) => ({ tool, spot, set, say });
@@ -143,10 +145,11 @@ export const JOBS = {
       step('Prove it', 'Clear the code. Then prove that it is fixed.', 'Read the data again with the scan tool, on another drive at 20 mph.', 'All four wheels agree, the lamp goes out, and no code comes back.', part('scan', 'tool', { scan: 'good' }, 'All four agree, and the lamp stays out. Now it is fixed, and not just replaced.')),
     ],
     traps: [[s => !s.volts && s.sensor !== 'out', 'wrench|newsensor', 'sensor', 'You do not know yet that the sensor is bad. A broken wire looks the same on the screen.'], [s => s.plug !== 'out', 'meter', 'plug', 'It is still closed. Open it, so that you can reach the car\'s side.'], [s => s.sensor === 'out' && !s.clean, 'newsensor', 'sensor', 'Look at the seat first. That rust would hold it away from the ring.']] },
+  ...ENGINE_JOBS,
 };
 
 /** Steps whose parts may be done in any order. */
-const ANY = { pressure: [2, 4] };
+const ANY = { pressure: [2, 4], ...ENGINE_ANY };
 export const anyOrder = (job, i) => !!ANY[job]?.includes(i);
 export const makeWalk = job => ({ job, at: 0, got: [], tool: null });
 
@@ -156,7 +159,7 @@ export function stateOf({ job, at, got = [] }) {
   const put = p => { Object.assign(s, p.set); };
   j.steps.forEach((x, i) => { if (i < at) x.parts.forEach(put); else if (i === at) got.forEach(n => put(x.parts[n])); });
   for (const k of ['lf', 'rf', 'lr', 'rr']) if (s[k]) psi[k] = s[k];
-  return { ...s, psi };
+  return j.scene === 'pressure' ? { ...s, psi } : s;
 }
 /** Where each spot is in state s. An open caliper takes its spot along, and uncovers the pads. */
 export const spotsOf = (job, s) => (job === 'pads' && s.caliper === 'up' ? { ...JOBS.pads.spots, caliper: ['Caliper', 113, 85, 17], pad: ['Pads', 197, 196, 16] } : JOBS[job].spots);
