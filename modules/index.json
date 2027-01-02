@@ -1,8 +1,8 @@
 {
-  "corpus_version": "1.12.0",
+  "corpus_version": "1.13.0",
   "spec_version": "4.4.0",
   "domain": "ee",
-  "generated_for": "VOLTA 0.18.0",
+  "generated_for": "VOLTA 0.19.0",
   "modules": [
     {
       "file": "e1-00-voltage-current-resistance.arc-module.json",
@@ -923,6 +923,156 @@
       "dag_branch": "auto.performance",
       "prerequisites": [
         "volta.service.emissions"
+      ],
+      "tracks": [
+        "automotive"
+      ]
+    },
+    {
+      "file": "s8-19-converter.arc-module.json",
+      "id": "volta.service.converter",
+      "title": "Torque Converters",
+      "unit": "Car care: automatic transmission",
+      "summary": "See how fluid carries an engine's push to the gears, doubles it at a start, and steps aside at speed.",
+      "profile": "CONCEPT",
+      "dag_branch": "auto.transmission",
+      "prerequisites": [
+        "volta.service.four-stroke"
+      ],
+      "tracks": [
+        "automotive"
+      ]
+    },
+    {
+      "file": "s8-20-planetary.arc-module.json",
+      "id": "volta.service.planetary",
+      "title": "Planetary Gearsets",
+      "unit": "Car care: automatic transmission",
+      "summary": "Hold one part of a gearset and turn another, and get low gear, high gear and reverse from the same wheels.",
+      "profile": "SKILL",
+      "dag_branch": "auto.transmission",
+      "prerequisites": [
+        "volta.service.converter"
+      ],
+      "tracks": [
+        "automotive"
+      ]
+    },
+    {
+      "file": "s8-21-auto-shift.arc-module.json",
+      "id": "volta.service.auto-shift",
+      "title": "Hydraulics and Electronic Shifting",
+      "unit": "Car care: automatic transmission",
+      "summary": "Follow the order to shift from the computer through a solenoid and oil pressure to a clutch, and find the weak link.",
+      "profile": "CONCEPT",
+      "dag_branch": "auto.transmission",
+      "prerequisites": [
+        "volta.service.planetary"
+      ],
+      "tracks": [
+        "automotive"
+      ]
+    },
+    {
+      "file": "s8-22-clutch.arc-module.json",
+      "id": "volta.service.clutch",
+      "title": "Clutches and Manual Gearboxes",
+      "unit": "Car care: clutch and driveline",
+      "summary": "Tell a clutch that slips from one that drags, and a worn clutch from a worn gearbox.",
+      "profile": "CONCEPT",
+      "dag_branch": "auto.driveline",
+      "prerequisites": [
+        "volta.service.four-stroke"
+      ],
+      "tracks": [
+        "automotive"
+      ]
+    },
+    {
+      "file": "s8-23-axles.arc-module.json",
+      "id": "volta.service.axles",
+      "title": "Driveshafts and CV Axles",
+      "unit": "Car care: clutch and driveline",
+      "summary": "Let a click, a clunk or a shudder tell you which joint is worn, and know why a five-dollar tear costs an axle.",
+      "profile": "CONCEPT",
+      "dag_branch": "auto.driveline",
+      "prerequisites": [
+        "volta.service.clutch"
+      ],
+      "tracks": [
+        "automotive"
+      ]
+    },
+    {
+      "file": "s8-24-differential.arc-module.json",
+      "id": "volta.service.differential",
+      "title": "Differentials and All-Wheel Drive",
+      "unit": "Car care: clutch and driveline",
+      "summary": "See why two wheels must be allowed to turn at different speeds, and what happens to a car when they are not.",
+      "profile": "CONCEPT",
+      "dag_branch": "auto.driveline",
+      "prerequisites": [
+        "volta.service.axles"
+      ],
+      "tracks": [
+        "automotive"
+      ]
+    },
+    {
+      "file": "s8-25-ride.arc-module.json",
+      "id": "volta.service.ride",
+      "title": "Springs, Shocks and Suspension",
+      "unit": "Car care: steering and suspension",
+      "summary": "Learn what carries a car and what calms it, and find the worn part before it finds you.",
+      "profile": "CONCEPT",
+      "dag_branch": "auto.chassis",
+      "prerequisites": [
+        "volta.service.lifting"
+      ],
+      "tracks": [
+        "automotive"
+      ]
+    },
+    {
+      "file": "s8-26-steering.arc-module.json",
+      "id": "volta.service.steering",
+      "title": "Steering and Power Assist",
+      "unit": "Car care: steering and suspension",
+      "summary": "Follow your hands to the front wheels, and let the direction of the play name the loose part.",
+      "profile": "CONCEPT",
+      "dag_branch": "auto.chassis",
+      "prerequisites": [
+        "volta.service.ride"
+      ],
+      "tracks": [
+        "automotive"
+      ]
+    },
+    {
+      "file": "s8-27-alignment.arc-module.json",
+      "id": "volta.service.alignment",
+      "title": "Wheel Alignment Angles",
+      "unit": "Car care: steering and suspension",
+      "summary": "Read three angles, match them with the wear on a tire, and know why the rear wheels are set first.",
+      "profile": "SKILL",
+      "dag_branch": "auto.chassis",
+      "prerequisites": [
+        "volta.service.steering"
+      ],
+      "tracks": [
+        "automotive"
+      ]
+    },
+    {
+      "file": "s8-28-wheels.arc-module.json",
+      "id": "volta.service.wheels",
+      "title": "Vibration, Balance and Wheel Bearings",
+      "unit": "Car care: steering and suspension",
+      "summary": "Sort shakes and hums by speed, by place and by curves, and know when a weight is not the cure.",
+      "profile": "CONCEPT",
+      "dag_branch": "auto.chassis",
+      "prerequisites": [
+        "volta.service.alignment"
       ],
       "tracks": [
         "automotive"

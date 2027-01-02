@@ -2,6 +2,7 @@
    scene(name, s) draws one scene in the state s that service.mjs works out, so the picture always agrees with the step.
    Every drawing gets its own ids, because a page can show many of them at once. */
 import { ENGINE_TOOL, engineScenes } from './engine-art.mjs';
+import { CHASSIS_TOOL, chassisScenes } from './chassis-art.mjs';
 let count = 0;
 const DEFS = id => `<defs>
   <linearGradient id="${id}steel" x2="0" y2="1"><stop stop-color="#eef2f4"/><stop offset=".45" stop-color="#a3adb3"/><stop offset="1" stop-color="#59646b"/></linearGradient>
@@ -95,12 +96,12 @@ const SCENES = {
   },
   /* the car from above, with the label in the door and the lamp on the dash */
   pressure(s, u) {
-    const T = { lf: [92, 64], rf: [92, 216], lr: [232, 64], rr: [232, 216] }, psi = s.psi || {};
+    const T = { lf: [92, 216], rf: [92, 64], lr: [232, 216], rr: [232, 64] }, psi = s.psi || {};
     return `<rect width="360" height="300" fill="${u('floor')}"/><path d="M38 96Q40 78 70 76H262Q296 80 300 100V180Q296 200 262 204H70Q40 202 38 184Z" fill="${u('paint')}" stroke="#0f2438" stroke-width="2"/><path d="M106 92Q94 140 106 188L134 178V102Z" fill="${u('glass')}"/><path d="M252 96Q264 140 252 184L230 176V104Z" fill="${u('glass')}"/><rect x="136" y="96" width="92" height="88" rx="10" fill="#2c628f"/><path d="M142 90H222L214 98H150ZM142 190H222L214 182H150Z" fill="${u('glass')}"/>
       ${Object.entries(T).map(([k, [x, y]]) => `<rect x="${x - 27}" y="${y - 11}" width="54" height="22" rx="7" fill="#101315" stroke="#50595d"/><path d="M${x - 22} ${y - 4}H${x + 22}M${x - 22} ${y + 4}H${x + 22}" stroke="#2f3639" stroke-width="2"/>${psi[k] ? plate(x - 30, y < 140 ? y - 38 : y + 17, 60, `${psi[k]} psi`, psi[k] < 30 ? 'warn' : 'go') : ''}`).join('')}
-      ${s.bubbles ? ring(9, 9, (a, b, i) => `<circle cx="${(214 + a).toFixed(1)}" cy="${(222 + b * 0.7).toFixed(1)}" r="${2 + i % 3}" fill="#e9f6ff" opacity=".85"/>`) : ''}
+      ${s.bubbles ? ring(9, 9, (a, b, i) => `<circle cx="${(214 + a).toFixed(1)}" cy="${(70 + b * 0.7).toFixed(1)}" r="${2 + i % 3}" fill="#e9f6ff" opacity=".85"/>`) : ''}
       <g><rect x="306" y="66" width="48" height="54" rx="8" fill="#0b0e10" stroke="#59656c"/><path d="M318 106Q312 84 322 78M342 106Q348 84 338 78M318 106H342" fill="none" stroke="${s.lamp ? '#ffb020' : '#39434a'}" stroke-width="3"/><path d="M330 82V94M330 99V101" stroke="${s.lamp ? '#ffb020' : '#39434a'}" stroke-width="3.4" stroke-linecap="round"/></g>
-      ${s.label ? `<g><rect x="132" y="104" width="104" height="70" rx="4" fill="#f7f4e6" stroke="#8a8266"/>${label(184, 118, 'TIRE LABEL', 'middle', 'sv-dark')}${label(184, 136, 'FRONT 33 psi', 'middle', 'sv-dark')}${label(184, 151, 'REAR 33 psi', 'middle', 'sv-dark')}${label(184, 166, 'COLD', 'middle', 'sv-dark')}</g>` : `<rect x="172" y="92" width="16" height="10" rx="1" fill="#f7f4e6"/>`}`;
+      ${s.label ? `<g><rect x="132" y="104" width="104" height="70" rx="4" fill="#f7f4e6" stroke="#8a8266"/>${label(184, 118, 'TIRE LABEL', 'middle', 'sv-dark')}${label(184, 136, 'FRONT 33 psi', 'middle', 'sv-dark')}${label(184, 151, 'REAR 33 psi', 'middle', 'sv-dark')}${label(184, 166, 'COLD', 'middle', 'sv-dark')}</g>` : `<rect x="172" y="178" width="16" height="10" rx="1" fill="#f7f4e6"/>`}`;
   },
   /* pedal and master cylinder on the left, one brake on the right */
   bleed(s, u) {
@@ -150,7 +151,8 @@ const SCENES = {
       <g transform="translate(224 116)"><rect width="126" height="170" rx="12" fill="#1a1f22" stroke="#78848a" stroke-width="2"/><rect x="9" y="10" width="108" height="116" rx="4" fill="#0c1a22"/>${label(63, 25, 'WHEEL SPEED, mph', 'middle', 'sv-s')}${bars ? ['LF', 'RF', 'LR', 'RR'].map((n, i) => `<rect x="${17 + i * 25}" y="${106 - bars[i] * 2.8}" width="17" height="${bars[i] * 2.8 + 1}" fill="${bars[i] ? '#6fd3a4' : '#ff8a7a'}"/>${label(25.5 + i * 25, 101 - bars[i] * 2.8, bars[i], 'middle', 'sv-s')}${label(25.5 + i * 25, 120, n, 'middle', 'sv-s')}`).join('') : label(63, 72, 'not connected', 'middle', 'sv-s')}${[24, 50, 76, 102].map(x => `<circle cx="${x}" cy="147" r="8" fill="#39434a" stroke="#59656c"/>`).join('')}</g>`;
   },
 };
-Object.assign(SCENES, engineScenes({ at, ring, label, plate, nut, floor }));
+const BASE = { at, ring, label, plate, nut, floor };
+Object.assign(SCENES, engineScenes(BASE), chassisScenes({ ...BASE, drop, jackArt, standArt, wheel }));
 /** One scene as the inside of an svg, 360 by 300. */
 export function sceneArt(name, s) { const id = `sv${++count}`; return DEFS(id) + SCENES[name](s, key => `url(#${id}${key})`); }
 export const SCENE_IDS = Object.keys(SCENES);
@@ -188,6 +190,6 @@ const TOOL = {
   meter: '<rect x="20" y="1" width="24" height="32" rx="5" fill="#dd8246" stroke="#743a17"/><rect x="23" y="4" width="18" height="9" fill="#cbd9b9"/><circle cx="32" cy="22" r="6" fill="#23292c"/>',
   newsensor: '<rect x="8" y="12" width="16" height="10" fill="#23292c" stroke="#9aa5ab"/><rect x="22" y="8" width="16" height="18" rx="3" fill="#39434a" stroke="#9aa5ab"/><path d="M38 17Q50 17 60 8" fill="none" stroke="#7a868c" stroke-width="4"/>',
 };
-Object.assign(TOOL, ENGINE_TOOL);
+Object.assign(TOOL, ENGINE_TOOL, CHASSIS_TOOL);
 export const toolArt = id => `<svg class="sv-tool" viewBox="0 0 64 34" aria-hidden="true">${TOOL[id]}</svg>`;
 export const TOOL_IDS = Object.keys(TOOL);

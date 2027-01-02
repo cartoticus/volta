@@ -1,0 +1,257 @@
+{
+  "id": "volta.service.alignment",
+  "version": "1.0.0",
+  "domain": "VOLTA Automotive — Car care: steering and suspension",
+  "dag_branch": "auto.chassis",
+  "profile": "SKILL",
+  "prerequisites": [
+    "volta.service.steering"
+  ],
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "agent",
+    "generator_id": "claude-volta-service/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "aa1-align",
+      "tirerack-align"
+    ]
+  },
+  "content": {
+    "title": "Wheel Alignment Angles",
+    "prequestion": {
+      "prompt": "Before reading: both front tires are worn on their inner edges, and the rest of the tread is good. What is the likely reason?",
+      "options": [
+        "Too much air",
+        "The wheels do not point quite straight",
+        "Bad brakes",
+        "Not sure"
+      ],
+      "answer": 1,
+      "why": "Each tire is dragged a little sideways on every mile. Air pressure would wear the middle or both edges. A pattern on one edge speaks of an angle.",
+      "why_not": [
+        "That wears the middle.",
+        null,
+        "They can wear flat spots, but not one edge.",
+        null
+      ]
+    },
+    "reading_markdown": "## Three angles\n\n![fig:wheel-angles]\n\n- **Toe**, seen from **above**. Do the front edges of the tires point toward each other (**toe-in**) or apart (**toe-out**)?\n- **Camber**, seen from the **front**. Does the wheel lean in at the top (**negative**) or out (**positive**)?\n- **Caster**, seen from the **side**. Is the steering axis tilted back at the top (**positive**)? This is what makes the steering wheel come back by itself, as on a shopping cart or a bicycle fork.\n\n## What each one does\n\n**Toe is the tire killer.** Only 1/8 inch wrong drags the tires sideways about **28 feet in every mile**. The tread gets **feathered**: smooth when you stroke it one way, and sharp the other way.\n\n**Camber** wears **one shoulder**. And a car **pulls toward the side with more positive camber**.\n\n**Caster** hardly wears tires. But if left and right differ, the car drifts toward the side with **less** caster.\n\nAs a rule of thumb, left and right should be within **half a degree** of each other for camber and for caster.\n\n## The rear steers too\n\nIf the rear wheels do not point straight ahead, they push the car sideways. The direction they push in is the **thrust angle**, and it should be **zero**. The driver holds against it, and so the car goes straight with a **crooked steering wheel**, like a dog that runs a bit sideways.\n\nSo on most cars all **four** wheels are measured, and the **rear** ones are set **first**. Then the steering wheel is held level, and the front toe is set to match.\n\n## Before anyone turns a wrench\n\n1. Tire pressure, tire size and wear.\n2. Ride height and heavy loads in the trunk.\n3. Play in tie rods, ball joints, bushings and bearings.\n\nAn alignment on worn joints is money lost. The numbers move again at the first bump.\n\n**When?** After new tires, after steering or suspension work, after a hard hit on a curb, or when the car pulls or the wheel is crooked. Newer cars may then need their **cameras** and steering sensor calibrated.\n\nA pull can also come from a **tire**. Swap the front tires from side to side. If the pull changes sides, it was the tire.\n\n## Reading the page\n\nA shop prints \"before\" and \"after\" with the maker's limits. Ask for it. Toe is given for each wheel and as a **total**: left plus right.\n\n## Worked example\n\nJo's page says, for the front: camber left **+0.9°**, right **−0.1°**. Toe left **+0.15°**, right **+0.05°**.\n\n**Total toe:** 0.15 + 0.05 = **0.20°**. The limit is 0.10° to 0.30°, so that is good.\n\n**Camber, side to side:** 0.9 − (−0.1) = **1.0°**. That is more than half a degree. The left side is more positive, so the car pulls to the **left**.\n\nToe would not cure this pull. Jo's left strut is bent from a pothole. First the strut, then the alignment."
+  },
+  "gate": {
+    "type": "CLOZE",
+    "scoring_class": "B",
+    "expected_duration_s": 600,
+    "pass_threshold": {
+      "min_correct": 6,
+      "item_count": 6
+    },
+    "prompt": "A printout for the front axle: camber left −0.6°, right +0.3°. Toe left +0.12°, right −0.04°.",
+    "validation_payload": {
+      "accuracy_metric": "correct_slot_ratio",
+      "accept": [
+        [
+          "0.9"
+        ],
+        [
+          "0.08"
+        ],
+        [
+          "right"
+        ],
+        [
+          "toe"
+        ],
+        [
+          "caster"
+        ],
+        [
+          "the rear ones"
+        ]
+      ],
+      "slot_labels": [
+        "Side-to-side difference in camber",
+        "Total toe",
+        "Because of the camber, the car pulls to the",
+        "The angle that kills tires fastest",
+        "The angle that brings the steering wheel back",
+        "The wheels that are set first"
+      ],
+      "slot_units": [
+        "°",
+        "°",
+        null,
+        null,
+        null,
+        null
+      ],
+      "slot_options": [
+        null,
+        null,
+        [
+          "right",
+          "left",
+          "rear"
+        ],
+        [
+          "toe",
+          "camber",
+          "caster"
+        ],
+        [
+          "caster",
+          "toe",
+          "camber"
+        ],
+        [
+          "the rear ones",
+          "the front ones",
+          "the left ones"
+        ]
+      ],
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+    "revisit": "What toe, camber and caster are, which wear and pull belong to each, and the order of an alignment",
+    "hints": [
+      "To find a difference between a minus and a plus figure, go from one to the other through zero.",
+      "A car pulls toward the side where the wheel leans out more at the top."
+    ]
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "COMPARATIVE",
+    "prompt": "Use your two flat hands as the front wheels. Show and describe toe-in, toe-out, negative camber and positive camber. Then use a shopping cart's front wheel to explain caster.",
+    "calibration_question": "From where do you look for each angle: above, front or side?",
+    "accessible_equivalent": "Speak what each hand does."
+  },
+  "drills": [
+    {
+      "id": "volta.service.alignment.d1.classify",
+      "type": "CLASSIFY",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 75,
+      "pass_threshold": {
+        "min_correct": 6,
+        "item_count": 6
+      },
+      "prompt": "Which angle does each sentence describe?",
+      "validation_payload": {
+        "accuracy_metric": "bucket_assignment",
+        "buckets": {
+          "Toe": [
+            "You see it from above",
+            "It leaves a feathered tread"
+          ],
+          "Camber": [
+            "You see it from the front",
+            "It wears one shoulder"
+          ],
+          "Caster": [
+            "You see it from the side",
+            "It makes the steering return by itself"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A keyboard-operated list with a labelled choice for each line; scored the same way.",
+      "explanation": "Above is toe, front is camber, side is caster. Only caster hardly wears the tires."
+    },
+    {
+      "id": "volta.service.alignment.d7.order",
+      "type": "ORDER_SEQUENCE",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 150,
+      "pass_threshold": {
+        "min_correct": 15,
+        "item_count": 15
+      },
+      "prompt": "Put the steps of a four-wheel alignment in order.",
+      "validation_payload": {
+        "accuracy_metric": "kendall_tau",
+        "correct": [
+          "Check pressure, tires and ride height",
+          "Check all joints for play",
+          "Mount the targets and measure",
+          "Set the rear wheels",
+          "Hold the steering wheel level and set the front toe",
+          "Measure again, then a test drive"
+        ]
+      },
+      "accessible_equivalent": "Move buttons beside each step, labelled for a screen reader; scored the same way.",
+      "explanation": "What would falsify the numbers comes first. The rear wheels decide the direction of the car, so the front is set to match them."
+    },
+    {
+      "id": "volta.service.alignment.d30.recall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 9
+      },
+      "prompt": "Without notes: explain toe, camber and caster, what each does to tires or steering, and why the rear wheels are set before the front ones.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "toe",
+          "camber",
+          "caster",
+          "feathered",
+          "shoulder",
+          "pull",
+          "thrust",
+          "rear",
+          "play"
+        ],
+        "keyword_synonyms": {
+          "toe": [
+            "toe-in",
+            "toe-out"
+          ],
+          "camber": [
+            "lean",
+            "leans"
+          ],
+          "caster": [
+            "steering axis"
+          ],
+          "feathered": [
+            "feathering",
+            "sideways"
+          ],
+          "shoulder": [
+            "one edge",
+            "edge"
+          ],
+          "pull": [
+            "pulls",
+            "drifts"
+          ],
+          "thrust": [
+            "thrust angle"
+          ],
+          "rear": [
+            "rear wheels"
+          ],
+          "play": [
+            "worn joints",
+            "joints"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A spoken answer turned into text by the device; scored the same way.",
+      "explanation": "Toe is the direction of the wheels from above, and wrong toe feathers the tires. Camber is the lean from the front, and it wears one shoulder and makes the car pull. Caster is the tilt of the steering axis and brings the wheel back. The rear wheels set the thrust angle, so they come first. Joints must have no play."
+    }
+  ]
+}

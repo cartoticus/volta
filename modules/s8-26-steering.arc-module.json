@@ -1,0 +1,267 @@
+{
+  "id": "volta.service.steering",
+  "version": "1.0.0",
+  "domain": "VOLTA Automotive — Car care: steering and suspension",
+  "dag_branch": "auto.chassis",
+  "profile": "CONCEPT",
+  "prerequisites": [
+    "volta.service.ride"
+  ],
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "agent",
+    "generator_id": "claude-volta-service/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "babcox-eps",
+      "vsp-steer-noise",
+      "vsp-suspension"
+    ]
+  },
+  "content": {
+    "title": "Steering and Power Assist",
+    "prequestion": {
+      "prompt": "Before reading: the engine stops while you are driving. What happens to the steering?",
+      "options": [
+        "The wheels lock",
+        "It still works, but it can get very heavy",
+        "Nothing changes",
+        "Not sure"
+      ],
+      "answer": 1,
+      "why": "A steel linkage joins your hands to the wheels, and it still works. Only the help is gone. Push harder, and steer to a safe place.",
+      "why_not": [
+        "They stay joined to the steering wheel. Only taking the key out can lock the column in some cars, so leave it in.",
+        null,
+        "With the engine off, hydraulic assist is gone at once. Electric assist can go as well.",
+        null
+      ]
+    },
+    "reading_markdown": "## From hand to wheel\n\nMost cars have **rack and pinion** steering. The steering wheel turns a shaft. A small gear at its end, the **pinion**, moves a toothed bar, the **rack**, to the left or right. At each end a **tie rod** pushes or pulls the wheel's steering arm.\n\nThe outer end of a tie rod is a small **ball joint**, because the wheel goes up and down. It is turned onto the rod like a nut on a bolt. So its position also sets the **toe** of the wheel.\n\nThis linkage is steel on steel. The assist only adds force.\n\n## Two kinds of help\n\n**Hydraulic:** the engine drives a pump by a belt. When you turn, a valve sends fluid to one side of a piston on the rack. It works all the time and costs a little fuel all the time.\n\n- **Whine** when you turn: low fluid first, then air.\n- **Screech:** the belt.\n- **Foam** in the tank: air gets in somewhere on the return side.\n- Only the fluid named in the manual. Types are not mixed.\n\n**Electric:** a **torque sensor** feels how hard you turn, and a computer drives a **motor** on the rack or column. No pump, no belt, no fluid. It takes power only while you steer, and it can park the car.\n\n- Its weak points are electrical: **low battery voltage**, connectors, sensors. Test the battery first.\n- After a repair, its sensor must often be **calibrated** with a scan tool.\n\nThe steering wheel holds an **airbag**. Nobody takes it off in this course.\n\n## Finding play\n\n**Play** is how far you can turn the wheel before the front wheels answer. Too much means a worn joint.\n\nWith the front wheel in the air and the car on stands, rock the tire:\n\n- **12 and 6 o'clock:** play here points to the **wheel bearing** or a **ball joint**.\n- **9 and 3 o'clock only:** play here points to the **tie rods** or the rack.\n\nThen a helper rocks it, and you put a finger on each joint. The bad one moves on one side and not on the other.\n\nA tie rod that comes apart lets one wheel go where it likes. So play here is not a job for next month.\n\n## Changing the end, in theory\n\n**Mark** the thread and **count the turns**. Loosen the lock nut, press the cone out with a **puller**, turn the end off. The new one goes on with the same count, the castle nut gets its torque and a **new cotter pin**.\n\nThe count brings the toe back only **roughly**. An alignment follows.\n\n## Worked example\n\nRae's steering wheel turns **2.5 inches** at the rim before the wheels move. In the air there is no play at 12 and 6, and a click at 9 and 3. The left outer end is loose.\n\nThe old end comes off after **16 turns**. Each turn moves it by the pitch of the thread, 1.5 mm, so it sat 16 × 1.5 = **24 mm** deep. The new end goes on 16 turns.\n\nWhat if Rae had lost count by two turns? 2 × 1.5 = **3 mm**. That is about 1/8 inch of toe, enough to wear out a tire in a few thousand miles. Hence the paint mark, and the alignment."
+  },
+  "gate": {
+    "type": "CLASSIFY",
+    "scoring_class": "B",
+    "expected_duration_s": 540,
+    "pass_threshold": {
+      "min_correct": 8,
+      "item_count": 9
+    },
+    "prompt": "Sort each sign by what it points to. You need 8 of 9.",
+    "validation_payload": {
+      "accuracy_metric": "bucket_assignment",
+      "buckets": {
+        "Tie rod or rack": [
+          "The tire rocks sideways, and not up and down",
+          "The ball of the outer end moves in its socket",
+          "The paint mark on the lock nut has shifted"
+        ],
+        "Hydraulic assist": [
+          "There is foam in the tank",
+          "It groans at full lock, and the level is under the mark",
+          "A glazed belt screams in a parking lot"
+        ],
+        "Electric assist": [
+          "The torque sensor sends no signal",
+          "Help fades when the battery is weak",
+          "The lamp comes on after the column was replaced without calibration"
+        ]
+      },
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "A keyboard-operated list with a labelled choice for each line; scored the same way.",
+    "revisit": "How your hands move the wheels, what hydraulic and electric help need, and what the direction of play tells you",
+    "hints": [
+      "Fluid, foam and belts belong to one system. Sensors and voltage belong to another.",
+      "Play has to do with joints, and not with help."
+    ]
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "COMPARATIVE",
+    "prompt": "Compare hydraulic and electric power steering for a driver who wants to do small jobs at home. Name one thing that can be checked easily on each, and one thing that needs a shop.",
+    "calibration_question": "Did you say where each one gets its energy?",
+    "accessible_equivalent": "Speak the comparison, one point at a time."
+  },
+  "drills": [
+    {
+      "id": "volta.service.steering.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 75,
+      "pass_threshold": {
+        "min_correct": 3,
+        "item_count": 3
+      },
+      "prompt": "Complete each statement.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "tie rod"
+          ],
+          [
+            "wheel bearing or ball joint"
+          ],
+          [
+            "fluid level"
+          ]
+        ],
+        "slot_labels": [
+          "Play only at 9 and 3 o'clock points to the",
+          "Play at 12 and 6 o'clock points to the",
+          "A whine while turning: first check the"
+        ],
+        "slot_units": [
+          null,
+          null,
+          null
+        ],
+        "slot_options": [
+          [
+            "tie rod",
+            "wheel bearing",
+            "spring"
+          ],
+          [
+            "wheel bearing or ball joint",
+            "steering fluid",
+            "battery"
+          ],
+          [
+            "fluid level",
+            "alignment",
+            "brakes"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+      "explanation": "Side to side is steering. Top to bottom is what holds the wheel. Low fluid is the most common cause of a whine."
+    },
+    {
+      "id": "volta.service.steering.d7.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 150,
+      "pass_threshold": {
+        "min_correct": 4,
+        "item_count": 4
+      },
+      "prompt": "A tie rod end comes off after 18 turns. The thread moves 1.5 mm in each turn.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "27"
+          ],
+          [
+            "18"
+          ],
+          [
+            "1.5"
+          ],
+          [
+            "an alignment"
+          ]
+        ],
+        "slot_labels": [
+          "It sat on the thread for",
+          "The new end goes on",
+          "One turn too few changes the length by",
+          "After that, the car needs"
+        ],
+        "slot_units": [
+          "mm",
+          "turns",
+          "mm",
+          null
+        ],
+        "slot_options": [
+          null,
+          null,
+          null,
+          [
+            "an alignment",
+            "new fluid",
+            "nothing else"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+      "explanation": "18 × 1.5 = 27 mm. The same count brings back the same length, within about a turn. Only an alignment makes it exact."
+    },
+    {
+      "id": "volta.service.steering.d30.recall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 9
+      },
+      "prompt": "Without notes: explain how steering works, how hydraulic and electric help differ, and how you find a loose joint.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "rack",
+          "tie rod",
+          "pump",
+          "motor",
+          "torque sensor",
+          "play",
+          "12 and 6",
+          "9 and 3",
+          "alignment"
+        ],
+        "keyword_synonyms": {
+          "rack": [
+            "pinion"
+          ],
+          "tie rod": [
+            "tie rods"
+          ],
+          "pump": [
+            "hydraulic",
+            "fluid"
+          ],
+          "motor": [
+            "electric"
+          ],
+          "torque sensor": [
+            "sensor"
+          ],
+          "play": [
+            "loose"
+          ],
+          "12 and 6": [
+            "top and bottom",
+            "wheel bearing"
+          ],
+          "9 and 3": [
+            "side to side",
+            "sideways"
+          ],
+          "alignment": [
+            "toe"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A spoken answer turned into text by the device; scored the same way.",
+      "explanation": "The steering shaft turns a pinion that moves the rack, and tie rods turn the wheels. Hydraulic help uses a pump and fluid, and electric help a torque sensor and a motor. With the wheel in the air, play at top and bottom points to the bearing or ball joint, and play side to side to the tie rod. After a tie rod comes an alignment."
+    }
+  ]
+}

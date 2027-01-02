@@ -1,0 +1,280 @@
+{
+  "id": "volta.service.ride",
+  "version": "1.0.0",
+  "domain": "VOLTA Automotive — Car care: steering and suspension",
+  "dag_branch": "auto.chassis",
+  "profile": "CONCEPT",
+  "prerequisites": [
+    "volta.service.lifting"
+  ],
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "agent",
+    "generator_id": "claude-volta-service/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "aa1-ride",
+      "haynes-shocks",
+      "vsp-suspension"
+    ]
+  },
+  "content": {
+    "title": "Springs, Shocks and Suspension",
+    "prequestion": {
+      "prompt": "Before reading: which part of a car holds its weight up?",
+      "options": [
+        "The shock absorber",
+        "The spring",
+        "The steering",
+        "Not sure"
+      ],
+      "answer": 1,
+      "why": "The spring carries the car. The shock absorber only calms the spring. A car with dead shocks stands just as high as before, but it goes on bouncing.",
+      "why_not": [
+        "Many people think so, and then replace the wrong part when a car sags.",
+        null,
+        "It only points the wheels.",
+        null
+      ]
+    },
+    "reading_markdown": "## Carry, calm, guide\n\nThree kinds of parts sit between the wheel and the body.\n\n- **Springs carry.** A coil spring is squeezed by the car's weight and gives way over a bump.\n- **Dampers calm.** A spring alone would bounce on and on. A **shock absorber** pushes a piston through oil, and that turns the motion into **heat**. So \"shock absorber\" is not a good name: the spring takes the shock, and the damper ends the bouncing.\n- **Arms and joints guide.** **Control arms** let the wheel go up and down and nowhere else. They swing in rubber **bushings** at the body. At the wheel, a **ball joint** lets it also steer.\n\nA **strut** is a damper that is also a part of the guide, with the spring round it. Many cars have struts at the front. A thin **sway bar** joins left and right, so that the car leans less.\n\n## Why it is about safety\n\nA tire grips only while it is pressed on the road. Worn dampers let it **hop**. In one test, dampers at half strength made the way to stop from 31 mph about **21 feet longer**.\n\nThey fade slowly, so the driver gets used to it and does not notice.\n\n## Find it\n\n- **Bounce test:** push a corner down hard and let go. More than **one or two** rebounds: worn.\n- **Oil** running down the body of the damper: its seal is gone. A light film of dust is normal.\n- **Cupping:** dips worn round the tire at even distances.\n- **Ride height:** measure all four corners. More than about **half an inch** between left and right, or below the limit in the manual, points to a **spring**.\n- **Clunk over small bumps:** sway bar links, bushings, a ball joint.\n- **Ball joint:** some have a wear mark, a small collar that sinks into the housing when it is worn. If one comes apart, the wheel **folds under**. Do not drive on.\n\nDampers and springs are changed **in pairs**, left and right. Then the wheels are aligned.\n\n## The spring can kill\n\nA coil spring in a strut is held **squeezed** by one nut at the top, in the center. That force can be several hundred pounds or more. Undo that nut, and the spring flies apart.\n\nSo this course changes only the **complete unit**, with its new spring already in place. Taking struts apart needs a proper compressor and someone who has learned it.\n\n## Worked example\n\nEli's car wanders and bobs, and it sags at the left front. Eli measures: left **25.4 inches**, right **26.3 inches**. The difference is 26.3 − 25.4 = **0.9 inch**, more than half an inch.\n\nA shop offers new dampers. Would they cure the sag? **No.** Dampers do not carry. The last coil of the left **spring** is broken.\n\nThe bounce test gives four rebounds on both sides, so the dampers are worn **as well**. Two complete units replace all four parts at once. Afterward: 26.3 and 26.2 inches, one rebound, and then an alignment."
+  },
+  "gate": {
+    "type": "CLASSIFY",
+    "scoring_class": "B",
+    "expected_duration_s": 540,
+    "pass_threshold": {
+      "min_correct": 8,
+      "item_count": 9
+    },
+    "prompt": "Sort each finding by the part it points to. You need 8 of 9.",
+    "validation_payload": {
+      "accuracy_metric": "bucket_assignment",
+      "buckets": {
+        "Spring": [
+          "One side stands 0.7 inch lower than the other",
+          "A piece of steel coil lies on the lower seat",
+          "The car is below the height limit, empty and on level ground"
+        ],
+        "Damper": [
+          "The corner rebounds four times",
+          "The tread has even dips all round",
+          "A wet streak of oil runs down the tube"
+        ],
+        "Joint or bushing": [
+          "The rubber in the arm is torn through",
+          "The wear collar has sunk into its housing",
+          "A clunk comes from the link at the end of the sway bar"
+        ]
+      },
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "A keyboard-operated list with a labelled choice for each line; scored the same way.",
+    "revisit": "What carries, what calms and what guides, and which sign belongs to which part",
+    "hints": [
+      "Weight and height belong to one part. Bouncing belongs to another.",
+      "Rubber and ball sockets guide the wheel. They clunk when they are loose."
+    ]
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "REDUCTIVE",
+    "prompt": "In at most five sentences, explain to someone why new shock absorbers will not raise a car that sags, and what they are good for.",
+    "calibration_question": "Did you say which part turns the bouncing into heat?",
+    "accessible_equivalent": "Speak the five sentences."
+  },
+  "drills": [
+    {
+      "id": "volta.service.ride.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 75,
+      "pass_threshold": {
+        "min_correct": 3,
+        "item_count": 3
+      },
+      "prompt": "Complete each statement.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "spring"
+          ],
+          [
+            "heat"
+          ],
+          [
+            "a squeezed spring"
+          ]
+        ],
+        "slot_labels": [
+          "The part that carries the car is the",
+          "A damper turns motion into",
+          "The center nut on top of a strut holds"
+        ],
+        "slot_units": [
+          null,
+          null,
+          null
+        ],
+        "slot_options": [
+          [
+            "spring",
+            "damper",
+            "sway bar"
+          ],
+          [
+            "heat",
+            "height",
+            "electricity"
+          ],
+          [
+            "a squeezed spring",
+            "the wheel",
+            "the brake hose"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+      "explanation": "Springs carry, dampers calm. The center nut is never touched, because the spring behind it is under great force."
+    },
+    {
+      "id": "volta.service.ride.d7.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 150,
+      "pass_threshold": {
+        "min_correct": 4,
+        "item_count": 4
+      },
+      "prompt": "Left front 27.1 inches, right front 27.8 inches. The left corner rebounds once, and the right corner once.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "0.7"
+          ],
+          [
+            "too much"
+          ],
+          [
+            "probably good"
+          ],
+          [
+            "left spring"
+          ]
+        ],
+        "slot_labels": [
+          "Difference in height",
+          "That is",
+          "The dampers are",
+          "Look first at the"
+        ],
+        "slot_units": [
+          "in",
+          null,
+          null,
+          null
+        ],
+        "slot_options": [
+          null,
+          [
+            "too much",
+            "normal",
+            "impossible to judge"
+          ],
+          [
+            "probably good",
+            "worn on both sides",
+            "missing"
+          ],
+          [
+            "left spring",
+            "right damper",
+            "steering wheel"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+      "explanation": "27.8 − 27.1 = 0.7 inch, more than half an inch. One rebound is healthy. The lower side has the weak spring."
+    },
+    {
+      "id": "volta.service.ride.d30.recall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 9
+      },
+      "prompt": "Without notes: explain what springs, dampers, arms and ball joints do, how you would check them, and which nut nobody may loosen.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "spring",
+          "damper",
+          "heat",
+          "bushing",
+          "ball joint",
+          "bounce",
+          "height",
+          "pairs",
+          "center nut"
+        ],
+        "keyword_synonyms": {
+          "spring": [
+            "springs",
+            "carries"
+          ],
+          "damper": [
+            "shock",
+            "shocks",
+            "dampers",
+            "strut"
+          ],
+          "heat": [
+            "oil"
+          ],
+          "bushing": [
+            "bushings",
+            "rubber"
+          ],
+          "ball joint": [
+            "ball joints"
+          ],
+          "bounce": [
+            "bounce test",
+            "rebounds"
+          ],
+          "height": [
+            "ride height"
+          ],
+          "pairs": [
+            "both sides",
+            "pair"
+          ],
+          "center nut": [
+            "compressed",
+            "squeezed"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A spoken answer turned into text by the device; scored the same way.",
+      "explanation": "Springs carry the car, and dampers turn bouncing into heat. Arms, bushings and ball joints guide the wheel. Push down and count rebounds, look for oil, and measure ride height left and right. Parts are changed in pairs. The center nut of a strut holds a squeezed spring and is never loosened."
+    }
+  ]
+}

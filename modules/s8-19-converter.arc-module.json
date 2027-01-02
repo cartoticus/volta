@@ -1,0 +1,277 @@
+{
+  "id": "volta.service.converter",
+  "version": "1.0.0",
+  "domain": "VOLTA Automotive — Car care: automatic transmission",
+  "dag_branch": "auto.transmission",
+  "profile": "CONCEPT",
+  "prerequisites": [
+    "volta.service.four-stroke"
+  ],
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "agent",
+    "generator_id": "claude-volta-service/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "aa1-converter",
+      "hsw-converter"
+    ]
+  },
+  "content": {
+    "title": "Torque Converters",
+    "prequestion": {
+      "prompt": "Before reading: an automatic car stands at a red light in Drive, with the engine running. Why does the engine not stall?",
+      "options": [
+        "The computer puts it in Neutral each time",
+        "Only fluid joins the engine to the gears",
+        "The brakes drive the engine",
+        "Not sure"
+      ],
+      "answer": 1,
+      "why": "The engine stirs fluid, and the fluid pushes on a second wheel. At idle the push is weak, so the brakes can hold the car while the fluid simply slides past.",
+      "why_not": [
+        "Some newer cars do that to save fuel, but the car would not stall without it.",
+        null,
+        "Brakes only take energy away.",
+        null
+      ]
+    },
+    "reading_markdown": "## Two fans, face to face\n\nPut two fans in front of each other and switch one on. Its wind makes the other one turn, although nothing touches. A **torque converter** works like that, with **fluid** in place of air.\n\nIt sits between the engine and the transmission, as big as a cake, and full of fluid. Inside are three wheels with vanes:\n\n- The **pump**, or impeller, is part of the housing. The housing is bolted to the engine, so the pump always turns at engine speed. It throws the fluid outward.\n- The **turbine** faces it. The fluid hits its blades and pushes it round. Its shaft goes into the **transmission**.\n- The **stator** is the small wheel between them.\n\nA manual car needs a clutch pedal to stand still with the engine on. Here the fluid just slides by. Take your foot off the brake, and the car **creeps**.\n\n## Why the torque grows\n\nFluid that leaves the turbine moves **against** the direction of the engine. If it hit the pump like that, it would slow it down.\n\nThe stator prevents this. It sits on a **one-way clutch**, which lets it turn forward only. The returning fluid tries to push it backward, so it stands still, and its vanes turn the fluid round. Now it **helps** the pump.\n\nThat adds up. When the engine is far ahead of the turbine, the converter gives about **2 to 2.5 times** the engine's torque. That is why an automatic pulls away so well.\n\nWhen the turbine reaches about **90%** of the pump's speed, the fluid comes from the other side. The stator lets go and turns along. The extra torque is over.\n\n## Slip and lock-up\n\nThe turbine never quite catches the pump. The difference is called **slip**:\n\n**slip = pump speed − turbine speed**\n\nSlip stirs the fluid, and that makes **heat** and wastes fuel. So at a steady speed the computer applies the **lock-up clutch**. It presses the turbine against the housing, and slip falls to almost zero.\n\n## When it fails\n\n- **Lock-up does not come on:** higher engine speed on the highway, more fuel, more heat. The cause may be the clutch, a solenoid, or a sensor.\n- **Lock-up does not let go:** the engine shudders and **dies when you stop**.\n- **Shudder** when it locks: like driving over a washboard for a second. Worn fluid or a worn clutch. A misfire feels much the same, so check the engine too.\n- **Stator slips both ways:** weak at a start, as if in second gear, and normal at speed.\n- **Stator stuck:** good at a start, weak and hot on the highway.\n\nA converter is welded shut. It is replaced, not repaired.\n\nA **stall test** presses gas and brake together and reads the engine speed. It heats the fluid in seconds and some makers forbid it. Leave it to a technician.\n\n## Worked example\n\nLee's car drinks more fuel than last year. At a steady 60 mph the scan tool shows pump **2,150 rpm**, turbine **1,980 rpm**.\n\nSlip: 2,150 − 1,980 = **170 rpm**. At this speed it should be locked, so it should be near 0.\n\nThe tool also shows that the computer **does** ask for lock-up. So the order is given and not carried out. The fluid is low and dark. Fluid, solenoid and wiring come first, and the converter last, because the transmission has to come out for it."
+  },
+  "gate": {
+    "type": "CLOZE",
+    "scoring_class": "B",
+    "expected_duration_s": 540,
+    "pass_threshold": {
+      "min_correct": 6,
+      "item_count": 6
+    },
+    "prompt": "A scan tool shows a car at a steady 55 mph: pump 1,900 rpm, turbine 1,710 rpm.",
+    "validation_payload": {
+      "accuracy_metric": "correct_slot_ratio",
+      "accept": [
+        [
+          "190"
+        ],
+        [
+          "90"
+        ],
+        [
+          "the pump"
+        ],
+        [
+          "the lock-up clutch"
+        ],
+        [
+          "does not let go"
+        ],
+        [
+          "the stator's one-way clutch"
+        ]
+      ],
+      "slot_labels": [
+        "Slip at this speed",
+        "Turbine speed as a percentage of pump speed",
+        "The wheel that turns with the engine all the time",
+        "The part that ends the slip",
+        "The engine dies at every stop. The lock-up clutch",
+        "Weak at a start, normal at speed. Suspect"
+      ],
+      "slot_units": [
+        "rpm",
+        "%",
+        null,
+        null,
+        null,
+        null
+      ],
+      "slot_options": [
+        null,
+        null,
+        [
+          "the pump",
+          "the turbine",
+          "the stator"
+        ],
+        [
+          "the lock-up clutch",
+          "the stator",
+          "the brake"
+        ],
+        [
+          "does not let go",
+          "does not come on",
+          "is missing"
+        ],
+        [
+          "the stator's one-way clutch",
+          "the turbine shaft",
+          "the tires"
+        ]
+      ],
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+    "revisit": "What each of the three wheels does, where the extra torque comes from, and what slip tells you",
+    "hints": [
+      "Slip is a difference. The percentage is a division.",
+      "Ask at which moment each part matters: at a start, at a steady speed, or at a stop."
+    ]
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "COMPARATIVE",
+    "prompt": "Compare a torque converter with the clutch in a manual car. Name one thing that both do, one thing that only the converter does, and one price it pays for that.",
+    "calibration_question": "Did you say where the wasted energy goes?",
+    "accessible_equivalent": "Speak the comparison, one point at a time."
+  },
+  "drills": [
+    {
+      "id": "volta.service.converter.d1.classify",
+      "type": "CLASSIFY",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 75,
+      "pass_threshold": {
+        "min_correct": 6,
+        "item_count": 6
+      },
+      "prompt": "Sort each statement by the wheel it describes.",
+      "validation_payload": {
+        "accuracy_metric": "bucket_assignment",
+        "buckets": {
+          "Pump": [
+            "It is bolted to the engine through the housing",
+            "It throws the fluid outward"
+          ],
+          "Turbine": [
+            "Its shaft goes into the transmission",
+            "The fluid pushes on its blades"
+          ],
+          "Stator": [
+            "It turns the returning fluid round",
+            "It sits on a one-way clutch"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A keyboard-operated list with a labelled choice for each line; scored the same way.",
+      "explanation": "The pump is driven by the engine, the turbine drives the gears, and the stator stands between them and redirects the fluid."
+    },
+    {
+      "id": "volta.service.converter.d7.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 150,
+      "pass_threshold": {
+        "min_correct": 3,
+        "item_count": 3
+      },
+      "prompt": "Pump 2,000 rpm, turbine 1,960 rpm, and then the lock-up clutch comes on.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "40"
+          ],
+          [
+            "0"
+          ],
+          [
+            "heat"
+          ]
+        ],
+        "slot_labels": [
+          "Slip before, in rpm",
+          "Slip after is close to",
+          "The wasted energy had become"
+        ],
+        "slot_units": [
+          "rpm",
+          "rpm",
+          null
+        ],
+        "slot_options": [
+          null,
+          null,
+          [
+            "heat",
+            "torque",
+            "noise only"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+      "explanation": "2,000 − 1,960 = 40 rpm. Locked, both turn alike. The stirring of the fluid had turned engine work into heat."
+    },
+    {
+      "id": "volta.service.converter.d30.recall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 8
+      },
+      "prompt": "Without notes: explain how a torque converter moves a car, why it multiplies torque at a start, and why it needs a lock-up clutch.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "pump",
+          "turbine",
+          "stator",
+          "fluid",
+          "torque",
+          "slip",
+          "heat",
+          "lock-up"
+        ],
+        "keyword_synonyms": {
+          "pump": [
+            "impeller"
+          ],
+          "turbine": [
+            "second wheel"
+          ],
+          "stator": [
+            "one-way clutch"
+          ],
+          "fluid": [
+            "oil"
+          ],
+          "torque": [
+            "twice",
+            "double",
+            "multiplies"
+          ],
+          "slip": [
+            "difference"
+          ],
+          "heat": [
+            "hot",
+            "wasted"
+          ],
+          "lock-up": [
+            "lockup",
+            "locks",
+            "lock"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A spoken answer turned into text by the device; scored the same way.",
+      "explanation": "The pump turns with the engine and throws fluid at the turbine, which drives the gears. The stator turns the returning fluid round so that it helps the pump, and torque about doubles at a start. At speed some slip stays and makes heat, so a lock-up clutch joins pump and turbine."
+    }
+  ]
+}

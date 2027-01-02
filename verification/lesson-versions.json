@@ -239,6 +239,46 @@
     "version": "1.0.0",
     "print": "5898ca7a49a831b0"
   },
+  "volta.service.converter": {
+    "version": "1.0.0",
+    "print": "de45746c01ef802c"
+  },
+  "volta.service.planetary": {
+    "version": "1.0.0",
+    "print": "f5880f268b48c32e"
+  },
+  "volta.service.auto-shift": {
+    "version": "1.0.0",
+    "print": "5070fe797655bbf3"
+  },
+  "volta.service.clutch": {
+    "version": "1.0.0",
+    "print": "f11604e32e730d02"
+  },
+  "volta.service.axles": {
+    "version": "1.0.0",
+    "print": "7009df693fb433f0"
+  },
+  "volta.service.differential": {
+    "version": "1.0.0",
+    "print": "7bb0a4dd28e61dae"
+  },
+  "volta.service.ride": {
+    "version": "1.0.0",
+    "print": "633a4fd690fc819c"
+  },
+  "volta.service.steering": {
+    "version": "1.0.0",
+    "print": "8b28a6ffb6df1b2d"
+  },
+  "volta.service.alignment": {
+    "version": "1.0.0",
+    "print": "b8570e14f84ccacf"
+  },
+  "volta.service.wheels": {
+    "version": "1.0.0",
+    "print": "589020f63c70293d"
+  },
   "volta.master.code": {
     "version": "1.0.0",
     "print": "051f5a6aedca54e9"

@@ -3,6 +3,7 @@
    changes in the picture (set), and what to say. The state after any step is worked out from the start, so the lab, the
    picture guide in the lesson and the tests all see the same thing.
    This is theory. Order, torque, fluids and tools differ from car to car, and MANUAL says so wherever a job is shown. */
+import { CHASSIS_ANY, CHASSIS_JOBS } from './chassis-jobs.mjs';
 import { ENGINE_ANY, ENGINE_JOBS } from './engine-jobs.mjs';
 
 export const MANUAL = 'This teaches theory: how the job goes on a typical car. The exact steps, torque values, fluids and tools vary by make, model and year. Check the factory repair manual for your exact vehicle before any real work.';
@@ -77,7 +78,7 @@ export const JOBS = {
 
   pressure: { name: 'Set the tire pressures', scene: 'pressure', start: { lamp: true },
     tools: { eyes: 'Look closely', gauge: 'Pressure gauge', air: 'Air hose', spray: 'Soapy water' },
-    spots: { lamp: ['Warning lamp', 330, 93, 20], label: ['Door label', 184, 98, 17], lf: ['Left front', 92, 64, 19], rf: ['Right front', 92, 216, 19], lr: ['Left rear', 232, 64, 19], rr: ['Right rear', 232, 216, 19] },
+    spots: { lamp: ['Warning lamp', 330, 93, 20], label: ['Door label', 184, 182, 17], lf: ['Left front', 92, 216, 19], rf: ['Right front', 92, 64, 19], lr: ['Left rear', 232, 216, 19], rr: ['Right rear', 232, 64, 19] },
     steps: [
       step('Read the lamp', 'A lamp has come on. The car has stood overnight, so the tires are cold. What is it telling you?', 'Look closely at the warning lamp.', 'Steady light: at least one tire is far too low. Flashing first, then steady: the system itself has a fault.', part('eyes', 'lamp', { read: true }, 'It is steady, so at least one tire is far too low. If it flashed for about a minute first, the system itself would be at fault.')),
       step('Find the right pressure', 'Which number should the tires have? Find the place the car\'s maker wrote it.', 'Look at the label at the driver\'s door, not at the tire.', 'The label at the driver\'s door. The number on the tire is its limit, not your target.', part('eyes', 'label', { label: true }, '33 psi, cold, front and rear. The number on the sidewall is the tire\'s limit, not the target.')),
@@ -146,10 +147,11 @@ export const JOBS = {
     ],
     traps: [[s => !s.volts && s.sensor !== 'out', 'wrench|newsensor', 'sensor', 'You do not know yet that the sensor is bad. A broken wire looks the same on the screen.'], [s => s.plug !== 'out', 'meter', 'plug', 'It is still closed. Open it, so that you can reach the car\'s side.'], [s => s.sensor === 'out' && !s.clean, 'newsensor', 'sensor', 'Look at the seat first. That rust would hold it away from the ring.']] },
   ...ENGINE_JOBS,
+  ...CHASSIS_JOBS,
 };
 
 /** Steps whose parts may be done in any order. */
-const ANY = { pressure: [2, 4], ...ENGINE_ANY };
+const ANY = { pressure: [2, 4], ...ENGINE_ANY, ...CHASSIS_ANY };
 export const anyOrder = (job, i) => !!ANY[job]?.includes(i);
 export const makeWalk = job => ({ job, at: 0, got: [], tool: null });
 

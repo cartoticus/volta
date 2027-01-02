@@ -1,0 +1,235 @@
+{
+  "id": "volta.service.wheels",
+  "version": "1.0.0",
+  "domain": "VOLTA Automotive — Car care: steering and suspension",
+  "dag_branch": "auto.chassis",
+  "profile": "CONCEPT",
+  "prerequisites": [
+    "volta.service.alignment"
+  ],
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "agent",
+    "generator_id": "claude-volta-service/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "babcox-vibration",
+      "mtd-nvh",
+      "kyp-bearing"
+    ]
+  },
+  "content": {
+    "title": "Vibration, Balance and Wheel Bearings",
+    "prequestion": {
+      "prompt": "Before reading: a car runs smoothly at 30 mph and shakes at 65. Why would a small weight missing from a wheel matter only at speed?",
+      "options": [
+        "The weight grows",
+        "Its pull rises steeply with the speed",
+        "The road is rougher",
+        "Not sure"
+      ],
+      "answer": 1,
+      "why": "A heavy spot is flung outward as the wheel turns. At twice the speed the pull is four times as strong. Below a certain speed you simply cannot feel it.",
+      "why_not": [
+        "The weight stays the same. The pull does not.",
+        null,
+        "The road would shake you at every speed.",
+        null
+      ]
+    },
+    "reading_markdown": "## Three questions\n\nBefore you pay for anything, answer three questions.\n\n1. **At what speed?** Shakes from a wheel usually begin above **45 to 50 mph**.\n2. **Where do you feel it?** In the **steering wheel**: likely a front wheel. In the **seat**: likely a rear one.\n3. **What changes it?** Brake, gas, or a curve.\n\n- Only while **braking**: the brake discs.\n- Only while **accelerating**: axles, joints or engine mounts.\n- Always at the same **speed**, whatever you do: **wheels and tires**.\n\n## Balance\n\nNo tire is perfectly even. A **heavy spot** pulls outward on every turn. The pull grows with the **square** of the speed: twice as fast, four times the pull.\n\n- **Static** imbalance makes the wheel **hop** up and down.\n- **Dynamic** imbalance is a heavy spot on the inner side in one place and on the outer side in another. The wheel **wobbles** from side to side.\n\n![fig:imbalance]\n\nSo a modern machine measures **both sides** and asks for a weight on each. About nine in ten shakes that depend on speed come from wheels that are out of balance. It is also the cheapest thing to try.\n\n## When weights do not help\n\n- **Runout:** the wheel or tire is not round, or it wobbles. A **dial indicator** shows it in thousandths of an inch. A bent rim is replaced.\n- **Centering:** the wheel does not sit in the middle of its **hub**. Rust on the faces or a wrong wheel. Clean the hub, and tighten the nuts in star order.\n- **Stiff spot** in a tire: it is round on the machine and not round under load. Shops with a **road force** machine find it.\n- **Cupping:** the balance is fine, and a worn **damper** lets the tire hop.\n\n## Hums and growls\n\nA **wheel bearing** lets the wheel turn with almost no friction, and carries the car at the same time. Most are sealed and come as a unit with the hub.\n\n- A **growl or hum** that grows with speed and does not care about the gear: bearing or **tire**.\n- Steer gently left, then right, on an empty road. In a curve to the left, the car leans on the **right** wheels. If it gets **louder**, suspect the right bearing. This is a hint and no proof.\n- Rotate the tires from front to rear. If the noise **moves along**, it was the tire.\n- On stands: play at 12 and 6 o'clock, or a rough feeling when you turn the wheel.\n\nMany hubs hold the **ABS** sensor ring, so a bad bearing can also light that lamp. A bearing that is very loose can let the wheel come off. Do not wait.\n\n## Worked example\n\nTia's steering wheel shakes at 62 mph. The shake does not change with the brake or the gas. So: a **front wheel**.\n\nOn the machine, the left front wants **1.5 ounces**. A weight has fallen off. How much stronger is its pull at 62 mph than at 31?\n\n62 ÷ 31 = 2, and 2 × 2 = **4 times**. That is why it is calm in town.\n\nAfter balancing, the shake is gone, but a soft **hum** is left. In a gentle left curve it gets louder. Tires rotated: the hum stays in front. On stands, the **right** front wheel feels rough. Two faults, two cures."
+  },
+  "gate": {
+    "type": "CLASSIFY",
+    "scoring_class": "B",
+    "expected_duration_s": 540,
+    "pass_threshold": {
+      "min_correct": 8,
+      "item_count": 9
+    },
+    "prompt": "Sort each sign by its most likely cause. You need 8 of 9.",
+    "validation_payload": {
+      "accuracy_metric": "bucket_assignment",
+      "buckets": {
+        "Balance or a wheel that is not true": [
+          "The steering wheel trembles from 55 mph up",
+          "The seat shakes at 70, and the rim of a rear wheel is dented",
+          "It began right after a tire shop lost a clip-on weight"
+        ],
+        "Wheel bearing": [
+          "A growl swells in a long right-hand curve",
+          "The wheel feels gritty when it is turned on a stand",
+          "The hub has play, and the ABS lamp is on"
+        ],
+        "Something else": [
+          "The pedal pulses when you slow down from 60",
+          "It shudders under full gas and is calm when coasting",
+          "It idles roughly at a red light"
+        ]
+      },
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "A keyboard-operated list with a labelled choice for each line; scored the same way.",
+    "revisit": "How speed, place and curves narrow down a shake or a hum, and what balancing can and cannot cure",
+    "hints": [
+      "Ask first if the wheel has to be turning at all. Then ask what makes the sign come and go.",
+      "A shake with the speed is one thing. A growl that depends on a curve is another."
+    ]
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "SEQUENTIAL",
+    "prompt": "A friend calls: \"My car shakes on the highway.\" Write or speak the questions you ask, in order, and say after each one what a yes would rule in or out.",
+    "calibration_question": "Did your first question cost nothing to answer?",
+    "accessible_equivalent": "Speak the questions in order."
+  },
+  "drills": [
+    {
+      "id": "volta.service.wheels.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 75,
+      "pass_threshold": {
+        "min_correct": 3,
+        "item_count": 3
+      },
+      "prompt": "Complete each statement.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "brake discs"
+          ],
+          [
+            "front wheels"
+          ],
+          [
+            "4"
+          ]
+        ],
+        "slot_labels": [
+          "A shake only while braking points to the",
+          "A shake felt in the steering wheel usually comes from the",
+          "At twice the speed, the pull of a heavy spot is this many times as strong"
+        ],
+        "slot_units": [
+          null,
+          null,
+          "1"
+        ],
+        "slot_options": [
+          [
+            "brake discs",
+            "wheel bearings",
+            "springs"
+          ],
+          [
+            "front wheels",
+            "rear wheels",
+            "engine"
+          ],
+          null
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+      "explanation": "What changes a sign names its source. The steering wheel is joined to the front wheels. The pull grows with the square of the speed."
+    },
+    {
+      "id": "volta.service.wheels.d7.order",
+      "type": "ORDER_SEQUENCE",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 150,
+      "pass_threshold": {
+        "min_correct": 10,
+        "item_count": 10
+      },
+      "prompt": "A car shakes at 60 mph, whatever the driver does with the pedals. Put the checks in order.",
+      "validation_payload": {
+        "accuracy_metric": "kendall_tau",
+        "correct": [
+          "Look at the tires and rims, and check the pressure",
+          "Clean the rims and balance the wheels",
+          "Measure the runout of tire and rim",
+          "Measure the hub, and look for play in the bearing",
+          "Look at axles and driveshaft"
+        ]
+      },
+      "accessible_equivalent": "Move buttons beside each step, labelled for a screen reader; scored the same way.",
+      "explanation": "Free checks first, then the most likely cause, then the things a weight cannot cure, and the driveline last."
+    },
+    {
+      "id": "volta.service.wheels.d30.recall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 9
+      },
+      "prompt": "Without notes: explain how you would narrow down a shake at highway speed, what balancing does, and how a bad wheel bearing gives itself away.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "speed",
+          "steering wheel",
+          "seat",
+          "balance",
+          "heavy spot",
+          "runout",
+          "bearing",
+          "growl",
+          "curve"
+        ],
+        "keyword_synonyms": {
+          "speed": [
+            "mph",
+            "highway"
+          ],
+          "steering wheel": [
+            "front"
+          ],
+          "seat": [
+            "rear"
+          ],
+          "balance": [
+            "balancing",
+            "weight",
+            "weights"
+          ],
+          "heavy spot": [
+            "imbalance"
+          ],
+          "runout": [
+            "not round",
+            "bent"
+          ],
+          "bearing": [
+            "bearings",
+            "hub"
+          ],
+          "growl": [
+            "hum",
+            "humming"
+          ],
+          "curve": [
+            "curves",
+            "turn"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A spoken answer turned into text by the device; scored the same way.",
+      "explanation": "Ask at what speed it shakes, if it is in the steering wheel or the seat, and if brake or gas change it. Balancing puts a weight opposite the heavy spot on both sides. If that does not help, measure runout. A bearing growls more with speed, often louder in a curve, and has play or feels rough."
+    }
+  ]
+}
