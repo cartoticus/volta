@@ -1,0 +1,247 @@
+{
+  "id": "volta.service.diesel",
+  "version": "1.0.0",
+  "domain": "VOLTA Automotive — Car care: diesel",
+  "dag_branch": "auto.diesel",
+  "profile": "CONCEPT",
+  "prerequisites": [
+    "volta.service.fuel"
+  ],
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "agent",
+    "generator_id": "claude-volta-service/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "doe-diesel",
+      "uti-injection",
+      "dieselhub-rail",
+      "fh-injection",
+      "memic-injection"
+    ]
+  },
+  "content": {
+    "title": "How a Diesel Works",
+    "prequestion": {
+      "prompt": "Before reading: a diesel engine has no spark plugs. What lights the fuel?",
+      "options": [
+        "A small flame that burns all the time",
+        "Air that is hot from being squeezed",
+        "The heat of the exhaust",
+        "Not sure"
+      ],
+      "answer": 1,
+      "why": "Air gets hot when it is squeezed quickly. You feel it at a bicycle pump. In a diesel it gets so hot that fuel burns as soon as it is sprayed in.",
+      "why_not": [
+        "Nothing burns between the strokes.",
+        null,
+        "The exhaust has left before the next fuel comes.",
+        null
+      ]
+    },
+    "reading_markdown": "## Squeeze first, fuel later\n\nA gasoline engine mixes fuel and air and lights the mixture with a spark. A **diesel** takes in **only air**, squeezes it very hard, and then sprays the fuel in.\n\n- **Compression ratio:** about **14 to 20 to 1** in a diesel, and **8 to 12 to 1** in a gasoline engine.\n- Squeezed air reaches about 1,000 °F. Diesel fuel lights by itself far below that.\n- The four strokes are the same as before. Only the moment when the fuel arrives is different.\n\n## Power without a throttle\n\nA diesel does not hold back its air. **More fuel gives more power.** So there is nearly always more air than needed. That is called burning **lean**.\n\nNo throttle, high compression and a lean mixture waste less. A diesel turns **about 40% or more** of the fuel's energy into work. A gasoline engine usually does less well. And diesels pull strongly at low speed.\n\nThe price: a heavier engine, and an exhaust that needs more cleaning. That is a lesson of its own.\n\n## From tank to flame\n\n- A **lift pump** brings the fuel forward at low pressure.\n- The **filter** catches dirt and **water**. Water ruins the fine parts ahead, so many filters have a drain.\n- The **high-pressure pump**, driven by the engine, squeezes the fuel.\n- The **rail** is a strong tube that stores it for all cylinders. That is why it is called **common rail**.\n- The **injectors** open on an order from the computer, for about a thousandth of a second.\n\nThe pressure in the rail can be over **30,000 psi**. A tire has about 35. High pressure makes a finer mist, and a fine mist burns cleaner.\n\nModern injectors open **several times** for each power stroke. A small first shot makes the start of the burn soft. That takes away the old diesel **knock**.\n\n## Air in the fuel\n\nAir can be squeezed together, and fuel hardly can. With air in the line, the pressure does not build up. After a filter change or an empty tank, the system has to be **bled** or primed.\n\nAnd **gasoline in a diesel** is serious. Gasoline does not lubricate, and the pump destroys itself. If you notice it at the gas station, **do not start the engine**.\n\n## The leak you must not touch\n\nAt this pressure a jet from a crack as fine as a hair goes **through gloves and skin**. It can hit you from some inches away.\n\nIt may feel like a **pinprick**. Hours later the hand swells, and tissue dies. Many people have lost fingers or a hand.\n\n- **Never** feel for a leak with your hand.\n- Hold **cardboard** on a long handle near the place, and keep your face away.\n- Engine off, and wait as the manual says, before anybody works there.\n- If it happens: **to the emergency room at once**. Say \"high-pressure injection\", even if it looks like nothing.\n\n## Worked example\n\nWhy is a tiny hole so dangerous? A rail has **24,000 psi**. That is 24,000 pounds on each square inch.\n\nA common car tire holds **32 psi**. 24,000 ÷ 32 = **750 times** as much.\n\nA pressure washer that strips paint has about **3,000 psi**. 24,000 ÷ 3,000 = **8 times** as much.\n\nNobody would hold a hand in front of eight pressure washers. But this jet can be too thin to see."
+  },
+  "gate": {
+    "type": "CLASSIFY",
+    "scoring_class": "B",
+    "expected_duration_s": 540,
+    "pass_threshold": {
+      "min_correct": 8,
+      "item_count": 9
+    },
+    "prompt": "Sort each statement by the engine that it describes. You need 8 of 9.",
+    "validation_payload": {
+      "accuracy_metric": "bucket_assignment",
+      "buckets": {
+        "Diesel": [
+          "Only air is squeezed, and fuel comes at the end",
+          "It squeezes 17 to 1",
+          "Power is set by the amount of fuel alone"
+        ],
+        "Gasoline engine": [
+          "A plug lights the mixture",
+          "A flap in the intake limits the air",
+          "It squeezes 10 to 1"
+        ],
+        "Both": [
+          "Intake, compression, power, exhaust",
+          "The camshaft turns at half the speed of the crankshaft",
+          "Injectors take their orders from a computer"
+        ]
+      },
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "A keyboard-operated list with a labelled choice for each line; scored the same way.",
+    "revisit": "What lights the fuel, what sets the power, and what the two kinds of engines share",
+    "hints": [
+      "Look for what is missing in a diesel: two parts that you know from the gasoline engine.",
+      "Look at the number in front of \"to 1\"."
+    ]
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "COMPARATIVE",
+    "prompt": "Explain to somebody who only knows gasoline cars how a diesel starts, makes power and stops. Name two things it does not have.",
+    "calibration_question": "Did you say where the heat comes from?",
+    "accessible_equivalent": "Speak the explanation, one point at a time."
+  },
+  "drills": [
+    {
+      "id": "volta.service.diesel.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 75,
+      "pass_threshold": {
+        "min_correct": 3,
+        "item_count": 3
+      },
+      "prompt": "Complete each statement.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "cardboard"
+          ],
+          [
+            "rail"
+          ],
+          [
+            "go to the emergency room now"
+          ]
+        ],
+        "slot_labels": [
+          "You look for a fuel leak on a diesel with",
+          "The tube that stores fuel for all injectors is the",
+          "Fuel under the skin, but it hardly hurts. You"
+        ],
+        "slot_units": [
+          null,
+          null,
+          null
+        ],
+        "slot_options": [
+          [
+            "cardboard",
+            "a gloved hand",
+            "a lit match"
+          ],
+          [
+            "rail",
+            "manifold",
+            "sump"
+          ],
+          [
+            "go to the emergency room now",
+            "wash it and wait",
+            "put on a bandage"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+      "explanation": "The jet goes through gloves. The common rail feeds all injectors. An injection injury looks harmless and is not."
+    },
+    {
+      "id": "volta.service.diesel.d7.set",
+      "type": "CONSTRUCT_SET",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 150,
+      "pass_threshold": {
+        "ratio": 1.0
+      },
+      "prompt": "After a filter change, a diesel cranks and does not start. Which three statements are right?",
+      "validation_payload": {
+        "accuracy_metric": "set_f1",
+        "correct_set": [
+          "Air may be in the fuel line",
+          "The system may have to be primed",
+          "Long cranking can wear the pump"
+        ],
+        "distractors": [
+          "The spark plugs are wet",
+          "The throttle is stuck",
+          "Loosen a pipe at the rail while it cranks",
+          "Gasoline in the tank would help",
+          "The coils are weak"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A labelled checkbox list; scored the same way.",
+      "explanation": "Air squeezes together, so the pressure does not build up. A diesel has no spark plugs and no coils. Nobody opens a high-pressure pipe to let air out."
+    },
+    {
+      "id": "volta.service.diesel.d30.recall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 9
+      },
+      "prompt": "Without notes: explain how a diesel lights its fuel, how the fuel gets to the cylinder, and the danger of a leak.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "air",
+          "compression",
+          "hot",
+          "pump",
+          "rail",
+          "injector",
+          "skin",
+          "emergency",
+          "cardboard"
+        ],
+        "keyword_synonyms": {
+          "air": [
+            "only air"
+          ],
+          "compression": [
+            "squeezed",
+            "squeezes",
+            "compressed"
+          ],
+          "hot": [
+            "heat"
+          ],
+          "pump": [
+            "high-pressure pump"
+          ],
+          "rail": [
+            "common rail"
+          ],
+          "injector": [
+            "injectors",
+            "spray",
+            "sprayed"
+          ],
+          "skin": [
+            "hand",
+            "gloves",
+            "finger"
+          ],
+          "emergency": [
+            "hospital"
+          ],
+          "cardboard": [
+            "never by hand"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A spoken answer turned into text by the device; scored the same way.",
+      "explanation": "A diesel squeezes only air, which gets so hot that the fuel burns when it is sprayed in. A lift pump, a filter, the high-pressure pump, the rail and the injectors bring the fuel. A leak can go through gloves and skin, so look with cardboard, and an injury is an emergency."
+    }
+  ]
+}

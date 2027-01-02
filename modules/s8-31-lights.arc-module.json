@@ -1,0 +1,280 @@
+{
+  "id": "volta.service.lights",
+  "version": "1.0.0",
+  "domain": "VOLTA Automotive — Car care: electrical",
+  "dag_branch": "auto.electrical",
+  "profile": "SKILL",
+  "prerequisites": [
+    "volta.service.charging"
+  ],
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "agent",
+    "generator_id": "claude-volta-service/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "mobil-dim",
+      "sbl-hyper",
+      "oreilly-hyper"
+    ]
+  },
+  "content": {
+    "title": "Lighting",
+    "prequestion": {
+      "prompt": "Before reading: somebody puts LED lamps into the turn signals of an older car. They shine well, but now they flash twice as fast. Why?",
+      "options": [
+        "LEDs are faster than bulbs",
+        "The car believes that a bulb is burned out",
+        "The battery gives too many volts",
+        "Not sure"
+      ],
+      "answer": 1,
+      "why": "The car watches how much current flows. An LED needs so little that the car thinks that a lamp is missing, and warns the driver by flashing fast.",
+      "why_not": [
+        "An LED does switch faster, but the rhythm comes from the flasher, not from the lamp.",
+        null,
+        "The voltage is the same as before.",
+        null
+      ]
+    },
+    "reading_markdown": "## A lamp needs both sides\n\nA bulb lights if it gets **voltage on one side** and a **good ground on the other**. Most lamp faults are one of four things:\n\n- The bulb is **burned out**.\n- No voltage arrives: **fuse, switch, relay, computer or wire**.\n- The **ground** is bad.\n- The **socket** is corroded or melted.\n\nIn most cars several lamps share one **ground point**, a bolt on the body. If that bolt rusts, they all go mad together: dim light, or one lamp that glows when another is on. The current then looks for a way home **through the neighbor's bulb**.\n\n## Two measurements\n\nSwitch the lamp on and leave it connected. Then measure, with the black lead on clean metal:\n\n- **At the power wire:** close to battery voltage is right. Much less, and the loss is **before** the lamp.\n- **At the ground wire:** close to **zero** is right. Several volts mean that the loss is **behind** the lamp.\n\nWhat the bulb gets is the **difference** between the two.\n\nA bulb at half its voltage gives far less than half its light. Small losses are easy to see.\n\n## Fast flashing\n\nA turn signal that flashes too fast is a **message**. The flasher or the computer measures the current. Too little current means that a lamp is out. So walk round the car and look for the dark one.\n\nAn **LED** takes a fraction of the current of a bulb. In a car made for bulbs, good LEDs look like burned-out bulbs. Three cures:\n\n- an **LED flasher** relay, if the car has a relay,\n- **coding**, if a computer does the flashing,\n- a **load resistor** beside the LED. It wastes the missing current as **heat** and gets hot enough to burn. It must sit on **metal**, never on plastic or wires.\n\n## Headlights\n\nChange **halogen** bulbs in pairs, and touch only the base. Grease from a finger makes a hot spot on the glass, and the bulb dies early.\n\nAn LED \"bulb\" in a housing made for halogen sends light in the wrong directions and dazzles others. In the United States such a conversion is **not legal** on the road for most cars.\n\n**Xenon** lamps, also called HID, start with up to **25,000 volts**. Recognize the label and leave them alone.\n\nAfter any work at the front, check the **aim**. One degree too high dazzles everyone who comes toward you.\n\n## Worked example\n\nTom's left brake lamp is dim. A new bulb did not help. With the pedal pressed:\n\n- power wire to body: **12.3 V**\n- ground wire to body: **4.9 V**\n\nThe bulb gets 12.3 − 4.9 = **7.4 V**. That is 7.4 ÷ 12.3 = **60%** of what it should get.\n\nThe power side is good, and the loss is behind the lamp. The ground bolt in the trunk is green. Cleaned, the ground wire reads **0.05 V**. The turn signal beside it, which had glowed faintly when he braked, now stays dark as well."
+  },
+  "gate": {
+    "type": "CLOZE",
+    "scoring_class": "B",
+    "expected_duration_s": 600,
+    "pass_threshold": {
+      "min_correct": 6,
+      "item_count": 6
+    },
+    "prompt": "A right rear turn signal is dim and flashes fast. With the lamp on, you measure: power wire to body 12.5 V, ground wire to body 2.5 V.",
+    "validation_payload": {
+      "accuracy_metric": "correct_slot_ratio",
+      "accept": [
+        [
+          "10"
+        ],
+        [
+          "80"
+        ],
+        [
+          "behind the lamp, at its ground"
+        ],
+        [
+          "open"
+        ],
+        [
+          "bare metal"
+        ],
+        [
+          "left to a specialist"
+        ]
+      ],
+      "slot_labels": [
+        "Voltage that the bulb gets",
+        "That is this share of 12.5 V",
+        "The fault is",
+        "You now read 12.5 V on both wires, and the lamp is dark. The ground is",
+        "A load resistor is mounted on",
+        "A lamp marked as xenon is"
+      ],
+      "slot_units": [
+        "V",
+        "%",
+        null,
+        null,
+        null,
+        null
+      ],
+      "slot_options": [
+        null,
+        null,
+        [
+          "behind the lamp, at its ground",
+          "before the lamp, in the fuse",
+          "in the bulb"
+        ],
+        [
+          "open",
+          "perfect",
+          "too short"
+        ],
+        [
+          "bare metal",
+          "the plastic lamp housing",
+          "the wiring loom"
+        ],
+        [
+          "left to a specialist",
+          "tested with a meter",
+          "wiped and refitted"
+        ]
+      ],
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+    "revisit": "The two measurements at a lamp that is switched on, and what the car reads from the current of a lamp",
+    "hints": [
+      "The bulb gets the difference between its two sides.",
+      "No current flows when a path is broken. Then nothing is lost on the way, and the full voltage shows up on both sides."
+    ]
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "REDUCTIVE",
+    "prompt": "Explain in three sentences why a lamp can be dim although its fuse, its switch and its bulb are all good.",
+    "calibration_question": "Does your first sentence name the two sides of the lamp?",
+    "accessible_equivalent": "Speak three sentences."
+  },
+  "drills": [
+    {
+      "id": "volta.service.lights.d1.classify",
+      "type": "CLASSIFY",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 75,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 5
+      },
+      "prompt": "A lamp is dark or dim. Sort each finding by where the fault is.",
+      "validation_payload": {
+        "accuracy_metric": "bucket_assignment",
+        "buckets": {
+          "Before the lamp": [
+            "The power wire shows 0 V with the switch on",
+            "The fuse is blown"
+          ],
+          "In the lamp": [
+            "The thin wire in the glass is broken"
+          ],
+          "Behind the lamp": [
+            "The ground wire shows 6 V with the lamp on",
+            "The bolt on the body is rusty"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A keyboard-operated list with a labelled choice for each line; scored the same way.",
+      "explanation": "Voltage that never arrives is lost before the lamp. Voltage that is left over after it is lost behind it."
+    },
+    {
+      "id": "volta.service.lights.d7.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 150,
+      "pass_threshold": {
+        "min_correct": 3,
+        "item_count": 3
+      },
+      "prompt": "A license plate lamp is on and dim. Power wire to body 9.0 V, ground wire to body 0 V, battery 12.4 V.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "9"
+          ],
+          [
+            "3.4"
+          ],
+          [
+            "good"
+          ]
+        ],
+        "slot_labels": [
+          "Voltage at the bulb",
+          "Volts lost on the way to the lamp",
+          "The ground is"
+        ],
+        "slot_units": [
+          "V",
+          "V",
+          null
+        ],
+        "slot_options": [
+          null,
+          null,
+          [
+            "good",
+            "bad"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+      "explanation": "12.4 − 9.0 = 3.4 V are lost before the lamp, in a switch, a connector or the wire. The ground side loses nothing."
+    },
+    {
+      "id": "volta.service.lights.d30.recall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 9
+      },
+      "prompt": "Without notes: explain how you find the fault when a lamp is dim, and why a turn signal can flash too fast.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "power",
+          "ground",
+          "voltage",
+          "difference",
+          "corrosion",
+          "current",
+          "led",
+          "resistor",
+          "bulb"
+        ],
+        "keyword_synonyms": {
+          "power": [
+            "power wire",
+            "feed"
+          ],
+          "ground": [
+            "return"
+          ],
+          "voltage": [
+            "volts"
+          ],
+          "difference": [
+            "minus",
+            "left"
+          ],
+          "corrosion": [
+            "rust",
+            "rusty",
+            "corroded"
+          ],
+          "current": [
+            "amps"
+          ],
+          "led": [
+            "leds"
+          ],
+          "resistor": [
+            "heat",
+            "hot"
+          ],
+          "bulb": [
+            "lamp"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A spoken answer turned into text by the device; scored the same way.",
+      "explanation": "With the lamp on, measure the power side and the ground side against the body. The bulb gets the difference. Loss on the ground side means a corroded ground. Fast flashing means too little current: a dead bulb, a bad connection, or an LED that needs a resistor, a flasher or coding."
+    }
+  ]
+}

@@ -46,6 +46,18 @@ test('the sums in the transmission, driveline and chassis lessons are right', ()
   slots(by('alignment').gate, [0.3 + 0.6, 0.12 - 0.04, 'right', 'toe', 'caster', 'the rear ones']); says('alignment', (0.15 + 0.05).toFixed(2), (0.9 + 0.1).toFixed(1));
   says('wheels', 62 / 31, (62 / 31) ** 2); slots(drill('wheels', 'd1'), ['brake discs', 'front wheels', 2 ** 2]);
 });
+test('the sums in the electrical, air conditioning and diesel lessons are right', () => {
+  const n = x => x.toLocaleString('en-US'), r1 = x => +x.toFixed(1);
+  slots(by('charging').gate, [r1(11.4 - 1.5 - 0.4), 'the plus cable and its ends', 1.5 / 150, 'keeps up', 'a diode', 'cranking']); says('charging', r1(10.9 - 0.3 - 2.1), (2.1 / 180).toFixed(3)); slots(drill('charging', 'd1'), ['engine, through a belt', 6 * 2.1, 'power']); slots(drill('charging', 'd7'), [1.2 / 200, 'yes', r1(11 - 0.2 - 1.2)]);
+  says('battery', `${Math.round(352 / 640 * 100)}%`); slots(drill('battery', 'd1'), ['negative', 75, 'heat']); const b = by('battery').gate.validation_payload.buckets, share = t => { const [, a, c] = t.match(/(\d+) of (\d+) CCA/) || []; return a / c; };
+  for (const t of b['Keep it']) assert.ok(share(t) > 0.9 && parseFloat(t) >= 12.4, t); for (const t of b['Replace it']) assert.ok(share(t) < 0.5, t); for (const t of b['Charge, then test again']) assert.ok(parseFloat(t) < 12.2, t);
+  slots(by('lights').gate, [12.5 - 2.5, (12.5 - 2.5) / 12.5 * 100, 'behind the lamp, at its ground', 'open', 'bare metal', 'left to a specialist']); says('lights', r1(12.3 - 4.9), `${Math.round(7.4 / 12.3 * 100)}%`); slots(drill('lights', 'd7'), [9, r1(12.4 - 9), 'good']);
+  slots(by('scope').gate, [3 * 1, 5 * 2, 1000 / (5 * 2), 2 / 5 * 100, 'trigger', 'time per square']); says('scope', `${2.5 * 2} V`, `${4 * 5} ms`, `${1000 / 20} Hz`, `${5 / 20 * 100}%`); slots(drill('scope', 'd7'), [2 * 5, 1000 / 10, 50, 'more pulses per second']);
+  says('aircon', Math.round(92 * 2.2), 92 * 2.5); slots(drill('aircon', 'd7'), [100 * 2.2, 100 * 2.5, 'condenser and its fan', 'a scale']); says('airflow', 79 - 47); slots(drill('airflow', 'd7'), [85 - 50, 'cold', 'does not follow', 'calibration']);
+  slots(by('refrigerant').gate, [20 - 13, (20 - 13) / 20 * 100, 20, 'still a leak', 'needs a certificate', 'a separate container']); says('refrigerant', `${24 - 15} ounces`, `${9 / 24 * 100}%`);
+  says('diesel', `${24000 / 32} times`, `${24000 / 3000} times`); slots(by('glow').gate, [12 / 0.8, 3 * 12 / 0.8, 0, 'does its work', 'a low value that looks good', 'warm']); says('glow', `${(12.1 / 5.5).toFixed(1)} A`, `${Math.round(12.1 / 1.1)} A`, (1 / (2 / 1.1 + 1 + 1 / 5.5)).toFixed(1)); slots(drill('glow', 'd7'), [12 / 1.2, 6 * 12 / 1.2, 12 / 12, 'cold']);
+  says('aftertreatment', `${5 / 0.04} gallons`, `${n(125 * 20)} miles`); slots(drill('aftertreatment', 'd7'), [6 / 0.03, 200 * 15, 'limits its speed']); assert.equal(Math.round(500 * 1.8 + 32), 932); says('diesel-diag', `${Math.round(1200 / 4500 * 100)}%`);
+});
 test('tire pressure gate: the lamp\'s limit sorts the readings', () => {
   const limit = 36 * 0.75, b = by('tpms').gate.validation_payload.buckets, psi = list => list.flatMap(t => [...t.matchAll(/measures (\d+)/g)].map(m => +m[1]));
   assert.ok(psi(b['A tire needs air or repair']).every(x => x <= limit)); assert.ok(psi(b['Works as designed']).every(x => x > limit));
@@ -98,10 +110,19 @@ test('the chassis jobs: stands before hands, the strut spring left alone, and th
   const axle = parts('axle').map(p => `${p.tool}>${p.spot}`), at = x => axle.indexOf(x); assert.ok(at('longbar>nut') < at('jack>point') && at('torque>nut') > axle.lastIndexOf('jack>point'), 'the axle nut is turned on the ground'); assert.ok(at('pan>inner') < at('prybar>inner'));
   assert.equal(parts('clutch')[0].tool, 'spray', 'dust is wetted first'); const a = parts('align').map(p => p.spot); assert.ok(a.indexOf('rear') < a.indexOf('steer') && a.indexOf('steer') < a.indexOf('left')); assert.ok(a.indexOf('left|right') < a.indexOf('rear'), 'joints before angles');
 });
+test('the electrical, air conditioning and diesel jobs: clamps in order, nothing vented, no hand near a fuel jet, and heat only in a safe place', () => {
+  const parts = id => JOBS[id].steps.flatMap(x => x.parts), when = (id, at) => { const w = makeWalk(id); for (const p of parts(id).slice(0, at)) use(w, p.tool, p.spot.split('|')[0]); return w; }, each = (id, f) => parts(id).forEach((p, i) => f(p, stateOf(when(id, i)), i));
+  const clamps = parts('batt').filter(p => p.tool === 'wrench' && /^(neg|pos)$/.test(p.spot)).map(p => p.spot); assert.deepEqual(clamps, ['neg', 'pos', 'pos', 'neg']); each('batt', (p, s) => { if (p.spot === 'case') assert.ok(!s.neg && !s.pos); });
+  each('recover', (p, s, i) => { assert.match(use(when('recover', i), 'hand', 'vent').say, /^Stop\. Letting refrigerant/); assert.notEqual(p.spot, 'vent'); if (p.tool === 'newring') assert.equal(s.psi, 0); if (p.spot === 'charge') assert.ok(s.ring && s.holds); if (p.spot === 'recover') assert.ok(s.card && s.pure); });
+  each('rail', (p, s, i) => { for (const t of ['line', 'rail']) assert.match(use(when('rail', i), 'hand', t).say, /^Never/); if (p.tool === 'pan') assert.ok(!s.run); }); each('nostart', (p, s, i) => assert.match(use(when('nostart', i), 'hand', 'pump').say, /^Hands off/));
+  each('soot', (p, s, i) => { assert.match(use(when('soot', i), 'defjug', 'fuel').say, /^Stop/); if (p.set.hot || p.spot === 'engine') assert.ok(s.oilok && s.placeok && s.read); }); each('scope', (p, s, i) => assert.match(use(when('scope', i), 'probe', 'coil').say, /^No\./));
+  each('aircon', (p, s, i) => { if (p.tool === 'rinse') assert.ok(!s.run); if (p.tool === 'hand') assert.equal(p.spot, 'vent'); for (const t of ['ports', 'valve']) assert.match(use(when('aircon', i), 'hand', t).say, /Never let|Nobody opens/); }); each('crank', (p, s) => { if (p.tool === 'brush') assert.ok(!s.run); });
+});
 test('left and right: in a car from above that points left, its right side is at the top', () => { for (const [id, j] of Object.entries(JOBS)) for (const [l, r] of [['lf', 'rf'], ['lr', 'rr'], ['left', 'right']]) if (j.spots[l] && j.spots[r]) assert.ok(j.spots[r][2] < j.spots[l][2], `${id}: ${r} is drawn on the wrong side`); });
 test('the limits: theory, the factory manual, and nothing that must be left alone', () => {
   assert.match(MANUAL, /theory.*vary by make, model and year.*factory repair manual/s);
   for (const e of index) { const m = by(e.id.split('.').pop()); assert.deepEqual(e.tracks, ['automotive']); assert.equal(m.provenance.reviewed_by, null); assert.match(json('docs/sources-registry.json').reading[m.id].not_covered, /not a repair manual/); }
   for (const l of LABS.filter(x => x.job)) assert.equal(l.real, undefined, `${l.id} is on the screen only`);
+  for (const l of LABS) for (const q of l.steps) if (q.tol !== undefined) assert.ok(q.tol > 0 && q.tol <= 0.1, `${l.id}: the tolerance is a share of the answer, not an amount`);
   for (const [id, j] of Object.entries(JOBS)) assert.doesNotMatch(JSON.stringify([j.tools, j.spots]), /airbag|orange|high.voltage|ignition coil|tensioner of the belt/i, id);
 });

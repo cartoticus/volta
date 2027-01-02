@@ -279,6 +279,54 @@
     "version": "1.0.0",
     "print": "589020f63c70293d"
   },
+  "volta.service.charging": {
+    "version": "1.0.0",
+    "print": "a4e2c81cf16a4b93"
+  },
+  "volta.service.battery": {
+    "version": "1.0.0",
+    "print": "c3e4c77239ff2d3f"
+  },
+  "volta.service.lights": {
+    "version": "1.0.0",
+    "print": "a3326d5ccdd4b934"
+  },
+  "volta.service.body": {
+    "version": "1.0.0",
+    "print": "7b68549e102088d3"
+  },
+  "volta.service.scope": {
+    "version": "1.0.0",
+    "print": "e441ee2594d1eb18"
+  },
+  "volta.service.aircon": {
+    "version": "1.0.0",
+    "print": "f91e61bc21791f03"
+  },
+  "volta.service.airflow": {
+    "version": "1.0.0",
+    "print": "db2a2fb63ed9fab6"
+  },
+  "volta.service.refrigerant": {
+    "version": "1.0.0",
+    "print": "fdfd9452044a5cd3"
+  },
+  "volta.service.diesel": {
+    "version": "1.0.0",
+    "print": "c6b5be3b999fe0f9"
+  },
+  "volta.service.glow": {
+    "version": "1.0.0",
+    "print": "ac9af42ccc5087ab"
+  },
+  "volta.service.aftertreatment": {
+    "version": "1.0.0",
+    "print": "68bb7ba0a38a2123"
+  },
+  "volta.service.diesel-diag": {
+    "version": "1.0.0",
+    "print": "91da556beb269023"
+  },
   "volta.master.code": {
     "version": "1.0.0",
     "print": "051f5a6aedca54e9"

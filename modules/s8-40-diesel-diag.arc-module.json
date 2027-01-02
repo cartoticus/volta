@@ -1,0 +1,219 @@
+{
+  "id": "volta.service.diesel-diag",
+  "version": "1.0.0",
+  "domain": "VOLTA Automotive — Car care: diesel",
+  "dag_branch": "auto.diesel",
+  "profile": "CONCEPT",
+  "prerequisites": [
+    "volta.service.glow"
+  ],
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "agent",
+    "generator_id": "claude-volta-service/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "vsp-nostart",
+      "aa1-diesel",
+      "uti-diesel-7"
+    ]
+  },
+  "content": {
+    "title": "Finding Diesel Faults",
+    "prequestion": {
+      "prompt": "Before reading: a diesel cranks well and does not start. No smoke at all comes out of the exhaust. What does that tell you?",
+      "options": [
+        "The fuel does not burn well",
+        "No fuel gets into the cylinders",
+        "The engine is out of oil",
+        "Not sure"
+      ],
+      "answer": 1,
+      "why": "Fuel that is sprayed in and does not burn leaves as white mist. If there is no mist, nothing was sprayed in.",
+      "why_not": [
+        "Then you would see or smell it.",
+        null,
+        "Too little oil is serious, but it does not stop the fuel.",
+        null
+      ]
+    },
+    "reading_markdown": "## Read the smoke\n\nA diesel tells you a lot with its exhaust:\n\n- **Black:** soot. **Too much fuel or too little air.** Blocked air filter, boost leak, leaking injector, stuck turbo vanes.\n- **White:** fuel that **did not burn**, or steam. Cold cylinders, dead glow plugs, low compression, wrong timing. If it smells **sweet** and the coolant goes down, a gasket leaks.\n- **Blue:** engine **oil**. Worn rings, valve seals, or a turbo seal.\n- **None while cranking:** no fuel arrives.\n\nA short puff at a cold start is normal.\n\n## It cranks and does not start\n\nWork from free to expensive.\n\n**1. The silly questions.** Is there fuel? The **right** fuel? Was the car just filled up, or was the filter just changed? Is it very cold? Diesel can turn to **wax** in frost and block the filter.\n\n**2. Cranking speed.** Most diesels need about **150 rpm or more**. Slower, and the air does not get hot. Then it is a battery or starter problem.\n\n**3. Rail pressure while cranking.** The computer opens the injectors only above a **threshold**, often around **4,000 to 5,000 psi**. Below it, nothing is sprayed in.\n\n**4. The low-pressure side.** Filter, lift pump, hoses. The high-pressure pump can only squeeze what it gets. **Air bubbles** in a clear piece of hose mean that air is drawn in somewhere before it.\n\n**5. Only then the high-pressure side.** Injectors that leak back, a pressure control valve, the pump. That is for a shop with the right tools, because of the pressure.\n\nIf the pressure is fine and there is **white smoke**, look at heat instead: glow plugs and compression.\n\n## Never use starting fluid\n\n**Ether** spray lights very early. On hot glow plugs it can light **while the piston still goes up**. That breaks pistons and bends rods. Some makers forbid it entirely.\n\n## Runs, but badly\n\n- **Rough at idle:** let the scan tool show the **balance** of the cylinders. The computer gives a weak cylinder more fuel. The one with the largest correction is the suspect.\n- **Weak:** filter first, then wanted and actual boost, then the soot filter.\n- **A hard knock** from one cylinder that goes away when its injector is switched off with the scan tool: an injector that sprays wrongly. Do not drive on. It can burn a hole in the piston.\n- **Oil level rises:** fuel in the oil.\n\n## Runaway\n\nRarely, a diesel keeps running on its own **oil**, for example through a broken turbo seal. It turns faster and faster, and the key does not stop it. In a manual car, high gear, brake, and let the clutch in. Otherwise **get away** from the engine.\n\n## Worked example\n\nMara's diesel was parked on a hill. Now it cranks and does not start.\n\n- Smoke: **none**. So no fuel is sprayed in.\n- Cranking speed: **240 rpm**. More than 150, so good.\n- Rail pressure while cranking: **1,200 psi**. Needed: **4,500**. That is 1,200 ÷ 4,500 = only **27%**.\n- Clear hose at the filter: a row of **bubbles**.\n\nThe fault lies before the filter. The **rubber seal of the new filter** is pinched. The filter was changed last week.\n\nNew seal, primed, and it starts. Rail pressure: **5,000 psi**. It took one seal for two dollars, and no pump."
+  },
+  "gate": {
+    "type": "CLASSIFY",
+    "scoring_class": "B",
+    "expected_duration_s": 600,
+    "pass_threshold": {
+      "min_correct": 8,
+      "item_count": 9
+    },
+    "prompt": "Each of these diesels has a fault. Sort each one by where you look first. You need 8 of 9.",
+    "validation_payload": {
+      "accuracy_metric": "bucket_assignment",
+      "buckets": {
+        "Fuel supply": [
+          "Cranks at 230 rpm, no smoke, rail at 900 psi",
+          "Bubbles in the clear hose, and it dies after a minute",
+          "Will not start in hard frost, and the filter is full of wax"
+        ],
+        "Heat in the cylinder": [
+          "Cranks at 90 rpm with a weak battery",
+          "White mist while cranking, and rail at 5,500 psi",
+          "Shakes for a minute on cold mornings only"
+        ],
+        "Air and boost": [
+          "Black smoke uphill, and a hose behind the turbo is split",
+          "Black smoke, and the air filter is packed with dust",
+          "Wanted boost 20 psi, actual boost 9 psi"
+        ]
+      },
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "A keyboard-operated list with a labelled choice for each line; scored the same way.",
+    "revisit": "What the color of the smoke says, and the order of checks from free to expensive",
+    "hints": [
+      "Ask in each case: did fuel arrive, was it hot enough, was there enough air?",
+      "Air that is squeezed slowly has time to lose its heat."
+    ]
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "REDUCTIVE",
+    "prompt": "Write a card with five lines for somebody whose diesel does not start: what to look at, in order, with a number where there is one.",
+    "calibration_question": "Is the cheapest check on your first line?",
+    "accessible_equivalent": "Speak the five lines."
+  },
+  "drills": [
+    {
+      "id": "volta.service.diesel-diag.d1.classify",
+      "type": "CLASSIFY",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 75,
+      "pass_threshold": {
+        "min_correct": 4,
+        "item_count": 4
+      },
+      "prompt": "Match each smoke with its meaning.",
+      "validation_payload": {
+        "accuracy_metric": "bucket_assignment",
+        "buckets": {
+          "Black": [
+            "Too much fuel for the air"
+          ],
+          "White": [
+            "Fuel did not burn"
+          ],
+          "Blue": [
+            "Engine oil burns"
+          ],
+          "None while cranking": [
+            "No fuel is sprayed in"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A keyboard-operated list with a labelled choice for each line; scored the same way.",
+      "explanation": "Black is soot, white is unburned fuel or steam, blue is oil. Nothing at all means that nothing arrived."
+    },
+    {
+      "id": "volta.service.diesel-diag.d7.set",
+      "type": "CONSTRUCT_SET",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 150,
+      "pass_threshold": {
+        "ratio": 1.0
+      },
+      "prompt": "A diesel cranks at 200 rpm and does not start. There is no smoke, and the rail reaches 700 psi. Which three are good next checks?",
+      "validation_payload": {
+        "accuracy_metric": "set_f1",
+        "correct_set": [
+          "The fuel gauge and the last receipt",
+          "The fuel filter",
+          "A clear hose, for bubbles"
+        ],
+        "distractors": [
+          "New glow plugs",
+          "Starting fluid in the intake",
+          "A new turbo",
+          "A hand near the high-pressure pipes",
+          "A new battery"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A labelled checkbox list; scored the same way.",
+      "explanation": "No smoke and low pressure: no fuel gets in. Start with the free checks on the low-pressure side. Heat and cranking speed are not the problem here."
+    },
+    {
+      "id": "volta.service.diesel-diag.d30.recall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 9
+      },
+      "prompt": "Without notes: explain what black, white and blue smoke mean in a diesel, and how you work through a no-start.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "black",
+          "white",
+          "blue",
+          "rpm",
+          "rail pressure",
+          "filter",
+          "bubbles",
+          "glow plugs",
+          "ether"
+        ],
+        "keyword_synonyms": {
+          "black": [
+            "soot"
+          ],
+          "white": [
+            "unburned",
+            "did not burn"
+          ],
+          "blue": [
+            "oil"
+          ],
+          "rpm": [
+            "cranking speed",
+            "speed"
+          ],
+          "rail pressure": [
+            "rail",
+            "pressure"
+          ],
+          "filter": [
+            "hose"
+          ],
+          "bubbles": [
+            "air"
+          ],
+          "glow plugs": [
+            "glow",
+            "heat"
+          ],
+          "ether": [
+            "starting fluid"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A spoken answer turned into text by the device; scored the same way.",
+      "explanation": "Black: too much fuel or too little air. White: fuel that did not burn. Blue: oil. For a no-start, check the fuel, then cranking speed, rail pressure, and the low-pressure side with its filter and bubbles, and only then the high-pressure parts. Never use starting fluid on hot glow plugs."
+    }
+  ]
+}

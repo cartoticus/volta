@@ -1,0 +1,266 @@
+{
+  "id": "volta.service.aftertreatment",
+  "version": "1.0.0",
+  "domain": "VOLTA Automotive — Car care: diesel",
+  "dag_branch": "auto.diesel",
+  "profile": "CONCEPT",
+  "prerequisites": [
+    "volta.service.diesel",
+    "volta.service.emissions"
+  ],
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "agent",
+    "generator_id": "claude-volta-service/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "cummins-after",
+      "cummins-def",
+      "fm-after"
+    ]
+  },
+  "content": {
+    "title": "Diesel Exhaust Cleaning",
+    "prequestion": {
+      "prompt": "Before reading: a diesel van only makes short trips in town. Its soot filter keeps filling up. Why?",
+      "options": [
+        "Town air has more dust",
+        "The exhaust never stays hot long enough to burn the soot",
+        "The filter was fitted backward",
+        "Not sure"
+      ],
+      "answer": 1,
+      "why": "The filter cleans itself with heat. That takes a steady drive. In town the engine is switched off before the cleaning is done.",
+      "why_not": [
+        "The soot comes from the engine, not from the street.",
+        null,
+        "Then it would have given trouble from the first day.",
+        null
+      ]
+    },
+    "reading_markdown": "## Two kinds of dirt\n\nA diesel burns lean, so it makes little carbon monoxide. But it makes two other things:\n\n- **Soot**, or particulate matter: fine black dust that harms lungs.\n- **NOx**, nitrogen oxides: gases that form where it burns very hot.\n\nThe three-way converter of a gasoline car cannot clean NOx when there is so much oxygen left. So a diesel has a chain of its own.\n\n![fig:diesel-tail]\n\n## The chain\n\n- **DOC**, the oxidation catalyst. It burns leftover fuel and carbon monoxide, and that makes heat.\n- **DPF**, the particulate filter. Its channels are closed at one end, so the gas has to go **through the walls**. It holds back **over 90%** of the soot.\n- **SCR**, the catalyst for NOx. A little **DEF** is sprayed in before it. NOx turns into nitrogen and water.\n\n**EGR** at the engine helps as well. It feeds some exhaust back, so that it burns less hot and makes less NOx.\n\n## Burning the filter clean\n\nA full filter holds back the exhaust. So the soot is burned to gas. This is a **regeneration**:\n\n- **Passive:** on a long drive the exhaust is hot enough, and it happens by itself.\n- **Active:** the computer adds fuel, and the filter reaches about **930 °F (500 °C) or more**. It takes 20 minutes or so, while you drive.\n- **Parked:** the same on an order from the driver or a scan tool.\n\nIn that time the fan may run and the idle may be higher. **Do not switch it off** if you can help it.\n\n**Heat is the danger.** Park on bare ground, outdoors, away from dry grass, fuel and people. The parts stay hot for up to an **hour**.\n\nEach cleaning that is broken off can wash some fuel past the rings into the **oil**. If the oil level **rises**, the oil has to be changed.\n\n**Soot burns. Ash does not.** Ash comes from the engine oil. After many years the filter has to be taken out and cleaned or replaced. Oil with **little ash**, as the manual names it, makes it last longer.\n\n## The blue cap\n\n**DEF** is water with **32.5% urea**. It goes into its own tank, often with a **blue cap**.\n\n- A car uses about **3 to 5 gallons per 100 gallons** of fuel.\n- It freezes at **12 °F**. That does no harm. The tank has a heater.\n- If it runs out, the car **limits its speed** or does not start again. The law wants that.\n- **DEF in the fuel tank**, or fuel in the DEF tank, does damage in minutes. Do not start the engine, and have it towed.\n\nTaking out or switching off any of these parts is **illegal** for a car on the road.\n\n## Why did it fill up?\n\nA filter that is full again and again is a **messenger**. Look for what makes the soot: a leaking injector, a boost leak, a stuck EGR valve, or only short trips.\n\n## Worked example\n\nBo's pickup: the lamp is on, soot load **75%**. The oil level has risen above the mark, and it smells of fuel.\n\nSo first the **oil change**, then the regeneration, parked on concrete. After 30 minutes: **8%**.\n\nHow long will his DEF last? The tank holds **5 gallons**, and the truck uses **4%** of its fuel. 5 ÷ 0.04 = **125 gallons** of fuel. At 20 miles per gallon that is 125 × 20 = **2,500 miles**."
+  },
+  "gate": {
+    "type": "CLASSIFY",
+    "scoring_class": "B",
+    "expected_duration_s": 540,
+    "pass_threshold": {
+      "min_correct": 8,
+      "item_count": 9
+    },
+    "prompt": "Sort each statement by the part it belongs to. You need 8 of 9.",
+    "validation_payload": {
+      "accuracy_metric": "bucket_assignment",
+      "buckets": {
+        "Soot filter (DPF)": [
+          "Gas has to pass through its walls",
+          "Ash collects in it over the years",
+          "It is heated until black dust burns away"
+        ],
+        "SCR with DEF": [
+          "It turns NOx into nitrogen and water",
+          "It works with a fluid of water and urea",
+          "It has a tank of its own with a blue cap"
+        ],
+        "Neither of the two": [
+          "It feeds exhaust back into the intake",
+          "It warms the chamber before a cold start",
+          "It stores fuel for all the injectors"
+        ]
+      },
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "A keyboard-operated list with a labelled choice for each line; scored the same way.",
+    "revisit": "Which stage removes what, what burns and what stays, and what belongs under the blue cap",
+    "hints": [
+      "One stage catches solids. The other changes a gas.",
+      "Some of these parts sit at the engine and not in the exhaust."
+    ]
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "SEQUENTIAL",
+    "prompt": "Tell the story of one grain of soot from the cylinder until it is gone. Then tell the story of one grain of ash. Where do the two stories part?",
+    "calibration_question": "Does one of your grains stay in the filter?",
+    "accessible_equivalent": "Speak both stories."
+  },
+  "drills": [
+    {
+      "id": "volta.service.aftertreatment.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 75,
+      "pass_threshold": {
+        "min_correct": 3,
+        "item_count": 3
+      },
+      "prompt": "Complete each statement.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "its own tank"
+          ],
+          [
+            "engine oil"
+          ],
+          [
+            "dry grass"
+          ]
+        ],
+        "slot_labels": [
+          "DEF goes into",
+          "A cleaning that is often broken off can thin the",
+          "Before a parked cleaning, move away from"
+        ],
+        "slot_units": [
+          null,
+          null,
+          null
+        ],
+        "slot_options": [
+          [
+            "its own tank",
+            "the fuel tank",
+            "the oil filler"
+          ],
+          [
+            "engine oil",
+            "coolant",
+            "brake fluid"
+          ],
+          [
+            "dry grass",
+            "concrete",
+            "daylight"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+      "explanation": "DEF in the fuel ruins the pumps. Extra fuel can run past the rings into the oil. The exhaust gets hot enough to light grass."
+    },
+    {
+      "id": "volta.service.aftertreatment.d7.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 150,
+      "pass_threshold": {
+        "min_correct": 3,
+        "item_count": 3
+      },
+      "prompt": "A diesel uses DEF at 3% of its fuel. The DEF tank holds 6 gallons, and the truck drives 15 miles per gallon.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "200"
+          ],
+          [
+            "3000"
+          ],
+          [
+            "limits its speed"
+          ]
+        ],
+        "slot_labels": [
+          "Gallons of fuel until the DEF is empty",
+          "Miles until then",
+          "When it runs out, the truck"
+        ],
+        "slot_units": [
+          null,
+          null,
+          null
+        ],
+        "slot_options": [
+          null,
+          null,
+          [
+            "limits its speed",
+            "runs better",
+            "uses more oil"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+      "explanation": "6 ÷ 0.03 = 200 gallons, and 200 × 15 = 3,000 miles. Then the computer limits the truck until it is filled."
+    },
+    {
+      "id": "volta.service.aftertreatment.d30.recall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 9
+      },
+      "prompt": "Without notes: explain how a diesel cleans its exhaust, what a regeneration is, and what you have to watch out for.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "soot",
+          "filter",
+          "heat",
+          "nox",
+          "def",
+          "scr",
+          "ash",
+          "oil",
+          "grass"
+        ],
+        "keyword_synonyms": {
+          "soot": [
+            "particulate",
+            "dust"
+          ],
+          "filter": [
+            "dpf"
+          ],
+          "heat": [
+            "hot",
+            "burn",
+            "burned",
+            "burns"
+          ],
+          "nox": [
+            "nitrogen"
+          ],
+          "def": [
+            "urea",
+            "blue"
+          ],
+          "scr": [
+            "catalyst"
+          ],
+          "ash": [
+            "stays"
+          ],
+          "oil": [
+            "level"
+          ],
+          "grass": [
+            "outdoors",
+            "concrete",
+            "fire"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A spoken answer turned into text by the device; scored the same way.",
+      "explanation": "The DOC burns leftovers, the DPF traps soot, and the SCR uses DEF to turn NOx into nitrogen and water. A regeneration heats the filter until the soot burns. Ash stays. Check the oil first, park on bare ground away from dry grass, and keep DEF out of the fuel tank."
+    }
+  ]
+}

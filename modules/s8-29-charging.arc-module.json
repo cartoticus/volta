@@ -1,0 +1,298 @@
+{
+  "id": "volta.service.charging",
+  "version": "1.0.0",
+  "domain": "VOLTA Automotive — Car care: electrical",
+  "dag_branch": "auto.electrical",
+  "profile": "SKILL",
+  "prerequisites": [
+    "volta.service.belts"
+  ],
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "agent",
+    "generator_id": "claude-volta-service/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "babcox-charging",
+      "vsp-12v"
+    ]
+  },
+  "content": {
+    "title": "Starting and Charging",
+    "prequestion": {
+      "prompt": "Before reading: a car cranks slowly. A shop charges the battery, and it still cranks slowly. What could be wrong?",
+      "options": [
+        "Only the starter can be left",
+        "A bad connection somewhere in the cables",
+        "The gasoline is too old",
+        "Not sure"
+      ],
+      "answer": 1,
+      "why": "The starter takes hundreds of amps. At such a current even a little rust between two pieces of metal uses up volts, and the starter gets what is left.",
+      "why_not": [
+        "It may be the starter, but it is the expensive guess. Cables and ground are in the same path.",
+        null,
+        "Old fuel can stop an engine from firing. It does not make it turn slowly.",
+        null
+      ]
+    },
+    "reading_markdown": "## Two jobs, one battery\n\nThe **starter** turns the engine. It is a strong motor that needs **100 to 300 amps** in most cars, for a few seconds. The battery gives them.\n\nThen the **alternator** takes over. The engine turns it through the belt. It feeds the whole car and fills the battery again.\n\nSo \"it does not start\" and \"the battery is empty\" can have the same cause or two different ones. Test both systems.\n\n## The starter's two circuits\n\n- The **control circuit** is thin. Key or button, computer, a relay, and a small wire to the starter. It only says **go**.\n- The **power circuit** is thick. Battery plus, cable, starter, engine block, **ground cable**, battery minus.\n\nOne click and nothing more: the order arrives, and the power does not get through. No click at all: look at the control side first.\n\n![fig:lost-volts]\n\n## Volts that get lost\n\nOhm's law: volts = amps × ohms. At 200 A, a rusty joint of only 0.01 Ω eats up 200 × 0.01 = **2 volts**.\n\nYou find that with a **voltage drop test**. Put the meter across a **part of the path** while the engine cranks. Good cables lose no more than about **0.2 to 0.5 V**. The meter must be on the path while the current flows. At rest there is nothing to lose, and everything looks perfect.\n\nPeople forget the way **back**. The ground cable carries exactly as much as the plus cable.\n\n## Does it charge?\n\n- **Engine off, rested:** about **12.6 V** is full.\n- **Cranking:** above about **9.6 V**.\n- **Running:** about **13.8 V** on a warm day, up to **14.8 V** in hard frost.\n- **Running, with lights, blower and rear window on:** it should hardly fall.\n\nMany newer cars lower the voltage on purpose to save fuel. There the **scan tool** comes first: it shows what the computer asks for.\n\nInside the alternator, **diodes** turn AC into DC. With the meter on **AC volts**, a good one shows less than about half a volt. More means that a diode has died. Such an alternator may light the charge lamp, or drain the battery overnight.\n\n**Never** pull off a battery cable with the engine running to \"test\" the alternator. The voltage can jump and destroy the computers.\n\n## Worked example\n\nNoa's car cranks slowly, and two batteries have not cured it. While cranking:\n\n- battery: **10.9 V**\n- battery plus to starter: **0.3 V** lost\n- engine block to battery minus: **2.1 V** lost\n\nThe starter gets 10.9 − 0.3 − 2.1 = **8.5 V**.\n\nThe plus side is fine. The ground side loses four times what it may. At 180 A that is 2.1 ÷ 180 = about **0.012 Ω**. No ohmmeter in a toolbox shows that reliably. The voltage drop does.\n\nA clean ground cable end costs nothing. The starter was good."
+  },
+  "gate": {
+    "type": "CLOZE",
+    "scoring_class": "B",
+    "expected_duration_s": 600,
+    "pass_threshold": {
+      "min_correct": 6,
+      "item_count": 6
+    },
+    "prompt": "A van cranks slowly. While it cranks, the meter shows: battery 11.4 V, loss from battery plus to starter 1.5 V, loss from engine block to battery minus 0.4 V.",
+    "validation_payload": {
+      "accuracy_metric": "correct_slot_ratio",
+      "accept": [
+        [
+          "9.5"
+        ],
+        [
+          "the plus cable and its ends"
+        ],
+        [
+          "0.01"
+        ],
+        [
+          "keeps up"
+        ],
+        [
+          "a diode"
+        ],
+        [
+          "cranking"
+        ]
+      ],
+      "slot_labels": [
+        "Voltage that the starter really gets",
+        "The bad part of the path is",
+        "The current is 150 A. Resistance of the bad part",
+        "This van starts again and shows 13.9 V, and 13.8 V with everything on. The alternator",
+        "With the meter on AC volts you read 1.9 V at the alternator. Suspect",
+        "To measure a voltage drop, the engine must be"
+      ],
+      "slot_units": [
+        "V",
+        null,
+        "Ω",
+        null,
+        null,
+        null
+      ],
+      "slot_options": [
+        null,
+        [
+          "the plus cable and its ends",
+          "the ground cable and its ends",
+          "the battery"
+        ],
+        null,
+        [
+          "keeps up",
+          "is too weak",
+          "charges too much"
+        ],
+        [
+          "a diode",
+          "the belt",
+          "the starter"
+        ],
+        [
+          "cranking",
+          "off and cold",
+          "disconnected"
+        ]
+      ],
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+    "revisit": "How to measure volts that are lost on the way, and which voltages a healthy system shows at rest, cranking and running",
+    "hints": [
+      "Take both losses away from what the battery has.",
+      "Resistance is the lost volts divided by the amps."
+    ]
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "SEQUENTIAL",
+    "prompt": "A neighbor wants to buy a starter because the car cranks slowly. Explain in order what you would measure first, and what each result would tell you.",
+    "calibration_question": "Did you measure the way back, too?",
+    "accessible_equivalent": "Speak the steps in order."
+  },
+  "drills": [
+    {
+      "id": "volta.service.charging.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 75,
+      "pass_threshold": {
+        "min_correct": 3,
+        "item_count": 3
+      },
+      "prompt": "Complete each statement.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "engine, through a belt"
+          ],
+          [
+            "12.6"
+          ],
+          [
+            "power"
+          ]
+        ],
+        "slot_labels": [
+          "The alternator is turned by the",
+          "A full battery at rest shows about",
+          "One click and no cranking: the order arrives, and what is missing is the"
+        ],
+        "slot_units": [
+          null,
+          "V",
+          null
+        ],
+        "slot_options": [
+          [
+            "engine, through a belt",
+            "battery",
+            "starter"
+          ],
+          null,
+          [
+            "power",
+            "fuel",
+            "spark"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+      "explanation": "The belt drives the alternator. Six cells of 2.1 V make 12.6 V. The click is the switch in the starter: it got the order."
+    },
+    {
+      "id": "volta.service.charging.d7.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 150,
+      "pass_threshold": {
+        "min_correct": 3,
+        "item_count": 3
+      },
+      "prompt": "While it cranks, a starter takes 200 A. The ground path loses 1.2 V.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "0.006"
+          ],
+          [
+            "yes"
+          ],
+          [
+            "9.6"
+          ]
+        ],
+        "slot_labels": [
+          "Resistance of the ground path",
+          "More than it should lose?",
+          "Battery 11.0 V, plus cable loses 0.2 V. The starter gets"
+        ],
+        "slot_units": [
+          "Ω",
+          null,
+          "V"
+        ],
+        "slot_options": [
+          null,
+          [
+            "yes",
+            "no"
+          ],
+          null
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+      "explanation": "1.2 ÷ 200 = 0.006 Ω. Half a volt would already be the limit. 11.0 − 0.2 − 1.2 = 9.6 V."
+    },
+    {
+      "id": "volta.service.charging.d30.recall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 8
+      },
+      "prompt": "Without notes: explain how you would find out why a car cranks slowly, and how you would check that the alternator charges.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "battery",
+          "cranking",
+          "voltage drop",
+          "ground",
+          "starter",
+          "alternator",
+          "load",
+          "ripple"
+        ],
+        "keyword_synonyms": {
+          "battery": [
+            "12.6"
+          ],
+          "cranking": [
+            "cranks",
+            "crank"
+          ],
+          "voltage drop": [
+            "lost volts",
+            "loss",
+            "losses"
+          ],
+          "ground": [
+            "return",
+            "way back"
+          ],
+          "starter": [
+            "motor"
+          ],
+          "alternator": [
+            "generator"
+          ],
+          "load": [
+            "lights on",
+            "lights"
+          ],
+          "ripple": [
+            "diode",
+            "diodes",
+            "ac"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A spoken answer turned into text by the device; scored the same way.",
+      "explanation": "Measure the battery at rest and while cranking. Then measure the voltage drop in the plus cable and in the ground path while it cranks. Running, the alternator should hold roughly 13.8 to 14.8 V and stay there under load. AC ripple points to a bad diode."
+    }
+  ]
+}

@@ -1,0 +1,276 @@
+{
+  "id": "volta.service.airflow",
+  "version": "1.0.0",
+  "domain": "VOLTA Automotive — Car care: air conditioning",
+  "dag_branch": "auto.climate",
+  "profile": "CONCEPT",
+  "prerequisites": [
+    "volta.service.aircon"
+  ],
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "agent",
+    "generator_id": "claude-volta-service/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "vsp-hvac",
+      "oreilly-ac"
+    ]
+  },
+  "content": {
+    "title": "Cabin Airflow and Temperature",
+    "prequestion": {
+      "prompt": "Before reading: the air from the left vent is cold, and from the right vent it is warm. What does that suggest?",
+      "options": [
+        "The engine is too hot",
+        "Something mixes warm air in on one side",
+        "The blower turns backward",
+        "Not sure"
+      ],
+      "answer": 1,
+      "why": "Both sides get their air from the same cold evaporator. If only one side is warm, the cold is being made, and the mixing is wrong.",
+      "why_not": [
+        "Then both sides would be affected.",
+        null,
+        "One blower serves both sides.",
+        null
+      ]
+    },
+    "reading_markdown": "## The path of the air\n\nBehind the dash is a large plastic box. The air passes through it in this order:\n\n- A door chooses **outside air** or **cabin air** (recirculation).\n- The **cabin filter** catches dust and leaves.\n- The **blower** pushes.\n- The **evaporator** cools the air and dries it.\n- The **blend door** sends some of it through the **heater core**, which is full of hot coolant.\n- **Mode doors** choose the outlet: window, face or feet.\n\nNote: the air is cooled **first** and then warmed as needed. So the air conditioner also runs with a warm setting, to **dry** the air. Dry air clears a fogged window fast.\n\n## Little air\n\n- **Loud blower, little air:** something blocks the way. Most often the **cabin filter**. Many need a change once a year.\n- **No blower at all:** fuse, relay, motor, ground.\n- **Only the highest speed works:** the **resistor** or the **module** that sets the speed. At the highest speed the motor gets full voltage, so the motor is good.\n- **Good air that fades away after an hour:** the evaporator **freezes over**. Too little refrigerant, or a bad sensor.\n\n## Wrong temperature\n\nA small electric motor, the **actuator**, turns each door. It is a plastic gearbox as big as a matchbox.\n\n- **Clicking behind the dash** after the start: a stripped gear. It tries, and it slips.\n- **One side warm, one side cold:** the blend door of that side.\n- **Always warm:** first look at the cold side. Is the evaporator cold? If it is, a door lets warm air in.\n- **Heat on one side only:** the heater core may be partly blocked.\n\nOne trap: a **small lack of refrigerant** can also make the two sides different, because only a part of the evaporator gets cold. So compare the positions before you take the dash apart.\n\n## Ask the computer\n\nThe scan tool shows two numbers for each door: the position that is **wanted** and the one that is **reported**.\n\n- They agree, and the air is wrong: the door is broken from its shaft, or the refrigerant side is at fault.\n- They do not agree: actuator, its wiring, or a door that is stuck.\n\nA new actuator has to **learn** its two end positions. That is called **calibration**. Some cars do it by themselves when the battery was off, and others need the scan tool.\n\n## Water and smells\n\nWater from the evaporator runs out through a **drain hose** under the car. If that is blocked, the carpet gets wet. A musty smell comes from damp fins.\n\n**Airbags are near.** Behind the glove box and in the dash there may be one in the way. Then it is work for a technician.\n\n## Worked example\n\nKim's blower roars, little air comes out, and the right side is warm. First the filter: gray and full of leaves. Changed, the air is strong.\n\nLeft vent **47 °F**, right vent **79 °F**. Both are set to cold. A difference of 79 − 47 = **32 °F**.\n\nScan tool, right blend door: wanted **0%**, reported **0%**. They agree!\n\nSo the actuator does its work, and still warm air comes. Kim's shop looks with a small camera: the **door has broken off its shaft**. The motor turns, and the door stays where it is. A new actuator would have changed nothing."
+  },
+  "gate": {
+    "type": "CLASSIFY",
+    "scoring_class": "B",
+    "expected_duration_s": 540,
+    "pass_threshold": {
+      "min_correct": 8,
+      "item_count": 9
+    },
+    "prompt": "Sort each complaint by the group of parts to check first. You need 8 of 9.",
+    "validation_payload": {
+      "accuracy_metric": "bucket_assignment",
+      "buckets": {
+        "Filter, blower and its control": [
+          "A loud fan, and hardly a breeze at any speed",
+          "The fan runs only on its last step",
+          "No fan at all, and its fuse is blown"
+        ],
+        "Doors and actuators": [
+          "It ticks behind the dash for ten seconds after each start",
+          "The air comes out at the feet, whatever you choose",
+          "Driver's side 48 °F, passenger's side 90 °F, and one door does not follow its order"
+        ],
+        "The refrigerant side": [
+          "All vents blow strongly, and all are as warm as outside",
+          "The pipes of the evaporator are not cold",
+          "The compressor does not switch on"
+        ]
+      },
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "A keyboard-operated list with a labelled choice for each line; scored the same way.",
+    "revisit": "The order in which the air passes the parts, and how to tell missing air, wrong mixing and missing cold apart",
+    "hints": [
+      "First ask if there is enough air. Then ask if it is wrong everywhere or only in some places.",
+      "A sound that comes from small plastic gears is not the fan."
+    ]
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "SEQUENTIAL",
+    "prompt": "You are a breath of air on a hot day. Tell the story of your way from the windshield to the driver's face, and what each part does to you.",
+    "calibration_question": "Did you meet the cold part before the hot one?",
+    "accessible_equivalent": "Speak the story, station by station."
+  },
+  "drills": [
+    {
+      "id": "volta.service.airflow.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 75,
+      "pass_threshold": {
+        "min_correct": 3,
+        "item_count": 3
+      },
+      "prompt": "Complete each statement.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "cabin filter"
+          ],
+          [
+            "an actuator"
+          ],
+          [
+            "dry"
+          ]
+        ],
+        "slot_labels": [
+          "Loud blower and little air: look first at the",
+          "A door in the air box is moved by",
+          "To clear a fogged window fast, the air should be"
+        ],
+        "slot_units": [
+          null,
+          null,
+          null
+        ],
+        "slot_options": [
+          [
+            "cabin filter",
+            "compressor",
+            "thermostat"
+          ],
+          [
+            "an actuator",
+            "the belt",
+            "the blower"
+          ],
+          [
+            "dry",
+            "cold and damp",
+            "still"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+      "explanation": "A filter full of leaves stops the air. Actuators turn the doors. The evaporator takes the water out of the air."
+    },
+    {
+      "id": "volta.service.airflow.d7.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 150,
+      "pass_threshold": {
+        "min_correct": 4,
+        "item_count": 4
+      },
+      "prompt": "Left vent 50 °F, right vent 85 °F. The right door: wanted 0%, reported 60%.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "35"
+          ],
+          [
+            "cold"
+          ],
+          [
+            "does not follow"
+          ],
+          [
+            "calibration"
+          ]
+        ],
+        "slot_labels": [
+          "Difference between the two sides, in °F",
+          "The evaporator is",
+          "The right door",
+          "After a new actuator is fitted it needs"
+        ],
+        "slot_units": [
+          "°F",
+          null,
+          null,
+          null
+        ],
+        "slot_options": [
+          null,
+          [
+            "cold",
+            "warm"
+          ],
+          [
+            "does not follow",
+            "is in place"
+          ],
+          [
+            "calibration",
+            "refrigerant",
+            "an oil change"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+      "explanation": "85 − 50 = 35. The left side proves that cold is being made. Wanted and reported differ, so actuator, wiring or a stuck door. A new one has to learn its ends."
+    },
+    {
+      "id": "volta.service.airflow.d30.recall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 9
+      },
+      "prompt": "Without notes: name the parts that the air passes, and explain how you find out why one side is warm.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "filter",
+          "blower",
+          "evaporator",
+          "heater",
+          "blend door",
+          "actuator",
+          "scan tool",
+          "calibration",
+          "vent"
+        ],
+        "keyword_synonyms": {
+          "filter": [
+            "cabin filter"
+          ],
+          "blower": [
+            "fan"
+          ],
+          "evaporator": [
+            "cold"
+          ],
+          "heater": [
+            "heater core",
+            "warm"
+          ],
+          "blend door": [
+            "door",
+            "doors"
+          ],
+          "actuator": [
+            "motor",
+            "gear"
+          ],
+          "scan tool": [
+            "wanted",
+            "reported",
+            "position"
+          ],
+          "calibration": [
+            "learn",
+            "learns"
+          ],
+          "vent": [
+            "vents",
+            "outlet"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A spoken answer turned into text by the device; scored the same way.",
+      "explanation": "The air passes filter, blower, evaporator, blend door with heater core, and mode doors. If one side is warm, cold is being made and the mixing is wrong. Compare wanted and reported position. If they differ, check actuator and door. A new actuator must be calibrated. A small lack of refrigerant can look alike."
+    }
+  ]
+}

@@ -1,0 +1,252 @@
+{
+  "id": "volta.service.aircon",
+  "version": "1.0.0",
+  "domain": "VOLTA Automotive — Car care: air conditioning",
+  "dag_branch": "auto.climate",
+  "profile": "CONCEPT",
+  "prerequisites": [
+    "volta.service.cooling"
+  ],
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "agent",
+    "generator_id": "claude-volta-service/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "oreilly-ac",
+      "alldata-ac",
+      "ricks-ac",
+      "ricks-ac-bad"
+    ]
+  },
+  "content": {
+    "title": "How Car Air Conditioning Works",
+    "prequestion": {
+      "prompt": "Before reading: how does an air conditioner make cold?",
+      "options": [
+        "It blows air over ice",
+        "It moves heat from inside the car to the outside",
+        "It adds cold from a tank",
+        "Not sure"
+      ],
+      "answer": 1,
+      "why": "There is no such thing as adding cold. Heat is picked up inside and given away at the front of the car. What is left inside has less heat, so it is cooler.",
+      "why_not": [
+        "There is no ice. If ice does form in there, something is wrong.",
+        null,
+        "The refrigerant in the system is not used up. It goes round and round.",
+        null
+      ]
+    },
+    "reading_markdown": "## Heat has to go somewhere\n\nAn air conditioner does not make cold. It **carries heat** from the cabin to the outside air.\n\nThe carrier is the **refrigerant**. Two facts make it work:\n\n- A liquid that **boils** takes in a lot of heat. Wet skin feels cold for the same reason.\n- The **pressure** sets the temperature at which it boils. Low pressure: it boils when it is cold. High pressure: it turns back into liquid even when it is hot.\n\nSo boil it **inside** the car at low pressure, and turn it back into liquid **in front of** the car at high pressure.\n\n![fig:ac-loop]\n\n## Once round the loop\n\n- The **compressor** is driven by the engine. It takes in cool gas at low pressure and squeezes it. Out comes **hot gas at high pressure**.\n- The **condenser** sits in front of the radiator. Outside air takes the heat away. The gas becomes **liquid**.\n- The **receiver-drier** holds a reserve and takes out water.\n- The **expansion valve**, or an orifice tube, is a tiny gap. Behind it the pressure falls, and the liquid gets **very cold**.\n- The **evaporator** sits behind the dash. The cold liquid boils there and takes the heat from the cabin air. Water drips off its fins, which is why a puddle under a cool car is normal.\n\nFrom compressor to valve is the **high side**. From valve to compressor is the **low side**.\n\n## Two gauges\n\n**Engine off:** both sides become equal, and the pressure only follows the **temperature**. For R-134a: about **70 to 80 psi** in a room, and about **124 psi** at 100 °F. It says that some liquid is in there. It does **not** say how much.\n\n**Running:** a rule of thumb for the high side is **2.2 to 2.5 × the outside temperature** in °F. The low side is often about 25 to 45 psi.\n\n- **Both low:** too little refrigerant. There is a **leak**.\n- **Both high:** too much in it, or the condenser cannot give off its heat. A dead **fan**, leaves, bent fins.\n- **Low side high, high side low:** the compressor does not pump, or the valve stands open.\n\nPressure alone never tells you the **amount**. Only the **scale** does. That is the next lesson but one.\n\n## Who may open it\n\nThe system is under pressure. Escaping refrigerant **freezes** skin and eyes. Newer cars use **R-1234yf**, which can also burn. Older ones use **R-134a**. The two must never be mixed.\n\nAnybody can keep the condenser clean, change the cabin filter, and run the air conditioner now and then. **Opening the loop is for certified people with the right machine.**\n\nNever use **leak sealer**. It can block the valve and spoil the shop's machine.\n\n## Worked example\n\nIt is **92 °F**. Sam's car cools badly. Rule of thumb for the high side: 92 × 2.2 = **202 psi**, up to 92 × 2.5 = **230 psi**.\n\nThe technician reads **18 psi** low and **120 psi** high. Both too low, so some refrigerant is missing.\n\nAt rest the gauges showed 105 psi, normal for the heat. Somebody who only looked at that would have said: full. On the scale there are **9 of 20 ounces** left.\n\nIt did not wear out. It **leaked** out. So next comes the search for the leak, not a can from the store."
+  },
+  "gate": {
+    "type": "CLASSIFY",
+    "scoring_class": "B",
+    "expected_duration_s": 600,
+    "pass_threshold": {
+      "min_correct": 8,
+      "item_count": 9
+    },
+    "prompt": "It is 80 °F outside, and the air conditioner runs on full. Sort each finding by what it points to. You need 8 of 9.",
+    "validation_payload": {
+      "accuracy_metric": "bucket_assignment",
+      "buckets": {
+        "Refrigerant is missing": [
+          "Low side 12 psi, high side 110 psi",
+          "Oily dust on a pipe joint",
+          "It cooled well last year, and both gauges read far too little"
+        ],
+        "Heat cannot get out in front": [
+          "The electric fan stands still, and both gauges read far too much",
+          "A plastic bag covers the fins behind the grille",
+          "It cools on the highway and not at a red light"
+        ],
+        "The pump or the valve": [
+          "Low side 90 psi, high side 110 psi",
+          "The compressor's clutch does not close, and both sides stay equal",
+          "The pipe behind the valve stays warm, and the low side reads 85 psi while the high side is weak"
+        ]
+      },
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "A keyboard-operated list with a labelled choice for each line; scored the same way.",
+    "revisit": "Which way the heat goes, and what it means if both pressures are wrong in the same direction or in opposite ones",
+    "hints": [
+      "Compare both pressures with what is normal. Are both off to the same side?",
+      "A car on the highway gets its air for free. What does it need at a red light?"
+    ]
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "SPATIAL",
+    "prompt": "Draw the loop as a square with a part at each corner: compressor, condenser, valve, evaporator. Mark where it is hot, where it is cold, where it is gas and where it is liquid.",
+    "calibration_question": "Does the heat leave your drawing in front of the car?",
+    "accessible_equivalent": "Describe the loop in words, one corner at a time."
+  },
+  "drills": [
+    {
+      "id": "volta.service.aircon.d1.classify",
+      "type": "CLASSIFY",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 75,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 5
+      },
+      "prompt": "Sort each statement by the part that it describes.",
+      "validation_payload": {
+        "accuracy_metric": "bucket_assignment",
+        "buckets": {
+          "Condenser": [
+            "Gives heat to the outside air",
+            "Gas turns into liquid here"
+          ],
+          "Evaporator": [
+            "Takes heat from the cabin",
+            "Water drips from its fins"
+          ],
+          "Compressor": [
+            "Raises the pressure of the gas"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A keyboard-operated list with a labelled choice for each line; scored the same way.",
+      "explanation": "The evaporator picks heat up, the condenser gives it away, and the compressor makes that possible by raising the pressure."
+    },
+    {
+      "id": "volta.service.aircon.d7.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 150,
+      "pass_threshold": {
+        "min_correct": 4,
+        "item_count": 4
+      },
+      "prompt": "It is 100 °F outside. Use the rule of 2.2 to 2.5 times the temperature.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "220"
+          ],
+          [
+            "250"
+          ],
+          [
+            "condenser and its fan"
+          ],
+          [
+            "a scale"
+          ]
+        ],
+        "slot_labels": [
+          "Lowest normal pressure on the high side",
+          "Highest normal pressure on the high side",
+          "You read 340 psi, and the low side is high as well. Look first at the",
+          "The true amount of refrigerant is found with"
+        ],
+        "slot_units": [
+          "psi",
+          "psi",
+          null,
+          null
+        ],
+        "slot_options": [
+          null,
+          null,
+          [
+            "condenser and its fan",
+            "cabin filter",
+            "heater"
+          ],
+          [
+            "a scale",
+            "the low gauge",
+            "a thermometer"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+      "explanation": "100 × 2.2 = 220 and 100 × 2.5 = 250 psi. Both sides high: the heat does not get out, or there is too much in it. Only weight tells the amount."
+    },
+    {
+      "id": "volta.service.aircon.d30.recall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 9
+      },
+      "prompt": "Without notes: follow the refrigerant once round the loop, and say what it means if both pressures are too low, or both too high.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "compressor",
+          "condenser",
+          "valve",
+          "evaporator",
+          "heat",
+          "pressure",
+          "boils",
+          "leak",
+          "fan"
+        ],
+        "keyword_synonyms": {
+          "compressor": [
+            "pump"
+          ],
+          "condenser": [
+            "front"
+          ],
+          "valve": [
+            "expansion",
+            "orifice"
+          ],
+          "evaporator": [
+            "dash",
+            "inside"
+          ],
+          "heat": [
+            "hot"
+          ],
+          "pressure": [
+            "psi",
+            "pressures"
+          ],
+          "boils": [
+            "boil",
+            "gas",
+            "evaporates"
+          ],
+          "leak": [
+            "missing",
+            "too little"
+          ],
+          "fan": [
+            "airflow",
+            "blocked",
+            "too much"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A spoken answer turned into text by the device; scored the same way.",
+      "explanation": "The compressor squeezes the gas, the condenser gives off heat and makes it liquid, the valve drops the pressure, and the evaporator boils it and takes heat from the cabin. Both pressures low: refrigerant is missing, so there is a leak. Both high: the condenser cannot give off heat, or there is too much refrigerant."
+    }
+  ]
+}

@@ -1,8 +1,8 @@
 {
-  "corpus_version": "1.13.0",
+  "corpus_version": "1.14.0",
   "spec_version": "4.4.0",
   "domain": "ee",
-  "generated_for": "VOLTA 0.19.0",
+  "generated_for": "VOLTA 0.20.0",
   "modules": [
     {
       "file": "e1-00-voltage-current-resistance.arc-module.json",
@@ -1073,6 +1073,187 @@
       "dag_branch": "auto.chassis",
       "prerequisites": [
         "volta.service.alignment"
+      ],
+      "tracks": [
+        "automotive"
+      ]
+    },
+    {
+      "file": "s8-29-charging.arc-module.json",
+      "id": "volta.service.charging",
+      "title": "Starting and Charging",
+      "unit": "Car care: electrical",
+      "summary": "Follow the biggest current in the car from the battery to the starter and back, and prove that the alternator refills what was used.",
+      "profile": "SKILL",
+      "dag_branch": "auto.electrical",
+      "prerequisites": [
+        "volta.service.belts"
+      ],
+      "tracks": [
+        "automotive"
+      ]
+    },
+    {
+      "file": "s8-30-battery.arc-module.json",
+      "id": "volta.service.battery",
+      "title": "Battery Condition",
+      "unit": "Car care: electrical",
+      "summary": "Learn why a full battery can still be worn out, and how to change one safely.",
+      "profile": "CONCEPT",
+      "dag_branch": "auto.electrical",
+      "prerequisites": [
+        "volta.service.charging"
+      ],
+      "tracks": [
+        "automotive"
+      ]
+    },
+    {
+      "file": "s8-31-lights.arc-module.json",
+      "id": "volta.service.lights",
+      "title": "Lighting",
+      "unit": "Car care: electrical",
+      "summary": "Learn why a lamp is dim, why a signal flashes too fast, and what changes when LEDs take the place of bulbs.",
+      "profile": "SKILL",
+      "dag_branch": "auto.electrical",
+      "prerequisites": [
+        "volta.service.charging"
+      ],
+      "tracks": [
+        "automotive"
+      ]
+    },
+    {
+      "file": "s8-32-body.arc-module.json",
+      "id": "volta.service.body",
+      "title": "Body Electrical",
+      "unit": "Car care: electrical",
+      "summary": "Find faults in windows, locks and wipers by asking the computer what it hears and what it does.",
+      "profile": "CONCEPT",
+      "dag_branch": "auto.electrical",
+      "prerequisites": [
+        "volta.service.lights"
+      ],
+      "tracks": [
+        "automotive"
+      ]
+    },
+    {
+      "file": "s8-33-scope.arc-module.json",
+      "id": "volta.service.scope",
+      "title": "Reading an Oscilloscope",
+      "unit": "Car care: electrical",
+      "summary": "Turn a voltage into a picture, set the picture so that it stands still, and read time and frequency from its squares.",
+      "profile": "SKILL",
+      "dag_branch": "auto.electrical",
+      "prerequisites": [
+        "volta.service.body"
+      ],
+      "tracks": [
+        "automotive"
+      ]
+    },
+    {
+      "file": "s8-34-aircon.arc-module.json",
+      "id": "volta.service.aircon",
+      "title": "How Car Air Conditioning Works",
+      "unit": "Car care: air conditioning",
+      "summary": "Follow the refrigerant round its loop, see how it carries heat out of the car, and read what two pressures say.",
+      "profile": "CONCEPT",
+      "dag_branch": "auto.climate",
+      "prerequisites": [
+        "volta.service.cooling"
+      ],
+      "tracks": [
+        "automotive"
+      ]
+    },
+    {
+      "file": "s8-35-airflow.arc-module.json",
+      "id": "volta.service.airflow",
+      "title": "Cabin Airflow and Temperature",
+      "unit": "Car care: air conditioning",
+      "summary": "Separate faults of the air from faults of the refrigerant: filter, blower, doors and the small motors that move them.",
+      "profile": "CONCEPT",
+      "dag_branch": "auto.climate",
+      "prerequisites": [
+        "volta.service.aircon"
+      ],
+      "tracks": [
+        "automotive"
+      ]
+    },
+    {
+      "file": "s8-36-refrigerant.arc-module.json",
+      "id": "volta.service.refrigerant",
+      "title": "Refrigerant Service and the Law",
+      "unit": "Car care: air conditioning",
+      "summary": "Know who may service refrigerant, what the law forbids, and why each step has its place.",
+      "profile": "CONCEPT",
+      "dag_branch": "auto.climate",
+      "prerequisites": [
+        "volta.service.aircon"
+      ],
+      "tracks": [
+        "automotive"
+      ]
+    },
+    {
+      "file": "s8-37-diesel.arc-module.json",
+      "id": "volta.service.diesel",
+      "title": "How a Diesel Works",
+      "unit": "Car care: diesel",
+      "summary": "See how hot air replaces the spark, how fuel gets to more than 20,000 psi, and why nobody looks for a leak by hand.",
+      "profile": "CONCEPT",
+      "dag_branch": "auto.diesel",
+      "prerequisites": [
+        "volta.service.fuel"
+      ],
+      "tracks": [
+        "automotive"
+      ]
+    },
+    {
+      "file": "s8-38-glow.arc-module.json",
+      "id": "volta.service.glow",
+      "title": "Glow Plugs and Turbos in Diesels",
+      "unit": "Car care: diesel",
+      "summary": "Help a cold diesel to start, find a dead heater with two measurements, and see what soot does to a turbo.",
+      "profile": "SKILL",
+      "dag_branch": "auto.diesel",
+      "prerequisites": [
+        "volta.service.diesel"
+      ],
+      "tracks": [
+        "automotive"
+      ]
+    },
+    {
+      "file": "s8-39-aftertreatment.arc-module.json",
+      "id": "volta.service.aftertreatment",
+      "title": "Diesel Exhaust Cleaning",
+      "unit": "Car care: diesel",
+      "summary": "See how a diesel traps its soot and burns it, what the blue cap is for, and why short trips make trouble.",
+      "profile": "CONCEPT",
+      "dag_branch": "auto.diesel",
+      "prerequisites": [
+        "volta.service.diesel",
+        "volta.service.emissions"
+      ],
+      "tracks": [
+        "automotive"
+      ]
+    },
+    {
+      "file": "s8-40-diesel-diag.arc-module.json",
+      "id": "volta.service.diesel-diag",
+      "title": "Finding Diesel Faults",
+      "unit": "Car care: diesel",
+      "summary": "Let smoke color, cranking speed and rail pressure lead you to the fault, with the cheap causes first.",
+      "profile": "CONCEPT",
+      "dag_branch": "auto.diesel",
+      "prerequisites": [
+        "volta.service.glow"
       ],
       "tracks": [
         "automotive"

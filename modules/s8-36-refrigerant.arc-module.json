@@ -1,0 +1,277 @@
+{
+  "id": "volta.service.refrigerant",
+  "version": "1.0.0",
+  "domain": "VOLTA Automotive — Car care: air conditioning",
+  "dag_branch": "auto.climate",
+  "profile": "CONCEPT",
+  "prerequisites": [
+    "volta.service.aircon"
+  ],
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "agent",
+    "generator_id": "claude-volta-service/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "epa-mvac",
+      "epa-609",
+      "epa-sales",
+      "alldata-ac"
+    ]
+  },
+  "content": {
+    "title": "Refrigerant Service and the Law",
+    "prequestion": {
+      "prompt": "Before reading: a mechanic wants to change a leaking air conditioning pipe. What has to happen to the refrigerant that is still inside?",
+      "options": [
+        "Let it out slowly, outdoors",
+        "Catch it with a machine",
+        "Burn it off",
+        "Not sure"
+      ],
+      "answer": 1,
+      "why": "It is a strong greenhouse gas, and letting it out on purpose is against federal law. A machine pulls it out, cleans it and weighs it.",
+      "why_not": [
+        "Outdoors does not help. It goes into the air just the same, and that is what the law forbids.",
+        null,
+        "Burned refrigerant makes very poisonous gases.",
+        null
+      ]
+    },
+    "reading_markdown": "## Why there is a law\n\nOld refrigerant, **R-12**, damaged the ozone layer. **R-134a** does not, but one pound warms the climate as much as more than a thousand pounds of carbon dioxide. **R-1234yf** is far milder, and it can burn. Most new cars in the United States have used it since about model year **2021**.\n\nThe Clean Air Act has a part for car air conditioners: **Section 609**. The agency behind it is the **EPA**.\n\n## Four rules\n\n- **No venting.** Nobody may let refrigerant into the air on purpose while servicing. That holds for professionals **and for you** at home.\n- **Certificate.** Whoever services a car's system **for pay** has to be certified under Section 609. Being paid includes favors and trades.\n- **Approved equipment.** The machine has to meet the EPA's standards, and the shop has to certify to the EPA that it owns such a machine.\n- **Records.** A shop keeps proof of its technicians' certificates, and notes where it sends recovered refrigerant. Records are kept for **three years**.\n\n## Who may buy it\n\nLarge containers are sold only to **certified** technicians. **Small cans** of up to 2 pounds of R-134a or R-1234yf may be sold to anyone, if they have a **self-sealing valve**. Some states are stricter.\n\nJust because you can buy a can does not make it a repair. A system that is low has a **leak**. And without a scale you cannot know how much is already in it.\n\n## The order of a service\n\n- **Identify.** What is really inside? A mixture is kept apart, in a container of its own.\n- **Recover.** The machine pulls it out and **weighs** it. Compare with the label under the hood.\n- **Find and repair** the leak. Nitrogen gas, UV dye or an electronic sniffer help. Never use **compressed air** mixed with refrigerant, because that can burn under pressure.\n- **Evacuate.** A vacuum pump takes out air and **water**. Water in the loop freezes in the valve and makes acid.\n- **Hold.** Pump off, and wait. If the vacuum falls, it still leaks.\n- **Charge by weight**, exactly what the label says, with the right **oil**.\n- **Test**, and write it down.\n\nToo little cools badly and starves the compressor of oil. **Too much** raises the pressure, and it cools badly, too. An error of 10% can already be felt in small systems.\n\n## Hybrids\n\nMany hybrids have an **electric compressor** on high voltage, with orange cables. It needs its own kind of oil, one that does not conduct. **Recognize it and leave it alone.**\n\n## Worked example\n\nLabel: **R-134a, 24 ounces**. The machine recovers **15 ounces**.\n\nMissing: 24 − 15 = **9 ounces**. That is 9 ÷ 24 = **37.5%** of the charge.\n\nA pipe joint glows under the UV lamp. New ring, vacuum, and after fifteen minutes it still holds. Then **24 ounces** go in by weight, not \"15 and a bit\".\n\nThe customer could have bought a small can. It would have hidden the leak for a few weeks. Then those ounces would have been in the air as well."
+  },
+  "gate": {
+    "type": "CLOZE",
+    "scoring_class": "B",
+    "expected_duration_s": 600,
+    "pass_threshold": {
+      "min_correct": 6,
+      "item_count": 6
+    },
+    "prompt": "A certified technician services an R-1234yf system. The label says 20 ounces. The machine recovers 13 ounces.",
+    "validation_payload": {
+      "accuracy_metric": "correct_slot_ratio",
+      "accept": [
+        [
+          "7"
+        ],
+        [
+          "35"
+        ],
+        [
+          "20"
+        ],
+        [
+          "still a leak"
+        ],
+        [
+          "needs a certificate"
+        ],
+        [
+          "a separate container"
+        ]
+      ],
+      "slot_labels": [
+        "Ounces that are missing",
+        "Share of the charge that is missing",
+        "After the repair and the vacuum, charge this many ounces",
+        "The vacuum falls slowly with the pump off. There is",
+        "A friend offers a dinner for the same work. The friend's helper",
+        "The identifier finds two refrigerants. They go into"
+      ],
+      "slot_units": [
+        null,
+        "%",
+        null,
+        null,
+        null,
+        null
+      ],
+      "slot_options": [
+        null,
+        null,
+        null,
+        [
+          "still a leak",
+          "too much oil",
+          "enough refrigerant"
+        ],
+        [
+          "needs a certificate",
+          "needs no certificate",
+          "needs only gloves"
+        ],
+        [
+          "a separate container",
+          "the normal tank",
+          "the open air"
+        ]
+      ],
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+    "revisit": "What the law asks of a shop, who counts as paid, and why each step of a service comes where it does",
+    "hints": [
+      "The label tells you what belongs in the system. The machine tells you what was left.",
+      "A favor in return counts as payment."
+    ]
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "REDUCTIVE",
+    "prompt": "A friend wants to let out the rest of the refrigerant \"because it is almost empty anyway\". Answer in two or three sentences, with one reason from the law and one from safety.",
+    "calibration_question": "Would your friend know what to do instead?",
+    "accessible_equivalent": "Speak the answer."
+  },
+  "drills": [
+    {
+      "id": "volta.service.refrigerant.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 75,
+      "pass_threshold": {
+        "min_correct": 3,
+        "item_count": 3
+      },
+      "prompt": "Complete each statement.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "illegal for everyone"
+          ],
+          [
+            "609"
+          ],
+          [
+            "weight"
+          ]
+        ],
+        "slot_labels": [
+          "Letting refrigerant into the air on purpose is",
+          "The certificate for car air conditioners is named after Section",
+          "The right amount is measured by"
+        ],
+        "slot_units": [
+          null,
+          null,
+          null
+        ],
+        "slot_options": [
+          [
+            "illegal for everyone",
+            "allowed outdoors",
+            "allowed for small amounts"
+          ],
+          null,
+          [
+            "weight",
+            "pressure",
+            "the temperature of the vent"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+      "explanation": "The ban holds at home, too. Section 609 covers cars. Only a scale shows the amount."
+    },
+    {
+      "id": "volta.service.refrigerant.d7.order",
+      "type": "ORDER_SEQUENCE",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 150,
+      "pass_threshold": {
+        "min_correct": 15,
+        "item_count": 15
+      },
+      "prompt": "Put the steps of a refrigerant service in order.",
+      "validation_payload": {
+        "accuracy_metric": "kendall_tau",
+        "correct": [
+          "Identify what is in the system",
+          "Recover and weigh it",
+          "Repair the leak",
+          "Pull a vacuum",
+          "Switch the pump off and see if the vacuum holds",
+          "Charge by weight"
+        ]
+      },
+      "accessible_equivalent": "Move buttons beside each step, labelled for a screen reader; scored the same way.",
+      "explanation": "Test before it goes into the machine, empty before you open, tight before you fill."
+    },
+    {
+      "id": "volta.service.refrigerant.d30.recall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 9
+      },
+      "prompt": "Without notes: name the rules for servicing car air conditioners, and the order of a service.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "venting",
+          "certificate",
+          "equipment",
+          "records",
+          "recover",
+          "leak",
+          "vacuum",
+          "weight",
+          "identify"
+        ],
+        "keyword_synonyms": {
+          "venting": [
+            "vent",
+            "into the air",
+            "let out"
+          ],
+          "certificate": [
+            "certified",
+            "609"
+          ],
+          "equipment": [
+            "machine"
+          ],
+          "records": [
+            "three years",
+            "write"
+          ],
+          "recover": [
+            "recovered",
+            "pull out"
+          ],
+          "leak": [
+            "repair"
+          ],
+          "vacuum": [
+            "evacuate"
+          ],
+          "weight": [
+            "weigh",
+            "scale",
+            "label"
+          ],
+          "identify": [
+            "identifier",
+            "mixture"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A spoken answer turned into text by the device; scored the same way.",
+      "explanation": "Nobody vents refrigerant. Paid work needs a Section 609 certificate and approved equipment, and shops keep records for three years. Identify, recover and weigh, repair the leak, pull a vacuum and see if it holds, charge by weight, and write it down."
+    }
+  ]
+}

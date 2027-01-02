@@ -1,0 +1,238 @@
+{
+  "id": "volta.service.body",
+  "version": "1.0.0",
+  "domain": "VOLTA Automotive — Car care: electrical",
+  "dag_branch": "auto.electrical",
+  "profile": "CONCEPT",
+  "prerequisites": [
+    "volta.service.lights"
+  ],
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "agent",
+    "generator_id": "claude-volta-service/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "snapon-bcm",
+      "snapon-body"
+    ]
+  },
+  "content": {
+    "title": "Body Electrical",
+    "prequestion": {
+      "prompt": "Before reading: you press the switch for a window. In a modern car, what does the switch usually do?",
+      "options": [
+        "It connects the motor to the battery",
+        "It asks a computer to move the window",
+        "It pulls a cable in the door",
+        "Not sure"
+      ],
+      "answer": 1,
+      "why": "The switch sends a request. A computer decides, and then it feeds the motor. So a dead window has more suspects than before, but the computer can help you to sort them.",
+      "why_not": [
+        "That was so in older cars, and it still is in a few.",
+        null,
+        "The cable in the door lifts the glass, but a motor pulls it.",
+        null
+      ]
+    },
+    "reading_markdown": "## Input, decision, output\n\nWindows, locks, wipers, mirrors, horn, inside lights: all of them belong to the **body electrical** system. A **body control module**, or BCM, runs most of it.\n\nEvery function has three parts:\n\n- **Input:** a switch or a sensor says what is wanted.\n- **Decision:** the module checks if it is allowed.\n- **Output:** the module feeds a motor, a lamp or a relay.\n\nA dead function can be missing any of the three. The scan tool tests the two ends.\n\n## Two questions for the scan tool\n\n**What do you hear?** Open the **live data** and press the switch. If the line changes, the input is good: switch, wire and module understand each other.\n\n**What can you do?** Start a **functional test**, also called an output test. The tool tells the module to run the part, without the switch. If the part moves, the output is good: module, wire, motor and ground.\n\nThat splits the circuit in the middle. Two minutes, and no panel has been taken off.\n\n- Input good, output bad: look at motor, wire, fuse, ground.\n- Input bad, output good: look at the switch and its wire.\n- Both good: the **decision** is the reason. Perhaps the child lock is on, or a door counts as open.\n\n## Messages instead of wires\n\nMany switches do not have a wire for each button. They talk over **LIN**, a single wire with 12 V pulses that links small parts to a module. The modules talk to each other over **CAN**, which you met in the lesson on networks.\n\nSuch a switch is itself a small computer. It needs **power and ground**. Check both before you call it bad.\n\n## Several faults at once\n\nThree things that fail in the same moment have **one** cause most of the time. Look in the wiring diagram for what they **share**: a fuse, a ground, a connector, a module. Water in a footwell or a broken wire in the **rubber boot** of a door are old friends. The wires there bend each time the door opens.\n\n## When it does not sleep\n\nAfter you lock the car, its modules go to sleep one by one. That may take half an hour. Then only a few hundredths of an amp should flow. If one stays awake, the battery is empty in days. You measured this in the lesson on drains.\n\n## New parts must be introduced\n\nA new module often has to be **coded** to the car. A window has to **learn** its top again after the battery was off, or the pinch guard will not work.\n\n**Airbags sit in doors, seats, roof and steering wheel.** Yellow plugs belong to them. Recognize them and leave them alone. Work near one is for a trained technician.\n\n## Worked example\n\nEli's rear wiper is dead. The washer at the back works.\n\nLive data, switch pressed: **\"rear wiper: requested\"**. The input is good.\n\nFunctional test, \"rear wiper on\": nothing moves, and nothing clicks. The output is bad.\n\nAt the wiper motor, in the same test: **12.2 V** on the power wire, and on the ground wire **12.2 V** as well. So no current flows, and the path back is **open**. In the rubber boot of the tailgate one wire is broken clean through: the ground.\n\nNo module, no switch, no motor. One wire."
+  },
+  "gate": {
+    "type": "CLASSIFY",
+    "scoring_class": "B",
+    "expected_duration_s": 540,
+    "pass_threshold": {
+      "min_correct": 8,
+      "item_count": 9
+    },
+    "prompt": "Sort each finding by the part of the circuit it points to. You need 8 of 9.",
+    "validation_payload": {
+      "accuracy_metric": "bucket_assignment",
+      "buckets": {
+        "Input side": [
+          "Live data never change when you press the button",
+          "The output test locks all the doors, and the button does not",
+          "The switch gets no 12 V at its own connector"
+        ],
+        "Output side": [
+          "Live data say \"pressed\", and the output test does nothing",
+          "The motor gets 12 V and ground and stands still",
+          "The fuse of the seat motor is blown"
+        ],
+        "The decision": [
+          "Rear windows work from the front only, and the child lock is on",
+          "The sunroof stops in rain because a sensor reports water",
+          "Both tests pass, but the computer counts the hood as open"
+        ]
+      },
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "A keyboard-operated list with a labelled choice for each line; scored the same way.",
+    "revisit": "What live data prove, what an output test proves, and what is left when both are good",
+    "hints": [
+      "If a thing moves on the order of the scan tool, which half is proven?",
+      "If nothing is broken and it still does not run, perhaps the computer has a reason."
+    ]
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "GENERATIVE",
+    "prompt": "Invent a fault in a car's power door lock. Write what the live data and the output test show, and let a friend find out which half is bad.",
+    "calibration_question": "Do your two results point to one half only?",
+    "accessible_equivalent": "Speak the fault and its two results."
+  },
+  "drills": [
+    {
+      "id": "volta.service.body.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 75,
+      "pass_threshold": {
+        "min_correct": 3,
+        "item_count": 3
+      },
+      "prompt": "Complete each statement.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "input"
+          ],
+          [
+            "1"
+          ],
+          [
+            "airbag system"
+          ]
+        ],
+        "slot_labels": [
+          "Live data that change when you press the switch prove the",
+          "A LIN network uses this many wires for its messages",
+          "Yellow plugs under a seat belong to the"
+        ],
+        "slot_units": [
+          null,
+          null,
+          null
+        ],
+        "slot_options": [
+          [
+            "input",
+            "output",
+            "battery"
+          ],
+          null,
+          [
+            "airbag system",
+            "seat heater",
+            "radio"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+      "explanation": "Live data show what the module hears. LIN is a single wire. Yellow means airbag: leave it alone."
+    },
+    {
+      "id": "volta.service.body.d7.set",
+      "type": "CONSTRUCT_SET",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 150,
+      "pass_threshold": {
+        "ratio": 1.0
+      },
+      "prompt": "The horn, the cruise buttons and the radio buttons on a steering wheel all stopped together. Which three are good first checks?",
+      "validation_payload": {
+        "accuracy_metric": "set_f1",
+        "correct_set": [
+          "The fuse that they share",
+          "The ground that they share",
+          "The connector that all three pass through"
+        ],
+        "distractors": [
+          "A new horn",
+          "A new radio",
+          "The fuel pump",
+          "Each button, one after the other",
+          "The brake fluid"
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A labelled checkbox list; scored the same way.",
+      "explanation": "Three at once: one cause. Look for what they share. And the steering wheel itself holds an airbag, so the work there is for a technician."
+    },
+    {
+      "id": "volta.service.body.d30.recall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 8
+      },
+      "prompt": "Without notes: explain how you use a scan tool to find the fault when a power window does not move.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "live data",
+          "input",
+          "output",
+          "module",
+          "power",
+          "ground",
+          "shared",
+          "network"
+        ],
+        "keyword_synonyms": {
+          "live data": [
+            "data"
+          ],
+          "input": [
+            "switch",
+            "button"
+          ],
+          "output": [
+            "functional test",
+            "output test"
+          ],
+          "module": [
+            "bcm",
+            "computer"
+          ],
+          "power": [
+            "12 v",
+            "voltage",
+            "fuse"
+          ],
+          "ground": [
+            "return"
+          ],
+          "shared": [
+            "share",
+            "common"
+          ],
+          "network": [
+            "lin",
+            "can",
+            "message"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A spoken answer turned into text by the device; scored the same way.",
+      "explanation": "Live data show if the module hears the switch. The output test shows if the module can move the window. Input bad: check the switch with its power and ground. Output bad: check motor, fuse, wire and ground. Several faults at once: look for what they share."
+    }
+  ]
+}

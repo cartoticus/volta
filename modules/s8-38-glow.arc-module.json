@@ -1,0 +1,308 @@
+{
+  "id": "volta.service.glow",
+  "version": "1.0.0",
+  "domain": "VOLTA Automotive — Car care: diesel",
+  "dag_branch": "auto.diesel",
+  "profile": "SKILL",
+  "prerequisites": [
+    "volta.service.diesel"
+  ],
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "agent",
+    "generator_id": "claude-volta-service/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "denso-glow",
+      "aa1-diesel"
+    ]
+  },
+  "content": {
+    "title": "Glow Plugs and Turbos in Diesels",
+    "prequestion": {
+      "prompt": "Before reading: on a cold morning a diesel shakes and smokes white for a minute. Then it runs well. What is the best guess?",
+      "options": [
+        "The engine is worn out",
+        "One cylinder was too cold to burn its fuel",
+        "The oil is too thin",
+        "Not sure"
+      ],
+      "answer": 1,
+      "why": "A cold cylinder block takes the heat out of the squeezed air. Without help, the fuel does not light. After a minute the metal is warm, and the fault seems to be gone.",
+      "why_not": [
+        "A worn engine does not get well after one minute each day.",
+        null,
+        "Thin oil would make it easier to start.",
+        null
+      ]
+    },
+    "reading_markdown": "## Help for cold air\n\nA diesel lives from hot air. In the cold, the metal takes the heat away as fast as the piston makes it. So each cylinder has a **glow plug**, a small heater whose tip sits in the combustion chamber.\n\n- Key on: the **glow plug relay** or a control module feeds all plugs. Their tips reach over **1,500 °F** in a few seconds.\n- The lamp with the little **coil** goes out: now you can start.\n- After the start they go on glowing for a while. The engine runs more smoothly and smokes less.\n\nSome diesels use one **heater in the intake** instead.\n\n## One heater fails\n\nWith one dead plug out of four, the car starts on three. It **shakes**, and **white smoke** comes out, which is fuel that did not burn. Once it is warm, all is well.\n\nIn summer you may not notice it at all.\n\n## Two measurements\n\n**First the power.** Engine cold, key on. Measure at the relay's output: battery voltage for some seconds. Nothing there? Then look at the fuse, the relay, the wiring and the temperature sensor.\n\n**Then each plug.** Key off. Take off the **bar or wires** that join the plugs. Measure from the tip of each plug to the engine, in ohms.\n\n- **Low and all alike:** good. Often about **0.5 to 2 Ω**, and the manual has the figure.\n- **OL, no reading:** broken inside.\n- **One much higher than its neighbors:** on its way out.\n\nLeave the bar on, and the meter sees all of them side by side. Then the good ones hide the bad one.\n\nA plug of 1 Ω on 12 V takes 12 ÷ 1 = **12 A** when it is warm. Four of them take nearly 50 A. That is why the relay is so big.\n\nMany modern plugs are made for **less than 12 V**, for example 7 V or 4.4 V. The module sends them pulses. Never connect one straight to a battery.\n\n## Taking one out\n\nThey sit in the metal for years, and they are thin. If one **breaks off**, the repair may cost more than a hundred plugs. So: a **warm** engine, penetrating oil the day before, a small torque wrench, and **stop at the maker's limit**. A careful shop does it better.\n\n## Turbos and soot\n\nNearly every diesel has a turbo. Many have **movable vanes** around the turbine, called **variable geometry**. At low speed they close to a narrow gap, so the exhaust hits the wheel faster and the boost comes early.\n\n**Soot** can make the vanes stick. A car that is only driven gently in town is at risk.\n\n- Stuck **open:** weak at low speed, black smoke.\n- Stuck **closed:** too much boost, and the computer cuts the power.\n\nCompare wanted and actual boost, as you did in the lesson on turbos. Then ask if the vanes stick or if their **actuator** is bad. Those are two different bills.\n\n## Worked example\n\nRavi's diesel has four plugs, and it shakes in the cold. Relay output with the key on: **12.1 V**. Power is there.\n\nBar off. The plugs: **1.1 Ω, 1.0 Ω, 1.1 Ω, 5.5 Ω**.\n\nNo plug is open. But the last one is five times as high. Its current is 12.1 ÷ 5.5 = **2.2 A**, and a good one takes 12.1 ÷ 1.1 = **11 A**. So it gets hardly warm.\n\nWith the bar on, the meter would have shown about 0.3 Ω, and everything would have looked fine."
+  },
+  "gate": {
+    "type": "CLOZE",
+    "scoring_class": "B",
+    "expected_duration_s": 600,
+    "pass_threshold": {
+      "min_correct": 6,
+      "item_count": 6
+    },
+    "prompt": "Cold engine, 12 V at the relay's output, bar taken off. The plugs measure 0.8 Ω, 0.8 Ω, OL and 0.8 Ω.",
+    "validation_payload": {
+      "accuracy_metric": "correct_slot_ratio",
+      "accept": [
+        [
+          "15"
+        ],
+        [
+          "45"
+        ],
+        [
+          "0"
+        ],
+        [
+          "does its work"
+        ],
+        [
+          "a low value that looks good"
+        ],
+        [
+          "warm"
+        ]
+      ],
+      "slot_labels": [
+        "Current of one good plug",
+        "Current of all four together, as they are now",
+        "Current of the third plug",
+        "The relay",
+        "With the bar on, the meter would show",
+        "The best moment to take out the bad plug is with the engine"
+      ],
+      "slot_units": [
+        "A",
+        "A",
+        "A",
+        null,
+        null,
+        null
+      ],
+      "slot_options": [
+        null,
+        null,
+        null,
+        [
+          "does its work",
+          "is stuck open",
+          "needs oil"
+        ],
+        [
+          "a low value that looks good",
+          "OL",
+          "12 Ω"
+        ],
+        [
+          "warm",
+          "frozen",
+          "running"
+        ]
+      ],
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+    "revisit": "Why power comes before plugs, why each plug is measured alone, and what Ohm's law says about its heat",
+    "hints": [
+      "Current is volts divided by ohms, for each plug on its own. Then add them up.",
+      "Current needs a closed path."
+    ]
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "GENERATIVE",
+    "prompt": "Make up a diesel with a cold-start problem. Give the voltage at the relay and four resistances, and let a friend find the fault. Prepare the answer with its reason.",
+    "calibration_question": "Is there only one fault that fits your numbers?",
+    "accessible_equivalent": "Speak the numbers and the answer."
+  },
+  "drills": [
+    {
+      "id": "volta.service.glow.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 75,
+      "pass_threshold": {
+        "min_correct": 3,
+        "item_count": 3
+      },
+      "prompt": "Complete each statement.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "heater"
+          ],
+          [
+            "did not burn"
+          ],
+          [
+            "soot"
+          ]
+        ],
+        "slot_labels": [
+          "A glow plug is a small",
+          "White smoke after a cold start is fuel that",
+          "In a turbo with movable vanes, what makes them stick is"
+        ],
+        "slot_units": [
+          null,
+          null,
+          null
+        ],
+        "slot_options": [
+          [
+            "heater",
+            "spark plug",
+            "sensor"
+          ],
+          [
+            "did not burn",
+            "burned twice",
+            "is oil"
+          ],
+          [
+            "soot",
+            "ice",
+            "dust from the road"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+      "explanation": "The plug warms the chamber. Unburned fuel leaves as white mist. Gentle driving leaves soot on the vanes."
+    },
+    {
+      "id": "volta.service.glow.d7.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 150,
+      "pass_threshold": {
+        "min_correct": 4,
+        "item_count": 4
+      },
+      "prompt": "Plugs of 1.2 Ω on 12 V.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "10"
+          ],
+          [
+            "60"
+          ],
+          [
+            "1"
+          ],
+          [
+            "cold"
+          ]
+        ],
+        "slot_labels": [
+          "Current of one plug",
+          "Current of six such plugs",
+          "One plug measures 12 Ω. Its current is",
+          "So that plug stays"
+        ],
+        "slot_units": [
+          "A",
+          "A",
+          "A",
+          null
+        ],
+        "slot_options": [
+          null,
+          null,
+          null,
+          [
+            "cold",
+            "hotter than the others"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+      "explanation": "12 ÷ 1.2 = 10 A, and six take 60 A. At 12 Ω only 1 A flows. Little current, little heat."
+    },
+    {
+      "id": "volta.service.glow.d30.recall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 9
+      },
+      "prompt": "Without notes: explain what glow plugs do, and how you find out why a diesel starts badly in the cold.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "heat",
+          "cold",
+          "relay",
+          "voltage",
+          "resistance",
+          "bar",
+          "white smoke",
+          "break",
+          "current"
+        ],
+        "keyword_synonyms": {
+          "heat": [
+            "heater",
+            "hot",
+            "warm"
+          ],
+          "cold": [
+            "winter"
+          ],
+          "relay": [
+            "module"
+          ],
+          "voltage": [
+            "12 v",
+            "power"
+          ],
+          "resistance": [
+            "ohms"
+          ],
+          "bar": [
+            "separate",
+            "alone",
+            "each"
+          ],
+          "white smoke": [
+            "smoke"
+          ],
+          "break": [
+            "breaks",
+            "broken",
+            "warm engine"
+          ],
+          "current": [
+            "amps"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A spoken answer turned into text by the device; scored the same way.",
+      "explanation": "Glow plugs heat the chamber of a cold diesel. White smoke and shaking after a cold start point to a dead one. Check the voltage at the relay output, take the bar off, and measure each plug: low and alike is good, OL is broken. Turn plugs out of a warm engine only, because they break."
+    }
+  ]
+}

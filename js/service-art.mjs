@@ -3,6 +3,7 @@
    Every drawing gets its own ids, because a page can show many of them at once. */
 import { ENGINE_TOOL, engineScenes } from './engine-art.mjs';
 import { CHASSIS_TOOL, chassisScenes } from './chassis-art.mjs';
+import { POWER_TOOL, powerScenes } from './power-art.mjs';
 let count = 0;
 const DEFS = id => `<defs>
   <linearGradient id="${id}steel" x2="0" y2="1"><stop stop-color="#eef2f4"/><stop offset=".45" stop-color="#a3adb3"/><stop offset="1" stop-color="#59646b"/></linearGradient>
@@ -152,7 +153,7 @@ const SCENES = {
   },
 };
 const BASE = { at, ring, label, plate, nut, floor };
-Object.assign(SCENES, engineScenes(BASE), chassisScenes({ ...BASE, drop, jackArt, standArt, wheel }));
+Object.assign(SCENES, engineScenes(BASE), powerScenes(BASE), chassisScenes({ ...BASE, drop, jackArt, standArt, wheel }));
 /** One scene as the inside of an svg, 360 by 300. */
 export function sceneArt(name, s) { const id = `sv${++count}`; return DEFS(id) + SCENES[name](s, key => `url(#${id}${key})`); }
 export const SCENE_IDS = Object.keys(SCENES);
@@ -190,6 +191,6 @@ const TOOL = {
   meter: '<rect x="20" y="1" width="24" height="32" rx="5" fill="#dd8246" stroke="#743a17"/><rect x="23" y="4" width="18" height="9" fill="#cbd9b9"/><circle cx="32" cy="22" r="6" fill="#23292c"/>',
   newsensor: '<rect x="8" y="12" width="16" height="10" fill="#23292c" stroke="#9aa5ab"/><rect x="22" y="8" width="16" height="18" rx="3" fill="#39434a" stroke="#9aa5ab"/><path d="M38 17Q50 17 60 8" fill="none" stroke="#7a868c" stroke-width="4"/>',
 };
-Object.assign(TOOL, ENGINE_TOOL, CHASSIS_TOOL);
+Object.assign(TOOL, ENGINE_TOOL, CHASSIS_TOOL, POWER_TOOL);
 export const toolArt = id => `<svg class="sv-tool" viewBox="0 0 64 34" aria-hidden="true">${TOOL[id]}</svg>`;
 export const TOOL_IDS = Object.keys(TOOL);

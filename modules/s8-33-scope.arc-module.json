@@ -1,0 +1,275 @@
+{
+  "id": "volta.service.scope",
+  "version": "1.0.0",
+  "domain": "VOLTA Automotive — Car care: electrical",
+  "dag_branch": "auto.electrical",
+  "profile": "SKILL",
+  "prerequisites": [
+    "volta.service.body"
+  ],
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "agent",
+    "generator_id": "claude-volta-service/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "vsp-dso",
+      "vsp-wave"
+    ]
+  },
+  "content": {
+    "title": "Reading an Oscilloscope",
+    "prequestion": {
+      "prompt": "Before reading: a sensor signal drops out for a thousandth of a second, three times a minute. Your multimeter shows a steady 2.5 V. Why?",
+      "options": [
+        "The meter is broken",
+        "The meter shows an average and is too slow",
+        "The fault is not electrical",
+        "Not sure"
+      ],
+      "answer": 1,
+      "why": "A meter takes a few readings each second and shows something like their average. A gap this short does not change that number.",
+      "why_not": [
+        "It does its job. The job is a different one.",
+        null,
+        "It is electrical, but you need a tool that is fast enough to see it.",
+        null
+      ]
+    },
+    "reading_markdown": "## A picture of voltage\n\nAn **oscilloscope**, or scope, draws **voltage against time**. Up is more voltage. Right is later.\n\nA meter says \"2.5 volts\". The scope shows if that is a steady 2.5 V, or 0 and 5 V in turn.\n\n![fig:scope-wave]\n\nThe screen has a **grid** of squares. Techs call them **divisions**. Two settings say what a square is worth:\n\n- **Volts per square**, for the height.\n- **Time per square**, for the width.\n\nThen you only count. Height: squares × volts. Width: squares × time.\n\n## The third setting\n\nThe scope draws from left to right, again and again. If each drawing starts at a different point of the wave, the picture runs away.\n\nThe **trigger** fixes that. It says: start each time the signal **rises** (or falls) through this voltage. Put it at about **half** of the height, and the picture stands still.\n\nThree settings, in this order: **height, width, trigger**.\n\n## What to read\n\n- **Amplitude:** how high, from the lowest to the highest point.\n- **Period:** the time of **one full repeat**.\n- **Frequency:** repeats per second, in hertz. With the period in milliseconds: **frequency = 1,000 ÷ period**.\n- **Duty cycle:** the part of the period that is **on**, in percent.\n- **Shape:** sharp corners or round ones, a clean floor, every pulse there.\n\nWith an engine the shape matters most. The same pulse should come again and again. **One that is different is the clue.**\n\n## What signals look like\n\n- **Hall sensor:** square pulses, always the same height. Only their number per second changes.\n- **Inductive sensor:** a soft wave. It gets **higher** and closer together as the wheel turns faster.\n- **Duty-cycle control:** a square wave whose on-time changes.\n\nYou met these sensors before. The scope lets you look at them.\n\n## Keep the scope alive\n\n- **Check the limit** printed beside the input. Common ones are made for up to some tens or hundreds of volts.\n- When a **coil** is switched off, its voltage jumps. At an injector that may be **60 V or more**. At the coils that make the spark it is **many thousands**. Stay away from ignition parts.\n- Use an **attenuator**, a lead that divides the voltage by 10, if you are not sure.\n- The black lead goes to **ground**, and nowhere else.\n- No probing in a **hybrid's orange cables**.\n\nKeep leads and sleeves away from belts and fans.\n\n## Worked example\n\nAna looks at a wheel speed sensor. Settings: **2 V** per square, **5 ms** per square.\n\n- Height: 2.5 squares. 2.5 × 2 = **5 V**.\n- One repeat: 4 squares. 4 × 5 = **20 ms**.\n- Frequency: 1,000 ÷ 20 = **50 Hz**.\n- On-time: 1 square, so 5 ms. Duty cycle: 5 ÷ 20 = **25%**.\n\nThen she turns the wheel slowly by hand and watches. At the same place in each turn, one pulse is missing. The ring that the sensor reads has **one broken tooth**. The meter had shown nothing odd."
+  },
+  "gate": {
+    "type": "CLOZE",
+    "scoring_class": "B",
+    "expected_duration_s": 600,
+    "pass_threshold": {
+      "min_correct": 6,
+      "item_count": 6
+    },
+    "prompt": "A square wave on the screen: 1 V per square, 2 ms per square. It is 3 squares high. One repeat is 5 squares wide, and for 2 of these squares it is high.",
+    "validation_payload": {
+      "accuracy_metric": "correct_slot_ratio",
+      "accept": [
+        [
+          "3"
+        ],
+        [
+          "10"
+        ],
+        [
+          "100"
+        ],
+        [
+          "40"
+        ],
+        [
+          "trigger"
+        ],
+        [
+          "time per square"
+        ]
+      ],
+      "slot_labels": [
+        "Amplitude",
+        "Period",
+        "Frequency",
+        "Duty cycle",
+        "The wave drifts sideways. You set the",
+        "The wave is now 20 squares wide and hard to read. Change the"
+      ],
+      "slot_units": [
+        "V",
+        "ms",
+        "Hz",
+        "%",
+        null,
+        null
+      ],
+      "slot_options": [
+        null,
+        null,
+        null,
+        null,
+        [
+          "trigger",
+          "volts per square",
+          "brightness"
+        ],
+        [
+          "time per square",
+          "volts per square",
+          "black lead"
+        ]
+      ],
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+    "revisit": "What a square is worth in each direction, and how to turn the width of one repeat into repeats per second",
+    "hints": [
+      "Multiply squares by what one square is worth.",
+      "A full repeat includes the high part and the low part."
+    ]
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "SPATIAL",
+    "prompt": "Draw a square wave by hand with a period of 4 squares and a duty cycle of 25%. Mark amplitude, period and on-time. Then draw the same wave at twice the frequency.",
+    "calibration_question": "Is the second wave just as high as the first?",
+    "accessible_equivalent": "Describe both drawings in words, with the number of squares for each part."
+  },
+  "drills": [
+    {
+      "id": "volta.service.scope.d1.classify",
+      "type": "CLASSIFY",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 75,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 5
+      },
+      "prompt": "Sort each setting or reading by the direction it belongs to.",
+      "validation_payload": {
+        "accuracy_metric": "bucket_assignment",
+        "buckets": {
+          "Up and down": [
+            "Volts per square",
+            "Amplitude"
+          ],
+          "Left to right": [
+            "Time per square",
+            "Period",
+            "Pulse width"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A keyboard-operated list with a labelled choice for each line; scored the same way.",
+      "explanation": "Voltage goes up and down. Time goes from left to right."
+    },
+    {
+      "id": "volta.service.scope.d7.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 150,
+      "pass_threshold": {
+        "min_correct": 4,
+        "item_count": 4
+      },
+      "prompt": "Time per square 5 ms. One repeat is 2 squares wide, and it is high for 1 square.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "10"
+          ],
+          [
+            "100"
+          ],
+          [
+            "50"
+          ],
+          [
+            "more pulses per second"
+          ]
+        ],
+        "slot_labels": [
+          "Period",
+          "Frequency",
+          "Duty cycle",
+          "With a Hall sensor, a faster wheel gives"
+        ],
+        "slot_units": [
+          "ms",
+          "Hz",
+          "%",
+          null
+        ],
+        "slot_options": [
+          null,
+          null,
+          null,
+          [
+            "more pulses per second",
+            "higher pulses",
+            "softer corners"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+      "explanation": "2 × 5 = 10 ms, 1,000 ÷ 10 = 100 Hz, and 5 ÷ 10 = 50%. Hall pulses keep their height."
+    },
+    {
+      "id": "volta.service.scope.d30.recall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 8
+      },
+      "prompt": "Without notes: explain what an oscilloscope shows, the three settings that you need, and how you read the frequency.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "voltage",
+          "time",
+          "squares",
+          "trigger",
+          "period",
+          "frequency",
+          "duty cycle",
+          "shape"
+        ],
+        "keyword_synonyms": {
+          "voltage": [
+            "volts"
+          ],
+          "time": [
+            "later",
+            "seconds"
+          ],
+          "squares": [
+            "square",
+            "divisions",
+            "division",
+            "grid"
+          ],
+          "trigger": [
+            "stands still",
+            "starts"
+          ],
+          "period": [
+            "repeat"
+          ],
+          "frequency": [
+            "hertz",
+            "hz"
+          ],
+          "duty cycle": [
+            "on-time"
+          ],
+          "shape": [
+            "missing",
+            "pulse",
+            "pulses"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A spoken answer turned into text by the device; scored the same way.",
+      "explanation": "It draws voltage upward and time to the right. Set volts per square, time per square and the trigger, so that the picture stands still. Count the squares of one repeat, multiply by the time per square, and divide 1,000 by the milliseconds. A missing or different pulse is the clue."
+    }
+  ]
+}

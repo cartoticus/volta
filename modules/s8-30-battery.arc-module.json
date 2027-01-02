@@ -1,0 +1,237 @@
+{
+  "id": "volta.service.battery",
+  "version": "1.0.0",
+  "domain": "VOLTA Automotive — Car care: electrical",
+  "dag_branch": "auto.electrical",
+  "profile": "CONCEPT",
+  "prerequisites": [
+    "volta.service.charging"
+  ],
+  "invalidation_policy": "REVIEW",
+  "provenance": {
+    "authored_by": "agent",
+    "generator_id": "claude-volta-service/4.4.0",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "sources": [
+      "tr-battery",
+      "vsp-battery"
+    ]
+  },
+  "content": {
+    "title": "Battery Condition",
+    "prequestion": {
+      "prompt": "Before reading: a battery shows 12.6 volts in the evening. In the morning frost the car does not start. Can the battery be the reason?",
+      "options": [
+        "No, 12.6 volts is full",
+        "Yes, full does not mean strong",
+        "Only if the clock runs",
+        "Not sure"
+      ],
+      "answer": 1,
+      "why": "Voltage says how full it is. It does not say how many amps it can still give. A small cup can be full, too.",
+      "why_not": [
+        "It is full. But how big is the cup?",
+        null,
+        "The clock takes next to nothing and says little about a battery.",
+        null
+      ]
+    },
+    "reading_markdown": "## Full is not the same as healthy\n\nTwo questions, two tests:\n\n- **State of charge:** how full is it now? Measure the **voltage**, at rest.\n- **State of health:** how much can it still do? Use a **battery tester**.\n\nAn **empty** battery can be charged. A **worn** battery is replaced.\n\n## How full?\n\nA 12-volt battery has **six cells** of about 2.1 V. Let it rest for some hours and then measure:\n\n- **12.6 V**: 100%\n- **12.4 V**: about 75%\n- **12.2 V**: about 50%\n- **12.0 V**: about 25%\n\nOnly 0.6 V lie between full and nearly empty. So use a good meter.\n\nJust after a drive it shows too much. This **surface charge** goes away if you switch the headlights on for a few minutes, switch them off, and wait a little.\n\n## How strong?\n\n**CCA** means cold cranking amps: how many amps a new battery can give for 30 seconds at **0 °F** and still hold 7.2 V. It stands on the label.\n\nA modern tester sends a small signal through the battery and estimates what is left. It asks for the **type** and the **CCA**. Wrong input, wrong result. And an empty battery tests weak even if it is healthy. So **charge first, then judge**.\n\n## What wears it out\n\n**Heat** ages it. **Cold** shows it, because it gives less, and the engine is harder to turn. Short trips never fill it. Standing for weeks empties it. Many last about **four years**.\n\n## AGM\n\nIn an **AGM** battery the acid sits in glass mats. Cars with a **start-stop** system need this type. An ordinary battery would die soon in that job. An AGM does not like too much voltage, so its charger must have an **AGM setting**.\n\n## Changing it\n\n**Glasses and gloves.** A battery holds acid, and it gives off a gas that can explode. No flame, no sparks, no rings on your fingers.\n\n- **Negative off first, positive next.** The body of the car is connected to minus. Once that is off, a slipping wrench is harmless.\n- **Positive on first, negative last.** The same reason, the other way round.\n- Same **type** and **size**, and at least the same CCA. Clamp it down firmly.\n\nMany cars have a **battery sensor** on the negative clamp. The computer knows how old the battery is and charges an old one harder. So a new one must be **registered** with a scan tool. If not, it may be overcharged.\n\nIn some cars the battery is in the trunk or under a seat, and some need power from outside while you change it. The manual says so.\n\n## Worked example\n\nPia's battery: label **AGM, 640 CCA**, five years old. Rested, it reads **12.5 V**. Good.\n\nThe tester finds **352 CCA**. 352 ÷ 640 = **55%**.\n\nFull, and little more than half as strong as new. In summer it still starts the car. The first hard frost would end that. Replace it, register it, and recycle the old one.\n\nIf it had read **12.0 V**, the 55% would mean nothing. Charge it, and test again."
+  },
+  "gate": {
+    "type": "CLASSIFY",
+    "scoring_class": "B",
+    "expected_duration_s": 540,
+    "pass_threshold": {
+      "min_correct": 8,
+      "item_count": 9
+    },
+    "prompt": "Sort each battery by what should happen next. All were rested before the test. You need 8 of 9.",
+    "validation_payload": {
+      "accuracy_metric": "bucket_assignment",
+      "buckets": {
+        "Keep it": [
+          "12.6 V, 590 of 600 CCA",
+          "12.5 V, 480 of 500 CCA, two years old",
+          "12.6 V, 690 of 700 CCA, only the clamps are crusty"
+        ],
+        "Charge, then test again": [
+          "12.0 V, 410 of 600 CCA, lamp left on all night",
+          "12.1 V, 300 of 500 CCA",
+          "11.9 V, no CCA shown, parked for two months"
+        ],
+        "Replace it": [
+          "12.6 V, 240 of 600 CCA",
+          "12.5 V, 290 of 700 CCA, case swollen",
+          "Charged to 12.6 V, and then 200 of 500 CCA"
+        ]
+      },
+      "normalisation": {
+        "strip_diacritics": false
+      }
+    },
+    "accessible_equivalent": "A keyboard-operated list with a labelled choice for each line; scored the same way.",
+    "revisit": "The difference between how full and how strong, and why an empty battery must be charged before you judge it",
+    "hints": [
+      "Look at the volts first. Only a full battery gives an honest result for strength.",
+      "Dirty clamps are not a worn battery."
+    ]
+  },
+  "analog_synthesis": {
+    "taxonomy_type": "COMPARATIVE",
+    "prompt": "Compare a battery with a water bucket. What is the voltage, what is the CCA, and what does age do? Where does the picture stop working?",
+    "calibration_question": "Did you keep \"full\" and \"strong\" apart?",
+    "accessible_equivalent": "Speak the comparison, one point at a time."
+  },
+  "drills": [
+    {
+      "id": "volta.service.battery.d1.cloze",
+      "type": "CLOZE",
+      "scoring_class": "B",
+      "interval_tier": "RECOGNITION",
+      "expected_duration_s": 75,
+      "pass_threshold": {
+        "min_correct": 3,
+        "item_count": 3
+      },
+      "prompt": "Complete each statement.",
+      "validation_payload": {
+        "accuracy_metric": "correct_slot_ratio",
+        "accept": [
+          [
+            "negative"
+          ],
+          [
+            "75"
+          ],
+          [
+            "heat"
+          ]
+        ],
+        "slot_labels": [
+          "The clamp that comes off first is the",
+          "A rested battery at 12.4 V is about this full",
+          "What ages a battery most is"
+        ],
+        "slot_units": [
+          null,
+          "%",
+          null
+        ],
+        "slot_options": [
+          [
+            "negative",
+            "positive",
+            "easier one"
+          ],
+          null,
+          [
+            "heat",
+            "cold",
+            "rain"
+          ]
+        ],
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "The same blanks as labelled fields that a screen reader announces; scored the same way.",
+      "explanation": "Minus first, because the car's body is minus. 12.4 V is about three quarters. Heat ages it, and cold only reveals it."
+    },
+    {
+      "id": "volta.service.battery.d7.order",
+      "type": "ORDER_SEQUENCE",
+      "scoring_class": "B",
+      "interval_tier": "APPLICATION",
+      "expected_duration_s": 150,
+      "pass_threshold": {
+        "min_correct": 21,
+        "item_count": 21
+      },
+      "prompt": "Put the steps of a battery change in order.",
+      "validation_payload": {
+        "accuracy_metric": "kendall_tau",
+        "correct": [
+          "Read type and CCA on the label",
+          "Take off the negative clamp",
+          "Take off the positive clamp",
+          "Clamp the new battery down in its tray",
+          "Fit the positive clamp",
+          "Fit the negative clamp",
+          "Register the new battery with the scan tool"
+        ]
+      },
+      "accessible_equivalent": "Move buttons beside each step, labelled for a screen reader; scored the same way.",
+      "explanation": "Negative off first and on last, so that a slipping wrench cannot short the battery through the body."
+    },
+    {
+      "id": "volta.service.battery.d30.recall",
+      "type": "FREE_RECALL",
+      "scoring_class": "C",
+      "interval_tier": "GENERATIVE",
+      "expected_duration_s": 180,
+      "pass_threshold": {
+        "min_correct": 5,
+        "item_count": 9
+      },
+      "prompt": "Without notes: explain the difference between a battery that is empty and one that is worn out, and how you change a battery safely.",
+      "validation_payload": {
+        "accuracy_metric": "keyword_density",
+        "required_keywords": [
+          "voltage",
+          "charge",
+          "health",
+          "cca",
+          "surface charge",
+          "negative",
+          "first",
+          "agm",
+          "register"
+        ],
+        "keyword_synonyms": {
+          "voltage": [
+            "volts",
+            "12.6"
+          ],
+          "charge": [
+            "full",
+            "charged"
+          ],
+          "health": [
+            "strong",
+            "strength",
+            "worn"
+          ],
+          "cca": [
+            "cold cranking amps",
+            "amps"
+          ],
+          "surface charge": [
+            "rest",
+            "rested",
+            "headlights"
+          ],
+          "negative": [
+            "minus"
+          ],
+          "first": [
+            "before"
+          ],
+          "agm": [
+            "type"
+          ],
+          "register": [
+            "scan tool",
+            "registered"
+          ]
+        },
+        "normalisation": {
+          "strip_diacritics": false
+        }
+      },
+      "accessible_equivalent": "A spoken answer turned into text by the device; scored the same way.",
+      "explanation": "Voltage at rest tells how full it is, and a tester compares its strength with the CCA on the label. Charge an empty battery first and test again. Replace a full battery that is weak. Negative off first and on last, same type, clamped down, and registered if the car wants that."
+    }
+  ]
+}

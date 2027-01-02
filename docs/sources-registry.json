@@ -1,6 +1,6 @@
 {
-  "registry_version": "1.13.0",
-  "last_reviewed": "2027-01-01",
+  "registry_version": "1.14.0",
+  "last_reviewed": "2027-01-02",
   "note": "Every id in a module's provenance.sources must appear here. Lessons are original writing; these were used for facts and cross-checking. 'reading' is what each lesson shows the learner: where to check it, and what the links do not cover.",
   "sources": [
     {
@@ -2409,6 +2409,254 @@
       "publisher": "Know Your Parts",
       "url": "https://www.knowyourparts.com/technical-resources/hubs-bearings/symptoms-of-a-worn-wheel-hub-bearing/",
       "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "babcox-charging",
+      "title": "Charging system diagnostics and troubleshooting",
+      "publisher": "Brake & Front End",
+      "url": "https://www.brakeandfrontend.com/diagnostic-solutions-charging-system-diagnostics-troubleshooting/",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "vsp-12v",
+      "title": "Understanding the basics of the 12V system",
+      "publisher": "Vehicle Service Pros",
+      "url": "https://www.vehicleservicepros.com/service-repair/battery-and-electrical/article/53059077/automotive-maintenance-and-repair-association-amra-understanding-the-basics-of-the-12v-system",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "tr-battery",
+      "title": "The ins and outs of battery testing and service",
+      "publisher": "Tire Review",
+      "url": "https://www.tirereview.com/the-ins-and-outs-of-battery-testing-and-service/",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "vsp-battery",
+      "title": "Automotive battery analysis and management",
+      "publisher": "Vehicle Service Pros",
+      "url": "https://www.vehicleservicepros.com/service-repair/battery-and-electrical/article/21260122/automotive-battery-analysis-and-management",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "mobil-dim",
+      "title": "Troubleshooting dim car lightbulb problems",
+      "publisher": "Mobil",
+      "url": "https://www.mobil.com/en/lubricants/for-personal-vehicles/auto-care/vehicle-maintenance/troubleshooting-dim-car-lightbulb-problems",
+      "tier": "C",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "sbl-hyper",
+      "title": "LED turn signals blinking too fast (hyperflashing)",
+      "publisher": "Super Bright LEDs",
+      "url": "https://www.superbrightleds.com/blog/led-turn-signals-blinking-too-fast-hyperflashing.html",
+      "tier": "C",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "oreilly-hyper",
+      "title": "How to fix a hyperflashing LED turn signal",
+      "publisher": "O'Reilly Auto Parts",
+      "url": "https://www.oreillyauto.com/how-to-hub/how-to-fix-hyperflashing-led-turn-signal",
+      "tier": "C",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "snapon-bcm",
+      "title": "How to diagnose a body control module",
+      "publisher": "Snap-on",
+      "url": "https://www.snapon.com/EN/US/Diagnostics/News-Center/Technical-Focus-Archive/August-2026-Body-Control-Module-Diagnostics-Made-Easier",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "snapon-body",
+      "title": "Body electrical operation and testing",
+      "publisher": "Snap-on",
+      "url": "https://www.snapon.com/EN/US/Diagnostics/News-Center/Technical-Focus-Archive/Body-Electrical-Systems",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "vsp-dso",
+      "title": "DSO 101",
+      "publisher": "Vehicle Service Pros",
+      "url": "https://www.vehicleservicepros.com/service-repair/the-garage/article/21183157/dso-101",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "vsp-wave",
+      "title": "The anatomy of a waveform",
+      "publisher": "Vehicle Service Pros",
+      "url": "https://www.vehicleservicepros.com/industry-news/service-repair/article/53084359/the-anatomy-of-a-waveform",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "alldata-ac",
+      "title": "No sweat: A/C troubleshooting",
+      "publisher": "ALLDATA",
+      "url": "https://www.alldata.com/us/en/no-sweat-ac-troubleshooting",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "oreilly-ac",
+      "title": "How do vehicle A/C systems work?",
+      "publisher": "O'Reilly Auto Parts",
+      "url": "https://www.oreillyauto.com/how-to-hub/how-do-vehicle-ac-systems-work",
+      "tier": "C",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "ricks-ac",
+      "title": "Understanding normal AC pressure gauge readings",
+      "publisher": "Ricks Free Auto Repair Advice",
+      "url": "https://ricksfreeautorepairadvice.com/ac-pressure-gauge-readings/",
+      "tier": "C",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "ricks-ac-bad",
+      "title": "Understanding AC pressure gauge readings for troubleshooting",
+      "publisher": "Ricks Free Auto Repair Advice",
+      "url": "https://ricksfreeautorepairadvice.com/abnormal-ac-pressures-what-they-mean-and-how-to-fix-them/",
+      "tier": "C",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "vsp-hvac",
+      "title": "HVAC: improper air temperature flow issues",
+      "publisher": "Vehicle Service Pros",
+      "url": "https://www.vehicleservicepros.com/home/article/21044150/hvac-improper-air-temperature-flow-issues",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "epa-mvac",
+      "title": "Regulatory requirements for MVAC system servicing",
+      "publisher": "US EPA",
+      "url": "https://www.epa.gov/mvac/regulatory-requirements-mvac-system-servicing",
+      "tier": "A",
+      "license": "Public domain (US government work)"
+    },
+    {
+      "id": "epa-609",
+      "title": "Section 609 of the Clean Air Act: motor vehicle air conditioning (PDF)",
+      "publisher": "US EPA",
+      "url": "https://www.epa.gov/system/files/documents/2025-10/section_609_of_the_clean_air_act_motor_vehicle_air_conditioning_0_0.pdf",
+      "tier": "A",
+      "license": "Public domain (US government work)"
+    },
+    {
+      "id": "epa-sales",
+      "title": "Refrigerant sales restriction",
+      "publisher": "US EPA",
+      "url": "https://www.epa.gov/section608/refrigerant-sales-restriction",
+      "tier": "A",
+      "license": "Public domain (US government work)"
+    },
+    {
+      "id": "uti-injection",
+      "title": "How diesel fuel injection systems work",
+      "publisher": "Universal Technical Institute",
+      "url": "https://www.uti.edu/blog/diesel/how-diesel-fuel-injection-systems-work",
+      "tier": "C",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "dieselhub-rail",
+      "title": "How common rail injection works",
+      "publisher": "Diesel Hub",
+      "url": "https://www.dieselhub.com/tech/common-rail.html",
+      "tier": "C",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "doe-diesel",
+      "title": "Diesel technical primer (PDF)",
+      "publisher": "US Department of Energy",
+      "url": "https://www1.eere.energy.gov/vehiclesandfuels/pdfs/diesel_technical_primer.pdf",
+      "tier": "A",
+      "license": "Public domain (US government work)"
+    },
+    {
+      "id": "fh-injection",
+      "title": "High-pressure injection injuries",
+      "publisher": "Firehouse",
+      "url": "https://www.firehouse.com/rescue/article/10532634/high-pressure-injection-injuries",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "memic-injection",
+      "title": "Fluid injection injury prevention",
+      "publisher": "MEMIC",
+      "url": "https://memic.com/workplace-safety/safety-net-blog/fluid-injection-injury-prevention",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "denso-glow",
+      "title": "How to diagnose faulty glow plugs in 10 steps",
+      "publisher": "DENSO",
+      "url": "https://www.denso-am.eu/news/deneur20_28_diagnosing-a-glow-plug",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "aa1-diesel",
+      "title": "Light-duty diesel diagnosis and repair",
+      "publisher": "AA1Car",
+      "url": "https://www.aa1car.com/library/diesel.htm",
+      "tier": "C",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "cummins-after",
+      "title": "Aftertreatment system fundamentals",
+      "publisher": "Cummins",
+      "url": "https://www.cummins.com/en-na/components/aftertreatment/system-fundamentals",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "cummins-def",
+      "title": "Answers about diesel exhaust fluid",
+      "publisher": "Cummins",
+      "url": "https://www.cummins.com/ro-eu/news/2016/01/04/6-answers-about-diesel-exhaust-fluid",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "fm-after",
+      "title": "Truck exhaust and emission aftertreatment systems explained",
+      "publisher": "Fleet Maintenance",
+      "url": "https://www.fleetmaintenance.com/equipment/emissions-and-efficiency/article/20982808/truck-exhaust-and-emission-aftertreatment-systems-explained",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "vsp-nostart",
+      "title": "Diagnosing diesel no-start problems",
+      "publisher": "Vehicle Service Pros",
+      "url": "https://www.vehicleservicepros.com/service-repair/the-garage/article/21184000/diagnosing-diesel-no-start-problems",
+      "tier": "B",
+      "license": "Copyrighted. Linked and used to check facts; nothing copied"
+    },
+    {
+      "id": "uti-diesel-7",
+      "title": "Common diesel engine problems: troubleshooting guide",
+      "publisher": "Universal Technical Institute",
+      "url": "https://www.uti.edu/blog/diesel/diesel-engine-troubleshooting-7-common-diesel-engine",
+      "tier": "C",
       "license": "Copyrighted. Linked and used to check facts; nothing copied"
     }
   ],
@@ -5593,6 +5841,270 @@
         }
       ],
       "not_covered": "The force of an imbalance, feeling a front fault in the steering wheel and a rear one in the seat, and the louder side in a curve are general mechanics or common shop knowledge. Sources differ on how sure the curve test is. The steps describe a typical car and are not a repair manual."
+    },
+    "volta.service.charging": {
+      "links": [
+        {
+          "source": "babcox-charging",
+          "title": "Charging system diagnostics and troubleshooting, Brake & Front End",
+          "url": "https://www.brakeandfrontend.com/diagnostic-solutions-charging-system-diagnostics-troubleshooting/",
+          "covers": "charging voltage by temperature, the load test, the ripple test and the effect of a bad ground"
+        },
+        {
+          "source": "vsp-12v",
+          "title": "Understanding the basics of the 12V system, Vehicle Service Pros",
+          "url": "https://www.vehicleservicepros.com/service-repair/battery-and-electrical/article/53059077/automotive-maintenance-and-repair-association-amra-understanding-the-basics-of-the-12v-system",
+          "covers": "resting voltage, voltage drop in the cables while cranking, and the starter's control wire"
+        }
+      ],
+      "not_covered": "The path of the current through a solenoid starter and the figures in the examples are general knowledge or arithmetic. The steps describe a typical car and are not a repair manual."
+    },
+    "volta.service.battery": {
+      "links": [
+        {
+          "source": "tr-battery",
+          "title": "The ins and outs of battery testing and service, Tire Review",
+          "url": "https://www.tirereview.com/the-ins-and-outs-of-battery-testing-and-service/",
+          "covers": "resting voltage and state of charge, surface charge, conductance testers and CCA"
+        },
+        {
+          "source": "vsp-battery",
+          "title": "Automotive battery analysis and management, Vehicle Service Pros",
+          "url": "https://www.vehicleservicepros.com/service-repair/battery-and-electrical/article/21260122/automotive-battery-analysis-and-management",
+          "covers": "AGM batteries, the battery sensor and registering a new battery"
+        }
+      ],
+      "not_covered": "The order of the clamps and the reason for it are common practice. Driving habits that empty a battery are general knowledge. The steps describe a typical car and are not a repair manual."
+    },
+    "volta.service.lights": {
+      "links": [
+        {
+          "source": "mobil-dim",
+          "title": "Troubleshooting dim car lightbulb problems, Mobil",
+          "url": "https://www.mobil.com/en/lubricants/for-personal-vehicles/auto-care/vehicle-maintenance/troubleshooting-dim-car-lightbulb-problems",
+          "covers": "dim bulbs, corroded sockets and bad grounds"
+        },
+        {
+          "source": "sbl-hyper",
+          "title": "LED turn signals blinking too fast (hyperflashing), Super Bright LEDs",
+          "url": "https://www.superbrightleds.com/blog/led-turn-signals-blinking-too-fast-hyperflashing.html",
+          "covers": "why LEDs make a turn signal flash too fast"
+        },
+        {
+          "source": "oreilly-hyper",
+          "title": "How to fix a hyperflashing LED turn signal, O'Reilly Auto Parts",
+          "url": "https://www.oreillyauto.com/how-to-hub/how-to-fix-hyperflashing-led-turn-signal",
+          "covers": "load resistors and where to mount them"
+        }
+      ],
+      "not_covered": "How a body computer checks lamps and the figures in the examples are general knowledge or arithmetic. The steps describe a typical car and are not a repair manual."
+    },
+    "volta.service.body": {
+      "links": [
+        {
+          "source": "snapon-bcm",
+          "title": "How to diagnose a body control module, Snap-on",
+          "url": "https://www.snapon.com/EN/US/Diagnostics/News-Center/Technical-Focus-Archive/August-2026-Body-Control-Module-Diagnostics-Made-Easier",
+          "covers": "functional tests, live data, LIN and setting up a new module"
+        },
+        {
+          "source": "snapon-body",
+          "title": "Body electrical operation and testing, Snap-on",
+          "url": "https://www.snapon.com/EN/US/Diagnostics/News-Center/Technical-Focus-Archive/Body-Electrical-Systems",
+          "covers": "how body circuits are switched and tested"
+        }
+      ],
+      "not_covered": "The list of causes for a battery that empties itself and the pinch guard are general knowledge. The steps describe a typical car and are not a repair manual."
+    },
+    "volta.service.scope": {
+      "links": [
+        {
+          "source": "vsp-dso",
+          "title": "DSO 101, Vehicle Service Pros",
+          "url": "https://www.vehicleservicepros.com/service-repair/the-garage/article/21183157/dso-101",
+          "covers": "volts and time per division, trigger, and where a scope beats a meter"
+        },
+        {
+          "source": "vsp-wave",
+          "title": "The anatomy of a waveform, Vehicle Service Pros",
+          "url": "https://www.vehicleservicepros.com/industry-news/service-repair/article/53084359/the-anatomy-of-a-waveform",
+          "covers": "the grid, amplitude, frequency, pulse width and shape"
+        }
+      ],
+      "not_covered": "The sums for frequency and duty cycle are arithmetic. The steps describe a typical car and are not a repair manual."
+    },
+    "volta.service.aircon": {
+      "links": [
+        {
+          "source": "oreilly-ac",
+          "title": "How do vehicle A/C systems work?, O'Reilly Auto Parts",
+          "url": "https://www.oreillyauto.com/how-to-hub/how-do-vehicle-ac-systems-work",
+          "covers": "the parts of the loop and the change of refrigerant"
+        },
+        {
+          "source": "alldata-ac",
+          "title": "No sweat: A/C troubleshooting, ALLDATA",
+          "url": "https://www.alldata.com/us/en/no-sweat-ac-troubleshooting",
+          "covers": "pressure at rest by temperature, and charging by weight"
+        },
+        {
+          "source": "ricks-ac",
+          "title": "Understanding normal AC pressure gauge readings, Ricks Free Auto Repair Advice",
+          "url": "https://ricksfreeautorepairadvice.com/ac-pressure-gauge-readings/",
+          "covers": "the rule of thumb for the high side"
+        },
+        {
+          "source": "ricks-ac-bad",
+          "title": "Understanding AC pressure gauge readings for troubleshooting, Ricks Free Auto Repair Advice",
+          "url": "https://ricksfreeautorepairadvice.com/abnormal-ac-pressures-what-they-mean-and-how-to-fix-them/",
+          "covers": "what pairs of wrong pressures mean"
+        }
+      ],
+      "not_covered": "Pressures are for R-134a and are only a rule of thumb. The manual has a chart for each car. The steps describe a typical car and are not a repair manual."
+    },
+    "volta.service.airflow": {
+      "links": [
+        {
+          "source": "vsp-hvac",
+          "title": "HVAC: improper air temperature flow issues, Vehicle Service Pros",
+          "url": "https://www.vehicleservicepros.com/home/article/21044150/hvac-improper-air-temperature-flow-issues",
+          "covers": "blend doors, actuators, calibration and a difference between left and right"
+        },
+        {
+          "source": "oreilly-ac",
+          "title": "How do vehicle A/C systems work?, O'Reilly Auto Parts",
+          "url": "https://www.oreillyauto.com/how-to-hub/how-do-vehicle-ac-systems-work",
+          "covers": "the evaporator, the cabin air and the parts of the system"
+        }
+      ],
+      "not_covered": "The blower's resistor, the evaporator drain and how often to change a filter are general knowledge. The steps describe a typical car and are not a repair manual."
+    },
+    "volta.service.refrigerant": {
+      "links": [
+        {
+          "source": "epa-mvac",
+          "title": "Regulatory requirements for MVAC system servicing, US EPA",
+          "url": "https://www.epa.gov/mvac/regulatory-requirements-mvac-system-servicing",
+          "covers": "certification, approved equipment, records and the ban on venting"
+        },
+        {
+          "source": "epa-609",
+          "title": "Section 609 of the Clean Air Act: motor vehicle air conditioning (PDF), US EPA",
+          "url": "https://www.epa.gov/system/files/documents/2025-10/section_609_of_the_clean_air_act_motor_vehicle_air_conditioning_0_0.pdf",
+          "covers": "which systems fall under Section 609"
+        },
+        {
+          "source": "epa-sales",
+          "title": "Refrigerant sales restriction, US EPA",
+          "url": "https://www.epa.gov/section608/refrigerant-sales-restriction",
+          "covers": "who may buy refrigerant, and small cans"
+        },
+        {
+          "source": "alldata-ac",
+          "title": "No sweat: A/C troubleshooting, ALLDATA",
+          "url": "https://www.alldata.com/us/en/no-sweat-ac-troubleshooting",
+          "covers": "charging by weight"
+        }
+      ],
+      "not_covered": "Federal rules of the United States as read in January 2027. States and other countries have their own. This is not legal advice. The steps describe a typical car and are not a repair manual."
+    },
+    "volta.service.diesel": {
+      "links": [
+        {
+          "source": "doe-diesel",
+          "title": "Diesel technical primer (PDF), US Department of Energy",
+          "url": "https://www1.eere.energy.gov/vehiclesandfuels/pdfs/diesel_technical_primer.pdf",
+          "covers": "compression, lean burning, no throttle and efficiency"
+        },
+        {
+          "source": "uti-injection",
+          "title": "How diesel fuel injection systems work, Universal Technical Institute",
+          "url": "https://www.uti.edu/blog/diesel/how-diesel-fuel-injection-systems-work",
+          "covers": "how the fuel is delivered and injected"
+        },
+        {
+          "source": "dieselhub-rail",
+          "title": "How common rail injection works, Diesel Hub",
+          "url": "https://www.dieselhub.com/tech/common-rail.html",
+          "covers": "pressures, the rail and several injections per stroke"
+        },
+        {
+          "source": "fh-injection",
+          "title": "High-pressure injection injuries, Firehouse",
+          "url": "https://www.firehouse.com/rescue/article/10532634/high-pressure-injection-injuries",
+          "covers": "why an injection injury is an emergency"
+        },
+        {
+          "source": "memic-injection",
+          "title": "Fluid injection injury prevention, MEMIC",
+          "url": "https://memic.com/workplace-safety/safety-net-blog/fluid-injection-injury-prevention",
+          "covers": "how to look for a leak, and why gloves do not protect"
+        }
+      ],
+      "not_covered": "The sum for the force behind a pinhole is arithmetic. Water in the filter and bleeding air are general knowledge. The steps describe a typical car and are not a repair manual."
+    },
+    "volta.service.glow": {
+      "links": [
+        {
+          "source": "denso-glow",
+          "title": "How to diagnose faulty glow plugs in 10 steps, DENSO",
+          "url": "https://www.denso-am.eu/news/deneur20_28_diagnosing-a-glow-plug",
+          "covers": "testing each glow plug, low and equal resistance, and removal"
+        },
+        {
+          "source": "aa1-diesel",
+          "title": "Light-duty diesel diagnosis and repair, AA1Car",
+          "url": "https://www.aa1car.com/library/diesel.htm",
+          "covers": "glow relays, white smoke and hard starting"
+        }
+      ],
+      "not_covered": "Turbo vanes that stick with soot and the sums with Ohm's law are general knowledge or arithmetic. The steps describe a typical car and are not a repair manual."
+    },
+    "volta.service.aftertreatment": {
+      "links": [
+        {
+          "source": "cummins-after",
+          "title": "Aftertreatment system fundamentals, Cummins",
+          "url": "https://www.cummins.com/en-na/components/aftertreatment/system-fundamentals",
+          "covers": "what each stage does, and that ash stays behind"
+        },
+        {
+          "source": "cummins-def",
+          "title": "Answers about diesel exhaust fluid, Cummins",
+          "url": "https://www.cummins.com/ro-eu/news/2016/01/04/6-answers-about-diesel-exhaust-fluid",
+          "covers": "what DEF is, when it freezes, how much is used and what happens when it runs out"
+        },
+        {
+          "source": "fm-after",
+          "title": "Truck exhaust and emission aftertreatment systems explained, Fleet Maintenance",
+          "url": "https://www.fleetmaintenance.com/equipment/emissions-and-efficiency/article/20982808/truck-exhaust-and-emission-aftertreatment-systems-explained",
+          "covers": "temperatures, parked regeneration and reduced power"
+        }
+      ],
+      "not_covered": "How fuel gets into the oil and the figures in the examples are general knowledge or arithmetic. The steps describe a typical car and are not a repair manual."
+    },
+    "volta.service.diesel-diag": {
+      "links": [
+        {
+          "source": "vsp-nostart",
+          "title": "Diagnosing diesel no-start problems, Vehicle Service Pros",
+          "url": "https://www.vehicleservicepros.com/service-repair/the-garage/article/21184000/diagnosing-diesel-no-start-problems",
+          "covers": "cranking speed, rail pressure, and no starting fluid"
+        },
+        {
+          "source": "aa1-diesel",
+          "title": "Light-duty diesel diagnosis and repair, AA1Car",
+          "url": "https://www.aa1car.com/library/diesel.htm",
+          "covers": "smoke colors, air in the fuel and filters"
+        },
+        {
+          "source": "uti-diesel-7",
+          "title": "Common diesel engine problems: troubleshooting guide, Universal Technical Institute",
+          "url": "https://www.uti.edu/blog/diesel/diesel-engine-troubleshooting-7-common-diesel-engine",
+          "covers": "common problems and what the smoke says"
+        }
+      ],
+      "not_covered": "The example and the way of narrowing down are general knowledge. Cranking speed and rail pressure differ from engine to engine. The steps describe a typical car and are not a repair manual."
     }
   }
 }
